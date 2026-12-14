@@ -89,6 +89,9 @@
         '<div><small>В</small><b>' + esc(t.to) + '</b></div>' +
         '<div class="move__fee">' + esc(t.fee) + '</div></div>';
     }
+    if (a.type === 'telegram' && /^[A-Za-z0-9_]{4,}\/\d+$/.test(a.tg || '')) {
+      return '<div class="tgbox"><iframe src="https://t.me/' + a.tg + '?embed=1&mode=tme&dark=1" title="Видео из Telegram-канала" loading="lazy" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+    }
     if (a.type === 'stat' && a.big) {
       return '<p class="big">' + esc(a.big.value) + '<small>' + esc(a.big.label) + '</small></p>';
     }
@@ -119,7 +122,7 @@
     list = cat === 'Все' ? ALL : ALL.filter(function (a) { return a.rubric === cat; });
     var html = list.map(function (a, i) {
       var hideTitle = a.type === 'quote';
-      var data = a.type === 'table' || a.type === 'tour';
+      var data = a.type === 'table' || a.type === 'tour' || a.type === 'telegram';
       return '<article class="card' + (data ? ' card--data' : ((a.img || a.photo) ? '' : ' card--nophoto')) + '" data-id="' + a.id + '" aria-label="Новость ' + (i + 1) + ' из ' + list.length + '">' +
         ((a.img || a.photo) ? mediaTag(a, i === 0) : '') + playBtn(a) +
         '<div class="card__text">' +
@@ -196,6 +199,7 @@
     document.getElementById('sheet-title').textContent = a.title;
     document.getElementById('sheet-lede').textContent = a.lede;
     document.getElementById('sheet-body').innerHTML = a.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+      (a.type === 'telegram' && a.tg ? '<p class="sheet__src">Видео: <a href="https://t.me/' + esc(a.tg) + '" target="_blank" rel="noopener nofollow">Telegram-канал @' + esc(a.tg.split('/')[0]) + '</a></p>' : '') +
       (a.photo && a.photo.credit ? '<p class="sheet__src">Фото: ' + (/^https?:\/\//.test(a.photo.url || '') ? '<a href="' + esc(a.photo.url) + '" target="_blank" rel="noopener nofollow">' + esc(a.photo.credit) + '</a>' : esc(a.photo.credit)) + '</p>' : '') +
       (a.src && /^https?:\/\//.test(a.src.url) ? '<p class="sheet__src">Источник: <a href="' + esc(a.src.url) + '" target="_blank" rel="noopener nofollow">' + esc(a.src.name) + '</a></p>' : '');
     sheet.querySelector('.sheet__inner').scrollTop = 0;
