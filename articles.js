@@ -20,7 +20,8 @@ window.ARTICLES = [
     "tg": "baza_sport/5807",
     "added": "2026-12-14T18:23:31.590Z",
     "poster": "https://cdn4.telesco.pe/file/hKSV4lBwjUSo0kjdfpk-Ko0HgEkM3P3DQqQR_zhMH8crIwrmi82FjljNMP3zD0HI-1h18WSwNBtfWG1BX-u_jLEjoxRKV_WI5E0HY6s-n7O_6v2BWmKLd794VbyRujT1kyYGM_89ChxyhIpxoVvSaAb_q7IPSP_OHccgY6xltWs-_GKdr7iypfaaYxfmQUTZ1whnzL0w3TlWbMSeOzCkgJ3aKdHJcN1STYhd08NXQgUg9SOaZyBBfOT6aLUrmRm97rZ1NK0KZ1CGTROoH4TdF9Rc0s6chegxkEiHfukPVKiBVfwGs3t-3QftpwcUheaE3OMdPKL8n7CGK2f3y9DFGw",
-    "posterUpdated": "2026-12-14T18:31:18.394Z"
+    "posterUpdated": "2026-12-14T18:37:47.289Z",
+    "clip": "assets/video/telegram-baza_sport-5807.mp4"
   },
   {
     "id": "an8oqao-jsrd",

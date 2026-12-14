@@ -266,7 +266,9 @@
     document.getElementById('sheet-meta').textContent = a.cat + ' · ' + a.read + ' мин чтения';
     document.getElementById('sheet-title').textContent = a.title;
     var media = document.getElementById('sheet-media');
-    media.innerHTML = a.type === 'telegram' && /^[A-Za-z0-9_]{4,}\/\d+$/.test(a.tg || '') ? '<div class="tgbox"><iframe src="https://t.me/' + a.tg + '?embed=1&mode=tme&dark=1" title="Видео из Telegram-канала" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '';
+    var videoSrc = a.clip || a.stream || '';
+    var validVideo = /^assets\/video\/telegram-[A-Za-z0-9_-]+-\d+\.mp4$/.test(videoSrc) || /^https:\/\/([A-Za-z0-9-]+\.)*(telesco\.pe|cdn-telegram\.org|telegram\.org|t\.me)\//.test(videoSrc);
+    media.innerHTML = a.type === 'telegram' && validVideo ? '<video class="article-video" controls playsinline preload="metadata" src="' + esc(videoSrc) + '"' + (a.poster ? ' poster="' + esc(a.poster) + '"' : '') + ' aria-label="Видео к новости" onerror="this.nextElementSibling.hidden=false"></video><p class="video-error" hidden>Видео не загрузилось. Ссылка на источник — ниже.</p>' : (a.type === 'telegram' ? '<p class="video-error">Ролик пока недоступен. Ссылка на источник — ниже.</p>' : '');
     media.hidden = !media.innerHTML;
     document.getElementById('sheet-lede').textContent = a.lede;
     document.getElementById('sheet-body').innerHTML = a.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
@@ -347,7 +349,7 @@
   document.getElementById('prev').addEventListener('click', function () { go(-1); });
   document.getElementById('next').addEventListener('click', function () { go(1); });
   document.getElementById('sheet-close').addEventListener('click', function () { sheet.close(); });
-  sheet.addEventListener('close', function () { document.getElementById('sheet-media').innerHTML = ''; });
+  sheet.addEventListener('close', function () { var m=document.getElementById('sheet-media'); m.querySelectorAll('video').forEach(function(v){v.pause();v.removeAttribute('src');v.load();}); m.innerHTML = ''; });
   sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
 
   document.addEventListener('keydown', function (e) {

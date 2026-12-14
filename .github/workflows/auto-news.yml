@@ -40,11 +40,12 @@ jobs:
         if: always()
         run: |
           if [ ! -f auto/status.json ]; then echo '{"state":"error","events":[{"kind":"error","text":"Сборщик не смог запуститься. Откройте последний запуск."}]}' > auto/status.json; fi
-          if [ -n "$(git status --porcelain articles.js tables.js auto/seen.json auto/results.json auto/status.json assets/news)" ]; then
+          if [ -n "$(git status --porcelain articles.js tables.js auto/seen.json auto/results.json auto/status.json assets/news assets/video)" ]; then
             git config user.name "Добавленное время (авто)"
             git config user.email "actions@users.noreply.github.com"
             git add -A articles.js tables.js auto/seen.json auto/results.json auto/status.json
             git add -A assets/news || true
+            git add -A assets/video || true
             git commit -m "Автоновости: $(date -u +'%Y-%m-%d %H:%M') UTC"
             git push
           fi

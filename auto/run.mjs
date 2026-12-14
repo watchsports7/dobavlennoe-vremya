@@ -10,7 +10,7 @@
 //  - цитата принимается, только если она дословно есть в исходнике;
 //  - к каждой карточке сохраняется ссылка на источник; фото чужих сайтов не берутся.
 import fs from 'node:fs';
-import {thumbnail,telegramPreview} from './telegram-preview.mjs';
+import {thumbnail,telegramPreview,videoSource,cacheTelegramVideo,cleanupTelegramVideos} from './telegram-preview.mjs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
@@ -253,7 +253,7 @@ function cleanupNews(articles) {
   try { for (const f of fs.readdirSync(NEWS_DIR)) if (!used.has('assets/news/' + f)) fs.unlinkSync(path.join(NEWS_DIR, f)); } catch { /* нет папки */ }
 }
 
-// ---------- видео из Telegram-каналов (встраивание поста, видео не копируется) ----------
+// ---------- видео из Telegram-каналов (обложка и прямой видеоплеер) ----------
 async function readTelegram(ch) {
   const html = await getText('https://t.me/s/' + ch.user);
   const out = [];
@@ -267,7 +267,7 @@ async function readTelegram(ch) {
     if (text.length < 25) continue;
     out.push({
       source: 'Telegram: ' + ch.name, title: text.split(/(?<=[.!?])\s/)[0].slice(0, 110), text: text.slice(0, 1500),
-      link: 'https://t.me/' + post, guid: 'tg:' + post, date: new Date(dt), cats: [], tg: post, poster: thumbnail(m),
+      link: 'https://t.me/' + post, guid: 'tg:' + post, date: new Date(dt), cats: [], tg: post, poster: thumbnail(m), stream: videoSource(m),
       note: 'Это подпись к видео из Telegram-канала. Самого видео ты не видишь: не описывай, что в нём происходит, пересказывай только подпись.'
     });
   }
@@ -475,6 +475,7 @@ async function main() {
       const card = toCard(out, item);
       card.type = 'telegram'; card.cat = 'Видео'; card.tg = item.tg;
       if (item.poster) { card.poster=item.poster; card.posterUpdated=new Date().toISOString(); }
+      if (item.stream) { try { card.clip=await cacheTelegramVideo(item.tg,item.stream); } catch {} if (!card.clip) card.stream=item.stream; }
       delete card.match; delete card.transfer; delete card.quote; delete card.src; delete card.photo; delete card.alt;
       if (!item.rubric) delete card.rubric;
       added.unshift(card); tgAdded++;
@@ -483,8 +484,8 @@ async function main() {
   }
   fs.writeFileSync(SEEN_FILE, JSON.stringify([...seen].slice(-1500), null, 0));
   let posterChanged = false;
-  for (const card of articles.filter(a => a.type === 'telegram' && a.tg && (!a.poster || !a.posterUpdated || Date.now()-Date.parse(a.posterUpdated)>6*3600000)).slice(0,12)) {
-    try { const preview=await telegramPreview(card.tg); if(preview.poster) { Object.assign(card,preview); posterChanged=true; } } catch(e) { log('обложка недоступна:', card.tg); }
+  for (const card of articles.filter(a => a.type === 'telegram' && a.tg && (!a.poster || (!a.clip && !a.stream) || !a.posterUpdated || Date.now()-Date.parse(a.posterUpdated)>3600000)).slice(0,12)) {
+    try { const preview=await telegramPreview(card.tg); if(preview.poster) { if(!card.clip&&preview.stream) { try { card.clip=await cacheTelegramVideo(card.tg,preview.stream); } catch {} } if(card.clip)delete preview.stream; Object.assign(card,preview); if(card.clip)delete card.stream; posterChanged=true; } } catch(e) { log('обложка недоступна:', card.tg); }
   }
   const oldTech = readArticles().articles.some((a) => a.id === 'rpl-table' || a.id === 'rpl-tour');
   if (!added.length && !oldTech && !posterChanged) return log('новых карточек нет');
@@ -493,6 +494,7 @@ async function main() {
   const next = dataNow.concat(added, articles.filter((a) => !dataIds.has(a.id) && a.id !== 'rpl-table' && a.id !== 'rpl-tour')).slice(0, CONFIG.keepCards);
   writeArticles({ ...site, demo: false }, next);
   cleanupNews(next);
+  cleanupTelegramVideos(next);
   log('сохранено карточек: ' + (added.length + dataNow.length) + ', всего в ленте: ' + next.length);
 }
 
