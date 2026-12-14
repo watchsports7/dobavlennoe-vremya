@@ -5,6 +5,24 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "an2yyw0-rx2p",
+    "type": "news",
+    "cat": "Новости",
+    "league": "РФС",
+    "title": "Суперкубок России-2027 пройдёт 10 июля: РФС утвердил календарь",
+    "lede": "Бюро исполкома РФС утвердило календарь соревнований на сезон-2027/28. В нём уже есть дата матча за Суперкубок России: 10 июля 2027 года.",
+    "read": 1,
+    "body": [
+      "Бюро исполкома РФС утвердило календарь соревнований на сезон-2027/28.",
+      "Матч за Суперкубок России назначен на 10 июля 2027 года."
+    ],
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/rus_cup/news/match-za-superkubok-rossii-po-futbolu-sostoitsya-10-iyulya-2027-goda-2486114/"
+    },
+    "added": "2026-12-14T12:11:10.525Z"
+  },
+  {
     "id": "sportivno-kancelyarskaya-drama-7sy0",
     "type": "news",
     "cat": "Футбол",
