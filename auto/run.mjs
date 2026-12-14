@@ -10,6 +10,7 @@
 //  - цитата принимается, только если она дословно есть в исходнике;
 //  - к каждой карточке сохраняется ссылка на источник; фото чужих сайтов не берутся.
 import fs from 'node:fs';
+import {thumbnail,telegramPreview} from './telegram-preview.mjs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
@@ -266,7 +267,7 @@ async function readTelegram(ch) {
     if (text.length < 25) continue;
     out.push({
       source: 'Telegram: ' + ch.name, title: text.split(/(?<=[.!?])\s/)[0].slice(0, 110), text: text.slice(0, 1500),
-      link: 'https://t.me/' + post, guid: 'tg:' + post, date: new Date(dt), cats: [], tg: post,
+      link: 'https://t.me/' + post, guid: 'tg:' + post, date: new Date(dt), cats: [], tg: post, poster: thumbnail(m),
       note: 'Это подпись к видео из Telegram-канала. Самого видео ты не видишь: не описывай, что в нём происходит, пересказывай только подпись.'
     });
   }
@@ -473,6 +474,7 @@ async function main() {
       if (why) { log('видео отклонено:', item.title, '→', why); continue; }
       const card = toCard(out, item);
       card.type = 'telegram'; card.cat = 'Видео'; card.tg = item.tg;
+      if (item.poster) { card.poster=item.poster; card.posterUpdated=new Date().toISOString(); }
       delete card.match; delete card.transfer; delete card.quote; delete card.src; delete card.photo; delete card.alt;
       if (!item.rubric) delete card.rubric;
       added.unshift(card); tgAdded++;
@@ -480,8 +482,12 @@ async function main() {
     } catch (e) { log('ошибка видео:', item.title, '→', e.message); }
   }
   fs.writeFileSync(SEEN_FILE, JSON.stringify([...seen].slice(-1500), null, 0));
+  let posterChanged = false;
+  for (const card of articles.filter(a => a.type === 'telegram' && a.tg && (!a.poster || !a.posterUpdated || Date.now()-Date.parse(a.posterUpdated)>6*3600000)).slice(0,12)) {
+    try { const preview=await telegramPreview(card.tg); if(preview.poster) { Object.assign(card,preview); posterChanged=true; } } catch(e) { log('обложка недоступна:', card.tg); }
+  }
   const oldTech = readArticles().articles.some((a) => a.id === 'rpl-table' || a.id === 'rpl-tour');
-  if (!added.length && !oldTech) return log('новых карточек нет');
+  if (!added.length && !oldTech && !posterChanged) return log('новых карточек нет');
   dataNow.forEach((d) => log('данные обновлены:', d.title));
   const dataIds = new Set(dataNow.map((d) => d.id));
   const next = dataNow.concat(added, articles.filter((a) => !dataIds.has(a.id) && a.id !== 'rpl-table' && a.id !== 'rpl-tour')).slice(0, CONFIG.keepCards);

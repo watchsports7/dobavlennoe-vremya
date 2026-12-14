@@ -53,6 +53,9 @@
 
   // видео: если в articles.js указан video.src, карточка играет ролик без звука по кругу
   function mediaTag(a, first) {
+    if (a.type === 'telegram' && !a.img && /^https:\/\//.test(a.poster || '')) {
+      return '<img class="card__img video-poster" src="' + esc(a.poster) + '" alt="Кадр из видео" decoding="async"' + (first ? ' fetchpriority="high"' : ' loading="lazy"') + ' onerror="this.hidden=true;this.closest(\'.card\').classList.add(\'card--nophoto\')">';
+    }
     if (a.type === 'video' && a.video && a.video.src) {
       var f = a.img;
       return '<video class="card__img" src="' + esc(a.video.src) + '" poster="assets/img/' + f + (NO_FULL[f] ? '-960' : '') +
@@ -61,6 +64,7 @@
     return imgTag(a, first);
   }
   function playBtn(a) {
+    if (a.type === 'telegram') return '<button class="play" type="button" data-open="' + esc(a.id) + '" aria-label="Открыть видео"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>';
     if (a.type !== 'video') return '';
     return '<button class="play" type="button" data-play aria-label="Включить видео">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>';
@@ -88,9 +92,6 @@
         '<div><small>Из</small><b>' + esc(t.from) + '</b></div>' + ICON.arrow +
         '<div><small>В</small><b>' + esc(t.to) + '</b></div>' +
         '<div class="move__fee">' + esc(t.fee) + '</div></div>';
-    }
-    if (a.type === 'telegram' && /^[A-Za-z0-9_]{4,}\/\d+$/.test(a.tg || '')) {
-      return '<div class="tgbox"><iframe src="https://t.me/' + a.tg + '?embed=1&mode=tme&dark=1" title="Видео из Telegram-канала" loading="lazy" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
     }
     if (a.type === 'stat' && a.big) {
       return '<p class="big">' + esc(a.big.value) + '<small>' + esc(a.big.label) + '</small></p>';
@@ -123,9 +124,9 @@
     document.getElementById('search-count').textContent = F90.hasQuery() ? 'Найдено: ' + list.length : '';
     var html = list.map(function (a, i) {
       var hideTitle = a.type === 'quote';
-      var data = a.type === 'table' || a.type === 'tour' || a.type === 'telegram';
-      return '<article class="card' + (data ? ' card--data' : ((a.img || a.photo) ? '' : ' card--nophoto')) + '" data-id="' + a.id + '" aria-label="Новость ' + (i + 1) + ' из ' + list.length + '">' +
-        ((a.img || a.photo || (a.type === 'video' && a.video && a.video.src)) ? mediaTag(a, i === 0) : '') + F90.art(a) + playBtn(a) +
+      var data = a.type === 'table' || a.type === 'tour';
+      return '<article class="card' + (data ? ' card--data' : ((a.img || a.photo || a.poster) ? '' : ' card--nophoto')) + '" data-id="' + a.id + '" aria-label="Новость ' + (i + 1) + ' из ' + list.length + '">' +
+        ((a.img || a.photo || a.poster || (a.type === 'video' && a.video && a.video.src)) ? mediaTag(a, i === 0) : '') + F90.art(a) + playBtn(a) +
         '<div class="card__text">' +
           '<p class="meta"><span class="tag tag--' + a.type + '">' + esc(a.cat) + '</span>' +
             (a.video ? '<span class="vlen">' + esc(a.video.len) + '</span>' : '') + esc(a.league || '') + '</p>' +
@@ -133,7 +134,7 @@
           feature(a) +
           '<h2>' + esc(a.title) + '</h2>' +
           '<p class="card__lede">' + esc(a.lede) + '</p>' +
-          '<button class="more" type="button" data-open="' + a.id + '">Подробнее <small>' + a.read + ' мин</small></button>' +
+          '<button class="more" type="button" data-open="' + a.id + '">' + (a.type === 'telegram' ? 'Смотреть видео' : 'Подробнее') + ' <small>' + a.read + ' мин</small></button>' +
         '</div>' +
         '<div class="rail">' +
           '<button type="button" data-act="like" aria-pressed="' + has('likes', a.id) + '" aria-label="Огонь">' + ICON.fire + '</button>' +
@@ -264,6 +265,9 @@
     if (!a) return;
     document.getElementById('sheet-meta').textContent = a.cat + ' · ' + a.read + ' мин чтения';
     document.getElementById('sheet-title').textContent = a.title;
+    var media = document.getElementById('sheet-media');
+    media.innerHTML = a.type === 'telegram' && /^[A-Za-z0-9_]{4,}\/\d+$/.test(a.tg || '') ? '<div class="tgbox"><iframe src="https://t.me/' + a.tg + '?embed=1&mode=tme&dark=1" title="Видео из Telegram-канала" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '';
+    media.hidden = !media.innerHTML;
     document.getElementById('sheet-lede').textContent = a.lede;
     document.getElementById('sheet-body').innerHTML = a.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
       (a.type === 'telegram' && a.tg ? '<p class="sheet__src">Видео: <a href="https://t.me/' + esc(a.tg) + '" target="_blank" rel="noopener nofollow">Telegram-канал @' + esc(a.tg.split('/')[0]) + '</a></p>' : '') +
@@ -343,6 +347,7 @@
   document.getElementById('prev').addEventListener('click', function () { go(-1); });
   document.getElementById('next').addEventListener('click', function () { go(1); });
   document.getElementById('sheet-close').addEventListener('click', function () { sheet.close(); });
+  sheet.addEventListener('close', function () { document.getElementById('sheet-media').innerHTML = ''; });
   sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
 
   document.addEventListener('keydown', function (e) {

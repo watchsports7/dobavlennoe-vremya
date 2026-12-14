@@ -298,3 +298,7 @@ a { color: inherit; }
 .card:has(.tgbox) .tgbox { height:min(40dvh,360px); max-height:360px; min-height:120px; flex:1 1 auto; }
 .card:has(.tgbox) .meta, .card:has(.tgbox) .card-stamps, .card:has(.tgbox) h2, .card:has(.tgbox) .more { flex-shrink:0; }
 @media(max-height:640px) { .card:has(.tgbox) .card__text { top:166px; padding-bottom:24px; } .card:has(.tgbox) .tgbox { min-height:80px; } .card:has(.tgbox) h2 { font-size:24px; } }
+.sheet__media { clear:both; margin:0 0 18px; }
+.sheet__media[hidden] { display:none; }
+.sheet__media .tgbox { height:min(76dvh,680px); margin:0; border-radius:12px; background:#17212b; }
+.video-poster { object-position:center 38%; }
