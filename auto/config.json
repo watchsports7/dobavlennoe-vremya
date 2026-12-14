@@ -210,5 +210,38 @@
       "Лига конференций"
     ],
     "note": "Уберите рубрику из списка, и бот перестанет её публиковать."
+  },
+  "telegram": {
+    "enabled": true,
+    "maxPerRun": 1,
+    "maxAttempts": 4,
+    "maxAgeHours": 12,
+    "note": "Берутся только вертикальные видео со своей подписью. Видео остаётся в Telegram и показывается встроенным постом.",
+    "channels": [
+      {
+        "name": "Мутко против",
+        "user": "offsider"
+      },
+      {
+        "name": "Первый спорт",
+        "user": "pervsport"
+      },
+      {
+        "name": "Инсайды от Карпа",
+        "user": "karpinside"
+      },
+      {
+        "name": "Sport Baza",
+        "user": "baza_sport"
+      },
+      {
+        "name": "Mash на спорте",
+        "user": "mashnasporte"
+      },
+      {
+        "name": "Чемпионат",
+        "user": "championat"
+      }
+    ]
   }
 }

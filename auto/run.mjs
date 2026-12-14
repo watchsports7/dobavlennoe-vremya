@@ -116,7 +116,7 @@ async function askClaude(item, recent) {
     headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
     body: JSON.stringify({
       model: CONFIG.model, max_tokens: 900, system: SYSTEM,
-      messages: [{ role: 'user', content: 'Источник: ' + item.source + '\nРубрика: ' + item.rubric + '\nЗаголовок: ' + item.title + '\nОписание: ' + item.text + '\n\nУже опубликовано (если эта заметка про то же событие, верни skip с причиной «дубль»):\n' + (recent.length ? recent.map((t) => '- ' + t).join('\n') : '- пока ничего') }]
+      messages: [{ role: 'user', content: 'Источник: ' + item.source + '\nРубрика: ' + item.rubric + '\nЗаголовок: ' + item.title + '\nОписание: ' + item.text + (item.note ? '\n' + item.note : '') + '\n\nУже опубликовано (если эта заметка про то же событие, верни skip с причиной «дубль»):\n' + (recent.length ? recent.map((t) => '- ' + t).join('\n') : '- пока ничего') }]
     }),
     signal: AbortSignal.timeout(60000)
   });
@@ -252,6 +252,45 @@ function cleanupNews(articles) {
   try { for (const f of fs.readdirSync(NEWS_DIR)) if (!used.has('assets/news/' + f)) fs.unlinkSync(path.join(NEWS_DIR, f)); } catch { /* нет папки */ }
 }
 
+// ---------- видео из Telegram-каналов (встраивание поста, видео не копируется) ----------
+async function readTelegram(ch) {
+  const html = await getText('https://t.me/s/' + ch.user);
+  const out = [];
+  for (const m of html.split('tgme_widget_message_wrap').slice(1)) {
+    const post = (m.match(/data-post="([^"]+)"/) || [])[1];
+    const ratio = +((m.match(/tgme_widget_message_video_wrap"[^>]*style="[^"]*padding-top:([\d.]+)%/) || [])[1] || 0);
+    const dt = (m.match(/datetime="([^"]+)"/) || [])[1];
+    const body = (m.match(/tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/) || [])[1];
+    if (!post || !dt || ratio < 120 || !body || m.includes('tgme_widget_message_forwarded_from')) continue;   // только вертикальное видео со своей подписью
+    const text = decode(body);
+    if (text.length < 25) continue;
+    out.push({
+      source: 'Telegram: ' + ch.name, title: text.split(/(?<=[.!?])\s/)[0].slice(0, 110), text: text.slice(0, 1500),
+      link: 'https://t.me/' + post, guid: 'tg:' + post, date: new Date(dt), cats: [], tg: post,
+      note: 'Это подпись к видео из Telegram-канала. Самого видео ты не видишь: не описывай, что в нём происходит, пересказывай только подпись.'
+    });
+  }
+  return out;
+}
+
+async function telegramCandidates(seen) {
+  const T = CONFIG.telegram;
+  if (!T || !T.enabled) return [];
+  const cutoff = Date.now() - (T.maxAgeHours || 12) * 3600e3;
+  let all = [];
+  for (const ch of T.channels) {
+    try { const got = await readTelegram(ch); log('Telegram ' + ch.name + ': вертикальных видео с подписью ' + got.length); all = all.concat(got); }
+    catch (e) { log('ошибка канала', ch.name, e.message); }
+  }
+  const ok = all.filter((i) => !seen.has(i.guid) && i.date.getTime() >= cutoff).filter((i) => {
+    const hay = norm(i.title + ' ' + i.text);
+    i.rubric = rubricOf(i);
+    const football = i.rubric || /футбол|матч|клуб|сборн|трансфер|рпл|лиг[аиу]|кубок|тренер|игрок/.test(hay);
+    return football && !/хоккей|баскетбол|волейбол|теннис|биатлон|хк |нхл|кхл|ufc|мма|формул/.test(hay) && !CONFIG.exclude.some((k) => hay.includes(norm(k)));
+  });
+  return ok.sort((a, b) => b.date - a.date);
+}
+
 // ---------- main ----------
 async function main() {
   if (!CONFIG.enabled) return log('выключено в auto/config.json (enabled: false)');
@@ -275,7 +314,8 @@ async function main() {
   fresh.length = 0; fresh.push(...mixed);
   log('подходит под ваши параметры: ' + fresh.length + ' (' + Object.entries(byR).map(([r, l]) => r + ' ' + l.length).join(', ') + ')');
 
-  if (DRY) { fresh.slice(0, 12).forEach((i) => log('•', i.rubric, '|', i.source, '|', i.title)); return; }
+  const tgItems = await telegramCandidates(seen);
+  if (DRY) { fresh.slice(0, 12).forEach((i) => log('•', i.rubric, '|', i.source, '|', i.title)); tgItems.slice(0, 8).forEach((i) => log('▶', i.rubric || 'без рубрики', '|', i.source, '|', i.title)); return; }
 
   const { site, articles } = readArticles();
   const have = new Set(articles.map((a) => a.src && a.src.url));
@@ -296,6 +336,23 @@ async function main() {
       added.push(card);
       log('добавлено:', out.title);
     } catch (e) { log('ошибка обработки:', item.title, '→', e.message); }
+  }
+  let tgAdded = 0, tgTry = 0;
+  for (const item of tgItems) {
+    if (tgAdded >= ((CONFIG.telegram && CONFIG.telegram.maxPerRun) || 1) || tgTry >= ((CONFIG.telegram && CONFIG.telegram.maxAttempts) || 4)) break;
+    tgTry++;
+    seen.add(item.guid);
+    try {
+      const out = await askClaude(item, added.concat(articles).slice(0, 25).map((a) => a.title));
+      const why = check(out, item);
+      if (why) { log('видео отклонено:', item.title, '→', why); continue; }
+      const card = toCard(out, item);
+      card.type = 'telegram'; card.cat = 'Видео'; card.tg = item.tg;
+      delete card.match; delete card.transfer; delete card.quote; delete card.src; delete card.photo; delete card.alt;
+      if (!item.rubric) delete card.rubric;
+      added.unshift(card); tgAdded++;
+      log('видео добавлено:', out.title, '←', item.link);
+    } catch (e) { log('ошибка видео:', item.title, '→', e.message); }
   }
   fs.writeFileSync(SEEN_FILE, JSON.stringify([...seen].slice(-1500), null, 0));
   if (!added.length) return log('новых карточек нет');
