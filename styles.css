@@ -238,8 +238,9 @@ a { color: inherit; }
 .lgp img, .lgp i { flex: none; width: 20px; height: 20px; object-fit: contain; }
 .lgp i { border-radius: 50%; background: rgba(255, 255, 255, .15); }
 .lgc__day { margin: 0; padding: 12px 14px 4px; font: 600 13px/1 var(--head); letter-spacing: .08em; text-transform: uppercase; color: var(--lime); }
-.lgc__game { display: grid; grid-template-columns: 44px 1fr 1fr; align-items: center; gap: 8px; padding: 0 14px; min-height: 34px; font-size: 14px; }
+.lgc__game { display: grid; grid-template-columns: 44px 1fr 8px 1fr; align-items: center; gap: 6px; padding: 0 14px; min-height: 34px; font-size: 14px; }
 .lgc__game time { color: var(--muted); font-variant-numeric: tabular-nums; }
 .lgc__h, .lgc__a { display: flex; align-items: center; gap: 6px; min-width: 0; font-weight: 600; }
 .lgc__h { justify-content: flex-end; text-align: right; }
-@media (max-width: 380px) { .lgc__game { font-size: 13px; grid-template-columns: 40px 1fr 1fr; } }
+@media (max-width: 380px) { .lgc__game { font-size: 13px; grid-template-columns: 40px 1fr 8px 1fr; } }
+.lgc__x { text-align: center; font-weight: 700; color: var(--muted); }

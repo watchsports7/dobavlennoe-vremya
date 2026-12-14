@@ -218,14 +218,13 @@
         var dt = new Date(g.t);
         var dd = dt.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' });
         if (dd !== day) { day = dd; html += '<h3 class="lgc__day">' + esc(dd) + '</h3>'; }
-        html += '<div class="lgc__game"><time>' + dt.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) + '</time><span class="lgc__h">' + esc(g.h) + logo(g.hl) + '</span><span class="lgc__a">' + logo(g.al) + esc(g.a) + '</span></div>';
+        html += '<div class="lgc__game"><time>' + dt.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) + '</time><span class="lgc__h">' + esc(g.h) + logo(g.hl) + '</span><span class="lgc__x">:</span><span class="lgc__a">' + logo(g.al) + esc(g.a) + '</span></div>';
       });
       body = html ? '<div class="lgc">' + html + '</div>' : '<p class="lgp__empty">Ближайших матчей пока нет.</p>';
     } else {
       body = '<p class="lgp__empty">Результаты сыгранных матчей скоро появятся.</p>';
     }
-    lgp.innerHTML = '<div class="lgp__tabs" role="tablist">' + tabs + '</div><div class="lgp__body">' + body + '</div>' +
-      (d && d.url ? '<p class="lgp__src">Источник: <a href="' + esc(d.url) + '" target="_blank" rel="noopener">Sports.ru</a>. Время по вашему часовому поясу.</p>' : '');
+    lgp.innerHTML = '<div class="lgp__tabs" role="tablist">' + tabs + '</div><div class="lgp__body">' + body + '</div>' ;
   }
   lgBtn.addEventListener('click', function () {
     if (!lgp.hidden) { lgClose(); return; }
