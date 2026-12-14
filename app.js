@@ -145,6 +145,7 @@
     feed.innerHTML = html;
     feed.scrollTop = 0;
     segs.innerHTML = list.map(function () { return '<i></i>'; }).join('');
+    buildLeft();
     watchVideos();
     update();
   }
@@ -179,6 +180,7 @@
     var i = Math.min(index(), list.length - 1);
     var bars = segs.children;
     for (var k = 0; k < bars.length; k++) bars[k].className = k < i ? 'is-done' : (k === i ? 'is-now' : '');
+    markLeft(i);
   }
   function go(d) {
     var i = Math.max(0, Math.min(index() + d, list.length));
@@ -225,7 +227,7 @@
     var id = btn.closest('.card').getAttribute('data-id');
     var act = btn.getAttribute('data-act');
     if (act === 'like') btn.setAttribute('aria-pressed', flip('likes', id));
-    if (act === 'save') { var on = flip('saved', id); btn.setAttribute('aria-pressed', on); toast(on ? 'Сохранено на этом устройстве' : 'Убрано из сохранённых'); }
+    if (act === 'save') { var on = flip('saved', id); btn.setAttribute('aria-pressed', on); toast(on ? 'Сохранено на этом устройстве' : 'Убрано из сохранённых'); buildRight(); }
     if (act === 'share') share(byId(id));
   });
   feed.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
@@ -249,7 +251,51 @@
     if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); go(-1); }
   });
 
+  // боковые панели на широких экранах
+  var sideL = document.getElementById('side-l');
+  var sideR = document.getElementById('side-r');
+  function ago(x) {
+    if (!x.added) return '';
+    var m = Math.round((Date.now() - new Date(x.added).getTime()) / 60000);
+    if (isNaN(m)) return '';
+    if (m < 1) return 'только что';
+    if (m < 60) return m + ' мин назад';
+    var hrs = Math.round(m / 60);
+    return hrs < 24 ? hrs + ' ч назад' : Math.round(hrs / 24) + ' дн назад';
+  }
+  function buildLeft() {
+    sideL.innerHTML = '<h2>Сейчас в ленте</h2><ol class="side__list">' + list.slice(0, 20).map(function (x, i) {
+      var t = ago(x);
+      return '<li><button type="button" class="side__item" data-go="' + i + '"><span class="side__n">' + (i + 1) + '</span>' +
+        '<span class="side__t">' + esc(x.title) + '</span><span class="side__m">' + esc(x.cat) + (t ? ' · ' + t : '') + '</span></button></li>';
+    }).join('') + '</ol>';
+    markLeft(Math.min(index(), list.length - 1));
+  }
+  function markLeft(i) {
+    var items = sideL.querySelectorAll('.side__item');
+    for (var k = 0; k < items.length; k++) items[k].classList.toggle('is-now', k === i);
+  }
+  function buildRight() {
+    var saved = ALL.filter(function (x) { return has('saved', x.id); }).slice(0, 8);
+    sideR.innerHTML = '<h2>Сохранённое</h2>' + (saved.length
+      ? '<ul class="side__list">' + saved.map(function (x) {
+          return '<li><button type="button" class="side__item" data-open="' + esc(x.id) + '"><span class="side__t">' + esc(x.title) + '</span><span class="side__m">' + esc(x.cat) + '</span></button></li>';
+        }).join('') + '</ul>'
+      : '<p class="side__empty">Нажмите закладку на карточке, и новость появится здесь. Список хранится только в вашем браузере.</p>') +
+      '<h2>Как листать</h2><p class="side__keys"><kbd>↓</kbd> <kbd>J</kbd> дальше<br><kbd>↑</kbd> <kbd>K</kbd> назад<br>колесо мыши или кнопки рядом с лентой</p>' +
+      '<p class="side__foot"><a href="credits.html">Авторы фотографий</a></p>';
+  }
+  sideL.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]');
+    if (b) feed.scrollTo({ top: +b.getAttribute('data-go') * feed.clientHeight, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  sideR.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-open]');
+    if (b) openSheet(b.getAttribute('data-open'));
+  });
+
   buildChips();
+  buildRight();
   render();
 
   var hash = location.hash.slice(1);
