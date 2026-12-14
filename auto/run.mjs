@@ -357,6 +357,62 @@ async function dataCards(articles) {
   return out;
 }
 
+
+// ---------- таблицы и календари по рубрикам (без ИИ, в tables.js) ----------
+const TABLES_FILE = path.join(ROOT, 'tables.js');
+const SP = 'https://www.sports.ru/football/tournament/';
+const LEAGUES = [
+  ['Россия', 'rfpl', 'РПЛ'], ['Англия', 'premier-league', 'АПЛ'], ['Испания', 'la-liga', 'Ла Лига'], ['Франция', 'ligue-1', 'Лига 1'],
+  ['Германия', 'bundesliga', 'Бундеслига'], ['Лига чемпионов', 'ucl', 'Лига чемпионов'], ['Лига Европы', 'uel', 'Лига Европы'],
+];
+const logoOf = (s) => { const m = /<img[^>]+src="(https:\/\/pictures\.cdn\.sports\.ru\/[^"\s]+)"/.exec(s || ''); return m ? m[1] : undefined; };
+
+function parseTable(html) {
+  const rows = [];
+  for (const m of html.matchAll(/<tr[\s>][\s\S]*?<\/tr>/g)) {
+    const t = decode(m[0]).split(' ');
+    const nums = t.slice(-8);
+    if (!/^\d+$/.test(t[0]) || nums.length < 8 || !nums.every((x) => /^[+-]?\d+$/.test(x))) continue;
+    const team = t.slice(1, -8).join(' ');
+    if (!team) continue;
+    rows.push({ n: +t[0], team, logo: logoOf(m[0]), p: +nums[0], gd: nums[6], pts: +nums[7] });
+  }
+  return rows.length >= 8 && rows.every((x, i) => i === 0 || x.pts <= rows[i - 1].pts) ? rows : null;
+}
+
+function parseCalendar(html) {
+  const out = [];
+  for (const m of html.matchAll(/<article class="calendar-card"[^>]*data-match-status="([A-Z_]+)"[\s\S]*?<\/article>/g)) {
+    if (m[1] !== 'NOT_STARTED') continue;
+    const t = /datetime="(\d{4}-\d\d-\d\dT[\d:]+Z)"/.exec(m[0]);
+    const teams = [...m[0].matchAll(/data-testid="calendar-team-name"[^>]*>([\s\S]*?)<\/a>/g)];
+    if (!t || teams.length !== 2) continue;
+    out.push({ t: t[1], h: decode(teams[0][1]), a: decode(teams[1][1]), hl: logoOf(teams[0][1]), al: logoOf(teams[1][1]) });
+  }
+  return out.sort((x, y) => x.t.localeCompare(y.t)).slice(0, 30);
+}
+
+async function updateTables() {
+  let old = {};
+  try { const c = { window: {} }; vm.runInNewContext(fs.readFileSync(TABLES_FILE, 'utf8'), c); old = c.window.TABLES || {}; } catch {}
+  const next = {};
+  for (const [rubric, slug, name] of LEAGUES) {
+    const prev = old[rubric] || {};
+    try {
+      const [th, ch] = await Promise.all([getText(SP + slug + '/table/'), getText(SP + slug + '/calendar/')]);
+      const table = parseTable(th), calendar = parseCalendar(ch);
+      next[rubric] = { name, table: table || prev.table || null, calendar: calendar.length ? calendar : (prev.calendar || []).filter((g) => g.t > new Date().toISOString()), url: SP + slug + '/' };
+    } catch (e) { log('ошибка таблиц', rubric, e.message); next[rubric] = prev; }
+  }
+  const same = JSON.stringify(next) === JSON.stringify(Object.fromEntries(Object.entries(old).map(([k, v]) => [k, { ...v, updated: undefined }])));
+  const body = JSON.stringify(Object.fromEntries(Object.entries(next).map(([k, v]) => [k, v])), null, 1);
+  const cur = (() => { try { return fs.readFileSync(TABLES_FILE, 'utf8'); } catch { return ''; } })();
+  const text = '// Таблицы и календари. Файл обновляет бот (auto/run.mjs), вручную не правьте.\nwindow.TABLES = ' + body + ';\n';
+  if (DRY) { for (const k of Object.keys(next)) log('таблица', k, (next[k].table || []).length, 'команд, матчей в календаре:', next[k].calendar.length); return false; }
+  if (text !== cur) { fs.writeFileSync(TABLES_FILE, text); log('таблицы и календари обновлены'); return true; }
+  return false;
+}
+
 // ---------- main ----------
 async function main() {
   if (!CONFIG.enabled) return log('выключено в auto/config.json (enabled: false)');
@@ -381,7 +437,8 @@ async function main() {
   log('подходит под ваши параметры: ' + fresh.length + ' (' + Object.entries(byR).map(([r, l]) => r + ' ' + l.length).join(', ') + ')');
 
   const tgItems = await telegramCandidates(seen);
-  const dataNow = await dataCards(DRY ? [] : readArticles().articles);
+  const tablesChanged = await updateTables();
+  const dataNow = [];
   if (DRY) { fresh.slice(0, 12).forEach((i) => log('•', i.rubric, '|', i.source, '|', i.title)); tgItems.slice(0, 8).forEach((i) => log('▶', i.rubric || 'без рубрики', '|', i.source, '|', i.title)); dataNow.forEach((d) => log('▦', d.title, '|', d.lede)); return; }
 
   const { site, articles } = readArticles();
@@ -422,10 +479,11 @@ async function main() {
     } catch (e) { log('ошибка видео:', item.title, '→', e.message); }
   }
   fs.writeFileSync(SEEN_FILE, JSON.stringify([...seen].slice(-1500), null, 0));
-  if (!added.length && !dataNow.length) return log('новых карточек нет');
+  const oldTech = readArticles().articles.some((a) => a.id === 'rpl-table' || a.id === 'rpl-tour');
+  if (!added.length && !oldTech) return log('новых карточек нет');
   dataNow.forEach((d) => log('данные обновлены:', d.title));
   const dataIds = new Set(dataNow.map((d) => d.id));
-  const next = dataNow.concat(added, articles.filter((a) => !dataIds.has(a.id))).slice(0, CONFIG.keepCards);
+  const next = dataNow.concat(added, articles.filter((a) => !dataIds.has(a.id) && a.id !== 'rpl-table' && a.id !== 'rpl-tour')).slice(0, CONFIG.keepCards);
   writeArticles({ ...site, demo: false }, next);
   cleanupNews(next);
   log('сохранено карточек: ' + (added.length + dataNow.length) + ', всего в ленте: ' + next.length);

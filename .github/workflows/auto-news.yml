@@ -27,10 +27,10 @@ jobs:
         run: node auto/run.mjs
       - name: Опубликовать изменения
         run: |
-          if [ -n "$(git status --porcelain articles.js auto/seen.json assets/news)" ]; then
+          if [ -n "$(git status --porcelain articles.js tables.js auto/seen.json assets/news)" ]; then
             git config user.name "Добавленное время (авто)"
             git config user.email "actions@users.noreply.github.com"
-            git add -A articles.js auto/seen.json
+            git add -A articles.js tables.js auto/seen.json
             git add -A assets/news || true
             git commit -m "Автоновости: $(date -u +'%Y-%m-%d %H:%M') UTC"
             git push

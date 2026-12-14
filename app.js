@@ -178,6 +178,68 @@
     }).join('');
   }
 
+  // ---- выпадающий список рубрики: таблица, календарь, результаты ----
+  var lg = document.getElementById('lg'), lgBtn = document.getElementById('lg-btn'), lgLabel = document.getElementById('lg-label'), lgp = document.getElementById('lgp');
+  var lgTab = 't', lgLoading = null;
+  function lgData() { return (window.TABLES || {})[cat]; }
+  function lgLoad() {
+    if (window.TABLES) return Promise.resolve();
+    if (lgLoading) return lgLoading;
+    lgLoading = new Promise(function (ok) {
+      var s = document.createElement('script');
+      s.src = 'tables.js?v=' + Date.now();
+      s.onload = s.onerror = function () { ok(); };
+      document.head.appendChild(s);
+    });
+    return lgLoading;
+  }
+  function lgClose() { lgp.hidden = true; lgBtn.setAttribute('aria-expanded', 'false'); lg.classList.remove('is-open'); }
+  function lgSync() {
+    lg.hidden = cat === 'Все';
+    lgClose();
+    if (cat !== 'Все') lgLabel.textContent = cat + ': таблица и календарь';
+  }
+  function logo(src) { return /^https:\/\/pictures\.cdn\.sports\.ru\//.test(src || '') ? '<img src="' + esc(src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">' : '<i></i>'; }
+  function lgRender() {
+    var d = lgData();
+    var tabs = [['t', 'Таблица'], ['c', 'Календарь'], ['r', 'Результаты']].map(function (t) {
+      return '<button type="button" role="tab" data-tab="' + t[0] + '" aria-selected="' + (t[0] === lgTab) + '">' + t[1] + '</button>';
+    }).join('');
+    var body;
+    if (!d) body = '<p class="lgp__empty">Для рубрики «' + esc(cat) + '» данные пока не подключены.</p>';
+    else if (lgTab === 't') {
+      body = d.table ? '<div class="lgt"><div class="lgt__row lgt__head"><span>#</span><span>Клуб</span><span>И</span><span>РМ</span><span>О</span></div>' +
+        d.table.map(function (r, i) {
+          return '<div class="lgt__row' + (i < 3 ? ' is-top' : '') + '"><span>' + r.n + '</span><span class="lgt__team">' + logo(r.logo) + esc(r.team) + '</span><span>' + r.p + '</span><span>' + esc(r.gd) + '</span><b>' + r.pts + '</b></div>';
+        }).join('') + '</div>' : '<p class="lgp__empty">Таблица пока недоступна.</p>';
+    } else if (lgTab === 'c') {
+      var now = new Date().toISOString(), day = '', html = '';
+      (d.calendar || []).filter(function (g) { return g.t > now; }).forEach(function (g) {
+        var dt = new Date(g.t);
+        var dd = dt.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' });
+        if (dd !== day) { day = dd; html += '<h3 class="lgc__day">' + esc(dd) + '</h3>'; }
+        html += '<div class="lgc__game"><time>' + dt.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) + '</time><span class="lgc__h">' + esc(g.h) + logo(g.hl) + '</span><span class="lgc__a">' + logo(g.al) + esc(g.a) + '</span></div>';
+      });
+      body = html ? '<div class="lgc">' + html + '</div>' : '<p class="lgp__empty">Ближайших матчей пока нет.</p>';
+    } else {
+      body = '<p class="lgp__empty">Результаты сыгранных матчей скоро появятся.</p>';
+    }
+    lgp.innerHTML = '<div class="lgp__tabs" role="tablist">' + tabs + '</div><div class="lgp__body">' + body + '</div>' +
+      (d && d.url ? '<p class="lgp__src">Источник: <a href="' + esc(d.url) + '" target="_blank" rel="noopener">Sports.ru</a>. Время по вашему часовому поясу.</p>' : '');
+  }
+  lgBtn.addEventListener('click', function () {
+    if (!lgp.hidden) { lgClose(); return; }
+    lgp.hidden = false; lgBtn.setAttribute('aria-expanded', 'true'); lg.classList.add('is-open');
+    lgp.innerHTML = '<p class="lgp__empty">Загрузка…</p>';
+    lgLoad().then(lgRender);
+  });
+  lgp.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-tab]');
+    if (t) { lgTab = t.getAttribute('data-tab'); lgRender(); }
+  });
+  document.addEventListener('click', function (e) { if (e.composedPath().indexOf(lg) < 0) lgClose(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lgClose(); });
+
   function index() { return Math.round(feed.scrollTop / (feed.clientHeight || 1)); }
   function update() {
     var i = Math.min(index(), list.length - 1);
@@ -260,6 +322,7 @@
     var b = e.target.closest('.chip');
     if (!b) return;
     cat = b.textContent;
+    lgSync();
     var left = chipsEl.scrollLeft;
     buildChips();
     chipsEl.scrollLeft = left;                       // не сбрасывать положение списка рубрик
