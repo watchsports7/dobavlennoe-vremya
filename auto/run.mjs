@@ -1,4 +1,4 @@
-// Автоматический редактор ленты: читает RSS, отбирает российский футбол, просит Claude
+// Автоматический редактор ленты: читает RSS, отбирает футбол по рубрикам, просит Claude
 // пересказать новость и дописывает карточки в articles.js.
 //
 //   node auto/run.mjs --dry     только показать, что было бы отобрано (ключ не нужен)
@@ -51,10 +51,31 @@ async function readFeed(src) {
 }
 
 const norm = (s) => s.toLowerCase().replace(/ё/g, 'е');
+// Рубрика определяется кодом по разделу ленты и словам, не моделью.
+function rubricOf(i) {
+  const cats = norm(i.cats.join(' | '));
+  const all = norm([i.title, i.text, i.cats.join(' ')].join(' '));
+  if (/лиг[аиуе] чемпионов|\bлч\b/.test(all)) return 'Лига чемпионов';
+  if (/лиг[аиуе] европы|\bле\b/.test(all)) return 'Лига Европы';
+  if (/лиг[аиуе] конференций/.test(all)) return 'Лига конференций';
+  const by = [
+    ['Россия', /рпл|кубок россии|фнл|юфл|росси|рфс/],
+    ['Англия', /англи|апл\b/],
+    ['Испания', /испани|ла лига/],
+    ['Франция', /франци/],
+    ['Германия', /германи|бундеслиг/]
+  ];
+  for (const [r, re] of by) if (re.test(cats)) return r;           // сначала по разделу ленты
+  const byText = { 'Россия': /рпл|кубок росси|фнл|юфл|рфс|сборн\S* росси|российск\S* премьер/ };
+  for (const [r, re] of by) if ((byText[r] || re).test(all)) return r;   // потом по тексту
+  return null;
+}
+
 function relevant(i) {
   const hay = norm([i.title, i.text, i.cats.join(' ')].join(' '));
   const isFootball = i.cats.some((c) => /футбол/i.test(c)) && !/dota|cs ?2|киберспорт|кибер|хоккей|баскетбол|волейбол/i.test(hay);
-  const inc = CONFIG.include.some((k) => hay.includes(norm(k)));
+  i.rubric = rubricOf(i);
+  const inc = !!i.rubric && (CONFIG.rubrics ? CONFIG.rubrics.enabled : ['Россия']).includes(i.rubric);
   const exc = CONFIG.exclude.some((k) => hay.includes(norm(k)));
   return isFootball && inc && !exc;
 }
@@ -77,7 +98,7 @@ const SYSTEM = `Ты редактор футбольного сайта «Доб
 Жёсткие правила:
 1. Используй ТОЛЬКО факты из переданного текста. Ничего не добавляй от себя: ни счёт, ни цифры, ни имена, ни причины, ни прошлые матчи. Нет данных, значит пропусти поле.
 2. Пересказывай своими словами, не копируй фразы подряд.
-3. Никакой политики, личных мнений, оценок, прогнозов и ставок. Комментарии, оценки и советы экспертов, тренеров, футболистов, бывших игроков и функционеров о командах, игре или других людях это МНЕНИЕ: верни {"skip":true,"reason":"мнение"}. То же для политики, ставок и всего, что не про российский футбол. Подходят только факты: результаты матчей, составы, трансферы, травмы, дисквалификации, календарь, решения РФС и клубов.
+3. Никакой политики, личных мнений, оценок, прогнозов и ставок. Комментарии, оценки и советы экспертов, тренеров, футболистов, бывших игроков и функционеров о командах, игре или других людях это МНЕНИЕ: верни {"skip":true,"reason":"мнение"}. То же для политики, ставок и всего, что не про футбол. Подходят только факты: результаты матчей, составы, трансферы, травмы, дисквалификации, календарь, решения РФС и клубов.
 4. Тон дерзкий, короткий, как футбольный паблик, но без оскорблений, мата и кликбейта. Смысл заметки не искажай.
 5. Если в заметке слух или неподтверждённое («по данным», «источник»), рубрика «Слух», и так же скажи в тексте.
 6. Заголовок до 90 знаков, lede до 170 знаков, body это 1–2 абзаца по 1–2 предложения, только пересказ.
@@ -95,7 +116,7 @@ async function askClaude(item, recent) {
     headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
     body: JSON.stringify({
       model: CONFIG.model, max_tokens: 900, system: SYSTEM,
-      messages: [{ role: 'user', content: 'Источник: ' + item.source + '\nЗаголовок: ' + item.title + '\nОписание: ' + item.text + '\n\nУже опубликовано (если эта заметка про то же событие, верни skip с причиной «дубль»):\n' + (recent.length ? recent.map((t) => '- ' + t).join('\n') : '- пока ничего') }]
+      messages: [{ role: 'user', content: 'Источник: ' + item.source + '\nРубрика: ' + item.rubric + '\nЗаголовок: ' + item.title + '\nОписание: ' + item.text + '\n\nУже опубликовано (если эта заметка про то же событие, верни skip с причиной «дубль»):\n' + (recent.length ? recent.map((t) => '- ' + t).join('\n') : '- пока ничего') }]
     }),
     signal: AbortSignal.timeout(60000)
   });
@@ -138,7 +159,7 @@ function check(out, item) {
 function toCard(out, item) {
   const id = 'a' + Date.parse(item.date).toString(36).slice(-6) + '-' + Math.abs([...item.guid].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)).toString(36).slice(0, 4);
   const card = {
-    id, type: out.type, cat: out.cat, league: out.league || 'Российский футбол',
+    id, type: out.type, cat: out.cat, rubric: item.rubric, league: out.league || item.rubric,
     title: out.title.trim(), lede: out.lede.trim(), read: 1,
     body: out.body.map((p) => String(p).trim()).filter(Boolean),
     src: { name: item.source, url: item.link },
@@ -246,9 +267,15 @@ async function main() {
   const fresh = items
     .filter((i) => !seen.has(i.guid) && !isNaN(i.date) && i.date.getTime() >= cutoff && relevant(i))
     .sort((a, b) => b.date - a.date);
-  log('подходит под ваши параметры: ' + fresh.length);
+  // чередуем рубрики, чтобы три новости за час не оказались все про одну лигу
+  const byR = {};
+  fresh.forEach((i) => (byR[i.rubric] = byR[i.rubric] || []).push(i));
+  const mixed = [];
+  for (let n = 0; Object.values(byR).some((l) => l[n]); n++) for (const l of Object.values(byR)) if (l[n]) mixed.push(l[n]);
+  fresh.length = 0; fresh.push(...mixed);
+  log('подходит под ваши параметры: ' + fresh.length + ' (' + Object.entries(byR).map(([r, l]) => r + ' ' + l.length).join(', ') + ')');
 
-  if (DRY) { fresh.slice(0, 10).forEach((i) => log('•', i.source, '|', i.title)); return; }
+  if (DRY) { fresh.slice(0, 12).forEach((i) => log('•', i.rubric, '|', i.source, '|', i.title)); return; }
 
   const { site, articles } = readArticles();
   const have = new Set(articles.map((a) => a.src && a.src.url));

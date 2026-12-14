@@ -116,7 +116,7 @@
   }
 
   function render() {
-    list = cat === 'Все' ? ALL : ALL.filter(function (a) { return a.cat === cat; });
+    list = cat === 'Все' ? ALL : ALL.filter(function (a) { return a.rubric === cat; });
     var html = list.map(function (a, i) {
       var hideTitle = a.type === 'quote';
       var data = a.type === 'table' || a.type === 'tour';
@@ -138,8 +138,8 @@
         (i === 0 && list.length > 1 ? '<p class="hint" aria-hidden="true">Свайп вверх</p>' : '') +
       '</article>';
     }).join('');
-    html += '<section class="card end" aria-label="Конец ленты"><h2>Это всё на сегодня</h2>' +
-      '<p>' + (DEMO ? 'Клубы, игроки и счета в этой ленте вымышлены. Это демо-версия сайта.' : 'Новые материалы появятся здесь.') + '</p>' +
+    html += '<section class="card end" aria-label="Конец ленты"><h2>' + (list.length ? 'Это всё на сегодня' : 'Здесь пока пусто') + '</h2>' +
+      '<p>' + (DEMO ? 'Клубы, игроки и счета в этой ленте вымышлены. Это демо-версия сайта.' : (list.length ? 'Новые материалы появятся здесь.' : 'В этой рубрике пока нет новостей. Загляните позже или выберите другую рубрику.')) + '</p>' +
       '<button class="more" type="button" data-top>Наверх</button>' +
       '<a class="credit-link" href="credits.html">Авторы фотографий</a></section>';
     feed.innerHTML = html;
@@ -167,9 +167,9 @@
     feed.querySelectorAll('video[data-video]').forEach(function (v) { io.observe(v); });
   }
 
+  var RUBRICS = ["Россия","Англия","Испания","Франция","Германия","Лига чемпионов","Лига Европы","Лига конференций"];
   function buildChips() {
-    var cats = ['Все'];
-    ALL.forEach(function (a) { if (cats.indexOf(a.cat) < 0) cats.push(a.cat); });
+    var cats = ['Все'].concat(RUBRICS);
     chipsEl.innerHTML = cats.map(function (c) {
       return '<button class="chip" type="button" aria-pressed="' + (c === cat) + '">' + esc(c) + '</button>';
     }).join('');
