@@ -3,7 +3,7 @@
   var clubs = window.CLUBS || [], prefs;
   try { prefs = JSON.parse(localStorage.getItem('f90-preferences') || '{}'); } catch (_) { prefs = {}; }
   if (!Array.isArray(prefs.clubs)) prefs.clubs = [];
-  var query = '', installEvent, searchTimer;
+  var query = '', searchTimer;
   var esc = function (s) { return String(s || '').replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); };
   function norm(s) { return String(s || '').toLowerCase().replace(/ё/g,'е').replace(/[«»"“”]/g,'').replace(/\s+/g,' ').trim(); }
   function clubMatch(a,c) {
@@ -44,10 +44,6 @@
   input.addEventListener('input',function(){clearTimeout(searchTimer);searchTimer=setTimeout(function(){query=input.value;changed();},150);});
   document.getElementById('search-clear').addEventListener('click',function(){input.value='';query='';changed();input.focus();});
   document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();searchBox.hidden=false;input.focus();}if(e.key==='Escape'&&!dialog.open){searchBox.hidden=true;input.value='';query='';changed();}});
-  var installDialog=document.getElementById('install-dialog');
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEvent=e;});
-  document.getElementById('install-button').addEventListener('click',async function(){if(installEvent){await installEvent.prompt();installEvent=null;}else installDialog.showModal();});
-  document.getElementById('install-close').addEventListener('click',function(){installDialog.close();});
   function online(){document.getElementById('offline-indicator').hidden=navigator.onLine;}
   window.addEventListener('online',online);window.addEventListener('offline',online);online();
   if('serviceWorker' in navigator) window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});});

@@ -24,7 +24,7 @@
     <a class="logo" href="./" aria-label="Футбол 90+, на главную"><svg class="logo__ball" viewBox="-24 -24 48 48" aria-hidden="true"><circle r="22" fill="#d4ff3f" stroke="#0b0b0b" stroke-width="2.4"/><polygon points="0,-8 7.6,-2.5 4.7,6.5 -4.7,6.5 -7.6,-2.5" fill="#0b0b0b"/><path d="M0 -8V-22M7.6 -2.5L20.9 -6.8M4.7 6.5L12.9 17.8M-4.7 6.5L-12.9 17.8M-7.6 -2.5L-20.9 -6.8" stroke="#0b0b0b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span>Футбол</span><b>90+</b></a>
     <span class="demo" id="demo" title="Все клубы, игроки и счета в ленте вымышлены" hidden>ДЕМО</span>
   </div>
-  <div class="feed-tools"><button id="clubs-button" type="button">Мои клубы</button><button id="search-button" type="button" aria-controls="feed-search" aria-expanded="false">Поиск</button><button id="install-button" type="button">Установить</button><span id="offline-indicator" hidden>Без сети</span></div>
+  <div class="feed-tools"><button id="clubs-button" type="button">Мои клубы</button><button id="search-button" type="button" aria-controls="feed-search" aria-expanded="false">Поиск</button><span id="offline-indicator" hidden>Без сети</span></div>
   <div id="feed-search" class="feed-search" hidden><label class="sr-only" for="search-input">Поиск по новостям</label><input id="search-input" type="search" placeholder="Клуб, игрок, турнир…" autocomplete="off"><button id="search-clear" type="button" aria-label="Очистить поиск">×</button><span id="search-count" role="status" aria-live="polite"></span></div>
   <nav class="chips" id="chips" aria-label="Рубрики"></nav>
   <div class="lg" id="lg" hidden>
@@ -62,7 +62,6 @@
 </dialog>
 
 <dialog id="clubs-dialog" class="preferences" aria-labelledby="clubs-title"><div class="preferences__head"><h2 id="clubs-title">Мои клубы</h2><button id="clubs-done" type="button">Готово</button></div><p>Выберите команды для своей ленты. Выбор сохранится на этом устройстве.</p><label for="club-query">Найти команду</label><input type="search" id="club-query" placeholder="Название клуба или страна"><div class="preferences__count"><span id="club-count"></span><button type="button" id="clubs-reset">Сбросить</button></div><div id="club-options" class="club-options"></div></dialog>
-<dialog id="install-dialog" class="preferences" aria-labelledby="install-title"><div class="preferences__head"><h2 id="install-title">Футбол 90+ на телефоне</h2><button id="install-close" type="button">Закрыть</button></div><p><b>iPhone:</b> откройте сайт в Safari → «Поделиться» → «На экран Домой».</p><p><b>Android:</b> в меню браузера выберите «Установить приложение» или «Добавить на главный экран».</p><p><b>Компьютер:</b> в меню Chrome или Edge выберите установку этого сайта как приложения.</p><p>Без интернета доступны страницы и новости, которые уже были открыты. Видео требует подключения.</p></dialog>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
 <script src="articles.js"></script>
