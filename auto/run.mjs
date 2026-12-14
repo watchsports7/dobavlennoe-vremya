@@ -395,13 +395,14 @@ function parseCalendar(html) {
 async function updateTables() {
   let old = {};
   try { const c = { window: {} }; vm.runInNewContext(fs.readFileSync(TABLES_FILE, 'utf8'), c); old = c.window.TABLES || {}; } catch {}
+  let results = {}; try { results = JSON.parse(fs.readFileSync(path.join(ROOT, 'auto/results.json'), 'utf8')); } catch {}
   const next = {};
   for (const [rubric, slug, name] of LEAGUES) {
     const prev = old[rubric] || {};
     try {
       const [th, ch] = await Promise.all([getText(SP + slug + '/table/'), getText(SP + slug + '/calendar/')]);
       const table = parseTable(th), calendar = parseCalendar(ch);
-      next[rubric] = { name, table: table || prev.table || null, calendar: calendar.length ? calendar : (prev.calendar || []).filter((g) => g.t > new Date().toISOString()), url: SP + slug + '/' };
+      next[rubric] = { name, results: results[rubric]?.rounds || prev.results || [], table: table || prev.table || null, calendar: calendar.length ? calendar : (prev.calendar || []).filter((g) => g.t > new Date().toISOString()), url: SP + slug + '/' };
     } catch (e) { log('ошибка таблиц', rubric, e.message); next[rubric] = prev; }
   }
   const same = JSON.stringify(next) === JSON.stringify(Object.fromEntries(Object.entries(old).map(([k, v]) => [k, { ...v, updated: undefined }])));

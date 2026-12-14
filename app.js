@@ -222,7 +222,11 @@
       });
       body = html ? '<div class="lgc">' + html + '</div>' : '<p class="lgp__empty">Ближайших матчей пока нет.</p>';
     } else {
-      body = '<p class="lgp__empty">Результаты сыгранных матчей скоро появятся.</p>';
+      body = (d.results || []).length ? '<div class="rounds">' + d.results.map(function (r) {
+ return '<details class="round"><summary>' + esc(r.name.replace(/^(\d+)\s*тур$/, '$1-й тур')) + '<span>' + r.games.length + ' матчей</span></summary>' + r.games.map(function (g) {
+  return '<div class="result-game"><span class="lgc__h">' + esc(g.h) + logo(g.hl) + '</span><strong>' + g.hs + ':' + g.as + '</strong><span class="lgc__a">' + logo(g.al) + esc(g.a) + '</span></div>';
+ }).join('') + '</details>';
+}).join('') + '</div>' : '<p class="lgp__empty">Результаты пока не загружены.</p>';
     }
     lgp.innerHTML = '<div class="lgp__tabs" role="tablist">' + tabs + '</div><div class="lgp__body">' + body + '</div>' ;
   }

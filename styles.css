@@ -244,3 +244,9 @@ a { color: inherit; }
 .lgc__h { justify-content: flex-end; text-align: right; }
 @media (max-width: 380px) { .lgc__game { font-size: 13px; grid-template-columns: 40px 1fr 8px 1fr; } }
 .lgc__x { text-align: center; font-weight: 700; color: var(--muted); }
+
+.round { border-bottom:1px solid var(--line); }
+.round summary { cursor:pointer; padding:14px; font-weight:600; }
+.round summary span { float:right; color:var(--muted); font-size:12px; }
+.result-game { display:grid; grid-template-columns:1fr 44px 1fr; align-items:center; gap:6px; padding:10px 12px; font-size:13px; }
+.result-game strong { text-align:center; color:var(--lime); font-variant-numeric:tabular-nums; }

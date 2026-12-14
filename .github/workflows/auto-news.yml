@@ -21,16 +21,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Установить сборщик результатов
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Собрать результаты по турам
+        run: node auto/collect-results.mjs
       - name: Собрать новости
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node auto/run.mjs
       - name: Опубликовать изменения
         run: |
-          if [ -n "$(git status --porcelain articles.js tables.js auto/seen.json assets/news)" ]; then
+          if [ -n "$(git status --porcelain articles.js tables.js auto/seen.json auto/results.json assets/news)" ]; then
             git config user.name "Добавленное время (авто)"
             git config user.email "actions@users.noreply.github.com"
-            git add -A articles.js tables.js auto/seen.json
+            git add -A articles.js tables.js auto/seen.json auto/results.json
             git add -A assets/news || true
             git commit -m "Автоновости: $(date -u +'%Y-%m-%d %H:%M') UTC"
             git push
