@@ -74,7 +74,8 @@
         ],
         "dir": "assets/clubs/zenit",
         "credit": "официальный сайт ФК «Зенит»",
-        "url": "https://fc-zenit.ru/"
+        "url": "https://fc-zenit.ru/",
+        "news": "https://fc-zenit.ru/news/"
       },
       {
         "name": "Спартак",
@@ -101,7 +102,8 @@
         ],
         "dir": "assets/clubs/lokomotiv",
         "credit": "официальный сайт ФК «Локомотив»",
-        "url": "https://fclm.ru/"
+        "url": "https://fclm.ru/",
+        "news": "https://fclm.ru/news/"
       },
       {
         "name": "Динамо Москва",
@@ -110,7 +112,8 @@
         ],
         "dir": "assets/clubs/dynamo",
         "credit": "официальный сайт ФК «Динамо»",
-        "url": "https://www.fcdynamo.ru/"
+        "url": "https://www.fcdynamo.ru/",
+        "news": "https://www.fcdynamo.ru/news/"
       },
       {
         "name": "Краснодар",
@@ -128,7 +131,8 @@
         ],
         "dir": "assets/clubs/rubin",
         "credit": "официальный сайт ФК «Рубин»",
-        "url": "https://rubin-kazan.ru/"
+        "url": "https://rubin-kazan.ru/",
+        "news": "https://rubin-kazan.ru/news/"
       },
       {
         "name": "Ростов",
@@ -190,6 +194,8 @@
         "credit": "официальный сайт РПЛ",
         "url": "https://premierliga.ru/"
       }
-    ]
+    ],
+    "fromSites": true,
+    "maxBytes": 900000
   }
 }

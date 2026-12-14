@@ -170,6 +170,67 @@ function pickPhoto(item, id) {
   return { src: spot.dir + '/' + files[n], credit: spot.credit, url: spot.url };
 }
 
+// ---------- фото события с официальных сайтов ----------
+const UA = { 'user-agent': 'Mozilla/5.0 (compatible; DobavlennoeVremyaBot/1.0)' };
+const NEWS_DIR = path.join(ROOT, 'assets', 'news');
+const pageCache = new Map();
+async function getText(url) {
+  if (pageCache.has(url)) return pageCache.get(url);
+  const p = fetch(url, { headers: UA, signal: AbortSignal.timeout(15000) }).then((r) => (r.ok ? r.text() : '')).catch(() => '');
+  pageCache.set(url, p);
+  return p;
+}
+const stems = (t, skip) => new Set((norm(t).match(/[а-яa-z]{5,}/g) || []).map((w) => w.slice(0, 5)).filter((w) => !skip.has(w)));
+
+async function eventPhoto(item, id) {
+  const P = CONFIG.photos;
+  if (!P || !P.enabled || !P.fromSites) return null;
+  const hay = norm(item.title + ' ' + item.text);
+  const spots = (P.clubs || []).concat(P.general || []).filter((c) => c.news && c.match.some((k) => hay.includes(norm(k))));
+  if (spots.length !== 1) return null;                     // неясно, чей сайт: не рискуем
+  const spot = spots[0];
+  const skip = new Set(spot.match.map((k) => norm(k).slice(0, 5)).concat(['футбо', 'клуба', 'матче', 'матча', 'сезон', 'команд']));
+  const mine = stems(item.title, skip);
+  if (mine.size < 2) return null;
+  const list = await getText(spot.news);
+  let best = null;
+  for (const m of list.matchAll(/<a\b[^>]*href="([^"#]+)"[^>]*>([\s\S]{20,400}?)<\/a>/gi)) {
+    if (!/news|novost|article|stat[iy]|\d{4,}/i.test(m[1]) || /\/(teams|team|shop|tickets)\//i.test(m[1])) continue;   // ссылка должна вести на заметку
+    const text = decode(m[2]);
+    if (text.length < 20) continue;
+    const theirs = stems(text, skip);
+    const common = [...mine].filter((w) => theirs.has(w)).length;
+    const score = common / Math.min(mine.size, theirs.size || 1);
+    if (common >= 2 && score >= 0.5 && (!best || score > best.score)) best = { score, href: m[1] };
+  }
+  if (!best) return null;
+  let page;
+  try { page = new URL(best.href.replace(/&amp;/g, '&'), spot.news).href; } catch { return null; }
+  const html = await getText(page);
+  const og = (html.match(/<meta[^>]+(?:property|name)="og:image"[^>]+content="([^"]+)"/i) || html.match(/<meta[^>]+content="([^"]+)"[^>]+(?:property|name)="og:image"/i) || [])[1];
+  if (!og) return null;
+  let img;
+  try { img = new URL(og.replace(/&amp;/g, '&'), page); } catch { return null; }
+  if (img.protocol !== 'https:' || img.pathname.length < 6 || /logo|placeholder|default|noimage|favicon|\.svg|\/og\.|sprite|banner/i.test(img.href)) return null;
+  try {
+    const r = await fetch(img.href, { headers: UA, signal: AbortSignal.timeout(20000) });
+    const type = (r.headers.get('content-type') || '').split(';')[0];
+    const ext = { 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' }[type];
+    if (!r.ok || !ext) return null;
+    const buf = Buffer.from(await r.arrayBuffer());
+    if (buf.length < 25000 || buf.length > (P.maxBytes || 900000)) return null;   // слишком мелко (значок) или тяжело
+    fs.mkdirSync(NEWS_DIR, { recursive: true });
+    const name = id + '.' + ext;
+    fs.writeFileSync(path.join(NEWS_DIR, name), buf);
+    return { src: 'assets/news/' + name, credit: spot.credit + ' (фото к новости)', url: page };
+  } catch { return null; }
+}
+
+function cleanupNews(articles) {
+  const used = new Set(articles.map((a) => a.photo && a.photo.src));
+  try { for (const f of fs.readdirSync(NEWS_DIR)) if (!used.has('assets/news/' + f)) fs.unlinkSync(path.join(NEWS_DIR, f)); } catch { /* нет папки */ }
+}
+
 // ---------- main ----------
 async function main() {
   if (!CONFIG.enabled) return log('выключено в auto/config.json (enabled: false)');
@@ -202,7 +263,10 @@ async function main() {
       const out = await askClaude(item, added.concat(articles).slice(0, 25).map((a) => a.title));
       const why = check(out, item);
       if (why) { log('отклонено:', item.title, '→', why); continue; }
-      added.push(toCard(out, item));
+      const card = toCard(out, item);
+      const ev = await eventPhoto(item, card.id);
+      if (ev) { card.photo = ev; card.alt = card.title; log('фото события:', ev.url); }
+      added.push(card);
       log('добавлено:', out.title);
     } catch (e) { log('ошибка обработки:', item.title, '→', e.message); }
   }
@@ -210,6 +274,7 @@ async function main() {
   if (!added.length) return log('новых карточек нет');
   const next = added.concat(articles).slice(0, CONFIG.keepCards);
   writeArticles({ ...site, demo: false }, next);
+  cleanupNews(next);
   log('сохранено карточек: ' + added.length + ', всего в ленте: ' + next.length);
 }
 
