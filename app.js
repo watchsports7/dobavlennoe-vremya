@@ -236,11 +236,39 @@
   });
   feed.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
 
+  var chipDrag = null, chipMoved = false;
+  function chipEdge() { chipsEl.classList.toggle('at-end', chipsEl.scrollLeft + chipsEl.clientWidth >= chipsEl.scrollWidth - 4); }
+  chipsEl.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    chipDrag = { x: e.clientX, left: chipsEl.scrollLeft };
+    chipMoved = false;
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!chipDrag) return;
+    var dx = e.clientX - chipDrag.x;
+    if (Math.abs(dx) > 4) { chipMoved = true; chipsEl.classList.add('is-drag'); }
+    if (chipMoved) chipsEl.scrollLeft = chipDrag.left - dx;
+  });
+  window.addEventListener('pointerup', function () { chipDrag = null; chipsEl.classList.remove('is-drag'); });
+  chipsEl.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { chipsEl.scrollLeft += e.deltaY; e.preventDefault(); }
+  }, { passive: false });
+  chipsEl.addEventListener('scroll', chipEdge, { passive: true });
+
   chipsEl.addEventListener('click', function (e) {
+    if (chipMoved) { chipMoved = false; return; }   // это было перетаскивание, а не выбор рубрики
     var b = e.target.closest('.chip');
     if (!b) return;
     cat = b.textContent;
+    var left = chipsEl.scrollLeft;
     buildChips();
+    chipsEl.scrollLeft = left;                       // не сбрасывать положение списка рубрик
+    var on = chipsEl.querySelector('[aria-pressed="true"]');
+    if (on) {
+      var l = on.offsetLeft - 14, r = on.offsetLeft + on.offsetWidth + 14;
+      if (l < chipsEl.scrollLeft) chipsEl.scrollLeft = l;
+      else if (r > chipsEl.scrollLeft + chipsEl.clientWidth) chipsEl.scrollLeft = r - chipsEl.clientWidth;
+    }
     render();
   });
 
@@ -286,7 +314,6 @@
           return '<li><button type="button" class="side__item" data-open="' + esc(x.id) + '"><span class="side__t">' + esc(x.title) + '</span><span class="side__m">' + esc(x.cat) + '</span></button></li>';
         }).join('') + '</ul>'
       : '<p class="side__empty">Нажмите закладку на карточке, и новость появится здесь. Список хранится только в вашем браузере.</p>') +
-      '<h2>Как листать</h2><p class="side__keys"><kbd>↓</kbd> <kbd>J</kbd> дальше<br><kbd>↑</kbd> <kbd>K</kbd> назад<br>колесо мыши или кнопки рядом с лентой</p>' +
       '<p class="side__foot"><a href="credits.html">Авторы фотографий</a></p>';
   }
   sideL.addEventListener('click', function (e) {
@@ -301,6 +328,7 @@
   buildChips();
   buildRight();
   render();
+  chipEdge();
 
   var hash = location.hash.slice(1);
   if (hash) {
