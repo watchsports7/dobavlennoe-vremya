@@ -25,17 +25,32 @@ jobs:
         id: settings
         run: node -e "console.log('enabled=' + require('./auto/config.json').enabled)" >> "$GITHUB_OUTPUT"
       - name: Установить сборщик результатов
+        id: setup
         if: steps.settings.outputs.enabled == 'true'
         run: |
           npm ci
           npx playwright install --with-deps chromium
+      - name: Проверить защиту от ошибок и дублей
+        id: checks
+        if: steps.settings.outputs.enabled == 'true'
+        run: npm test
       - name: Собрать результаты по турам
+        id: tables
         if: steps.settings.outputs.enabled == 'true'
         run: node auto/collect-results.mjs
       - name: Собрать новости
+        id: editorial
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node auto/report.mjs
+      - name: Сохранить состояние запуска
+        if: always()
+        env:
+          WORKFLOW_STATUS: ${{ job.status }}
+          SETUP_OUTCOME: ${{ steps.setup.outcome }}
+          CHECKS_OUTCOME: ${{ steps.checks.outcome }}
+          TABLES_OUTCOME: ${{ steps.tables.outcome }}
+        run: node auto/finalize-status.mjs
       - name: Опубликовать изменения
         if: always()
         run: |

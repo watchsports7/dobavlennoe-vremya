@@ -1,0 +1,71 @@
+// Проверки источника, рубрик и повторов. Здесь нет обращений к модели.
+export const normalize=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[«»"“”]/g,'').replace(/\s+/g,' ').trim();
+const words=s=>normalize(s).match(/[а-яa-z0-9]+/gu)||[];
+const numberWords={'ноль':0,'один':1,'одна':1,'одно':1,'одну':1,'два':2,'две':2,'двух':2,'три':3,'трех':3,'четыре':4,'четырех':4,'пять':5,'пяти':5,'шесть':6,'шести':6,'семь':7,'семи':7,'восемь':8,'восьми':8,'девять':9,'девяти':9,'десять':10,'десяти':10,'одиннадцать':11,'двенадцать':12,'тринадцать':13,'четырнадцать':14,'пятнадцать':15,'шестнадцать':16,'семнадцать':17,'восемнадцать':18,'девятнадцать':19,'двадцать':20};
+function numbers(s){return words(s).flatMap(w=>/^\d+$/.test(w)?[w]:Object.hasOwn(numberWords,w)?[String(numberWords[w])]:[]);}
+export function excludedReason(item,excluded=[]){const h=normalize([item.title,item.text].join(' '));if(/считает|по мнению|раскритиковал|лучшим футболистом всех времен|заявил о готовности/u.test(normalize(item.title)))return 'мнение';for(const term of excluded){const t=normalize(term);if(t==='сво'){if(/(^|[^а-яa-z])сво(?=$|[^а-яa-z])/u.test(h))return 'политика';}else if(h.includes(t))return 'стоп-слово: '+term;}if(/(^|[^а-я])(посол|консул|госдум|депутат|санкци|мобилизац)[а-я]*/u.test(h))return 'политика';return '';}
+export function rubricOf(item){
+ const cats=normalize((item.cats||[]).join(' | ')),text=normalize(item.title+' '+item.text),all=cats+' '+text;
+ const euro=[['Лига чемпионов',/лиг[аиуе] чемпионов|(^|[^а-яa-z])лч(?=$|[^а-яa-z])/u],['Лига Европы',/лиг[аиуе] европы|(^|[^а-яa-z])ле(?=$|[^а-яa-z])/u],['Лига конференций',/лиг[аиуе] конференций/u]];
+ for(const [r,re] of euro)if(re.test(cats))return r;
+ const domestic=[['Россия',/рпл|кубок росси|фнл|юфл|росси|рфс/u],['Англия',/англи|(^|[^а-я])апл(?=$|[^а-я])/u],['Испания',/испани|ла лига/u],['Франция',/франци/u],['Германия',/германи|бундеслиг/u]];
+ // The actual competition category takes priority over a mention of a past European match.
+ for(const [r,re] of domestic)if(re.test(cats))return r;
+ for(const [r,re] of euro)if(re.test(text))return r;
+ for(const [r,re] of domestic){const test=r==='Россия'?/рпл|кубок росси|фнл|юфл|рфс|сборн[а-я]* росси|российск[а-я]* премьер/u:re;if(test.test(all))return r;}
+ return null;
+}
+function eventGroup(a){const s=normalize(a.title+' '+(a.lede||''));if(a.cat==='Слух'||/интересу[а-я]*|по данным|может перейти/u.test(s))return 'rumor';if(/возглав|назнач[а-я]* тренер|стал[а-я]* тренер|стал главным тренер/u.test(s))return 'appointment';if(a.type==='transfer'||/подписал[а-я]* контракт|объявил[а-я]* переход/u.test(s))return 'transfer';return a.type||'news';}
+const stop=new Set(['футбол','новость','новости','стал','стала','стали','главный','новый','бывший','команды','клуба','видео']);
+function tokens(s){return new Set(words(s).filter(w=>w.length>3&&!stop.has(w)).map(w=>/возглав|назнач|тренер/u.test(w)?'appoint':(w.length>=5?w.replace(/[аяеуы]$/u,''):w).slice(0,6)));}
+export function duplicateOf(card,recent){
+ const medium=card.type==='telegram'||card.type==='video';const left=tokens(card.title);
+ for(const old of recent){
+  if(card.tg&&old.tg===card.tg)return old;
+  if(card.src?.url&&old.src?.url===card.src.url)return old;
+  if(medium!==(old.type==='telegram'||old.type==='video'))continue;
+  if(normalize(card.title)===normalize(old.title))return old;
+  if(eventGroup(card)!==eventGroup(old))continue;
+  const right=tokens(old.title),common=[...left].filter(t=>right.has(t)).length,union=new Set([...left,...right]).size;
+  if(common>=3&&union&&common/union>=0.70)return old;
+  if(card.type==='match'&&old.type==='match'&&card.match&&old.match){const a=card.match,b=old.match;const day=x=>String(x.sourcePublished||x.added||'').slice(0,10);if(day(card)===day(old)&&normalize(a.home)===normalize(b.home)&&normalize(a.away)===normalize(b.away)&&a.hs===b.hs&&a.as===b.as)return old;}
+ }
+ return null;
+}
+const types=['news','match','transfer','injury','quote'];const cats=['Матч','Трансфер','Травма','Цитата','Новости','Слух','Судейство'];
+const entityPresent=(s,name)=>{const n=normalize(name);return n.length>=2&&s.includes(n);};
+export function validateCard(out,item){
+ if(!out||out.skip)return 'skip: '+(out?.reason||'не подходит');
+ if(!types.includes(out.type)||!cats.includes(out.cat))return 'неверный type/cat';
+ if(typeof out.title!=='string'||!out.title.trim()||out.title.length>90||typeof out.lede!=='string'||!out.lede.trim()||out.lede.length>170)return 'пустой или слишком длинный заголовок/анонс';
+ if(!Array.isArray(out.body)||out.body.length<1||out.body.length>2||out.body.some(s=>typeof s!=='string'||!s.trim()||s.length>700))return 'неверный текст';
+ const src=normalize(item.title+' '+item.text);
+ const match=out.type==='match'&&out.match?{home:out.match.home,away:out.match.away,hs:out.match.hs,as:out.match.as,min:out.match.min}:null;
+ const all=JSON.stringify([out.title,out.lede,out.body,match,out.type==='transfer'?out.transfer:null,out.type==='quote'?out.quote:null]);
+ if(/https?:\/\//i.test(all))return 'ссылка в тексте';
+ const sourceNumbers=new Set(numbers(src));const bad=numbers(all).find(n=>!sourceNumbers.has(n));if(bad)return 'число «'+bad+'» отсутствует в источнике';
+ if(src.includes('пенальти')&&!src.includes('штрафных')&&normalize(all).includes('штрафных'))return 'пенальти ошибочно названы штрафными';
+ if(/официально|подтвердил[а-я]* переход/u.test(normalize(out.title))&&!/официальн|пресс-служб|объявил|подтвердил|подписал/u.test(src))return 'неподтверждённая официальность';
+ if(out.type==='match'){
+  const m=out.match;if(!m||!entityPresent(src,m.home)||!entityPresent(src,m.away)||normalize(m.home)===normalize(m.away)||![m.hs,m.as].every(n=>Number.isInteger(n)&&n>=0&&n<=30))return 'команды или счёт не подтверждены источником';
+  const score=new RegExp('(^|[^0-9])'+m.hs+'\\s*[:–-]\\s*'+m.as+'(?=$|[^0-9])','u');if(!score.test(src))return 'счёт не найден в источнике';
+  if(src.indexOf(normalize(m.home))>src.indexOf(normalize(m.away)))return 'порядок команд у счёта не подтверждён';
+ }
+ if(out.type==='transfer'){const t=out.transfer;if(!t||![t.player,t.from,t.to].every(n=>entityPresent(src,n)))return 'участники трансфера не подтверждены источником';}
+ if(out.type==='quote'){const q=out.quote;if(!q?.text||!src.includes(normalize(q.text)))return 'цитата не дословная';}
+ return '';
+}
+export function parseModelJson(text){
+ const s=String(text||'');for(let start=0;start<s.length;start++){if(s[start]!=='{')continue;let depth=0,inString=false,escape=false;for(let i=start;i<s.length;i++){const c=s[i];if(inString){if(escape)escape=false;else if(c==='\\')escape=true;else if(c==='"')inString=false;}else if(c==='"')inString=true;else if(c==='{')depth++;else if(c==='}'&&--depth===0){try{return JSON.parse(s.slice(start,i+1));}catch{break;}}}}
+ throw Error('неполный или неверный JSON');
+}
+export const CARD_SCHEMA={type:'object',additionalProperties:false,properties:{skip:{type:'boolean'},reason:{type:'string'},type:{type:'string',enum:types},cat:{type:'string',enum:cats},league:{type:'string'},title:{type:'string'},lede:{type:'string'},body:{type:'array',items:{type:'string'}},match:{type:['object','null'],additionalProperties:false,properties:{home:{type:'string'},away:{type:'string'},hs:{type:'integer'},as:{type:'integer'},min:{type:'string'}},required:['home','away','hs','as','min']},transfer:{type:['object','null'],additionalProperties:false,properties:{player:{type:'string'},from:{type:'string'},to:{type:'string'},fee:{type:'string'}},required:['player','from','to','fee']},quote:{type:['object','null'],additionalProperties:false,properties:{text:{type:'string'},by:{type:'string'}},required:['text','by']}},required:['skip','reason','type','cat','league','title','lede','body']};
+
+export function remainingBudget(articles,config,now=Date.now()){
+ const count=articles.filter(a=>{
+  const date=Date.parse(a.added);
+  const automatic=a.origin==='auto'||(!a.origin&&a.src&&(config.sources||[]).some(s=>s.name===a.src.name))||(!a.origin&&a.type==='telegram'&&/^a[a-z0-9]+-/.test(a.id));
+  return automatic&&date>now-3600000&&date<=now+60000;
+ }).length;
+ return Math.max(0,(config.maxPerHour||3)-count);
+}

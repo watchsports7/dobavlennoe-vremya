@@ -40,7 +40,22 @@ window.ARTICLES = [
       "name": "Спорт-Экспресс",
       "url": "https://www.sport-express.ru/football/france/news/eks-trener-sbornoy-marokko-valid-regragi-vozglavil-renn-2486150/"
     },
-    "added": "2026-12-14T15:36:52.166Z"
+    "added": "2026-12-14T15:36:52.166Z",
+    "photo": {
+      "src": "assets/news/an8oqao-jsrd-official.webp",
+      "credit": "официальный сайт Stade Rennais F.C.",
+      "url": "https://www.staderennais.com/actualites/club/walid-regragui-nomme-entraineur-general-du-stade-rennais-fc"
+    },
+    "alt": "Фото к материалу на официальном сайте",
+    "sourceSnapshot": {
+      "title": "Валид Реграги возглавил «Ренн»",
+      "text": "Бывший главный тренер сборной Марокко Валид Реграги возглавил «Ренн», сообщает пресс-служба французского клуба.",
+      "cats": [
+        "Футбол - Франция"
+      ]
+    },
+    "sourcePublished": "2026-12-14T12:19:00.000Z",
+    "origin": "auto"
   },
   {
     "id": "aneh2ao-wsin",
@@ -68,7 +83,16 @@ window.ARTICLES = [
       "min": "Финал",
       "hc": "hsl(58 70% 55%)",
       "ac": "hsl(109 70% 55%)"
-    }
+    },
+    "sourceSnapshot": {
+      "title": "Фридль установил антирекорд «Вердера» по числу удалений в Бундеслиге",
+      "text": "Защитник «Вердера» Марко Фридль получил красную карточку в домашнем матче 13-го тура чемпионата Германии с «Байером» (0:3) 13 декабря. Для него эта игра стала 200-й в Бундеслиге.",
+      "cats": [
+        "Футбол - Германия"
+      ]
+    },
+    "sourcePublished": "2026-12-14T15:01:00.000Z",
+    "origin": "auto"
   },
   {
     "id": "andjnd4-voni",
@@ -77,7 +101,7 @@ window.ARTICLES = [
     "league": "РПЛ",
     "rubric": "Россия",
     "title": "Фролов назначил больше всех пенальти в чемпионате России",
-    "lede": "По итогам 17 туров Антон Фролов стал лидером по числу назначенных пенальти: восемь штрафных в восьми матчах.",
+    "lede": "По итогам 17 туров Антон Фролов лидирует по числу назначенных пенальти: восемь в восьми проведённых матчах.",
     "read": 1,
     "body": [
       "По итогам 17 туров чемпионата России Антон Фролов стал лидером по количеству назначенных пенальти.",
@@ -87,7 +111,16 @@ window.ARTICLES = [
       "name": "Спорт-Экспресс",
       "url": "https://www.sport-express.ru/football/rfpl/news/frolov-chasche-drugih-sudey-naznachaet-penalti-2486214/"
     },
-    "added": "2026-12-14T14:59:18.717Z"
+    "added": "2026-12-14T14:59:18.717Z",
+    "sourceSnapshot": {
+      "title": "Фролов чаще других судей назначает пенальти",
+      "text": "По итогам 17 туров чемпионата России лидером по количеству назначенных пенальти стал Антон Фролов, восемь раз указавший на 11-метровую отметку в восьми проведенных матчах.",
+      "cats": [
+        "Футбол - РПЛ"
+      ]
+    },
+    "sourcePublished": "2026-12-14T14:35:01.000Z",
+    "origin": "auto"
   },
   {
     "id": "an2yyw0-rx2p",
@@ -106,7 +139,22 @@ window.ARTICLES = [
       "name": "Спорт-Экспресс",
       "url": "https://www.sport-express.ru/football/rus_cup/news/match-za-superkubok-rossii-po-futbolu-sostoitsya-10-iyulya-2027-goda-2486114/"
     },
-    "added": "2026-12-14T12:11:10.525Z"
+    "added": "2026-12-14T12:11:10.525Z",
+    "photo": {
+      "src": "assets/news/an2yyw0-rx2p-official.webp",
+      "credit": "официальный сайт РФС",
+      "url": "https://www.rfs.ru/news/225737"
+    },
+    "alt": "Фото к материалу на официальном сайте",
+    "sourceSnapshot": {
+      "title": "Матч за Суперкубок России состоится 10 июля 2027 года",
+      "text": "Бюро исполкома Российского футбольного союза (РФС) утвердило календарь соревнований на сезон-2027/28.",
+      "cats": [
+        "Футбол - FONBET Кубок России"
+      ]
+    },
+    "sourcePublished": "2026-12-14T09:39:00.000Z",
+    "origin": "auto"
   },
   {
     "id": "sportivno-kancelyarskaya-drama-7sy0",

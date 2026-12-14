@@ -1,6 +1,7 @@
 {
   "enabled": true,
   "maxPerRun": 2,
+  "maxPerHour": 3,
   "keepCards": 120,
   "maxAgeHours": 6,
   "model": "claude-haiku-5-5",
@@ -59,13 +60,12 @@
     "букмекер",
     "коэффициент",
     "прогноз",
-    "эксклюзив",
     "реклама"
   ],
   "maxAttempts": 8,
   "photos": {
     "enabled": true,
-    "note": "Кладите фото в папки assets/clubs/<клуб>/ (jpg, webp или png, лучше до 400 КБ). Пустая папка = карточка без фото. Подпись и ссылка берутся отсюда.",
+    "note": "Фото ищутся в подходящих статьях официальных сайтов; изображения преобразуются в WebP. Если совпадение не найдено, остаётся графическая карточка.",
     "clubs": [
       {
         "name": "Зенит",
@@ -93,7 +93,8 @@
         ],
         "dir": "assets/clubs/cska",
         "credit": "официальный сайт ПФК ЦСКА",
-        "url": "https://pfc-cska.com/"
+        "url": "https://pfc-cska.com/",
+        "news": "https://pfc-cska.com/ru/novosti/all/"
       },
       {
         "name": "Локомотив",
@@ -103,17 +104,25 @@
         "dir": "assets/clubs/lokomotiv",
         "credit": "официальный сайт ФК «Локомотив»",
         "url": "https://fclm.ru/",
-        "news": "https://fclm.ru/news/"
+        "news": "https://fclm.ru/news/",
+        "imagePrefixes": [
+          "https://hb.bizmrg.com/fclm-new/"
+        ]
       },
       {
         "name": "Динамо Москва",
         "match": [
-          "Динамо"
+          "Динамо Москва",
+          "московское Динамо",
+          "московского Динамо"
         ],
         "dir": "assets/clubs/dynamo",
         "credit": "официальный сайт ФК «Динамо»",
         "url": "https://www.fcdynamo.ru/",
-        "news": "https://www.fcdynamo.ru/news/"
+        "news": "https://www.fcdynamo.ru/news/",
+        "imagePrefixes": [
+          "https://static.fcdm.ru/"
+        ]
       },
       {
         "name": "Краснодар",
@@ -122,7 +131,11 @@
         ],
         "dir": "assets/clubs/krasnodar",
         "credit": "официальный сайт ФК «Краснодар»",
-        "url": "https://fckrasnodar.ru/"
+        "url": "https://fckrasnodar.ru/",
+        "news": "https://fckrasnodar.ru/team/news/",
+        "imagePrefixes": [
+          "https://media.fckrasnodar.ru/"
+        ]
       },
       {
         "name": "Рубин",
@@ -141,7 +154,8 @@
         ],
         "dir": "assets/clubs/rostov",
         "credit": "официальный сайт ФК «Ростов»",
-        "url": "https://fc-rostov.ru/"
+        "url": "https://fc-rostov.ru/",
+        "news": "https://fc-rostov.ru/media/news/"
       },
       {
         "name": "Ахмат",
@@ -168,7 +182,29 @@
         ],
         "dir": "assets/clubs/krylia",
         "credit": "официальный сайт ФК «Крылья Советов»",
-        "url": "https://fckrylia.ru/"
+        "url": "https://pfcks.ru/",
+        "news": "https://pfcks.ru/news/text/"
+      },
+      {
+        "name": "Ренн",
+        "match": [
+          "Ренн",
+          "Ренна"
+        ],
+        "url": "https://www.staderennais.com/",
+        "news": "https://www.staderennais.com/actualites",
+        "credit": "официальный сайт Stade Rennais F.C.",
+        "dir": "assets/clubs/rennes"
+      },
+      {
+        "name": "Акрон",
+        "match": [
+          "Акрон"
+        ],
+        "url": "https://fcakron.ru/",
+        "news": "https://fcakron.ru/media?type=news",
+        "credit": "официальный сайт ФК «Акрон»",
+        "dir": "assets/clubs/akron"
       }
     ],
     "general": [
@@ -181,7 +217,8 @@
         ],
         "dir": "assets/clubs/rfs",
         "credit": "официальный сайт РФС",
-        "url": "https://rfs.ru/"
+        "url": "https://rfs.ru/",
+        "news": "https://www.rfs.ru/news"
       },
       {
         "name": "РПЛ",
@@ -216,7 +253,7 @@
     "maxPerRun": 1,
     "maxAttempts": 4,
     "maxAgeHours": 12,
-    "note": "Берутся только вертикальные видео со своей подписью. Видео остаётся в Telegram и показывается встроенным постом.",
+    "note": "Вертикальные футбольные видео: кадр в ленте и обычный плеер внутри новости, со ссылкой на канал.",
     "channels": [
       {
         "name": "Мутко против",

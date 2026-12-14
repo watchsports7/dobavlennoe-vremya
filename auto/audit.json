@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-14T19:01:49.656Z",
+  "results": [
+    {
+      "id": "video-spartak-u17-chile-5807",
+      "title": "«Спартак» U-17 взял бронзу в Чили — видео",
+      "status": "video",
+      "issues": []
+    },
+    {
+      "id": "an8oqao-jsrd",
+      "title": "Валид Реграги стал тренером «Ренна»",
+      "status": "checked",
+      "issues": []
+    },
+    {
+      "id": "aneh2ao-wsin",
+      "title": "Фридль установил антирекорд «Вердера» по числу удалений в Бундеслиге",
+      "status": "checked",
+      "issues": []
+    },
+    {
+      "id": "andjnd4-voni",
+      "title": "Фролов назначил больше всех пенальти в чемпионате России",
+      "status": "checked",
+      "issues": []
+    },
+    {
+      "id": "an2yyw0-rx2p",
+      "title": "Суперкубок России-2027 пройдёт 10 июля: РФС утвердил календарь",
+      "status": "checked",
+      "issues": []
+    },
+    {
+      "id": "sportivno-kancelyarskaya-drama-7sy0",
+      "title": "Спортивно-канцелярская драма — в Уганде арбитр отбивался от возмущённых футболистов шариковой ручкой",
+      "status": "manual",
+      "issues": []
+    }
+  ]
+}
