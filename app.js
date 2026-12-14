@@ -41,6 +41,9 @@
   }
 
   function imgTag(a, first) {
+    if (!a.img && a.photo) {
+      return '<img class="card__img" src="' + esc(a.photo.src) + '" alt="' + esc(a.alt || a.title) + '" decoding="async"' + (first ? ' fetchpriority="high"' : ' loading="lazy"') + '>';
+    }
     var f = a.img;
     var set = 'assets/img/' + f + '-500.webp 500w, assets/img/' + f + '-960.webp 960w' + (NO_FULL[f] ? '' : ', assets/img/' + f + '.webp 1280w');
     var src = 'assets/img/' + f + (NO_FULL[f] ? '-960' : '') + '.webp';
@@ -117,8 +120,8 @@
     var html = list.map(function (a, i) {
       var hideTitle = a.type === 'quote';
       var data = a.type === 'table' || a.type === 'tour';
-      return '<article class="card' + (data ? ' card--data' : (a.img ? '' : ' card--nophoto')) + '" data-id="' + a.id + '" aria-label="Новость ' + (i + 1) + ' из ' + list.length + '">' +
-        (a.img ? mediaTag(a, i === 0) : '') + playBtn(a) +
+      return '<article class="card' + (data ? ' card--data' : ((a.img || a.photo) ? '' : ' card--nophoto')) + '" data-id="' + a.id + '" aria-label="Новость ' + (i + 1) + ' из ' + list.length + '">' +
+        ((a.img || a.photo) ? mediaTag(a, i === 0) : '') + playBtn(a) +
         '<div class="card__text">' +
           '<p class="meta"><span class="tag tag--' + a.type + '">' + esc(a.cat) + '</span>' +
             (a.video ? '<span class="vlen">' + esc(a.video.len) + '</span>' : '') + esc(a.league || '') + '</p>' +
@@ -191,6 +194,7 @@
     document.getElementById('sheet-title').textContent = a.title;
     document.getElementById('sheet-lede').textContent = a.lede;
     document.getElementById('sheet-body').innerHTML = a.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+      (a.photo && a.photo.credit ? '<p class="sheet__src">Фото: ' + (/^https?:\/\//.test(a.photo.url || '') ? '<a href="' + esc(a.photo.url) + '" target="_blank" rel="noopener nofollow">' + esc(a.photo.credit) + '</a>' : esc(a.photo.credit)) + '</p>' : '') +
       (a.src && /^https?:\/\//.test(a.src.url) ? '<p class="sheet__src">Источник: <a href="' + esc(a.src.url) + '" target="_blank" rel="noopener nofollow">' + esc(a.src.name) + '</a></p>' : '');
     sheet.querySelector('.sheet__inner').scrollTop = 0;
     sheet.showModal();

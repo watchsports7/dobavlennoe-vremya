@@ -62,5 +62,134 @@
     "эксклюзив",
     "реклама"
   ],
-  "maxAttempts": 8
+  "maxAttempts": 8,
+  "photos": {
+    "enabled": true,
+    "note": "Кладите фото в папки assets/clubs/<клуб>/ (jpg, webp или png, лучше до 400 КБ). Пустая папка = карточка без фото. Подпись и ссылка берутся отсюда.",
+    "clubs": [
+      {
+        "name": "Зенит",
+        "match": [
+          "Зенит"
+        ],
+        "dir": "assets/clubs/zenit",
+        "credit": "официальный сайт ФК «Зенит»",
+        "url": "https://fc-zenit.ru/"
+      },
+      {
+        "name": "Спартак",
+        "match": [
+          "Спартак"
+        ],
+        "dir": "assets/clubs/spartak",
+        "credit": "официальный сайт ФК «Спартак»",
+        "url": "https://spartak.com/"
+      },
+      {
+        "name": "ЦСКА",
+        "match": [
+          "ЦСКА"
+        ],
+        "dir": "assets/clubs/cska",
+        "credit": "официальный сайт ПФК ЦСКА",
+        "url": "https://pfc-cska.com/"
+      },
+      {
+        "name": "Локомотив",
+        "match": [
+          "Локомотив"
+        ],
+        "dir": "assets/clubs/lokomotiv",
+        "credit": "официальный сайт ФК «Локомотив»",
+        "url": "https://fclm.ru/"
+      },
+      {
+        "name": "Динамо Москва",
+        "match": [
+          "Динамо"
+        ],
+        "dir": "assets/clubs/dynamo",
+        "credit": "официальный сайт ФК «Динамо»",
+        "url": "https://www.fcdynamo.ru/"
+      },
+      {
+        "name": "Краснодар",
+        "match": [
+          "Краснодар"
+        ],
+        "dir": "assets/clubs/krasnodar",
+        "credit": "официальный сайт ФК «Краснодар»",
+        "url": "https://fckrasnodar.ru/"
+      },
+      {
+        "name": "Рубин",
+        "match": [
+          "Рубин"
+        ],
+        "dir": "assets/clubs/rubin",
+        "credit": "официальный сайт ФК «Рубин»",
+        "url": "https://rubin-kazan.ru/"
+      },
+      {
+        "name": "Ростов",
+        "match": [
+          "Ростов"
+        ],
+        "dir": "assets/clubs/rostov",
+        "credit": "официальный сайт ФК «Ростов»",
+        "url": "https://fc-rostov.ru/"
+      },
+      {
+        "name": "Ахмат",
+        "match": [
+          "Ахмат"
+        ],
+        "dir": "assets/clubs/akhmat",
+        "credit": "официальный сайт ФК «Ахмат»",
+        "url": "https://akhmatfc.ru/"
+      },
+      {
+        "name": "Балтика",
+        "match": [
+          "Балтика"
+        ],
+        "dir": "assets/clubs/baltika",
+        "credit": "официальный сайт ФК «Балтика»",
+        "url": "https://fcbaltika.ru/"
+      },
+      {
+        "name": "Крылья Советов",
+        "match": [
+          "Крылья Советов"
+        ],
+        "dir": "assets/clubs/krylia",
+        "credit": "официальный сайт ФК «Крылья Советов»",
+        "url": "https://fckrylia.ru/"
+      }
+    ],
+    "general": [
+      {
+        "name": "РФС",
+        "match": [
+          "РФС",
+          "сборная России",
+          "сборной России"
+        ],
+        "dir": "assets/clubs/rfs",
+        "credit": "официальный сайт РФС",
+        "url": "https://rfs.ru/"
+      },
+      {
+        "name": "РПЛ",
+        "match": [
+          "РПЛ",
+          "Российская премьер-лига",
+          "Кубок России"
+        ],
+        "dir": "assets/clubs/rpl",
+        "credit": "официальный сайт РПЛ",
+        "url": "https://premierliga.ru/"
+      }
+    ]
+  }
 }

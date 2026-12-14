@@ -147,7 +147,27 @@ function toCard(out, item) {
   if (out.type === 'match') card.match = { home: out.match.home, away: out.match.away, hs: out.match.hs, as: out.match.as, min: out.match.min || 'Финал', hc: colorFor(out.match.home), ac: colorFor(out.match.away) };
   if (out.type === 'transfer') card.transfer = { player: out.transfer.player, from: out.transfer.from, to: out.transfer.to, fee: out.transfer.fee || 'сумма не названа' };
   if (out.type === 'quote') card.quote = { text: out.quote.text, by: out.quote.by || '' };
+  const photo = pickPhoto(item, id);
+  if (photo) { card.photo = photo; card.alt = out.title.trim(); }
   return card;
+}
+
+// Фото берутся только из заранее подготовленных папок (assets/clubs/...), снимки с официальных
+// сайтов РПЛ, РФС и клубов. Клуб определяется по тексту новости. Если в новости два клуба или
+// папка пуста, фото не ставится. Подпись и ссылка на официальный сайт идут вместе с фото.
+function pickPhoto(item, id) {
+  const P = CONFIG.photos;
+  if (!P || !P.enabled) return null;
+  const hay = norm(item.title + ' ' + item.text);
+  const hit = (P.clubs || []).filter((c) => c.match.some((k) => hay.includes(norm(k))));
+  let spot = hit.length === 1 ? hit[0] : null;
+  if (!spot && hit.length === 0) spot = (P.general || []).find((g) => g.match.some((k) => hay.includes(norm(k)))) || null;
+  if (!spot) return null;
+  let files = [];
+  try { files = fs.readdirSync(path.join(ROOT, spot.dir)).filter((f) => /\.(jpe?g|webp|png)$/i.test(f)).sort(); } catch { /* нет папки */ }
+  if (!files.length) return null;
+  const n = [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % files.length;
+  return { src: spot.dir + '/' + files[n], credit: spot.credit, url: spot.url };
 }
 
 // ---------- main ----------
