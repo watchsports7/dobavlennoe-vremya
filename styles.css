@@ -293,3 +293,8 @@ a { color: inherit; }
 @media(max-height:720px) { .news-art { top:175px; height:100px; opacity:.55; } .card-stamps { margin-bottom:6px; } }
 @media(max-height:570px) { .news-art { display:none; } }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; } }
+/* Видеокарточка помещается под меню и сохраняет место для заголовка. */
+.card:has(.tgbox) .card__text { top:178px; }
+.card:has(.tgbox) .tgbox { height:min(40dvh,360px); max-height:360px; min-height:120px; flex:1 1 auto; }
+.card:has(.tgbox) .meta, .card:has(.tgbox) .card-stamps, .card:has(.tgbox) h2, .card:has(.tgbox) .more { flex-shrink:0; }
+@media(max-height:640px) { .card:has(.tgbox) .card__text { top:166px; padding-bottom:24px; } .card:has(.tgbox) .tgbox { min-height:80px; } .card:has(.tgbox) h2 { font-size:24px; } }
