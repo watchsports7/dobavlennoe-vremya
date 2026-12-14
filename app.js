@@ -100,7 +100,7 @@
         '<div class="tbl__row tbl__head" role="row"><span role="columnheader">#</span><span role="columnheader">Клуб</span><span role="columnheader">РМ</span><span role="columnheader">О</span></div>' +
         a.table.rows.map(function (r, i) {
           return '<div class="tbl__row' + (i < 3 ? ' is-top' : '') + '" role="row"><span>' + (i + 1) + '</span>' +
-            '<span class="tbl__team"><i style="--c:' + r.c + '"></i>' + esc(r.team) + '</span>' +
+            '<span class="tbl__team">' + (/^https:\/\/pictures\.cdn\.sports\.ru\//.test(r.logo || '') ? '<img class="tbl__logo" src="' + esc(r.logo) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<i style=&quot;--c:' + r.c + '&quot;></i>\'">' : '<i style="--c:' + r.c + '"></i>') + esc(r.team) + '</span>' +
             '<span>' + esc(r.gd) + '</span><b>' + r.pts + '</b></div>';
         }).join('') + '</div>';
     }

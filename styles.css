@@ -210,3 +210,7 @@ a { color: inherit; }
 .logo { gap: 7px; }
 .logo__ball { width: 30px; height: 30px; flex: none; filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .55)); }
 .logo b { order: 3; }
+
+.tbl__logo { flex: none; width: 20px; height: 20px; object-fit: contain; }
+.tbl--long .tbl__logo { width: 18px; height: 18px; }
+@media (max-height: 640px) { .tbl--long .tbl__row { height: 24px; font-size: 12px; } .tbl--long .tbl__head { height: 20px; } .tbl--long .tbl__logo { width: 16px; height: 16px; } }

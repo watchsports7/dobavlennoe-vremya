@@ -302,7 +302,8 @@ async function rplTable() {
     if (!/^\d+$/.test(t[0]) || nums.length < 8 || !nums.every((x) => /^[+-]?\d+$/.test(x))) continue;
     const team = t.slice(1, -8).join(' ');
     if (!team) continue;
-    rows.push({ team, c: colorFor(team), p: +nums[0], gd: nums[6], pts: +nums[7] });
+    const lg = (m[0].match(/<img[^>]+src="(https:\/\/pictures\.cdn\.sports\.ru\/[^"\s]+)"/) || [])[1];
+    rows.push({ team, c: colorFor(team), logo: lg || undefined, p: +nums[0], gd: nums[6], pts: +nums[7] });
   }
   return rows.length >= 10 && rows.every((r, i) => i === 0 || r.pts <= rows[i - 1].pts) ? rows : null;
 }
@@ -329,7 +330,7 @@ async function dataCards(articles) {
   try {
     const rows = await rplTable();
     if (rows) {
-      const played = rows[0].p, sig = JSON.stringify(rows.map((r) => [r.team, r.pts, r.p]));
+      const played = rows[0].p, sig = JSON.stringify(rows.map((r) => [r.team, r.pts, r.p, !!r.logo]));
       if (!old('rpl-table') || old('rpl-table').sig !== sig) {
         const top = rows.slice(0, 3).map((r) => r.team + ' — ' + r.pts).join(', ');
         out.push({ id: 'rpl-table', sig, type: 'table', cat: 'Таблица', rubric: 'Россия', league: 'РПЛ · после ' + played + ' тура',
