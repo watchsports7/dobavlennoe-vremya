@@ -42,6 +42,7 @@ export function validateCard(out,item){
  const src=normalize(item.title+' '+item.text);
  const match=out.type==='match'&&out.match?{home:out.match.home,away:out.match.away,hs:out.match.hs,as:out.match.as,min:out.match.min}:null;
  const all=JSON.stringify([out.title,out.lede,out.body,match,out.type==='transfer'?out.transfer:null,out.type==='quote'?out.quote:null]);
+ if(/в кратком описании|в предоставленном тексте|в переданном тексте|в исходном тексте|я не вижу/u.test(normalize(all)))return 'служебный текст вместо новости';
  if(/https?:\/\//i.test(all))return 'ссылка в тексте';
  const sourceNumbers=new Set(numbers(src));const bad=numbers(all).find(n=>!sourceNumbers.has(n));if(bad)return 'число «'+bad+'» отсутствует в источнике';
  if(src.includes('пенальти')&&!src.includes('штрафных')&&normalize(all).includes('штрафных'))return 'пенальти ошибочно названы штрафными';

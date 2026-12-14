@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 import {excludedReason,rubricOf,validateCard,duplicateOf,parseModelJson,remainingBudget} from '../auto/quality.mjs';
-import {createCardModel} from '../auto/model.mjs';
+import {createCardModel,createFactVerifier} from '../auto/model.mjs';
 import {articleLinks,imageCandidates,matchArticle,createPhotoFinder} from '../auto/photos.mjs';
 
 const news={skip:false,type:'news',cat:'Новости',title:'РФС утвердил календарь',lede:'РФС утвердил календарь сезона.',body:['РФС утвердил календарь сезона.']};
@@ -60,6 +60,15 @@ test('Модель запрашивает структурированный о�
  assert.equal(requests.length,2);
  assert.equal(requests[0].output_config.format.type,'json_schema');
  assert.ok(requests[1].max_tokens>requests[0].max_tokens);
+});
+test('Отдельная проверка фактов возвращает замечания, а не публикует сомнительный текст',async()=>{
+ let request;
+ const verify=createFactVerifier({model:'test-model'},{apiKey:'local-test-only',fetchImpl:async(_url,options)=>{
+  request=JSON.parse(options.body);
+  return new Response(JSON.stringify({stop_reason:'end_turn',content:[{type:'text',text:JSON.stringify({supported:false,issues:['Способ поездки не указан']})}]}));
+ }});
+ const result=await verify({...news,title:'Команда полетела в Доху'},{title:'Команда отправилась в Доху',text:''});
+ assert.equal(result.supported,false);assert.equal(result.issues.length,1);assert.equal(request.output_config.format.schema.properties.supported.type,'boolean');
 });
 test('Официальные статьи: меню и внешние ссылки не становятся кандидатами',()=>{
  const html='<a href="/news/">Новости</a><a href="https://other.test/news/item">Чужой клуб подписал игрока</a><a href="/news/contract"><h3>Зенит подписал контракт с Ивановым</h3></a>';
