@@ -1,6 +1,6 @@
 {
   "enabled": true,
-  "maxPerRun": 3,
+  "maxPerRun": 2,
   "keepCards": 120,
   "maxAgeHours": 6,
   "model": "claude-haiku-5-5",
