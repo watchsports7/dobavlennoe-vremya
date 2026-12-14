@@ -1,0 +1,196 @@
+// Автоматический редактор ленты: читает RSS, отбирает российский футбол, просит Claude
+// пересказать новость и дописывает карточки в articles.js.
+//
+//   node auto/run.mjs --dry     только показать, что было бы отобрано (ключ не нужен)
+//   node auto/run.mjs           полный запуск (нужна переменная окружения ANTHROPIC_API_KEY)
+//
+// Защиты (не отключаются настройкой):
+//  - модель видит только заголовок и краткое описание из ленты, поэтому выдумать детали ей не из чего;
+//  - каждое число в готовой карточке должно быть в исходной заметке, иначе карточка отбрасывается;
+//  - цитата принимается, только если она дословно есть в исходнике;
+//  - к каждой карточке сохраняется ссылка на источник; фото чужих сайтов не берутся.
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT, 'auto', 'config.json'), 'utf8'));
+const SEEN_FILE = path.join(ROOT, 'auto', 'seen.json');
+const ARTICLES_FILE = path.join(ROOT, 'articles.js');
+const DRY = process.argv.includes('--dry');
+const CATS = ['Матч', 'Трансфер', 'Травма', 'Цитата', 'Новости', 'Слух', 'Судейство'];
+const TYPES = ['news', 'match', 'transfer', 'injury', 'quote'];
+
+const log = (...a) => console.log('[auto]', ...a);
+
+// ---------- RSS ----------
+const decode = (s) => s
+  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+  .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const tag = (x, t) => { const m = x.match(new RegExp('<' + t + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + t + '>')); return m ? decode(m[1]) : ''; };
+
+async function readFeed(src) {
+  const res = await fetch(src.url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; DobavlennoeVremyaBot/1.0)' }, signal: AbortSignal.timeout(20000) });
+  if (!res.ok) throw new Error(src.name + ': HTTP ' + res.status);
+  const xml = await res.text();
+  return [...xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/g)].map((m) => {
+    const x = m[1];
+    const cats = [...x.matchAll(/<category(?:\s[^>]*)?>([\s\S]*?)<\/category>/g)].map((c) => decode(c[1]));
+    return {
+      source: src.name,
+      title: tag(x, 'title'),
+      text: tag(x, 'description'),
+      link: tag(x, 'link') || tag(x, 'guid'),
+      guid: tag(x, 'guid') || tag(x, 'link'),
+      date: new Date(tag(x, 'pubDate')),
+      cats
+    };
+  }).filter((i) => i.title && i.link);
+}
+
+const norm = (s) => s.toLowerCase().replace(/ё/g, 'е');
+function relevant(i) {
+  const hay = norm([i.title, i.text, i.cats.join(' ')].join(' '));
+  const isFootball = i.cats.some((c) => /футбол/i.test(c)) && !/dota|cs ?2|киберспорт|кибер|хоккей|баскетбол|волейбол/i.test(hay);
+  const inc = CONFIG.include.some((k) => hay.includes(norm(k)));
+  const exc = CONFIG.exclude.some((k) => hay.includes(norm(k)));
+  return isFootball && inc && !exc;
+}
+
+// ---------- existing data ----------
+function readArticles() {
+  const ctx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(ARTICLES_FILE, 'utf8'), ctx);
+  return { site: ctx.window.SITE || { demo: false }, articles: ctx.window.ARTICLES || [] };
+}
+function writeArticles(site, articles) {
+  const head = fs.readFileSync(ARTICLES_FILE, 'utf8').split('window.SITE')[0];
+  fs.writeFileSync(ARTICLES_FILE, head + 'window.SITE = ' + JSON.stringify(site) + ';\nwindow.ARTICLES = ' + JSON.stringify(articles, null, 2) + ';\n');
+}
+const readSeen = () => { try { return JSON.parse(fs.readFileSync(SEEN_FILE, 'utf8')); } catch { return []; } };
+
+// ---------- Claude ----------
+const SYSTEM = `Ты редактор футбольного сайта «Добавленное время». Тебе дают заметку из ленты СМИ: заголовок и краткое описание. Сделай карточку для ленты.
+
+Жёсткие правила:
+1. Используй ТОЛЬКО факты из переданного текста. Ничего не добавляй от себя: ни счёт, ни цифры, ни имена, ни причины, ни прошлые матчи. Нет данных, значит пропусти поле.
+2. Пересказывай своими словами, не копируй фразы подряд.
+3. Никакой политики, личных мнений, оценок, прогнозов и ставок. Комментарии, оценки и советы экспертов, тренеров, футболистов, бывших игроков и функционеров о командах, игре или других людях это МНЕНИЕ: верни {"skip":true,"reason":"мнение"}. То же для политики, ставок и всего, что не про российский футбол. Подходят только факты: результаты матчей, составы, трансферы, травмы, дисквалификации, календарь, решения РФС и клубов.
+4. Тон дерзкий, короткий, как футбольный паблик, но без оскорблений, мата и кликбейта. Смысл заметки не искажай.
+5. Если в заметке слух или неподтверждённое («по данным», «источник»), рубрика «Слух», и так же скажи в тексте.
+6. Заголовок до 90 знаков, lede до 170 знаков, body это 1–2 абзаца по 1–2 предложения, только пересказ.
+7. type match только если счёт матча прямо назван в тексте. type transfer только если названы игрок и оба клуба. type quote только с дословной цитатой из текста.
+
+Ответь одним JSON без пояснений:
+{"skip":false,"type":"news|match|transfer|injury|quote","cat":"Матч|Трансфер|Травма|Цитата|Новости|Слух|Судейство","league":"короткая подпись, например РПЛ","title":"","lede":"","body":["",""],
+"match":{"home":"","away":"","hs":0,"as":0,"min":"Финал"},"transfer":{"player":"","from":"","to":"","fee":""},"quote":{"text":"","by":""}}
+Блоки match, transfer, quote включай только для своего type.`;
+
+async function askClaude(item, recent) {
+  if (process.env.AUTO_MOCK) return { skip: false, type: 'news', cat: 'Новости', league: 'РПЛ', title: item.title.slice(0, 90), lede: item.text.slice(0, 170), body: [item.text] }; // только для проверки без ключа
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
+    body: JSON.stringify({
+      model: CONFIG.model, max_tokens: 900, system: SYSTEM,
+      messages: [{ role: 'user', content: 'Источник: ' + item.source + '\nЗаголовок: ' + item.title + '\nОписание: ' + item.text + '\n\nУже опубликовано (если эта заметка про то же событие, верни skip с причиной «дубль»):\n' + (recent.length ? recent.map((t) => '- ' + t).join('\n') : '- пока ничего') }]
+    }),
+    signal: AbortSignal.timeout(60000)
+  });
+  if (!res.ok) throw new Error('API ' + res.status + ': ' + (await res.text()).slice(0, 200));
+  const data = await res.json();
+  const txt = (data.content || []).map((c) => c.text || '').join('');
+  const m = txt.match(/\{[\s\S]*\}/);
+  if (!m) throw new Error('нет JSON в ответе');
+  return JSON.parse(m[0]);
+}
+
+// ---------- проверка ответа ----------
+function colorFor(name) { let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) % 360; return 'hsl(' + h + ' 70% 55%)'; }
+const digits = (s) => (String(s).match(/\d+/g) || []);
+
+function check(out, item) {
+  if (!out || out.skip) return 'skip: ' + (out && out.reason || '');
+  const source = norm(item.title + ' ' + item.text);
+  if (!TYPES.includes(out.type) || !CATS.includes(out.cat)) return 'неверный type/cat';
+  if (!out.title || out.title.length > 110 || !out.lede || out.lede.length > 230) return 'слишком длинно или пусто';
+  if (!Array.isArray(out.body) || !out.body.length) return 'нет текста';
+  const all = JSON.stringify([out.title, out.lede, out.body, out.match, out.transfer, out.quote]);
+  if (/https?:\/\//i.test(all)) return 'ссылка в тексте';
+  const srcDigits = new Set(digits(source));
+  const bad = digits(all).find((d) => !srcDigits.has(d));
+  if (bad) return 'число «' + bad + '» нет в источнике';
+  if (out.type === 'match') {
+    const m = out.match;
+    if (!m || !m.home || !m.away || !Number.isInteger(m.hs) || !Number.isInteger(m.as)) return 'match без счёта';
+    if (!source.includes(norm(m.hs + ':' + m.as)) && !source.includes(norm(m.hs + '-' + m.as)) && !source.includes(norm(m.hs + '–' + m.as))) return 'счёт не найден в источнике';
+  }
+  if (out.type === 'transfer' && !(out.transfer && out.transfer.player && out.transfer.from && out.transfer.to)) return 'transfer неполный';
+  if (out.type === 'quote') {
+    const q = out.quote && out.quote.text;
+    if (!q || !source.includes(norm(q).replace(/[«»"“”]/g, ''))) return 'цитата не дословная';
+  }
+  return '';
+}
+
+function toCard(out, item) {
+  const id = 'a' + Date.parse(item.date).toString(36).slice(-6) + '-' + Math.abs([...item.guid].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)).toString(36).slice(0, 4);
+  const card = {
+    id, type: out.type, cat: out.cat, league: out.league || 'Российский футбол',
+    title: out.title.trim(), lede: out.lede.trim(), read: 1,
+    body: out.body.map((p) => String(p).trim()).filter(Boolean),
+    src: { name: item.source, url: item.link },
+    added: new Date().toISOString()
+  };
+  if (out.type === 'match') card.match = { home: out.match.home, away: out.match.away, hs: out.match.hs, as: out.match.as, min: out.match.min || 'Финал', hc: colorFor(out.match.home), ac: colorFor(out.match.away) };
+  if (out.type === 'transfer') card.transfer = { player: out.transfer.player, from: out.transfer.from, to: out.transfer.to, fee: out.transfer.fee || 'сумма не названа' };
+  if (out.type === 'quote') card.quote = { text: out.quote.text, by: out.quote.by || '' };
+  return card;
+}
+
+// ---------- main ----------
+async function main() {
+  if (!CONFIG.enabled) return log('выключено в auto/config.json (enabled: false)');
+  if (!DRY && !process.env.AUTO_MOCK && !process.env.ANTHROPIC_API_KEY) throw new Error('нет ANTHROPIC_API_KEY');
+
+  let items = [];
+  for (const s of CONFIG.sources) {
+    try { const got = await readFeed(s); log(s.name + ': ' + got.length + ' заметок'); items = items.concat(got); }
+    catch (e) { log('ошибка ленты', e.message); }
+  }
+  const seen = new Set(readSeen());
+  const cutoff = Date.now() - CONFIG.maxAgeHours * 3600e3;
+  const fresh = items
+    .filter((i) => !seen.has(i.guid) && !isNaN(i.date) && i.date.getTime() >= cutoff && relevant(i))
+    .sort((a, b) => b.date - a.date);
+  log('подходит под ваши параметры: ' + fresh.length);
+
+  if (DRY) { fresh.slice(0, 10).forEach((i) => log('•', i.source, '|', i.title)); return; }
+
+  const { site, articles } = readArticles();
+  const have = new Set(articles.map((a) => a.src && a.src.url));
+  const added = [];
+  let attempts = 0;
+  for (const item of fresh) {
+    if (added.length >= CONFIG.maxPerRun || attempts >= (CONFIG.maxAttempts || 8)) break;
+    attempts++;
+    seen.add(item.guid);
+    if (have.has(item.link)) continue;
+    try {
+      const out = await askClaude(item, added.concat(articles).slice(0, 25).map((a) => a.title));
+      const why = check(out, item);
+      if (why) { log('отклонено:', item.title, '→', why); continue; }
+      added.push(toCard(out, item));
+      log('добавлено:', out.title);
+    } catch (e) { log('ошибка обработки:', item.title, '→', e.message); }
+  }
+  fs.writeFileSync(SEEN_FILE, JSON.stringify([...seen].slice(-1500), null, 0));
+  if (!added.length) return log('новых карточек нет');
+  const next = added.concat(articles).slice(0, CONFIG.keepCards);
+  writeArticles({ ...site, demo: false }, next);
+  log('сохранено карточек: ' + added.length + ', всего в ленте: ' + next.length);
+}
+
+main().catch((e) => { console.error('[auto] сбой:', e.message); process.exit(1); });

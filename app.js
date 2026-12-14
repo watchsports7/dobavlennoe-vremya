@@ -117,7 +117,7 @@
     var html = list.map(function (a, i) {
       var hideTitle = a.type === 'quote';
       var data = a.type === 'table' || a.type === 'tour';
-      return '<article class="card' + (data ? ' card--data' : '') + '" data-id="' + a.id + '" aria-label="Новость ' + (i + 1) + ' из ' + list.length + '">' +
+      return '<article class="card' + (data ? ' card--data' : (a.img ? '' : ' card--nophoto')) + '" data-id="' + a.id + '" aria-label="Новость ' + (i + 1) + ' из ' + list.length + '">' +
         (a.img ? mediaTag(a, i === 0) : '') + playBtn(a) +
         '<div class="card__text">' +
           '<p class="meta"><span class="tag tag--' + a.type + '">' + esc(a.cat) + '</span>' +
@@ -190,7 +190,8 @@
     document.getElementById('sheet-meta').textContent = a.cat + ' · ' + a.read + ' мин чтения';
     document.getElementById('sheet-title').textContent = a.title;
     document.getElementById('sheet-lede').textContent = a.lede;
-    document.getElementById('sheet-body').innerHTML = a.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    document.getElementById('sheet-body').innerHTML = a.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+      (a.src && /^https?:\/\//.test(a.src.url) ? '<p class="sheet__src">Источник: <a href="' + esc(a.src.url) + '" target="_blank" rel="noopener nofollow">' + esc(a.src.name) + '</a></p>' : '');
     sheet.querySelector('.sheet__inner').scrollTop = 0;
     sheet.showModal();
   }
