@@ -15,28 +15,35 @@ concurrency:
 jobs:
   news:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Проверить включение бота
+        id: settings
+        run: node -e "console.log('enabled=' + require('./auto/config.json').enabled)" >> "$GITHUB_OUTPUT"
       - name: Установить сборщик результатов
+        if: steps.settings.outputs.enabled == 'true'
         run: |
           npm ci
           npx playwright install --with-deps chromium
       - name: Собрать результаты по турам
+        if: steps.settings.outputs.enabled == 'true'
         run: node auto/collect-results.mjs
       - name: Собрать новости
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: node auto/run.mjs
+        run: node auto/report.mjs
       - name: Опубликовать изменения
+        if: always()
         run: |
-          if [ -n "$(git status --porcelain articles.js tables.js auto/seen.json auto/results.json assets/news)" ]; then
+          if [ ! -f auto/status.json ]; then echo '{"state":"error","events":[{"kind":"error","text":"Сборщик не смог запуститься. Откройте последний запуск."}]}' > auto/status.json; fi
+          if [ -n "$(git status --porcelain articles.js tables.js auto/seen.json auto/results.json auto/status.json assets/news)" ]; then
             git config user.name "Добавленное время (авто)"
             git config user.email "actions@users.noreply.github.com"
-            git add -A articles.js tables.js auto/seen.json auto/results.json
+            git add -A articles.js tables.js auto/seen.json auto/results.json auto/status.json
             git add -A assets/news || true
             git commit -m "Автоновости: $(date -u +'%Y-%m-%d %H:%M') UTC"
             git push

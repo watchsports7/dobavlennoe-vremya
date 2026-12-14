@@ -119,15 +119,17 @@
   }
 
   function render() {
-    list = cat === 'Все' ? ALL : ALL.filter(function (a) { return a.rubric === cat; });
+    list = ALL.filter(function(a) { return (cat === 'Все' || (cat === 'Видео' ? F90.isVideo(a) : cat === 'Мои клубы' ? F90.selected(a) : a.rubric === cat)) && F90.matches(a); });
+    document.getElementById('search-count').textContent = F90.hasQuery() ? 'Найдено: ' + list.length : '';
     var html = list.map(function (a, i) {
       var hideTitle = a.type === 'quote';
       var data = a.type === 'table' || a.type === 'tour' || a.type === 'telegram';
       return '<article class="card' + (data ? ' card--data' : ((a.img || a.photo) ? '' : ' card--nophoto')) + '" data-id="' + a.id + '" aria-label="Новость ' + (i + 1) + ' из ' + list.length + '">' +
-        ((a.img || a.photo) ? mediaTag(a, i === 0) : '') + playBtn(a) +
+        ((a.img || a.photo || (a.type === 'video' && a.video && a.video.src)) ? mediaTag(a, i === 0) : '') + F90.art(a) + playBtn(a) +
         '<div class="card__text">' +
           '<p class="meta"><span class="tag tag--' + a.type + '">' + esc(a.cat) + '</span>' +
             (a.video ? '<span class="vlen">' + esc(a.video.len) + '</span>' : '') + esc(a.league || '') + '</p>' +
+          '<div class="card-stamps">' + F90.time(a) + F90.mark(a) + '</div>' +
           feature(a) +
           '<h2>' + esc(a.title) + '</h2>' +
           '<p class="card__lede">' + esc(a.lede) + '</p>' +
@@ -141,9 +143,9 @@
         (i === 0 && list.length > 1 ? '<p class="hint" aria-hidden="true">Свайп вверх</p>' : '') +
       '</article>';
     }).join('');
-    html += '<section class="card end" aria-label="Конец ленты"><h2>' + (list.length ? 'Это всё на сегодня' : 'Здесь пока пусто') + '</h2>' +
+    html += '<section class="card end" aria-label="Конец ленты"><h2>' + (list.length ? 'Это всё на сегодня' : (F90.hasQuery() ? 'Ничего не найдено' : cat === 'Мои клубы' && !F90.hasClubs() ? 'Выберите свои клубы' : 'Здесь пока пусто')) + '</h2>' +
       '<p>' + (DEMO ? 'Клубы, игроки и счета в этой ленте вымышлены. Это демо-версия сайта.' : (list.length ? 'Новые материалы появятся здесь.' : 'В этой рубрике пока нет новостей. Загляните позже или выберите другую рубрику.')) + '</p>' +
-      '<button class="more" type="button" data-top>Наверх</button>' +
+      (cat === 'Мои клубы' ? '<button class="more" type="button" data-clubs>Выбрать клубы</button>' : '<button class="more" type="button" data-top>Наверх</button>') +
       '<a class="credit-link" href="credits.html">Авторы фотографий</a></section>';
     feed.innerHTML = html;
     feed.scrollTop = 0;
@@ -172,7 +174,7 @@
 
   var RUBRICS = ["Россия","Англия","Испания","Франция","Германия","Лига чемпионов","Лига Европы","Лига конференций"];
   function buildChips() {
-    var cats = ['Все'].concat(RUBRICS);
+    var cats = ['Все','Видео','Мои клубы'].concat(RUBRICS);
     chipsEl.innerHTML = cats.map(function (c) {
       return '<button class="chip" type="button" aria-pressed="' + (c === cat) + '">' + esc(c) + '</button>';
     }).join('');
@@ -195,7 +197,7 @@
   }
   function lgClose() { lgp.hidden = true; lgBtn.setAttribute('aria-expanded', 'false'); lg.classList.remove('is-open'); }
   function lgSync() {
-    lg.hidden = cat === 'Все';
+    lg.hidden = ['Все','Видео','Мои клубы'].indexOf(cat) >= 0;
     lgClose();
     if (cat !== 'Все') lgLabel.textContent = cat + ': таблица и календарь';
   }
@@ -232,7 +234,7 @@
   }
   lgBtn.addEventListener('click', function () {
     if (!lgp.hidden) { lgClose(); return; }
-    lgp.hidden = false; lgBtn.setAttribute('aria-expanded', 'true'); lg.classList.add('is-open');
+    lgp.hidden = false; lgp.style.maxHeight = Math.max(160, innerHeight - lgBtn.getBoundingClientRect().bottom - 20) + 'px'; lgBtn.setAttribute('aria-expanded', 'true'); lg.classList.add('is-open');
     lgp.innerHTML = '<p class="lgp__empty">Загрузка…</p>';
     lgLoad().then(lgRender);
   });
@@ -344,7 +346,7 @@
   sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
 
   document.addEventListener('keydown', function (e) {
-    if (sheet.open) return;
+    if (document.querySelector('dialog[open]') || e.target.closest('input,textarea,select,[contenteditable]')) return;
     if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); go(1); }
     if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); go(-1); }
   });
@@ -391,6 +393,8 @@
     if (b) openSheet(b.getAttribute('data-open'));
   });
 
+  window.addEventListener('feed-settings',function(){render();});
+  feed.addEventListener('click',function(e){if(e.target.closest('[data-clubs]')) F90.openClubs();});
   buildChips();
   buildRight();
   render();
@@ -402,5 +406,6 @@
     if (at > -1) feed.scrollTop = at * feed.clientHeight;
     update();
   }
+  setInterval(function(){feed.querySelectorAll('.card-time').forEach(function(el){el.textContent=ago({added:el.dateTime});});},60000);
   feed.focus({ preventScroll: true });
 })();
