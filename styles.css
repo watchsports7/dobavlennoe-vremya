@@ -205,3 +205,8 @@ a { color: inherit; }
 .tbl--long .tbl__row { height: 27px; font-size: 13px; }
 .tbl--long .tbl__row b { font-size: 15px; }
 .tbl--long .tbl__head { height: 24px; }
+
+/* логотип: мяч, слово и плашка 90+ */
+.logo { gap: 7px; }
+.logo__ball { width: 30px; height: 30px; flex: none; filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .55)); }
+.logo b { order: 3; }
