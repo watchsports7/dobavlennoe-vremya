@@ -96,7 +96,7 @@
       return '<p class="big">' + esc(a.big.value) + '<small>' + esc(a.big.label) + '</small></p>';
     }
     if (a.type === 'table' && a.table) {
-      return '<div class="tbl" role="table" aria-label="Турнирная таблица">' +
+      return '<div class="tbl' + (a.table.rows.length > 12 ? ' tbl--long' : '') + '" role="table" aria-label="Турнирная таблица">' +
         '<div class="tbl__row tbl__head" role="row"><span role="columnheader">#</span><span role="columnheader">Клуб</span><span role="columnheader">РМ</span><span role="columnheader">О</span></div>' +
         a.table.rows.map(function (r, i) {
           return '<div class="tbl__row' + (i < 3 ? ' is-top' : '') + '" role="row"><span>' + (i + 1) + '</span>' +

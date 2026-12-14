@@ -291,6 +291,71 @@ async function telegramCandidates(seen) {
   return ok.sort((a, b) => b.date - a.date);
 }
 
+// ---------- таблица и результаты тура РПЛ (данные берутся кодом, без ИИ) ----------
+const SPORTS = 'https://www.sports.ru/football/tournament/rfpl/';
+async function rplTable() {
+  const html = await getText(SPORTS + 'table/');
+  const rows = [];
+  for (const m of html.matchAll(/<tr[\s>][\s\S]*?<\/tr>/g)) {
+    const t = decode(m[0]).split(' ');
+    const nums = t.slice(-8);
+    if (!/^\d+$/.test(t[0]) || nums.length < 8 || !nums.every((x) => /^[+-]?\d+$/.test(x))) continue;
+    const team = t.slice(1, -8).join(' ');
+    if (!team) continue;
+    rows.push({ team, c: colorFor(team), p: +nums[0], gd: nums[6], pts: +nums[7] });
+  }
+  return rows.length >= 10 && rows.every((r, i) => i === 0 || r.pts <= rows[i - 1].pts) ? rows : null;
+}
+
+async function rplTour() {
+  const html = await getText(SPORTS + 'calendar/');
+  const heads = [...html.matchAll(/(\d{1,2}) тур(?![а-яё])/g)].map((m) => ({ at: m.index, n: +m[1] }));
+  const tours = {};
+  for (const m of html.matchAll(/<article class="calendar-card"[^>]*data-match-status="([A-Z_]+)"[\s\S]*?<\/article>/g)) {
+    const h = heads.filter((x) => x.at < m.index).pop();
+    const names = [...m[0].matchAll(/data-testid="calendar-team-name"[^>]*>([\s\S]*?)<\/a>/g)].map((x) => decode(x[1]));
+    const sc = [...m[0].matchAll(/calendar-score__score"[^>]*>\s*(\d+|-)\s*</g)].map((x) => x[1]);
+    if (!h || names.length !== 2) continue;
+    (tours[h.n] = tours[h.n] || []).push({ done: m[1] === 'FINISHED', h: names[0], a: names[1], hs: +sc[0], as: +sc[1] });
+  }
+  const full = Object.keys(tours).map(Number).sort((a, b) => b - a)
+    .find((n) => tours[n].length >= 6 && tours[n].every((g) => g.done && Number.isInteger(g.hs) && Number.isInteger(g.as)));
+  return full ? { n: full, games: tours[full] } : null;
+}
+
+async function dataCards(articles) {
+  const out = [];
+  const old = (id) => articles.find((a) => a.id === id);
+  try {
+    const rows = await rplTable();
+    if (rows) {
+      const played = rows[0].p, sig = JSON.stringify(rows.map((r) => [r.team, r.pts, r.p]));
+      if (!old('rpl-table') || old('rpl-table').sig !== sig) {
+        const top = rows.slice(0, 3).map((r) => r.team + ' — ' + r.pts).join(', ');
+        out.push({ id: 'rpl-table', sig, type: 'table', cat: 'Таблица', rubric: 'Россия', league: 'РПЛ · после ' + played + ' тура',
+          title: 'Таблица РПЛ после ' + played + ' тура', lede: 'Лидеры: ' + top + '.', read: 1,
+          body: ['Турнирная таблица чемпионата России после ' + played + ' тура. Очки: ' + rows.map((r) => r.team + ' ' + r.pts).join(', ') + '.'],
+          src: { name: 'Sports.ru', url: SPORTS + 'table/' }, table: { rows }, added: new Date().toISOString() });
+      }
+    }
+  } catch (e) { log('ошибка таблицы:', e.message); }
+  try {
+    const t = await rplTour();
+    if (t) {
+      const sig = JSON.stringify(t.games.map((g) => [g.h, g.a, g.hs, g.as]));
+      if (!old('rpl-tour') || old('rpl-tour').sig !== sig) {
+        const goals = t.games.reduce((x, g) => x + g.hs + g.as, 0);
+        out.push({ id: 'rpl-tour', sig, type: 'tour', cat: 'Результаты', rubric: 'Россия', league: 'РПЛ · ' + t.n + ' тур',
+          title: 'Результаты ' + t.n + ' тура РПЛ', lede: 'Сыграно матчей: ' + t.games.length + ', забито мячей: ' + goals + '.', read: 1,
+          body: [t.games.map((g) => g.h + ' ' + g.hs + ':' + g.as + ' ' + g.a).join('. ') + '.'],
+          src: { name: 'Sports.ru', url: SPORTS + 'calendar/' },
+          tour: { games: t.games.map((g) => ({ h: g.h, a: g.a, hs: g.hs, as: g.as, hc: colorFor(g.h), ac: colorFor(g.a) })) }, added: new Date().toISOString() });
+      }
+    }
+  } catch (e) { log('ошибка результатов тура:', e.message); }
+  return out;
+}
+
 // ---------- main ----------
 async function main() {
   if (!CONFIG.enabled) return log('выключено в auto/config.json (enabled: false)');
@@ -315,7 +380,8 @@ async function main() {
   log('подходит под ваши параметры: ' + fresh.length + ' (' + Object.entries(byR).map(([r, l]) => r + ' ' + l.length).join(', ') + ')');
 
   const tgItems = await telegramCandidates(seen);
-  if (DRY) { fresh.slice(0, 12).forEach((i) => log('•', i.rubric, '|', i.source, '|', i.title)); tgItems.slice(0, 8).forEach((i) => log('▶', i.rubric || 'без рубрики', '|', i.source, '|', i.title)); return; }
+  const dataNow = await dataCards(DRY ? [] : readArticles().articles);
+  if (DRY) { fresh.slice(0, 12).forEach((i) => log('•', i.rubric, '|', i.source, '|', i.title)); tgItems.slice(0, 8).forEach((i) => log('▶', i.rubric || 'без рубрики', '|', i.source, '|', i.title)); dataNow.forEach((d) => log('▦', d.title, '|', d.lede)); return; }
 
   const { site, articles } = readArticles();
   const have = new Set(articles.map((a) => a.src && a.src.url));
@@ -355,11 +421,13 @@ async function main() {
     } catch (e) { log('ошибка видео:', item.title, '→', e.message); }
   }
   fs.writeFileSync(SEEN_FILE, JSON.stringify([...seen].slice(-1500), null, 0));
-  if (!added.length) return log('новых карточек нет');
-  const next = added.concat(articles).slice(0, CONFIG.keepCards);
+  if (!added.length && !dataNow.length) return log('новых карточек нет');
+  dataNow.forEach((d) => log('данные обновлены:', d.title));
+  const dataIds = new Set(dataNow.map((d) => d.id));
+  const next = dataNow.concat(added, articles.filter((a) => !dataIds.has(a.id))).slice(0, CONFIG.keepCards);
   writeArticles({ ...site, demo: false }, next);
   cleanupNews(next);
-  log('сохранено карточек: ' + added.length + ', всего в ленте: ' + next.length);
+  log('сохранено карточек: ' + (added.length + dataNow.length) + ', всего в ленте: ' + next.length);
 }
 
 main().catch((e) => { console.error('[auto] сбой:', e.message); process.exit(1); });

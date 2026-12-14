@@ -201,3 +201,7 @@ a { color: inherit; }
 .chips.is-drag { cursor: grabbing; }
 .chips.is-drag .chip { pointer-events: none; }
 .chip { user-select: none; -webkit-user-select: none; }
+
+.tbl--long .tbl__row { height: 27px; font-size: 13px; }
+.tbl--long .tbl__row b { font-size: 15px; }
+.tbl--long .tbl__head { height: 24px; }
