@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Авторы фотографий — Добавленное время</title>
+<style>
+  body { margin: 0; background: #070807; color: #f2f3ee; font: 16px/1.55 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  p { color: #b9bcb4; }
+  ul { list-style: none; padding: 0; display: grid; gap: 12px; }
+  li { padding: 14px 16px; border: 1px solid #2a2d29; border-radius: 10px; background: #111311; }
+  a { color: #d4ff3f; }
+  .back { display: inline-block; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← К ленте</a>
+  <h1>Авторы фотографий</h1>
+  <p>Снимки взяты из Wikimedia Commons и используются по свободным лицензиям. Названия и описания на фото принадлежат их авторам.</p>
+  <ul id="list"><li>Загрузка…</li></ul>
+</main>
+<script src="articles.js"></script>
+<script>
+  (function () {
+    var used = {};
+    (window.ARTICLES || []).forEach(function (a) { if (a.img) used[a.img] = 1; });
+    fetch('assets/img/credits.json').then(function (r) { return r.json(); }).then(function (d) {
+      var rows = d.photos.filter(function (p) { return used['photo-' + p.id]; });
+      var ul = document.getElementById('list');
+      if (!rows.length) { ul.innerHTML = '<li>На сайте нет фотографий из открытых источников.</li>'; return; }
+      ul.innerHTML = rows.map(function (p) {
+        return '<li>«' + esc(p.alt) + '», автор ' + esc(p.by) + ', лицензия <a href="' + esc(p.licenceUrl) + '" rel="noopener">' + esc(p.licence) +
+          '</a>, <a href="' + esc(p.page) + '" rel="noopener">' + esc(p.source) + '</a></li>';
+      }).join('');
+    }).catch(function () { document.getElementById('list').innerHTML = '<li>Список авторов не загрузился.</li>'; });
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  })();
+</script>
+</body>
+</html>

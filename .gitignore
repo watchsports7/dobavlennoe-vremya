@@ -1,0 +1,6 @@
+# Редактор и локальный сервер остаются на вашем компьютере, на сайт не попадают
+server.mjs
+admin/
+articles.backup.js
+node_modules/
+.taste-skill/

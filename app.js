@@ -1,0 +1,257 @@
+(function () {
+  // Поставьте false, когда замените демо-новости на настоящие: значок ДЕМО исчезнет.
+  var DEMO = window.SITE ? !!window.SITE.demo : true;
+
+  var ALL = window.ARTICLES || [];
+  var feed = document.getElementById('feed');
+  var chipsEl = document.getElementById('chips');
+  var segs = document.getElementById('segs');
+  var sheet = document.getElementById('sheet');
+  var toastEl = document.getElementById('toast');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Фото без версии 1280px (см. assets/img)
+  var NO_FULL = { 'photo-f158515625': true };
+  var cat = 'Все';
+  var list = ALL;
+  var store = load();
+  document.getElementById('demo').hidden = !DEMO;
+
+  function load() { try { return JSON.parse(localStorage.getItem('dv') || '{}'); } catch (e) { return {}; } }
+  function save() { try { localStorage.setItem('dv', JSON.stringify(store)); } catch (e) {} }
+  function has(kind, id) { return (store[kind] || []).indexOf(id) > -1; }
+  function flip(kind, id) {
+    var a = store[kind] || [], i = a.indexOf(id);
+    if (i > -1) a.splice(i, 1); else a.push(id);
+    store[kind] = a; save();
+    return i === -1;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toast.t);
+    toast.t = setTimeout(function () { toastEl.classList.remove('is-on'); }, 1800);
+  }
+  function initials(name) {
+    var w = name.split(/\s+/);
+    return (w.length > 1 ? w[0][0] + w[1][0] : name.slice(0, 2)).toUpperCase();
+  }
+
+  function imgTag(a, first) {
+    var f = a.img;
+    var set = 'assets/img/' + f + '-500.webp 500w, assets/img/' + f + '-960.webp 960w' + (NO_FULL[f] ? '' : ', assets/img/' + f + '.webp 1280w');
+    var src = 'assets/img/' + f + (NO_FULL[f] ? '-960' : '') + '.webp';
+    return '<img class="card__img" src="' + src + '" srcset="' + set + '" sizes="(max-width: 460px) 100vw, 460px" alt="' +
+      esc(a.alt) + '" decoding="async"' + (first ? ' fetchpriority="high"' : ' loading="lazy"') + '>';
+  }
+
+  // видео: если в articles.js указан video.src, карточка играет ролик без звука по кругу
+  function mediaTag(a, first) {
+    if (a.type === 'video' && a.video && a.video.src) {
+      var f = a.img;
+      return '<video class="card__img" src="' + esc(a.video.src) + '" poster="assets/img/' + f + (NO_FULL[f] ? '-960' : '') +
+        '.webp" muted loop playsinline preload="metadata" aria-label="' + esc(a.alt) + '" data-video></video>';
+    }
+    return imgTag(a, first);
+  }
+  function playBtn(a) {
+    if (a.type !== 'video') return '';
+    return '<button class="play" type="button" data-play aria-label="Включить видео">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>';
+  }
+
+  var ICON = {
+    fire: '<svg viewBox="0 0 24 24"><path d="M12 3c.6 3-2 4.4-2 7a2.5 2.5 0 0 0 5 0c1.8 1.4 3 3.3 3 5.5a6 6 0 0 1-12 0c0-3 2-5 3.4-6.6.4 1 1 1.6 1.6 1.6C11 8 11.6 6 12 3z"/></svg>',
+    save: '<svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>',
+    share: '<svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg>'
+  };
+
+  // the block above the headline, by news type
+  function feature(a) {
+    if (a.type === 'match' && a.match) {
+      var m = a.match;
+      return '<div class="score" role="img" aria-label="' + esc(m.home + ' ' + m.hs + ':' + m.as + ' ' + m.away) + '">' +
+        '<div class="team"><span class="crest" style="--c:' + m.hc + '">' + esc(initials(m.home)) + '</span>' + esc(m.home) + '</div>' +
+        '<div class="score__num"><strong>' + m.hs + ':' + m.as + '</strong><span>' + esc(m.min) + '</span></div>' +
+        '<div class="team"><span class="crest" style="--c:' + m.ac + '">' + esc(initials(m.away)) + '</span>' + esc(m.away) + '</div></div>';
+    }
+    if (a.type === 'transfer' && a.transfer) {
+      var t = a.transfer;
+      return '<div class="move"><div class="move__who">' + esc(t.player) + '</div>' +
+        '<div><small>Из</small><b>' + esc(t.from) + '</b></div>' + ICON.arrow +
+        '<div><small>В</small><b>' + esc(t.to) + '</b></div>' +
+        '<div class="move__fee">' + esc(t.fee) + '</div></div>';
+    }
+    if (a.type === 'stat' && a.big) {
+      return '<p class="big">' + esc(a.big.value) + '<small>' + esc(a.big.label) + '</small></p>';
+    }
+    if (a.type === 'table' && a.table) {
+      return '<div class="tbl" role="table" aria-label="Турнирная таблица">' +
+        '<div class="tbl__row tbl__head" role="row"><span role="columnheader">#</span><span role="columnheader">Клуб</span><span role="columnheader">РМ</span><span role="columnheader">О</span></div>' +
+        a.table.rows.map(function (r, i) {
+          return '<div class="tbl__row' + (i < 3 ? ' is-top' : '') + '" role="row"><span>' + (i + 1) + '</span>' +
+            '<span class="tbl__team"><i style="--c:' + r.c + '"></i>' + esc(r.team) + '</span>' +
+            '<span>' + esc(r.gd) + '</span><b>' + r.pts + '</b></div>';
+        }).join('') + '</div>';
+    }
+    if (a.type === 'tour' && a.tour) {
+      return '<div class="games">' + a.tour.games.map(function (g) {
+        return '<div class="game" role="img" aria-label="' + esc(g.h + ' ' + g.hs + ':' + g.as + ' ' + g.a) + '">' +
+          '<span class="game__t game__t--h"><i style="--c:' + g.hc + '"></i>' + esc(g.h) + '</span>' +
+          '<strong>' + g.hs + ':' + g.as + '</strong>' +
+          '<span class="game__t"><i style="--c:' + g.ac + '"></i>' + esc(g.a) + '</span></div>';
+      }).join('') + '</div>';
+    }
+    if (a.type === 'quote' && a.quote) {
+      return '<blockquote class="q">' + esc(a.quote.text) + '<cite>' + esc(a.quote.by) + '</cite></blockquote>';
+    }
+    return '';
+  }
+
+  function render() {
+    list = cat === 'Все' ? ALL : ALL.filter(function (a) { return a.cat === cat; });
+    var html = list.map(function (a, i) {
+      var hideTitle = a.type === 'quote';
+      var data = a.type === 'table' || a.type === 'tour';
+      return '<article class="card' + (data ? ' card--data' : '') + '" data-id="' + a.id + '" aria-label="Новость ' + (i + 1) + ' из ' + list.length + '">' +
+        (a.img ? mediaTag(a, i === 0) : '') + playBtn(a) +
+        '<div class="card__text">' +
+          '<p class="meta"><span class="tag tag--' + a.type + '">' + esc(a.cat) + '</span>' +
+            (a.video ? '<span class="vlen">' + esc(a.video.len) + '</span>' : '') + esc(a.league || '') + '</p>' +
+          feature(a) +
+          '<h2>' + esc(a.title) + '</h2>' +
+          '<p class="card__lede">' + esc(a.lede) + '</p>' +
+          '<button class="more" type="button" data-open="' + a.id + '">Подробнее <small>' + a.read + ' мин</small></button>' +
+        '</div>' +
+        '<div class="rail">' +
+          '<button type="button" data-act="like" aria-pressed="' + has('likes', a.id) + '" aria-label="Огонь">' + ICON.fire + '</button>' +
+          '<button type="button" data-act="save" aria-pressed="' + has('saved', a.id) + '" aria-label="Сохранить">' + ICON.save + '</button>' +
+          '<button type="button" data-act="share" aria-label="Поделиться">' + ICON.share + '</button>' +
+        '</div>' +
+        (i === 0 && list.length > 1 ? '<p class="hint" aria-hidden="true">Свайп вверх</p>' : '') +
+      '</article>';
+    }).join('');
+    html += '<section class="card end" aria-label="Конец ленты"><h2>Это всё на сегодня</h2>' +
+      '<p>' + (DEMO ? 'Клубы, игроки и счета в этой ленте вымышлены. Это демо-версия сайта.' : 'Новые материалы появятся здесь.') + '</p>' +
+      '<button class="more" type="button" data-top>Наверх</button>' +
+      '<a class="credit-link" href="credits.html">Авторы фотографий</a></section>';
+    feed.innerHTML = html;
+    feed.scrollTop = 0;
+    segs.innerHTML = list.map(function () { return '<i></i>'; }).join('');
+    watchVideos();
+    update();
+  }
+
+  // видео играет, пока карточка на экране, и ставится на паузу при свайпе
+  var io;
+  function watchVideos() {
+    if (io) io.disconnect();
+    if (!('IntersectionObserver' in window)) return;
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        var card = v.closest('.card');
+        if (en.isIntersecting && en.intersectionRatio > 0.6) {
+          if (!v.dataset.paused && !reduce) v.play().then(function () { card.classList.add('is-playing'); }, function () {});
+        } else { v.pause(); card.classList.remove('is-playing'); }
+      });
+    }, { root: feed, threshold: [0, 0.6, 1] });
+    feed.querySelectorAll('video[data-video]').forEach(function (v) { io.observe(v); });
+  }
+
+  function buildChips() {
+    var cats = ['Все'];
+    ALL.forEach(function (a) { if (cats.indexOf(a.cat) < 0) cats.push(a.cat); });
+    chipsEl.innerHTML = cats.map(function (c) {
+      return '<button class="chip" type="button" aria-pressed="' + (c === cat) + '">' + esc(c) + '</button>';
+    }).join('');
+  }
+
+  function index() { return Math.round(feed.scrollTop / (feed.clientHeight || 1)); }
+  function update() {
+    var i = Math.min(index(), list.length - 1);
+    var bars = segs.children;
+    for (var k = 0; k < bars.length; k++) bars[k].className = k < i ? 'is-done' : (k === i ? 'is-now' : '');
+  }
+  function go(d) {
+    var i = Math.max(0, Math.min(index() + d, list.length));
+    feed.scrollTo({ top: i * feed.clientHeight, behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  function byId(id) { return ALL.filter(function (x) { return x.id === id; })[0]; }
+
+  function openSheet(id) {
+    var a = byId(id);
+    if (!a) return;
+    document.getElementById('sheet-meta').textContent = a.cat + ' · ' + a.read + ' мин чтения';
+    document.getElementById('sheet-title').textContent = a.title;
+    document.getElementById('sheet-lede').textContent = a.lede;
+    document.getElementById('sheet-body').innerHTML = a.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    sheet.querySelector('.sheet__inner').scrollTop = 0;
+    sheet.showModal();
+  }
+
+  function share(a) {
+    var url = location.href.split('#')[0] + '#' + a.id;
+    if (navigator.share) navigator.share({ title: a.title, text: a.lede, url: url }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('Ссылка скопирована'); }, function () { toast(url); });
+    else toast(url);
+  }
+
+  feed.addEventListener('click', function (e) {
+    var open = e.target.closest('[data-open]');
+    if (open) return openSheet(open.getAttribute('data-open'));
+    var pl = e.target.closest('[data-play]');
+    if (pl) {
+      var card = pl.closest('.card');
+      var vid = card.querySelector('video[data-video]');
+      if (!vid) return toast('Файл видео не подключён: укажите video.src в articles.js');
+      if (vid.paused) { delete vid.dataset.paused; vid.muted = false; vid.play(); card.classList.add('is-playing'); }
+      else { vid.dataset.paused = '1'; vid.pause(); card.classList.remove('is-playing'); }
+      return;
+    }
+    if (e.target.closest('[data-top]')) return feed.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    var btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    var id = btn.closest('.card').getAttribute('data-id');
+    var act = btn.getAttribute('data-act');
+    if (act === 'like') btn.setAttribute('aria-pressed', flip('likes', id));
+    if (act === 'save') { var on = flip('saved', id); btn.setAttribute('aria-pressed', on); toast(on ? 'Сохранено на этом устройстве' : 'Убрано из сохранённых'); }
+    if (act === 'share') share(byId(id));
+  });
+  feed.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+
+  chipsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    cat = b.textContent;
+    buildChips();
+    render();
+  });
+
+  document.getElementById('prev').addEventListener('click', function () { go(-1); });
+  document.getElementById('next').addEventListener('click', function () { go(1); });
+  document.getElementById('sheet-close').addEventListener('click', function () { sheet.close(); });
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (sheet.open) return;
+    if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); go(-1); }
+  });
+
+  buildChips();
+  render();
+
+  var hash = location.hash.slice(1);
+  if (hash) {
+    var at = list.map(function (a) { return a.id; }).indexOf(hash);
+    if (at > -1) feed.scrollTop = at * feed.clientHeight;
+    update();
+  }
+  feed.focus({ preventScroll: true });
+})();

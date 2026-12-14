@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Добавленное время: футбольные новости в ленте</title>
+<meta name="description" content="Футбольные новости на весь экран: счёт, трансферы и травмы за десять секунд. Свайп вверх, и следующая новость.">
+<meta name="theme-color" content="#070807">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Добавленное время">
+<meta property="og:description" content="Футбольные новости в вертикальной ленте: одна карточка, одна мысль, свайп дальше.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#feed">К ленте новостей</a>
+
+<header class="top">
+  <div class="segs" id="segs" aria-hidden="true"></div>
+  <div class="top__bar">
+    <a class="logo" href="./" aria-label="Добавленное время, на главную"><b>90+</b><span>Время</span></a>
+    <span class="demo" id="demo" title="Все клубы, игроки и счета в ленте вымышлены" hidden>ДЕМО</span>
+  </div>
+  <nav class="chips" id="chips" aria-label="Рубрики"></nav>
+</header>
+
+<main class="stage">
+  <button class="nav-btn nav-btn--up" id="prev" type="button" aria-label="Предыдущая новость">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="nav-btn nav-btn--down" id="next" type="button" aria-label="Следующая новость">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <div class="feed" id="feed" tabindex="0" aria-label="Лента новостей. Листайте вверх и вниз."></div>
+  <noscript><p class="noscript">Для ленты нужен JavaScript. Включите его в браузере и обновите страницу.</p></noscript>
+</main>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet__inner">
+    <button class="sheet__close" type="button" id="sheet-close" aria-label="Закрыть статью">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <p class="sheet__meta" id="sheet-meta"></p>
+    <h2 id="sheet-title"></h2>
+    <p class="sheet__lede" id="sheet-lede"></p>
+    <div class="sheet__body" id="sheet-body"></div>
+  </div>
+</dialog>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<script src="articles.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
