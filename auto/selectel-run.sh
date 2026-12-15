@@ -47,5 +47,6 @@ node auto/build-pages.mjs
 save_generated
 git pull --rebase origin main
 git push origin main
+node auto/publish-public.mjs
 echo "Публикация завершена. Код сборщика: $result"
 exit "$result"

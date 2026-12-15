@@ -1,0 +1,45 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const TARGET='/var/www/football90';
+const ROOT_FILES=new Set(['index.html','styles.css','news.css','app.js','features.js','reading.js','clubs.js','club-follow.js','articles.js','tables.js','sw.js','manifest.webmanifest','favicon.svg','credits.html','about.html','sitemap.xml']);
+export function publicFiles(root){
+ const files=[];
+ function walk(dir,rel=''){
+  for(const e of fs.readdirSync(dir,{withFileTypes:true})){
+   const name=rel?rel+'/'+e.name:e.name;
+   if(e.name.startsWith('.')||e.isSymbolicLink())continue;
+   if(e.isDirectory()){
+    if(name==='news'||name==='teams'||name==='assets'||name.startsWith('assets/'))walk(path.join(dir,e.name),name);
+   }else if(e.isFile()&&(ROOT_FILES.has(name)||/^(news|teams)\/[a-zA-Z0-9_-]+\.html$/.test(name)||/^assets\/[a-zA-Z0-9_./-]+\.(webp|png|jpg|jpeg|svg|woff2|mp4|webm|css)$/.test(name)||name==='assets/img/credits.json'))files.push(name);
+  }
+ }
+ walk(root);return files;
+}
+export function publishPublic(root=ROOT,target=TARGET){
+ if(!fs.existsSync(target))return {skipped:true};
+ if(fs.lstatSync(target).isSymbolicLink())throw Error('Публичная папка не должна быть символьной ссылкой');
+ const releases=path.join(target,'releases');
+ fs.mkdirSync(releases,{recursive:true,mode:0o755});
+ if(fs.lstatSync(releases).isSymbolicLink())throw Error('Недопустимая папка выпусков');
+ const name='release-'+Date.now()+'-'+Math.random().toString(16).slice(2,8),dir=path.join(releases,name);
+ fs.mkdirSync(dir,{mode:0o755});
+ const files=publicFiles(root);
+ if(!files.includes('index.html'))throw Error('Не найдена главная страница');
+ for(const file of files){const out=path.join(dir,file);fs.mkdirSync(path.dirname(out),{recursive:true,mode:0o755});fs.copyFileSync(path.join(root,file),out);fs.chmodSync(out,0o644);}
+ const link=path.join(target,'.current-'+name);
+ fs.symlinkSync(process.platform==='win32'?dir:path.join('releases',name),link,process.platform==='win32'?'junction':'dir');
+ fs.renameSync(link,path.join(target,'current'));
+ // Keep the current and previous release. Never follow symlinks during cleanup.
+ const old=fs.readdirSync(releases).filter(n=>/^release-\d+-[a-f0-9]+$/.test(n)).sort().reverse();
+ for(const n of old.slice(2)){
+  const remove=path.resolve(releases,n);
+  if(path.dirname(remove)!==path.resolve(releases))throw Error('Недопустимый путь очистки');
+  if(fs.lstatSync(remove).isDirectory()&&!fs.lstatSync(remove).isSymbolicLink())fs.rmSync(remove,{recursive:true,force:true});
+ }
+ return {files:files.length,release:name};
+}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ const result=publishPublic();console.log(result.skipped?'Публичный хостинг Selectel ещё не настроен.':'Публичный сайт Selectel обновлён: '+result.files+' файлов.');
+}
