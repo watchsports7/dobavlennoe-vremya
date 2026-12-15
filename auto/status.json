@@ -1,15 +1,24 @@
 {
   "runId": null,
   "usage": {
-    "inputTokens": 0,
-    "outputTokens": 0
+    "inputTokens": 5353,
+    "outputTokens": 499
   },
   "photos": 0,
-  "started": "2026-12-15T22:42:06.125Z",
-  "lastSuccess": "2026-12-15T22:42:09.933Z",
+  "started": "2026-12-15T23:11:03.807Z",
+  "lastSuccess": "2026-12-15T23:11:19.117Z",
   "state": "success",
-  "published": 0,
-  "rejected": 0,
-  "events": [],
-  "finished": "2026-12-15T22:42:09.933Z"
+  "published": 1,
+  "rejected": 2,
+  "events": [
+    {
+      "kind": "skipped",
+      "text": "отклонено: «Барселона» выиграла 11 матчей подряд с общим счетом 40:9 → skip: проверка фактов: команды или счёт не подтверждены источником"
+    },
+    {
+      "kind": "skipped",
+      "text": "отклонено: «Горжусь просто усраться как». Жена Сафонова отреагировала на достижение вратаря в Лиге 1 → skip: не подходит"
+    }
+  ],
+  "finished": "2026-12-15T23:11:19.117Z"
 }
