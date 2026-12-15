@@ -15,6 +15,8 @@ test('Both editor and API routes require credentials and are not cached',()=>{
  assert.ok(text.includes('location = /api/login'));
  assert.ok(text.includes('location ^~ /admin/'));assert.ok(text.includes('location ^~ /api/'));
  assert.equal((text.match(/auth_basic_user_file/g)||[]).length,1);
- assert.equal((text.match(/no-store/g)||[]).length,3);
+ assert.equal((text.match(/no-store/g)||[]).length,4);
+ assert.ok(text.includes('error_page 401 =403 /_login-denied;'));
+ assert.ok(text.includes('location = /_login-denied'));
  assert.equal((text.match(/proxy_set_header Authorization ""/g)||[]).length,4);
 });
