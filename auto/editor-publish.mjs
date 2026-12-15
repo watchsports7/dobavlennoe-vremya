@@ -21,7 +21,8 @@ export async function syncEditor(root){
  catch{throw Error('Не удалось синхронизировать GitHub. Правки из формы не записаны; проверьте журнал редактора.');}
 }
 export async function publishEditor(root){
- const files=['articles.js','auto/config.json','assets/img','assets/news','assets/video'].filter(f=>fs.existsSync(path.join(root,f)));
+ await exec(process.execPath,['auto/build-pages.mjs'],{cwd:root,timeout:30000});
+ const files=['articles.js','auto/config.json','assets/img','assets/news','assets/video','news','sitemap.xml'].filter(f=>fs.existsSync(path.join(root,f)));
  try{
   await git(root,['add','-A','--',...files]);
   if(await git(root,['diff','--cached','--name-only']))await git(root,['commit','-m','Редактор: обновить новости']);

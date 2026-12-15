@@ -134,7 +134,7 @@
             (a.video ? '<span class="vlen">' + esc(a.video.len) + '</span>' : '') + esc(a.league || '') + '</p>' +
           '<div class="card-stamps">' + F90.time(a) + F90.mark(a) + '</div>' +
           feature(a) +
-          '<h2>' + esc(a.title) + '</h2>' +
+          '<h2><a class="card-title-link" href="news/'+encodeURIComponent(a.id)+'.html" data-open="'+esc(a.id)+'">' + esc(a.title) + '</a></h2>' +
           '<p class="card__lede">' + esc(a.lede) + '</p>' +
           '<button class="more" type="button" data-open="' + a.id + '">' + (a.type === 'telegram' ? 'Смотреть видео' : F90Reading.details(a).length ? 'Подробнее' : 'Источник') + (a.type === 'telegram' ? '' : ' <small>' + F90Reading.time(a) + '</small>') + '</button>' +
         '</div>' +
@@ -149,7 +149,7 @@
     html += '<section class="card end" aria-label="Конец ленты"><h2>' + (list.length ? 'Это всё на сегодня' : (F90.hasQuery() ? 'Ничего не найдено' : cat === 'Мои клубы' && !F90.hasClubs() ? 'Выберите свои клубы' : 'Здесь пока пусто')) + '</h2>' +
       '<p>' + (DEMO ? 'Клубы, игроки и счета в этой ленте вымышлены. Это демо-версия сайта.' : (list.length ? 'Новые материалы появятся здесь.' : (F90.hasQuery()?'Попробуйте другое имя или название клуба.':cat==='Мои клубы'&&!F90.hasClubs()?'Выберите команды, чтобы собрать свою ленту.':tournament!=='Все'?'Свежих новостей пока нет. Таблица, календарь и результаты доступны в меню турнира выше.':'Подходящих материалов пока нет. Посмотрите другие новости.'))) + '</p>' +
       (cat === 'Мои клубы' ? '<button class="more" type="button" data-clubs>Выбрать клубы</button>' : (list.length?'<button class="more" type="button" data-top>Наверх</button>':'<button class="more" type="button" data-reset-feed>Все новости</button>')) +
-      '<button class="credit-link admin-footer" type="button" data-admin-access>Вход для редактора</button><a class="credit-link" href="credits.html">Авторы фотографий</a></section>';
+      '<a class="credit-link" href="news/">Новости списком</a><button class="credit-link admin-footer" type="button" data-admin-access>Вход для редактора</button><a class="credit-link" href="credits.html">Авторы фотографий</a></section>';
     feed.innerHTML = html;
     feed.scrollTop = 0;
     segs.innerHTML = list.map(function () { return '<i></i>'; }).join('');
@@ -282,7 +282,7 @@
   }
 
   function share(a) {
-    var url = location.href.split('#')[0] + '#' + a.id;
+    var url = new URL('news/'+encodeURIComponent(a.id)+'.html',location.href.split('#')[0]).href;
     if (navigator.share) navigator.share({ title: a.title, text: a.lede, url: url }).catch(function () {});
     else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('Ссылка скопирована'); }, function () { toast(url); });
     else toast(url);
@@ -290,7 +290,7 @@
 
   feed.addEventListener('click', function (e) {
     var open = e.target.closest('[data-open]');
-    if (open) return openSheet(open.getAttribute('data-open'));
+    if(open){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();return openSheet(open.getAttribute('data-open'));}
     var pl = e.target.closest('[data-play]');
     if (pl) {
       var card = pl.closest('.card');
