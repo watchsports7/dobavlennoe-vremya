@@ -5,6 +5,66 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "aozgp3c-rpbu",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "«Манчестер Юнайтед» интересуется форвардом из Чемпионшипа",
+    "lede": "По данным Hayters, «Манчестер Юнайтед» рассматривает возможность подписания 21-летнего нападающего из Чемпионшипа.",
+    "read": 1,
+    "body": [
+      "Манчестер Юнайтед ищет усиление в линии атаки, рассматривая форварда из Чемпионшипа."
+    ],
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6741694-manchester-yunajted-rassmatrivaet-21-letnego-forvarda-iz-chempionshipa-hayters.html"
+    },
+    "added": "2026-12-15T17:42:12.808Z",
+    "sourcePublished": "2026-12-15T17:36:21.000Z",
+    "origin": "auto",
+    "sourceSnapshot": {
+      "title": "«Манчестер Юнайтед» рассматривает 21-летнего форварда из Чемпионшипа — Hayters",
+      "text": "«Манчестер Юнайтед» может усилиться форвардом из Чемпионшипа.",
+      "cats": [
+        "Футбол",
+        "Англия",
+        "Трансферы",
+        "ФК Манчестер Юнайтед",
+        "Мидлсбро",
+        "news",
+        "breaking"
+      ]
+    }
+  },
+  {
+    "id": "aoy5yzs-6vr7",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "«Манчестер Сити» — «Брэдфорд Сити»",
+    "lede": "Четвертьфинал Кубка лиги пройдет на стадионе «Этихад» в Манчестере",
+    "read": 1,
+    "body": [
+      "Четвертьфинальный матч между «Манчестер Сити» и «Брэдфорд Сити» состоится на стадионе «Этихад» в Манчестере."
+    ],
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/england/news/manchester-siti-bredford-siti-vo-skolko-nachalo-matcha-kubka-angliyskoy-ligi-gde-smotret-translyaciyu-15-dekabrya-2026-2486424/"
+    },
+    "added": "2026-12-15T17:42:21.018Z",
+    "sourcePublished": "2026-12-15T17:00:01.000Z",
+    "origin": "auto",
+    "sourceSnapshot": {
+      "title": "«Манчестер Сити» — «Брэдфорд Сити»: во сколько начало матча Кубка лиги, где смотреть трансляцию",
+      "text": "Четвертьфинал пройдет на стадионе «Этихад» в Манчестере.",
+      "cats": [
+        "Футбол - Англия"
+      ]
+    }
+  },
+  {
     "id": "aoy5zrk-jwiu",
     "type": "news",
     "cat": "Новости",
@@ -732,7 +792,7 @@ window.ARTICLES = [
     "tg": "baza_sport/5807",
     "added": "2026-12-14T18:23:31.590Z",
     "poster": "https://cdn4.telesco.pe/file/pNP91sL4zRTiUWNKDYZU1_2JUbG3eIM_9PCfEQdQW9fj3vYTGoETkoFwwpqxgHcj86SktXwq9c2t-Hey6pw9teexRmVrd_vFrkXym-AV2yTnwjsu2Gk58SV4GK_9M8-v33p5MdPDCHWXhyzjci1MAL-sGtrutfzoIETQy2HfYB8K57f5O3-F60UVOFg06QUwV7EOo92iZ99AIxo1-AGjp1OptKkIrpOz3oSYCsI2xmCWOkH02ynmcWpafIJ9ADL2oNRk-rNJ1qRwrP4LFYgf0S5dfA7h-7x6xBLAkyBjaEkofu4nzQjN-rysQBYgavifn5OTO9Ka6T1PkOEgcMlkKA",
-    "posterUpdated": "2026-12-15T16:11:24.709Z",
+    "posterUpdated": "2026-12-15T17:42:21.550Z",
     "clip": "assets/video/telegram-baza_sport-5807.mp4"
   },
   {
