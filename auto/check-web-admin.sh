@@ -14,9 +14,22 @@ unset stored candidate salt
 auth=$(printf 'admin:%s' "$password" | base64 -w0)
 unset password
 # Send credentials through stdin, never in command arguments or output.
-status=$(printf 'header = "Authorization: Basic %s"\n' "$auth" | curl --config - --silent --output /dev/null --write-out '%{http_code}' --resolve 90plus.ru:443:127.0.0.1 https://90plus.ru/admin/)
+reply=$(printf 'header = "Authorization: Basic %s"\n' "$auth" | curl --config - --silent --include --request POST -H 'x-admin: 1' -H 'Origin: https://90plus.ru' --write-out '\nF90_STATUS:%{http_code}\n' --resolve 90plus.ru:443:127.0.0.1 https://90plus.ru/api/login)
 unset auth
-echo "AUTH_HTTP: $status"
+status=$(printf '%s\n' "$reply" | sed -n 's/^F90_STATUS://p')
+echo "LOGIN_HTTP: $status"
+if printf '%s' "$reply" | grep -q '"error"[[:space:]]*:[[:space:]]*"forbidden"'; then echo 'LOGIN_GUARD: приложение отклонило заголовки запроса.'; fi
+if printf '%s' "$reply" | grep -q 'invalid credentials'; then echo 'LOGIN_CREDENTIALS: Nginx отклонил учётные данные.'; fi
+cookie=$(printf '%s\n' "$reply" | sed -n 's/^[Ss]et-[Cc]ookie: \(f90_admin=[^;]*\).*/\1/p')
+unset reply
+if [ -n "$cookie" ]; then
+ echo 'SESSION_COOKIE: получена.'
+ status=$(printf 'header = "Cookie: %s"\n' "$cookie" | curl --config - --silent --output /dev/null --write-out '%{http_code}' --resolve 90plus.ru:443:127.0.0.1 https://90plus.ru/admin/)
+ echo "AUTH_HTTP: $status"
+else
+ echo 'SESSION_COOKIE: отсутствует.'
+fi
+unset cookie
 backend=$(curl --silent --output /dev/null --write-out '%{http_code}' -H 'Host: localhost:5180' -H 'x-admin: 1' http://127.0.0.1:5180/api/data || true)
 echo "BACKEND_HTTP: $backend"
 echo 'Файл пароля:'
