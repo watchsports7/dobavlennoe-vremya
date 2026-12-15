@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Редактор ленты</title>
+<style>
+  :root { --bg: #0b0c0b; --panel: #151715; --line: #2a2d29; --ink: #f2f3ee; --muted: #a3a79e; --lime: #d4ff3f; --red: #ff5a50; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, "Segoe UI", sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  header h1 { margin: 0 auto 0 0; font-size: 18px; }
+  main { display: grid; grid-template-columns: 340px 1fr; gap: 20px; padding: 20px; max-width: 1200px; margin: 0 auto; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 8px 14px; }
+  button:hover { border-color: var(--lime); }
+  .primary { background: var(--lime); color: #000; border-color: var(--lime); font-weight: 700; }
+  .danger { color: var(--red); }
+  .list { display: grid; gap: 8px; align-content: start; }
+  .item { display: grid; grid-template-columns: 1fr auto; gap: 6px 8px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  .item.is-on { border-color: var(--lime); }
+  .item b { display: block; font-size: 14px; }
+  .item small { color: var(--muted); }
+  .item .btns { display: flex; gap: 4px; align-items: center; }
+  .item .btns button { padding: 4px 9px; }
+  form { display: grid; gap: 14px; align-content: start; padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  input, select, textarea { font: inherit; color: var(--ink); background: #0d0f0d; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; width: 100%; }
+  input[type=color] { padding: 2px; height: 38px; }
+  textarea { min-height: 120px; resize: vertical; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  fieldset { border: 1px dashed var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 12px; margin: 0; }
+  legend { color: var(--lime); font-size: 13px; padding: 0 6px; }
+  .hint { margin: 0; font-size: 12px; color: var(--muted); }
+  .preview { max-width: 220px; border-radius: 8px; border: 1px solid var(--line); }
+  .status { min-height: 1.4em; color: var(--lime); }
+  .status.err { color: var(--red); }
+  [hidden] { display: none !important; }
+.bot-dashboard{max-width:1160px;margin:20px auto 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.bot-dashboard__head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.bot-dashboard h2{font-size:18px;margin:0}.bot-dashboard a{color:var(--lime)}#bot-metrics{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted)}#bot-events{max-height:240px;overflow:auto;padding-left:24px;font-size:13px}#bot-events li{margin:8px 0}.bot-dashboard details{margin-top:16px}#bot-message{color:var(--lime)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Редактор ленты</h1>
+  <label style="display:flex;gap:8px;align-items:center;flex-direction:row"><input type="checkbox" id="demo" style="width:auto"> Показывать значок ДЕМО</label>
+  <button type="button" id="new">+ Новая карточка</button>
+  <button type="button" id="clear" class="danger">Очистить ленту</button>
+  <button type="button" id="save" class="primary">Сохранить на сайт</button>
+  <a href="/" target="_blank" style="color:var(--lime)">Открыть сайт</a>
+  <span class="status" id="status" role="status"></span>
+</header>
+<section class="bot-dashboard" aria-labelledby="bot-title"><div class="bot-dashboard__head"><h2 id="bot-title">Контроль бота</h2><div><button type="button" id="bot-refresh">Обновить</button> <button type="button" id="bot-toggle" disabled>Загрузка…</button></div></div><p id="bot-summary" role="status">Получаем состояние GitHub…</p><div id="bot-metrics"></div><details><summary>Почему новости пропущены</summary><ul id="bot-events"></ul></details><p id="bot-message" role="status"></p><a id="bot-run" target="_blank" rel="noopener">Последний запуск</a></section>
+<main>
+  <div class="list" id="list" aria-label="Карточки ленты"></div>
+  <form id="form" autocomplete="off">
+    <div class="row">
+      <label>Тип карточки
+        <select id="type">
+          <option value="news">Новость</option>
+          <option value="match">Матч (счёт)</option>
+          <option value="transfer">Трансфер</option>
+          <option value="injury">Травма</option>
+          <option value="quote">Цитата</option>
+          <option value="stat">Цифра</option>
+          <option value="table">Таблица</option>
+          <option value="tour">Результаты тура</option>
+          <option value="video">Видео (файл)</option>
+          <option value="telegram">Видео из Telegram</option>
+        </select>
+      </label>
+      <label>Метка на карточке (например Видео, Матч)<input id="cat" list="cats" required><datalist id="cats"></datalist></label>
+      <label>Рубрика (кнопка вверху)<select id="rubric"><option value="">без рубрики</option><option>Россия</option><option>Англия</option><option>Испания</option><option>Франция</option><option>Германия</option><option>Лига чемпионов</option><option>Лига Европы</option><option>Лига конференций</option></select></label>
+      <label>Подпись над заголовком (лига, клуб)<input id="league"></label>
+    </div>
+    <label>Заголовок<input id="title" required maxlength="110"></label>
+    <label>Короткое описание (2–3 строки на карточке)<textarea id="lede" style="min-height:70px" maxlength="220" required></textarea></label>
+
+    <fieldset data-for="match"><legend>Матч</legend>
+      <div class="row"><label>Хозяева<input id="m-home"></label><label>Гости<input id="m-away"></label></div>
+      <div class="row"><label>Голы хозяев<input id="m-hs" type="number" min="0"></label><label>Голы гостей<input id="m-as" type="number" min="0"></label><label>Статус (Финал, 67')<input id="m-min" value="Финал"></label></div>
+      <div class="row"><label>Цвет хозяев<input id="m-hc" type="color" value="#e63946"></label><label>Цвет гостей<input id="m-ac" type="color" value="#2a7de1"></label></div>
+    </fieldset>
+    <fieldset data-for="transfer"><legend>Трансфер</legend>
+      <div class="row"><label>Игрок<input id="t-player"></label><label>Сумма (12 млн €, аренда, свободный агент)<input id="t-fee"></label></div>
+      <div class="row"><label>Из клуба<input id="t-from"></label><label>В клуб<input id="t-to"></label></div>
+    </fieldset>
+    <fieldset data-for="quote"><legend>Цитата</legend>
+      <label>Текст цитаты<textarea id="q-text" style="min-height:70px"></textarea></label>
+      <label>Кто сказал<input id="q-by" placeholder="Имя, должность"></label>
+    </fieldset>
+    <fieldset data-for="stat"><legend>Цифра</legend>
+      <div class="row"><label>Число<input id="s-value" placeholder="14"></label><label>Что считаем<input id="s-label" placeholder="домашних матчей без поражений"></label></div>
+    </fieldset>
+    <fieldset data-for="table"><legend>Таблица</legend>
+      <label>Строки: «Клуб | Очки | Разница мячей». Каждый клуб с новой строки, в порядке мест.
+        <textarea id="tb-rows" placeholder="Атлетик Дельта | 56 | +31&#10;Норд Юнайтед | 55 | +24"></textarea></label>
+    </fieldset>
+    <fieldset data-for="tour"><legend>Результаты тура</legend>
+      <label>Строки: «Хозяева | счёт | Гости». Каждый матч с новой строки.
+        <textarea id="tr-games" placeholder="Норд Юнайтед | 3:2 | Ривер Сити&#10;Гранит | 0:0 | Маяк"></textarea></label>
+    </fieldset>
+    <fieldset data-for="telegram"><legend>Видео из Telegram</legend>
+      <div class="row"><label>Ссылка на пост (откройте пост в Telegram, нажмите «Копировать ссылку»)<input id="tg-link" placeholder="https://t.me/championat/12345"></label></div>
+      <p class="hint">Видео остаётся на серверах Telegram, на сайте оно показывается встроенным постом с именем канала.</p>
+    </fieldset>
+    <fieldset data-for="video"><legend>Видео</legend>
+      <div class="row"><label>Путь к файлу (положите .mp4 в папку assets/video)<input id="v-src" placeholder="assets/video/clip.mp4"></label><label>Длительность<input id="v-len" placeholder="0:30"></label></div>
+      <p class="hint">Без файла на карточке будет только обложка (фото ниже).</p>
+    </fieldset>
+
+    <fieldset><legend>Фото</legend>
+      <label>Загрузить фото (JPG, PNG, WebP)<input id="photo" type="file" accept="image/*"></label>
+      <img class="preview" id="preview" alt="" hidden>
+      <label>Что на фото (для экранных читалок)<input id="alt"></label>
+      <p class="hint" id="photo-hint">Фото можно не добавлять: тогда карточка будет на тёмном фоне с полосами поля. Не загружайте чужие снимки без прав.</p>
+    </fieldset>
+
+    <label>Полный текст (абзацы через пустую строку)<textarea id="body" style="min-height:180px"></textarea></label>
+    <div class="row"><button type="submit" class="primary">Добавить в список</button><button type="button" id="delete" class="danger">Удалить карточку</button></div>
+    <p class="status" id="form-status" role="alert"></p>
+    <p class="hint">«Добавить в список» кладёт карточку в список слева. «Сохранить на сайт» записывает весь список на сайт и сам добавляет открытую в форме карточку.</p>
+  </form>
+</main>
+<script src="bot.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+[Unit]
+Description=Football90 editor (SSH tunnel only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=football90
+Group=football90
+WorkingDirectory=/home/football90/site
+Environment=SELECTEL_EDITOR=1
+Environment=PATH=/opt/football90-node/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/opt/football90-node/bin/node /home/football90/site/server.mjs
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

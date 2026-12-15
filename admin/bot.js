@@ -1,0 +1,14 @@
+(function(){
+ const el=id=>document.getElementById(id);let enabled=false;
+ const text=(tag,s)=>{const node=document.createElement(tag);node.textContent=s;return node;};
+ const date=s=>s?new Date(s).toLocaleString('ru-RU'):'пока нет';
+ async function request(body){const r=await fetch('/api/bot',{method:body?'POST':'GET',headers:{'x-admin':'1','content-type':'application/json'},body:body?JSON.stringify(body):undefined});const d=await r.json();if(!r.ok)throw Error(d.error||'Ошибка сервера');return d;}
+ async function refresh(){el('bot-refresh').disabled=true;try{const d=await request();enabled=d.enabled;el('bot-summary').textContent=enabled?('Автопубликация включена.'+(d.server==='Selectel'?' Сборщик на Selectel.':d.scheduleConfirmed?' Запуск по расписанию подтверждён.':' Автозапуск по расписанию пока не подтверждён.')):'Автопубликация приостановлена';el('bot-toggle').textContent=enabled?'Остановить бота':'Включить бота';el('bot-toggle').disabled=false;const report=d.report||{}, latest=d.runs[0], good=d.runs.find(r=>r.result==='success');
+ el('bot-metrics').replaceChildren(text('span','Последний успех: '+date(report.lastSuccess||(good&&good.date))),text('span','Добавлено за последний сбор: '+(report.state&&report.state!=='not-run'?(report.published||0):'—')),text('span','Отклонено: '+(report.state&&report.state!=='not-run'?(report.rejected||0):'—')),text('span','Фото: '+(report.photos||0)),text('span','Токенов: '+((report.usage?.inputTokens||0)+(report.usage?.outputTokens||0))));
+ const li=(report.events||[]).map(e=>text('li',e.text));el('bot-events').replaceChildren(...(li.length?li:[text('li',report.state==='not-run'||!report.state?'Отчёт появится после первого запуска обновлённого бота.':'За последний сбор причин пропуска не записано.')]));
+ if(latest){el('bot-run').href=latest.url;el('bot-run').textContent='Последний запуск: '+({queued:'в очереди',in_progress:'в работе',completed:latest.result==='success'?'успешно':latest.result==='failure'?'ошибка':latest.result}[latest.status]||latest.status)+' · '+date(latest.date);}
+ if(report.state==='warning')el('bot-message').textContent='Сбор завершён с ошибками отдельных источников. Подробности — в списке выше.';
+ }catch(e){el('bot-summary').textContent='Не удалось получить состояние: '+e.message;}finally{el('bot-refresh').disabled=false;}}
+ el('bot-refresh').addEventListener('click',refresh);el('bot-toggle').addEventListener('click',async()=>{el('bot-toggle').disabled=true;el('bot-message').textContent='Сохраняем настройку на GitHub…';try{await request({enabled:!enabled});el('bot-message').textContent='Настройка сохранена на GitHub. Уже запущенный сбор может завершиться; новая настройка действует со следующего запуска.';await refresh();}catch(e){el('bot-message').textContent=e.message;el('bot-toggle').disabled=false;}});
+ refresh();
+})();

@@ -1,0 +1,143 @@
+// Локальный сервер сайта и редактора. Запуск: node server.mjs
+// Сайт: http://localhost:5180/   Редактор: http://localhost:5180/admin/
+// Слушает только этот компьютер (127.0.0.1). Редактор пишет только articles.js и фото в assets/img.
+import http from 'node:http';
+import {createHash} from 'node:crypto';
+import {editorLock,syncEditor,publishEditor} from './auto/editor-publish.mjs';
+import {telegramPreview,cacheTelegramVideo} from './auto/telegram-preview.mjs';
+import {botStatus,setBotEnabled} from './auto/dashboard.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const REMOTE=process.env.SELECTEL_EDITOR==='1';
+const revision=()=>createHash('sha256').update(fs.readFileSync(path.join(ROOT,'articles.js'))).digest('hex');
+const PORT = Number(process.env.PORT) || 5180;
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm' };
+
+const HEADER = `// ВСЕ МАТЕРИАЛЫ САЙТА. Этот файл пишет редактор (http://localhost:5180/admin/).
+// Править вручную тоже можно. Поля карточек:
+// type: match | transfer | injury | quote | stat | news | video | table | tour
+// img: имя фото из assets/img без расширения, alt: описание фото.
+`;
+
+function readData() {
+  const src = fs.readFileSync(path.join(ROOT, 'articles.js'), 'utf8');
+  const ctx = { window: {} };
+  vm.runInNewContext(src, ctx);
+  return { site: ctx.window.SITE || { demo: true }, articles: ctx.window.ARTICLES || [], revision:revision(), remote:REMOTE };
+}
+
+function json(res, code, obj) {
+  res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
+  res.end(JSON.stringify(obj));
+}
+
+function body(req, limit = 40e6) {
+  return new Promise((resolve, reject) => {
+    let size = 0; const chunks = [];
+    req.on('data', (c) => { size += c.length; if (size > limit) { reject(new Error('too big')); req.destroy(); } else chunks.push(c); });
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', reject);
+  });
+}
+
+function guard(req) {
+  // custom header forces a CORS preflight, so other websites cannot call the API
+  const host = (req.headers.host || '').split(':')[0];
+  return req.headers['x-admin'] === '1' && (host === 'localhost' || host === '127.0.0.1');
+}
+
+const server = http.createServer(async (req, res) => {
+  let release;
+  try {
+    if(!['localhost','127.0.0.1'].includes((req.headers.host||'').split(':')[0]))return json(res,403,{error:'forbidden'});
+    res.setHeader('X-Content-Type-Options','nosniff');
+    res.setHeader('X-Frame-Options','DENY');
+    res.setHeader('Referrer-Policy','no-referrer');
+    const url = new URL(req.url, 'http://localhost');
+    if (url.pathname.startsWith('/api/')) {
+      if (!guard(req)) return json(res, 403, { error: 'forbidden' });
+      if(REMOTE&&req.method==='POST')release=await editorLock();
+      if(REMOTE&&url.pathname==='/api/bot'){
+        const file=path.join(ROOT,'auto/config.json');
+        if(req.method==='GET')return json(res,200,{enabled:JSON.parse(fs.readFileSync(file)).enabled,report:JSON.parse(fs.readFileSync(path.join(ROOT,'auto/status.json'))),runs:[],scheduleConfirmed:false,server:'Selectel'});
+        if(req.method==='POST'){const d=JSON.parse(await body(req,1000));if(typeof d.enabled!=='boolean')return json(res,400,{error:'Неверная настройка'});await syncEditor(ROOT);const c=JSON.parse(fs.readFileSync(file));c.enabled=d.enabled;fs.writeFileSync(file,JSON.stringify(c,null,2)+'\n');await publishEditor(ROOT);return json(res,200,{ok:true,enabled:d.enabled});}
+      }
+      if (req.method === 'GET' && url.pathname === '/api/bot') return json(res,200,await botStatus());
+      if (req.method === 'POST' && url.pathname === '/api/bot') { const d=JSON.parse(await body(req,1000)); return json(res,200,await setBotEnabled(ROOT,d.enabled)); }
+      if (req.method === 'GET' && url.pathname === '/api/data') return json(res, 200, readData());
+      if (req.method === 'POST' && url.pathname === '/api/save') {
+        const d = JSON.parse(await body(req));
+        if(REMOTE)await syncEditor(ROOT);
+        if(typeof d.revision!=='string'||d.revision!==revision())return json(res,409,{error:'Лента обновилась после открытия редактора. Скопируйте свой текст и обновите редактор, чтобы загрузить новые новости.'});
+        if (!Array.isArray(d.articles)) return json(res, 400, { error: 'articles must be an array' });
+        const previous = new Map(readData().articles.map(a => [a.id,a]));
+        for (const article of d.articles) { if (!article.added) { const old=previous.get(article.id); if (old?.added) article.added=old.added; else if (!old) article.added=new Date().toISOString(); } }
+        for (const article of d.articles) {
+          if (article.type !== 'telegram' || !article.tg) continue;
+          const old=previous.get(article.id);
+          if(old?.tg===article.tg) { if(old.clip&&!article.clip)article.clip=old.clip; if(old.stream&&!article.stream)article.stream=old.stream; }
+          if (!article.poster && old?.tg===article.tg && old.poster) { article.poster=old.poster; article.posterUpdated=old.posterUpdated; }
+          if (!article.poster || (!article.clip && !article.stream)) { try { const p=await telegramPreview(article.tg); if(p.poster) Object.assign(article,p); } catch {} }
+          if(!article.clip&&article.stream) { try { article.clip=await cacheTelegramVideo(article.tg,article.stream); } catch {} }
+          if(article.clip)delete article.stream;
+        }
+        for (const article of d.articles) { const old=previous.get(article.id); if(old) for(const key of ['sourceSnapshot','sourcePublished','origin','isRumor'])if(!Object.hasOwn(article,key)&&old[key]!==undefined)article[key]=old[key]; }
+        const out = HEADER + 'window.SITE = ' + JSON.stringify({ demo: !!(d.site && d.site.demo) }) + ';\nwindow.ARTICLES = ' + JSON.stringify(d.articles, null, 2) + ';\n';
+        fs.copyFileSync(path.join(ROOT, 'articles.js'), path.join(ROOT, 'articles.backup.js'));
+        fs.writeFileSync(path.join(ROOT, 'articles.js'), out);
+        if(REMOTE)await publishEditor(ROOT);
+        return json(res, 200, { ok: true, count: d.articles.length,revision:revision(),published:REMOTE });
+      }
+      if (req.method === 'POST' && url.pathname === '/api/photo') {
+        const d = JSON.parse(await body(req));
+        if (!/^photo-[a-z0-9-]{3,40}$/.test(d.name || '')) return json(res, 400, { error: 'bad name' });
+        const dir = path.join(ROOT, 'assets', 'img');
+        fs.mkdirSync(dir, { recursive: true });
+        const sizes = { '-500': d.w500, '-960': d.w960, '': d.w1280 };
+        for (const [suffix, b64] of Object.entries(sizes)) {
+          if (typeof b64 !== 'string' || b64.length > 14e6) return json(res, 400, { error: 'bad image' });
+          fs.writeFileSync(path.join(dir, d.name + suffix + '.webp'), Buffer.from(b64, 'base64'));
+        }
+        return json(res, 200, { ok: true });
+      }
+      return json(res, 404, { error: 'not found' });
+    }
+
+    // static files
+    let rel = decodeURIComponent(url.pathname);
+    if (rel.endsWith('/')) rel += 'index.html';
+    if(!/^(?:\/(?:index\.html|styles\.css|app\.js|features\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html)|\/admin\/(?:index\.html|admin\.js|bot\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
+    const file = path.normalize(path.join(ROOT, rel));
+    if (!file.startsWith(ROOT + path.sep) || /(^|[\\/])server\.mjs$/.test(file) || /[\\/]\./.test(file.slice(ROOT.length))) {
+      res.writeHead(404); return res.end('Not found');
+    }
+    if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end('Not found'); }
+    const size=fs.statSync(file).size;
+    const headers={'content-type':TYPES[path.extname(file)]||'application/octet-stream','cache-control':'no-cache','accept-ranges':'bytes'};
+    const range=/^bytes=(\d*)-(\d*)$/.exec(req.headers.range||'');
+    if(range && (range[1] || range[2])) {
+      const start=range[1]?Number(range[1]):Math.max(0,size-Number(range[2]));
+      const end=range[1]&&range[2]?Math.min(Number(range[2]),size-1):size-1;
+      if(start>=size || end<start) { res.writeHead(416,{'content-range':'bytes */'+size}); return res.end(); }
+      res.writeHead(206,{...headers,'content-range':'bytes '+start+'-'+end+'/'+size,'content-length':end-start+1});
+      if(req.method==='HEAD')return res.end();
+      fs.createReadStream(file,{start,end}).pipe(res);
+    } else {
+      res.writeHead(200,{...headers,'content-length':size});
+      if(req.method==='HEAD')return res.end();
+      fs.createReadStream(file).pipe(res);
+    }
+  } catch (e) {
+    json(res, e.status||500, { error: String(e.message || e) });
+  } finally { if(release)release(); }
+});
+
+server.listen(PORT, '127.0.0.1', () => {
+  console.log('Сайт:      http://localhost:' + PORT + '/');
+  console.log('Редактор:  http://localhost:' + PORT + '/admin/');
+  console.log('Остановить: Ctrl+C');
+});

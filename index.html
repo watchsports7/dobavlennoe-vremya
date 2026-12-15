@@ -66,9 +66,9 @@
   <div class="preferences__head"><h2 id="admin-access-title">Редактор новостей</h2><button id="admin-access-close" type="button" aria-label="Закрыть">Закрыть</button></div>
   <p>Редактируйте текст, добавляйте фотографии и видео, создавайте и удаляйте новости.</p>
   <a class="admin-access-link" id="admin-editor-link" href="http://localhost:5180/admin/" target="_blank" rel="noopener">Открыть редактор</a>
-  <p id="admin-access-note">Редактор пока работает на компьютере администратора. Сначала запустите его командой ниже в папке проекта.</p>
-  <code id="admin-access-command">node server.mjs</code>
-  <p id="admin-access-publishing">Сохранение меняет локальную копию. Для появления изменений на сайте нужна отправка в GitHub. Вход в редактор через интернет ещё не подключён.</p>
+  <p id="admin-access-note">Для входа откройте PowerShell, выполните команду ниже и введите пароль сервера. Оставьте окно подключения открытым, затем нажмите «Открыть редактор».</p>
+  <code id="admin-access-command">ssh -N -L 5180:127.0.0.1:5180 root@135.106.194.76</code>
+  <p id="admin-access-publishing">Соединение защищено SSH. Редактор на Selectel отправляет сохранённые новости на сайт; обновление GitHub Pages занимает несколько минут.</p>
 </dialog>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
