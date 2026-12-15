@@ -28,6 +28,8 @@ restore(){ cp "$backup" "$site"; nginx -t && systemctl reload nginx; }
 trap restore ERR
 /opt/football90-node/bin/node "$project/auto/enable-web-admin.mjs"
 nginx -t
+install -d -o football90 -g football90 -m 700 /home/football90/.config/football90
+install -o football90 -g football90 -m 600 /etc/nginx/football90-editor.htpasswd /home/football90/.config/football90/editor-password.hash
 systemctl restart football90-editor
 systemctl reload nginx
 runuser -u football90 -- /opt/football90-node/bin/node "$project/auto/build-pages.mjs"

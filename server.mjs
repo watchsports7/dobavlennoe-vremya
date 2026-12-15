@@ -2,6 +2,7 @@
 // Сайт: http://localhost:5180/   Редактор: http://localhost:5180/admin/
 // Слушает только этот компьютер (127.0.0.1). Редактор пишет только articles.js и фото в assets/img.
 import http from 'node:http';
+import {verifyEditorPassword} from './auto/editor-password.mjs';
 import {createSessions} from './auto/editor-session.mjs';
 const editorSessions=createSessions();
 import {createHash} from 'node:crypto';
@@ -64,7 +65,7 @@ const server = http.createServer(async (req, res) => {
     if(url.pathname==='/_editor-auth'){res.writeHead(editorSessions.valid(req.headers.cookie)?204:401,{'cache-control':'no-store'});return res.end();}
     if (url.pathname.startsWith('/api/')) {
       if (!guard(req)) return json(res, 403, { error: 'forbidden' });
-      if(url.pathname==='/api/login'&&req.method==='POST'){if(req.headers['x-editor-authenticated']!=='1')return json(res,403,{error:'forbidden'});res.setHeader('Set-Cookie',editorSessions.issue());return json(res,200,{ok:true});}
+      if(url.pathname==='/api/login'&&req.method==='POST'){let credentials;try{credentials=JSON.parse(await body(req,4096));}catch{return json(res,400,{error:'invalid request'});}let valid;try{valid=await verifyEditorPassword(credentials?.username,credentials?.password);}catch{return json(res,503,{error:'password verification unavailable'});}if(!valid)return json(res,401,{error:'invalid credentials'});res.setHeader('Set-Cookie',editorSessions.issue());return json(res,200,{ok:true});}
       if(url.pathname==='/api/logout'&&req.method==='POST'){res.setHeader('Set-Cookie',editorSessions.revoke(req.headers.cookie));return json(res,200,{ok:true});}
       if(REMOTE&&req.method==='POST')release=await editorLock();
       if(REMOTE&&url.pathname==='/api/bot'){

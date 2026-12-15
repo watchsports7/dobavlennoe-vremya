@@ -11,15 +11,12 @@ salt=${stored#\$6\$}; salt=${salt%%\$*}
 candidate=$(printf '%s\n' "$password" | openssl passwd -6 -salt "$salt" -stdin)
 if [ "$candidate" = "$stored" ]; then echo 'PASSWORD_MATCH: пароль совпадает с сохранённым.'; else echo 'PASSWORD_MISMATCH: введённый пароль отличается от сохранённого.'; fi
 unset stored candidate salt
-auth=$(printf 'admin:%s' "$password" | base64 -w0)
+reply=$(printf '%s' "$password" | /opt/football90-node/bin/node -e 'const fs=require("fs");process.stdout.write(JSON.stringify({username:"admin",password:fs.readFileSync(0,"utf8")}))' | curl --silent --include --request POST -H 'x-admin: 1' -H 'content-type: application/json' -H 'Origin: https://90plus.ru' --data-binary @- --write-out '\nF90_STATUS:%{http_code}\n' --resolve 90plus.ru:443:127.0.0.1 https://90plus.ru/api/login)
 unset password
-# Send credentials through stdin, never in command arguments or output.
-reply=$(printf 'header = "Authorization: Basic %s"\n' "$auth" | curl --config - --silent --include --request POST -H 'x-admin: 1' -H 'Origin: https://90plus.ru' --write-out '\nF90_STATUS:%{http_code}\n' --resolve 90plus.ru:443:127.0.0.1 https://90plus.ru/api/login)
-unset auth
 status=$(printf '%s\n' "$reply" | sed -n 's/^F90_STATUS://p')
 echo "LOGIN_HTTP: $status"
 if printf '%s' "$reply" | grep -q '"error"[[:space:]]*:[[:space:]]*"forbidden"'; then echo 'LOGIN_GUARD: приложение отклонило заголовки запроса.'; fi
-if printf '%s' "$reply" | grep -q 'invalid credentials'; then echo 'LOGIN_CREDENTIALS: Nginx отклонил учётные данные.'; fi
+if printf '%s' "$reply" | grep -q 'invalid credentials'; then echo 'LOGIN_CREDENTIALS: Приложение отклонило учётные данные.'; fi
 cookie=$(printf '%s\n' "$reply" | sed -n 's/^[Ss]et-[Cc]ookie: \(f90_admin=[^;]*\).*/\1/p')
 unset reply
 if [ -n "$cookie" ]; then

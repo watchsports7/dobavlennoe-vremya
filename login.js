@@ -6,10 +6,9 @@
   e.preventDefault();button.disabled=true;status.textContent='Проверяем данные…';
   var user=document.getElementById('login-user').value.trim(),password=document.getElementById('login-password');
   try{
-   var bytes=new TextEncoder().encode(user+':'+password.value),binary='';for(var i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);
-   var response=await fetch('/api/login',{method:'POST',headers:{'x-admin':'1',authorization:'Basic '+btoa(binary)},credentials:'same-origin',cache:'no-store'});
+   var response=await fetch('/api/login',{method:'POST',headers:{'x-admin':'1','content-type':'application/json'},body:JSON.stringify({username:user,password:password.value}),credentials:'same-origin',cache:'no-store'});
    password.value='';
-   if(!response.ok){var detail=await response.json().catch(function(){return {};});throw Error(detail.error==='forbidden'?'Сервер отклонил проверку доступа (LOGIN_GUARD).':response.status===401||response.status===403?'Не удалось подтвердить логин и пароль (LOGIN_CREDENTIALS).':response.status===429||response.status===503?'Слишком много попыток. Подождите минуту.':'Сервер входа вернул ошибку '+response.status+'.');}
+   if(!response.ok){var detail=await response.json().catch(function(){return {};});throw Error(detail.error==='forbidden'?'Сервер отклонил проверку доступа (LOGIN_GUARD).':response.status===401||response.status===403?'Не удалось подтвердить логин и пароль (LOGIN_CREDENTIALS).':response.status===503&&detail.error==='password verification unavailable'?'Проверка пароля на сервере ещё не настроена (LOGIN_SETUP).':response.status===429||response.status===503?'Слишком много попыток. Подождите минуту.':'Сервер входа вернул ошибку '+response.status+'.');}
    var query=new URLSearchParams(location.search),next=new URL(query.get('next')||'/admin/',location.origin);
    if(next.origin!==location.origin||!next.pathname.startsWith('/admin/'))next=new URL('/admin/',location.origin);
    if(query.get('edit'))next.searchParams.set('edit',query.get('edit'));
