@@ -16,16 +16,22 @@ export function rubricOf(item){
  for(const [r,re] of domestic){const test=r==='Россия'?/рпл|кубок росси|фнл|юфл|рфс|сборн[а-я]* росси|российск[а-я]* премьер/u:re;if(test.test(all))return r;}
  return null;
 }
-function eventGroup(a){const s=normalize(a.title+' '+(a.lede||''));if(a.cat==='Слух'||/интересу[а-я]*|по данным|может перейти/u.test(s))return 'rumor';if(/возглав|назнач[а-я]* тренер|стал[а-я]* тренер|стал главным тренер/u.test(s))return 'appointment';if(a.type==='transfer'||/подписал[а-я]* контракт|объявил[а-я]* переход/u.test(s))return 'transfer';return a.type||'news';}
+function eventGroup(a){const s=normalize(a.title+' '+(a.lede||''));if(a.cat==='Слух'||/интересу[а-я]*|по данным|может (?:перейти|покинуть)|не исключает ухода/u.test(s))return 'rumor';if(/возглав|назнач[а-я]* тренер|стал[а-я]* тренер|стал главным тренер/u.test(s))return 'appointment';if(a.type==='transfer'||/подписал[а-я]* контракт|объявил[а-я]* переход/u.test(s))return 'transfer';return a.type||'news';}
 const stop=new Set(['футбол','новость','новости','стал','стала','стали','главный','новый','бывший','команды','клуба','видео']);
-function tokens(s){return new Set(words(s).filter(w=>w.length>3&&!stop.has(w)).map(w=>/возглав|назнач|тренер/u.test(w)?'appoint':(w.length>=5?w.replace(/[аяеуы]$/u,''):w).slice(0,6)));}
+function tokens(s){return new Set(words(s.replace(/[ьъ]/g,'')).filter(w=>w.length>3&&!stop.has(w)).map(w=>/возглав|назнач|тренер/u.test(w)?'appoint':(w.length>=5?w.replace(/[аяеуы]$/u,''):w).slice(0,6)));}
 export function duplicateOf(card,recent){
  const medium=card.type==='telegram'||card.type==='video';const left=tokens(card.title);
  for(const old of recent){
   if(card.tg&&old.tg===card.tg)return old;
   if(card.src?.url&&old.src?.url===card.src.url)return old;
   if(medium!==(old.type==='telegram'||old.type==='video'))continue;
-  if(normalize(card.title)===normalize(old.title))return old;
+  const incoming=new Set(numbers([card.title,card.lede,...(card.body||[])].join(' '))),previous=new Set(numbers([old.title,old.lede,...(old.body||[])].join(' ')));
+  if([...incoming].some(n=>!previous.has(n)))continue;
+  const neg=x=>/не (?:подпис|перей|продл|переход)|сорвал|отказ/.test(normalize(x.title));
+  if(neg(card)!==neg(old))continue;
+  const leftDate=Date.parse(card.sourcePublished||card.added),rightDate=Date.parse(old.sourcePublished||old.added);
+  if(Number.isFinite(leftDate)&&Number.isFinite(rightDate)&&Math.abs(leftDate-rightDate)>48*3600000)continue;
+  if(normalize(card.title).replace(/[ьъ]/g,'')===normalize(old.title).replace(/[ьъ]/g,''))return old;
   if(eventGroup(card)!==eventGroup(old))continue;
   const right=tokens(old.title),common=[...left].filter(t=>right.has(t)).length,union=new Set([...left,...right]).size;
   if(common>=3&&union&&common/union>=0.70)return old;

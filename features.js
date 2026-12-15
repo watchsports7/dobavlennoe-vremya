@@ -6,14 +6,8 @@
   var query = '', searchTimer;
   var esc = function (s) { return String(s || '').replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); };
   function norm(s) { return String(s || '').toLowerCase().replace(/ё/g,'е').replace(/[«»"“”]/g,'').replace(/\s+/g,' ').trim(); }
-  function clubMatch(a,c) {
-    if (Array.isArray(a.clubs) && a.clubs.indexOf(c.id)>=0) return true;
-    var h=norm([a.title,a.lede,a.league,(a.body||[]).join(' ')].join(' '));
-    return c.aliases.filter(function(x){return c.name!=='Динамо'||/моск/.test(norm(x));}).some(function(x){
-      // Generic 'Динамо' needs its city; avoid confusing clubs with the same name.
-      return new RegExp('(^|[^а-яa-z0-9])'+norm(x).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[а-я]{0,4}(?=$|[^а-яa-z0-9])','iu').test(h) || h.indexOf(norm(x))>=0 && norm(x).length>=6;
-    });
-  }
+  function clubMatch(a,c) { return F90ClubMatching.matches(a,c); }
+
   function articleClubs(a) { return clubs.filter(function(c){return clubMatch(a,c);}); }
   function selected(a) { return articleClubs(a).some(function(c){return prefs.clubs.indexOf(c.id)>=0;}); }
   function matches(a) { if(!query)return true; var h=norm([a.title,a.lede,a.league,a.rubric,a.cat,(a.body||[]).join(' ')].join(' '));return norm(query).split(' ').every(function(w){return h.indexOf(w)>=0;}); }

@@ -1,17 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import '../club-matching.js';
 const BASE='https://90plus.ru/';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[«»"“”]/g,'').replace(/\s+/g,' ').trim();
-export function matchesClub(a,c){
- if(Array.isArray(a.clubs)&&a.clubs.includes(c.id))return true;
- const text=norm([a.title,a.lede,...(a.body||[])].join(' '));
- return (c.aliases||[c.name]).filter(alias=>c.name!=='Динамо'||/моск/.test(alias)).some(alias=>{
-  const name=norm(alias).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-  return new RegExp('(^|[^а-яa-z0-9])'+name+'[а-я]{0,4}(?=$|[^а-яa-z0-9])','u').test(text);
- });
-}
+export function matchesClub(a,c){return globalThis.F90ClubMatching.matches(a,c);}
+
 export function readRussianClubs(root){
  if(!fs.existsSync(path.join(root,'clubs.js')))return [];
  const c={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'clubs.js'),'utf8'),c,{timeout:1000});

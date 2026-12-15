@@ -1,5 +1,5 @@
 const CACHE='f90-app-v2';
-const CORE=['./','index.html','sheet-swipe.js','migration.js','styles.css','app.js','features.js','reading.js','clubs.js','articles.js','favicon.svg','manifest.webmanifest','assets/fonts.css','assets/fonts/inter-cyr.woff2','assets/fonts/inter-lat.woff2','assets/fonts/oswald-cyr.woff2','assets/fonts/oswald-lat.woff2','assets/brand/icon-192.png','assets/brand/icon-512.png'];
+const CORE=['./','index.html','club-matching.js','sheet-swipe.js','migration.js','styles.css','app.js','features.js','reading.js','clubs.js','articles.js','favicon.svg','manifest.webmanifest','assets/fonts.css','assets/fonts/inter-cyr.woff2','assets/fonts/inter-lat.woff2','assets/fonts/oswald-cyr.woff2','assets/fonts/oswald-lat.woff2','assets/brand/icon-192.png','assets/brand/icon-512.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('f90-app-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',event=>{

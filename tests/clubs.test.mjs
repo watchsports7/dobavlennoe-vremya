@@ -9,6 +9,12 @@ test('Club news matching uses names and explicit IDs without confusing Dynamo te
  const dynamo={id:'club-1',name:'Динамо',aliases:['динамо москва','московское динамо','динамов']};
  assert.equal(matchesClub({title:'Динамо Махачкала подписало игрока'},dynamo),false);
  assert.equal(matchesClub({title:'Московское «Динамо» подписало игрока'},dynamo),true);
+ const paris={id:'club-59',name:'Париж',aliases:['париж']};
+ assert.equal(matchesClub({title:'ПСЖ объявил состав',lede:'Парижский клуб готовится к матчу.'},paris),false);
+ assert.equal(matchesClub({title:'Париж готовится к матчу',sourceSnapshot:{cats:['ФК Париж']}},paris),true);
+ const atletico={id:'club-39',name:'Атлетико',aliases:['атлетико']};
+ assert.equal(matchesClub({title:'Игрок «Атлетико Паранаэнсе» переходит в ЦСКА'},atletico),false);
+ assert.equal(matchesClub({title:'«Атлетико» сыграет с «Реалом»'},atletico),true);
 });
 test('Club pages hide missing sections and separate upcoming matches from results',()=>{
  const now=Date.parse('2026-12-15T00:00:00Z');
