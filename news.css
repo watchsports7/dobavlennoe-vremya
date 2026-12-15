@@ -15,3 +15,5 @@
 .editor-edit { display:none; }.editor-mode .editor-edit { display:inline-block; color:#d4ff3f; }
 
 #login-form { display:grid; gap:12px; }#login-form input { width:100%; min-height:46px; padding:10px 12px; border:1px solid #ffffff40; border-radius:7px; background:#152017; color:white; font:16px Inter,system-ui; }#login-form button { margin-top:12px; }#login-status { min-height:2em; }
+
+#password-visibility { justify-self:start; border:0; background:none; color:#d4ff3f; padding:4px 0; font:14px Inter,system-ui; cursor:pointer; }

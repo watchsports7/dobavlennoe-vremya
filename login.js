@@ -1,5 +1,7 @@
 (function(){
  var form=document.getElementById('login-form'),button=document.getElementById('login-submit'),status=document.getElementById('login-status');
+ var visibility=document.getElementById('password-visibility');
+ visibility.addEventListener('click',function(){var field=document.getElementById('login-password'),show=field.type==='password';field.type=show?'text':'password';visibility.textContent=show?'Скрыть пароль':'Показать пароль';visibility.setAttribute('aria-pressed',String(show));});
  form.addEventListener('submit',async function(e){
   e.preventDefault();button.disabled=true;status.textContent='Проверяем данные…';
   var user=document.getElementById('login-user').value.trim(),password=document.getElementById('login-password');
