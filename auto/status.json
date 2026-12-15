@@ -1,15 +1,20 @@
 {
   "runId": null,
   "usage": {
-    "inputTokens": 0,
-    "outputTokens": 0
+    "inputTokens": 4567,
+    "outputTokens": 382
   },
   "photos": 0,
-  "started": "2026-12-15T09:11:03.449Z",
-  "lastSuccess": "2026-12-15T09:11:06.951Z",
+  "started": "2026-12-15T09:42:07.258Z",
+  "lastSuccess": "2026-12-15T09:42:19.262Z",
   "state": "success",
-  "published": 0,
-  "rejected": 0,
-  "events": [],
-  "finished": "2026-12-15T09:11:06.951Z"
+  "published": 2,
+  "rejected": 1,
+  "events": [
+    {
+      "kind": "skipped",
+      "text": "отклонено: Джонатан Альба раскрыл обстоятельства увольнения из «Ростова» → skip: не подходит"
+    }
+  ],
+  "finished": "2026-12-15T09:42:19.262Z"
 }
