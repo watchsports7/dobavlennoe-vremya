@@ -1,20 +1,15 @@
 {
   "runId": null,
   "usage": {
-    "inputTokens": 5817,
-    "outputTokens": 506
+    "inputTokens": 0,
+    "outputTokens": 0
   },
   "photos": 0,
-  "started": "2026-12-15T22:11:03.574Z",
-  "lastSuccess": "2026-12-15T22:11:17.323Z",
+  "started": "2026-12-15T22:42:06.125Z",
+  "lastSuccess": "2026-12-15T22:42:09.933Z",
   "state": "success",
-  "published": 2,
-  "rejected": 1,
-  "events": [
-    {
-      "kind": "skipped",
-      "text": "отклонено: «Манчестер Сити» забил пять голов «Брэдфорд Сити» и вышел в полуфинал Кубка лиги → skip: проверка фактов: число «0» отсутствует в источнике"
-    }
-  ],
-  "finished": "2026-12-15T22:11:17.323Z"
+  "published": 0,
+  "rejected": 0,
+  "events": [],
+  "finished": "2026-12-15T22:42:09.933Z"
 }
