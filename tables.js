@@ -3073,6 +3073,15 @@ window.TABLES = {
       "hl": "https://pictures.cdn.sports.ru/zSljImLenJezfXXBjG8tNwf5qJwvVO7kWkqOeybCcms/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9jcnlzdGFsX3BhbGFjZV8xNzY0NzU0ODkwLnBuZw.png",
       "al": "https://pictures.cdn.sports.ru/SoaDWhGNvmQrxkB41h0gpfUfbXAPLh4wddNRUmBfAYI/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9tYW5jaGVzdGVyX3VuaXRlZF8xNzY0NzU0OTAzLnBuZw.png",
       "t": "2026-12-13T19:00:00Z"
+     },
+     {
+      "h": "Халл",
+      "a": "Тоттенхэм",
+      "hs": 2,
+      "as": 0,
+      "hl": "https://pictures.cdn.sports.ru/ee5fxSqqteVrpcQIIw8Hc64p5LBvgcA1EdVuPljTjHM/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9odWxsX2NpdHlfMTc3OTYxMTc4Ny5wbmc.png",
+      "al": "https://pictures.cdn.sports.ru/iW97p3PnZClxxfvP2l6z3V6zpLvsDHOJfs3Yhbax7mU/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi90b3R0ZW5oYW1faG90c3B1cl8xNzg5OTkzNjk0LnBuZw.png",
+      "t": "2026-12-14T20:00:00Z"
      }
     ]
    }
@@ -3120,6 +3129,14 @@ window.TABLES = {
    },
    {
     "n": 6,
+    "team": "Халл",
+    "logo": "https://pictures.cdn.sports.ru/40bqmByVpXPh_B62MheLOHb1PupcUUNVdEe-Q2VblNI/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9odWxsX2NpdHlfMTc3OTYxMTc4Ny5wbmc.webp",
+    "p": 15,
+    "gd": "+7",
+    "pts": 24
+   },
+   {
+    "n": 7,
     "team": "Лидс",
     "logo": "https://pictures.cdn.sports.ru/RkXukq2TsmVGDTVIRQiDkL2SKJv22f34Ld9RcRd9jy8/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9sZWVkc191bml0ZWRfMTc3OTYxMjA5Ni5wbmc.webp",
     "p": 15,
@@ -3127,7 +3144,7 @@ window.TABLES = {
     "pts": 24
    },
    {
-    "n": 7,
+    "n": 8,
     "team": "Челси",
     "logo": "https://pictures.cdn.sports.ru/Ec6El9jdRg6RXtbtbQ8KsqasEswnWXltiijTiD0FOgY/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9jaGVsc2VhXzE3NTkyNTgzNDQucG5n.webp",
     "p": 15,
@@ -3135,7 +3152,7 @@ window.TABLES = {
     "pts": 23
    },
    {
-    "n": 8,
+    "n": 9,
     "team": "Астон Вилла",
     "logo": "https://pictures.cdn.sports.ru/ItkJvTtS5S8dXzIrreKK0AAlS9Rk7HoZefYaXTAvG3Y/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9hc3Rvbl92aWxsYV8xNzU4ODI5NTE2LnBuZw.webp",
     "p": 15,
@@ -3143,7 +3160,7 @@ window.TABLES = {
     "pts": 22
    },
    {
-    "n": 9,
+    "n": 10,
     "team": "Ньюкасл",
     "logo": "https://pictures.cdn.sports.ru/hhN0ARVw3t53vg-JVg-95x6VJuKPcZAWFDuZhXaxc6k/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9uZXdjYXN0bGVfdW5pdGVkXzE3OTA4NzA4MTAucG5n.webp",
     "p": 15,
@@ -3151,7 +3168,7 @@ window.TABLES = {
     "pts": 22
    },
    {
-    "n": 10,
+    "n": 11,
     "team": "Борнмут",
     "logo": "https://pictures.cdn.sports.ru/5Ej8OsRoNR7uoTmOicFqO4VlO6p-j52Gvk5_d_rbVSk/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9hZmNfYm91cm5lbW91dGhfMTc2NDc1MDU5OS5wbmc.webp",
     "p": 15,
@@ -3159,19 +3176,11 @@ window.TABLES = {
     "pts": 22
    },
    {
-    "n": 11,
-    "team": "Халл",
-    "logo": "https://pictures.cdn.sports.ru/40bqmByVpXPh_B62MheLOHb1PupcUUNVdEe-Q2VblNI/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9odWxsX2NpdHlfMTc3OTYxMTc4Ny5wbmc.webp",
-    "p": 14,
-    "gd": "+5",
-    "pts": 21
-   },
-   {
     "n": 12,
     "team": "Тоттенхэм",
     "logo": "https://pictures.cdn.sports.ru/iIhZHn6vbVWSX5UDA0m6Q2i0TH_WwMqY2PwjQohJu1Q/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi90b3R0ZW5oYW1faG90c3B1cl8xNzg5OTkzNjk0LnBuZw.webp",
-    "p": 14,
-    "gd": "+3",
+    "p": 15,
+    "gd": "+1",
     "pts": 20
    },
    {
@@ -3240,13 +3249,6 @@ window.TABLES = {
    }
   ],
   "calendar": [
-   {
-    "t": "2026-12-14T20:00:00Z",
-    "h": "Халл",
-    "a": "Тоттенхэм",
-    "hl": "https://pictures.cdn.sports.ru/ee5fxSqqteVrpcQIIw8Hc64p5LBvgcA1EdVuPljTjHM/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9odWxsX2NpdHlfMTc3OTYxMTc4Ny5wbmc.png",
-    "al": "https://pictures.cdn.sports.ru/iW97p3PnZClxxfvP2l6z3V6zpLvsDHOJfs3Yhbax7mU/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi90b3R0ZW5oYW1faG90c3B1cl8xNzg5OTkzNjk0LnBuZw.png"
-   },
    {
     "t": "2026-12-19T12:30:00Z",
     "h": "Брентфорд",
@@ -3449,6 +3451,13 @@ window.TABLES = {
     "a": "Ливерпуль",
     "hl": "https://pictures.cdn.sports.ru/BKnS6kmMMZNvhSplg-eLMI_4AK_wKPj5zqogUz9RNok/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9hc3Rvbl92aWxsYV8xNzU4ODI5NTE2LnBuZw.png",
     "al": "https://pictures.cdn.sports.ru/zBTj-FnAf3JY7ySQZ_V5dR6Rknrsu-DrsM1Od9gJVTg/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9saXZlcnBvb2xfMTc3OTYxMjEzNy5wbmc.png"
+   },
+   {
+    "t": "2026-12-30T20:15:00Z",
+    "h": "Ипсвич",
+    "a": "Челси",
+    "hl": "https://pictures.cdn.sports.ru/gvIOV5nYK_mxUNcBXsTwUY4awLvFpEUPyF-Zm1b54qg/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9pcHN3aWNoX3Rvd25fMTc3OTYxMTk2Ni5wbmc.png",
+    "al": "https://pictures.cdn.sports.ru/evSRwT2VGclHw-rx7-MY3ebMcrtB4jVLPYibIExwxWU/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9jaGVsc2VhXzE3NTkyNTgzNDQucG5n.png"
    }
   ],
   "url": "https://www.sports.ru/football/tournament/premier-league/"
@@ -4987,6 +4996,15 @@ window.TABLES = {
       "hl": "https://pictures.cdn.sports.ru/lzMdcwrbY7Qjk86DIu6DsE8aa8bsraSAW8bf9TWfkEA/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9yZWFsX21hZHJpZF8xNzUxOTI5MDc0LnBuZw.png",
       "al": "https://pictures.cdn.sports.ru/Fd2sFCCqpvKwfcLgD6us1JkHSrQSPGH3RDyojlohb_A/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9jYV9vc2FzdW5hXzE3NTE5MjkxMzkucG5n.png",
       "t": "2026-12-13T20:00:00Z"
+     },
+     {
+      "h": "Эспаньол",
+      "a": "Сельта",
+      "hs": 1,
+      "as": 1,
+      "hl": "https://pictures.cdn.sports.ru/kVEztTDeab6q1kUL4Kv6BM-iwFGwWtqJhaRIPewzE1U/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9lc3BhbnlvbF9iYXJjZWxvbmFfMTc1MTkyODg1MC5wbmc.png",
+      "al": "https://pictures.cdn.sports.ru/L_vA7S5aArnN9pPBySh_NKVZp0X5ua6KKkdjCLiJ-zY/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9jZWx0YV9kZV92aWdvXzE3NTE5Mjg1ODUucG5n.png",
+      "t": "2026-12-14T20:00:00Z"
      }
     ]
    }
@@ -5090,19 +5108,19 @@ window.TABLES = {
    },
    {
     "n": 13,
+    "team": "Эспаньол",
+    "logo": "https://pictures.cdn.sports.ru/C-R5TftWEAOLWZ1ppXnW9471mCa4lm9Eu3e2eviBpmU/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9lc3BhbnlvbF9iYXJjZWxvbmFfMTc1MTkyODg1MC5wbmc.webp",
+    "p": 16,
+    "gd": "0",
+    "pts": 18
+   },
+   {
+    "n": 14,
     "team": "Райо Вальекано",
     "logo": "https://pictures.cdn.sports.ru/Ytn4yqWz9ZHLP3QqJlUtKlrB0P8J-jN0BzC0pnJjaOE/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9yYXlvX3ZhbGxlY2Fub18xNzUxOTI3OTExLnBuZw.webp",
     "p": 16,
     "gd": "-12",
     "pts": 18
-   },
-   {
-    "n": 14,
-    "team": "Эспаньол",
-    "logo": "https://pictures.cdn.sports.ru/C-R5TftWEAOLWZ1ppXnW9471mCa4lm9Eu3e2eviBpmU/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9lc3BhbnlvbF9iYXJjZWxvbmFfMTc1MTkyODg1MC5wbmc.webp",
-    "p": 15,
-    "gd": "0",
-    "pts": 17
    },
    {
     "n": 15,
@@ -5116,9 +5134,9 @@ window.TABLES = {
     "n": 16,
     "team": "Сельта",
     "logo": "https://pictures.cdn.sports.ru/DRowYy9A9421Zrb0MQHdQapEK0PalRj6uiEJVBqZGBM/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9jZWx0YV9kZV92aWdvXzE3NTE5Mjg1ODUucG5n.webp",
-    "p": 15,
+    "p": 16,
     "gd": "-5",
-    "pts": 13
+    "pts": 14
    },
    {
     "n": 17,
@@ -5154,13 +5172,6 @@ window.TABLES = {
    }
   ],
   "calendar": [
-   {
-    "t": "2026-12-14T20:00:00Z",
-    "h": "Эспаньол",
-    "a": "Сельта",
-    "hl": "https://pictures.cdn.sports.ru/kVEztTDeab6q1kUL4Kv6BM-iwFGwWtqJhaRIPewzE1U/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9lc3BhbnlvbF9iYXJjZWxvbmFfMTc1MTkyODg1MC5wbmc.png",
-    "al": "https://pictures.cdn.sports.ru/L_vA7S5aArnN9pPBySh_NKVZp0X5ua6KKkdjCLiJ-zY/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9jZWx0YV9kZV92aWdvXzE3NTE5Mjg1ODUucG5n.png"
-   },
    {
     "t": "2026-12-19T13:00:00Z",
     "h": "Севилья",
@@ -5363,6 +5374,13 @@ window.TABLES = {
     "a": "Сельта",
     "hl": "https://pictures.cdn.sports.ru/1qkzYNpno-yQMBF16RZazBZpc3E7GUMmgQxqbhO9-Vk/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9zZXZpbGxhX2ZjXzE3NTE5Mjg3ODAucG5n.png",
     "al": "https://pictures.cdn.sports.ru/L_vA7S5aArnN9pPBySh_NKVZp0X5ua6KKkdjCLiJ-zY/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9jZWx0YV9kZV92aWdvXzE3NTE5Mjg1ODUucG5n.png"
+   },
+   {
+    "t": "2027-01-10T00:00:00Z",
+    "h": "Валенсия",
+    "a": "Малага",
+    "hl": "https://pictures.cdn.sports.ru/T07kxCly3_paO13LulwTkAfKbrjxd6igbcXuEhm-k7s/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi92YWxlbmNpYV9jZl8xNzUxOTI4NTIzLnBuZw.png",
+    "al": "https://pictures.cdn.sports.ru/iBRDLtxa1qIm31poX5clUPYGD-iwf158JtRomhMJEwM/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9tYWxhZ2FfY2ZfMTc4Mjg5NDQ2NC5wbmc.png"
    }
   ],
   "url": "https://www.sports.ru/football/tournament/la-liga/"

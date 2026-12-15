@@ -5,6 +5,72 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "ao7pvj4-sjmn",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "Перес предложил новый еврокубковый турнир по образцу Суперлиги",
+    "lede": "Президент «Реала» Флорентино Перес выступил с идеей создать новый еврокубковый турнир по образцу Суперлиги, сообщает Marca.",
+    "read": 1,
+    "body": [
+      "Флорентино Перес предложил запустить еврокубок, построенный по модели Суперлиги. Об этом со ссылкой на Marca пишет источник."
+    ],
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6740806-florentino-peres-vystupil-s-ideej-novogo-evrokubkovogo-turnira.html"
+    },
+    "added": "2026-12-15T06:49:40.122Z",
+    "sourcePublished": "2026-12-15T04:39:40.000Z",
+    "origin": "auto",
+    "sourceSnapshot": {
+      "title": "Флорентино Перес предложил идею нового еврокубкового турнира — Marca",
+      "text": "Президент «Реала» Флорентино Перес выступил с идеей нового еврокубкового турнира — он предложил создать еврокубок по образцу Суперлиги, об этом информирует Marca.",
+      "cats": [
+        "Футбол",
+        "Испания",
+        "ФК Реал Мадрид",
+        "Флорентино Перес",
+        "news",
+        "breaking"
+      ]
+    }
+  },
+  {
+    "id": "ao3f968-5mz8",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Франция",
+    "league": "Франция",
+    "title": "Этан Мбаппе не попал в заявку «Лилля» на матч с «Лорьяном»",
+    "lede": "Вингер «Лилля» пропустил 14-й тур с «Лорьяном», который завершился поражением его команды 0:2.",
+    "read": 1,
+    "body": [
+      "Этан Мбаппе не попал в заявку «Лилля» на встречу 14-го тура чемпионата Франции с «Лорьяном». Его команда проиграла со счётом 0:2.",
+      "В тексте источника не названы причины отсутствия игрока в заявке."
+    ],
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6740760-etana-mbappe-otstranili-ot-matcha-lillya-trener-kluba-sdelal-zayavlenie-o-prichinah.html"
+    },
+    "added": "2026-12-15T06:49:52.306Z",
+    "sourcePublished": "2026-12-15T02:39:26.000Z",
+    "origin": "auto",
+    "sourceSnapshot": {
+      "title": "Этана Мбаппе отстранили от матча «Лилля». Тренер Анчелотти сделал заявление о причинах",
+      "text": "Вингер «Лилля» Этан Мбаппе не попал в заявку на встречу 14-го тура чемпионата Франции с «Лорьяном», в которой его команда потерпела поражение со счётом 0:2.",
+      "cats": [
+        "Футбол",
+        "Франция",
+        "ФК Лилль",
+        "ФК Лорьян",
+        "Этан Мбаппе",
+        "Давиде Анчелотти",
+        "news"
+      ]
+    }
+  },
+  {
     "id": "an51wf4-yeum",
     "type": "telegram",
     "cat": "Видео",
@@ -26,7 +92,7 @@ window.ARTICLES = [
     },
     "tg": "championat/90184",
     "poster": "https://cdn4.telesco.pe/file/p4xtYmf1U-z9Mjzc2NTQm873v6H8H3tHiRb1ZAR25pYTCpAkQX2_kAFANSK8fcOgoxOstqXouzmB6XOb02s0ysvi6UdbhvMDYFdVv281JL7wvtNHYiVq4vzJSDIfdudN55LUgP0zRkEhQTd1XCmy57eEKUJVOdwIfvv8RC4khGfuXPtrbnAjua5lIZzXezn0VIDA11zJDHETPasWE2CZJvJIpWIs5vFMP3ywYBe4mwrZ7oxAul1SZis6zKyxz-hUjy13OSHH0TSEXxhaFB2LLGI500VYYrQazWVNe2A9yjjpD-vJiShhUxRWMEe3xsrkPNsdoH5hcxzuaLVS0Ikfbg",
-    "posterUpdated": "2026-12-14T19:10:52.946Z",
+    "posterUpdated": "2026-12-15T06:49:55.282Z",
     "clip": "assets/video/telegram-championat-90184.mp4"
   },
   {
@@ -117,8 +183,8 @@ window.ARTICLES = [
     "read": 1,
     "tg": "baza_sport/5807",
     "added": "2026-12-14T18:23:31.590Z",
-    "poster": "https://cdn4.telesco.pe/file/hKSV4lBwjUSo0kjdfpk-Ko0HgEkM3P3DQqQR_zhMH8crIwrmi82FjljNMP3zD0HI-1h18WSwNBtfWG1BX-u_jLEjoxRKV_WI5E0HY6s-n7O_6v2BWmKLd794VbyRujT1kyYGM_89ChxyhIpxoVvSaAb_q7IPSP_OHccgY6xltWs-_GKdr7iypfaaYxfmQUTZ1whnzL0w3TlWbMSeOzCkgJ3aKdHJcN1STYhd08NXQgUg9SOaZyBBfOT6aLUrmRm97rZ1NK0KZ1CGTROoH4TdF9Rc0s6chegxkEiHfukPVKiBVfwGs3t-3QftpwcUheaE3OMdPKL8n7CGK2f3y9DFGw",
-    "posterUpdated": "2026-12-14T18:37:47.289Z",
+    "poster": "https://cdn4.telesco.pe/file/pNP91sL4zRTiUWNKDYZU1_2JUbG3eIM_9PCfEQdQW9fj3vYTGoETkoFwwpqxgHcj86SktXwq9c2t-Hey6pw9teexRmVrd_vFrkXym-AV2yTnwjsu2Gk58SV4GK_9M8-v33p5MdPDCHWXhyzjci1MAL-sGtrutfzoIETQy2HfYB8K57f5O3-F60UVOFg06QUwV7EOo92iZ99AIxo1-AGjp1OptKkIrpOz3oSYCsI2xmCWOkH02ynmcWpafIJ9ADL2oNRk-rNJ1qRwrP4LFYgf0S5dfA7h-7x6xBLAkyBjaEkofu4nzQjN-rysQBYgavifn5OTO9Ka6T1PkOEgcMlkKA",
+    "posterUpdated": "2026-12-15T06:49:55.458Z",
     "clip": "assets/video/telegram-baza_sport-5807.mp4"
   },
   {

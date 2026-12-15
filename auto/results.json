@@ -1,6 +1,6 @@
 {
   "Россия": {
-    "updated": "2026-12-14T19:09:35.300Z",
+    "updated": "2026-12-15T06:47:39.902Z",
     "rounds": [
       {
         "name": "1 тур",
@@ -1314,7 +1314,7 @@
     ]
   },
   "Англия": {
-    "updated": "2026-12-14T19:09:43.445Z",
+    "updated": "2026-12-15T06:47:49.188Z",
     "rounds": [
       {
         "name": "1 тур",
@@ -2729,13 +2729,22 @@
             "hl": "https://pictures.cdn.sports.ru/zSljImLenJezfXXBjG8tNwf5qJwvVO7kWkqOeybCcms/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9jcnlzdGFsX3BhbGFjZV8xNzY0NzU0ODkwLnBuZw.png",
             "al": "https://pictures.cdn.sports.ru/SoaDWhGNvmQrxkB41h0gpfUfbXAPLh4wddNRUmBfAYI/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9tYW5jaGVzdGVyX3VuaXRlZF8xNzY0NzU0OTAzLnBuZw.png",
             "t": "2026-12-13T19:00:00Z"
+          },
+          {
+            "h": "Халл",
+            "a": "Тоттенхэм",
+            "hs": 2,
+            "as": 0,
+            "hl": "https://pictures.cdn.sports.ru/ee5fxSqqteVrpcQIIw8Hc64p5LBvgcA1EdVuPljTjHM/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9odWxsX2NpdHlfMTc3OTYxMTc4Ny5wbmc.png",
+            "al": "https://pictures.cdn.sports.ru/iW97p3PnZClxxfvP2l6z3V6zpLvsDHOJfs3Yhbax7mU/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi90b3R0ZW5oYW1faG90c3B1cl8xNzg5OTkzNjk0LnBuZw.png",
+            "t": "2026-12-14T20:00:00Z"
           }
         ]
       }
     ]
   },
   "Испания": {
-    "updated": "2026-12-14T19:09:51.250Z",
+    "updated": "2026-12-15T06:47:58.256Z",
     "rounds": [
       {
         "name": "1 тур",
@@ -4268,13 +4277,22 @@
             "hl": "https://pictures.cdn.sports.ru/lzMdcwrbY7Qjk86DIu6DsE8aa8bsraSAW8bf9TWfkEA/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9yZWFsX21hZHJpZF8xNzUxOTI5MDc0LnBuZw.png",
             "al": "https://pictures.cdn.sports.ru/Fd2sFCCqpvKwfcLgD6us1JkHSrQSPGH3RDyojlohb_A/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9jYV9vc2FzdW5hXzE3NTE5MjkxMzkucG5n.png",
             "t": "2026-12-13T20:00:00Z"
+          },
+          {
+            "h": "Эспаньол",
+            "a": "Сельта",
+            "hs": 1,
+            "as": 1,
+            "hl": "https://pictures.cdn.sports.ru/kVEztTDeab6q1kUL4Kv6BM-iwFGwWtqJhaRIPewzE1U/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9lc3BhbnlvbF9iYXJjZWxvbmFfMTc1MTkyODg1MC5wbmc.png",
+            "al": "https://pictures.cdn.sports.ru/L_vA7S5aArnN9pPBySh_NKVZp0X5ua6KKkdjCLiJ-zY/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9jZWx0YV9kZV92aWdvXzE3NTE5Mjg1ODUucG5n.png",
+            "t": "2026-12-14T20:00:00Z"
           }
         ]
       }
     ]
   },
   "Франция": {
-    "updated": "2026-12-14T19:09:58.593Z",
+    "updated": "2026-12-15T06:48:07.341Z",
     "rounds": [
       {
         "name": "1 тур",
@@ -5483,7 +5501,7 @@
     ]
   },
   "Германия": {
-    "updated": "2026-12-14T19:10:06.067Z",
+    "updated": "2026-12-15T06:48:16.885Z",
     "rounds": [
       {
         "name": "1 тур",
@@ -8443,7 +8461,7 @@
     ]
   },
   "Лига Европы": {
-    "updated": "2026-12-14T19:10:21.858Z",
+    "updated": "2026-12-15T06:49:11.195Z",
     "rounds": [
       {
         "name": "1-й квалификационный раунд",
