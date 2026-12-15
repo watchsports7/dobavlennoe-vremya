@@ -309,3 +309,13 @@ a { color: inherit; }
 .admin-access-link { display:inline-block; padding:11px 16px; border-radius:7px; background:var(--lime); color:#101610; font-weight:700; text-decoration:none; }
 .admin-access-link:focus-visible { outline:2px solid white; outline-offset:4px; }
 #admin-access code { display:block; padding:12px; border-radius:6px; background:#070d07; color:#d4ff3f; overflow-wrap:anywhere; }
+
+/* Разделы ленты и независимый фильтр соревнований. */
+.tournament-filter { flex:1; min-width:0; }
+.tournament-filter select { width:100%; min-height:34px; border:1px solid #ffffff3b; border-radius:6px; padding:6px 25px 6px 10px; font:600 12px var(--body); background:#0a100bf2; color:#fff; text-overflow:ellipsis; }
+.feed-tools button { flex-shrink:0; min-height:34px; }
+.chips .chip { flex:1; padding:0 10px; text-align:center; white-space:nowrap; font-size:14px; }
+.chips { mask-image:none; cursor:default; }
+.admin-footer { background:none; border:0; font:inherit; padding:0; text-decoration:underline; }
+.top:has(#lg:not([hidden])) ~ .stage .card:has(.tgbox) .card__text { top:220px; }
+@media(max-width:359px) { .chips { gap:5px; } .chips .chip { padding:0 7px; font-size:13px; } }

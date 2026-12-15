@@ -13,6 +13,8 @@
   // Фото без версии 1280px (см. assets/img)
   var NO_FULL = { 'photo-f158515625': true };
   var cat = 'Все';
+  var tournament='Все';
+  var tournamentEl=document.getElementById('tournament-filter');
   var list = ALL;
   var store = load();
   document.getElementById('demo').hidden = !DEMO;
@@ -120,7 +122,7 @@
   }
 
   function render() {
-    list = ALL.filter(function(a) { return (cat === 'Все' || (cat === 'Видео' ? F90.isVideo(a) : cat === 'Мои клубы' ? F90.selected(a) : a.rubric === cat)) && F90.matches(a); });
+    list = ALL.filter(function(a) { return (cat === 'Все' || (cat === 'Видео' ? F90.isVideo(a) : cat === 'Мои клубы' ? F90.selected(a) : false)) && (tournament==='Все'||a.rubric===tournament) && F90.matches(a); });
     document.getElementById('search-count').textContent = F90.hasQuery() ? 'Найдено: ' + list.length : '';
     var html = list.map(function (a, i) {
       var hideTitle = a.type === 'quote';
@@ -145,9 +147,9 @@
       '</article>';
     }).join('');
     html += '<section class="card end" aria-label="Конец ленты"><h2>' + (list.length ? 'Это всё на сегодня' : (F90.hasQuery() ? 'Ничего не найдено' : cat === 'Мои клубы' && !F90.hasClubs() ? 'Выберите свои клубы' : 'Здесь пока пусто')) + '</h2>' +
-      '<p>' + (DEMO ? 'Клубы, игроки и счета в этой ленте вымышлены. Это демо-версия сайта.' : (list.length ? 'Новые материалы появятся здесь.' : 'В этой рубрике пока нет новостей. Загляните позже или выберите другую рубрику.')) + '</p>' +
-      (cat === 'Мои клубы' ? '<button class="more" type="button" data-clubs>Выбрать клубы</button>' : '<button class="more" type="button" data-top>Наверх</button>') +
-      '<a class="credit-link" href="credits.html">Авторы фотографий</a></section>';
+      '<p>' + (DEMO ? 'Клубы, игроки и счета в этой ленте вымышлены. Это демо-версия сайта.' : (list.length ? 'Новые материалы появятся здесь.' : (F90.hasQuery()?'Попробуйте другое имя или название клуба.':cat==='Мои клубы'&&!F90.hasClubs()?'Выберите команды, чтобы собрать свою ленту.':tournament!=='Все'?'Свежих новостей пока нет. Таблица, календарь и результаты доступны в меню турнира выше.':'Подходящих материалов пока нет. Посмотрите другие новости.'))) + '</p>' +
+      (cat === 'Мои клубы' ? '<button class="more" type="button" data-clubs>Выбрать клубы</button>' : (list.length?'<button class="more" type="button" data-top>Наверх</button>':'<button class="more" type="button" data-reset-feed>Все новости</button>')) +
+      '<button class="credit-link admin-footer" type="button" data-admin-access>Вход для редактора</button><a class="credit-link" href="credits.html">Авторы фотографий</a></section>';
     feed.innerHTML = html;
     feed.scrollTop = 0;
     segs.innerHTML = list.map(function () { return '<i></i>'; }).join('');
@@ -175,16 +177,16 @@
 
   var RUBRICS = ["Россия","Англия","Испания","Франция","Германия","Лига чемпионов","Лига Европы","Лига конференций"];
   function buildChips() {
-    var cats = ['Все','Видео','Мои клубы'].concat(RUBRICS);
+    var cats = ['Все','Видео','Мои клубы'];
     chipsEl.innerHTML = cats.map(function (c) {
-      return '<button class="chip" type="button" aria-pressed="' + (c === cat) + '">' + esc(c) + '</button>';
+      return '<button class="chip" type="button" aria-pressed="' + (c === cat) + '" data-section="'+esc(c)+'">' + (c==='Все'?'Все новости':esc(c)) + '</button>';
     }).join('');
   }
 
   // ---- выпадающий список рубрики: таблица, календарь, результаты ----
   var lg = document.getElementById('lg'), lgBtn = document.getElementById('lg-btn'), lgLabel = document.getElementById('lg-label'), lgp = document.getElementById('lgp');
   var lgTab = 't', lgLoading = null;
-  function lgData() { return (window.TABLES || {})[cat]; }
+  function lgData() { return (window.TABLES || {})[tournament]; }
   function lgLoad() {
     if (window.TABLES) return Promise.resolve();
     if (lgLoading) return lgLoading;
@@ -198,9 +200,9 @@
   }
   function lgClose() { lgp.hidden = true; lgBtn.setAttribute('aria-expanded', 'false'); lg.classList.remove('is-open'); }
   function lgSync() {
-    lg.hidden = ['Все','Видео','Мои клубы'].indexOf(cat) >= 0;
+    lg.hidden = tournament==='Все';
     lgClose();
-    if (cat !== 'Все') lgLabel.textContent = cat + ': таблица и календарь';
+    if(tournament!=='Все')lgLabel.textContent=tournament+': таблица, календарь, результаты';
   }
   function logo(src) { return /^https:\/\/pictures\.cdn\.sports\.ru\//.test(src || '') ? '<img src="' + esc(src) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">' : '<i></i>'; }
   function lgRender() {
@@ -209,7 +211,7 @@
       return '<button type="button" role="tab" data-tab="' + t[0] + '" aria-selected="' + (t[0] === lgTab) + '">' + t[1] + '</button>';
     }).join('');
     var body;
-    if (!d) body = '<p class="lgp__empty">Для рубрики «' + esc(cat) + '» данные пока не подключены.</p>';
+    if (!d) body = '<p class="lgp__empty">Для рубрики «' + esc(tournament) + '» данные пока не подключены.</p>';
     else if (lgTab === 't') {
       body = d.table ? '<div class="lgt"><div class="lgt__row lgt__head"><span>#</span><span>Клуб</span><span>И</span><span>РМ</span><span>О</span></div>' +
         d.table.map(function (r, i) {
@@ -332,7 +334,8 @@
     if (chipMoved) { chipMoved = false; return; }   // это было перетаскивание, а не выбор рубрики
     var b = e.target.closest('.chip');
     if (!b) return;
-    cat = b.textContent;
+    cat = b.dataset.section;
+    document.getElementById('clubs-button').hidden=cat!=='Мои клубы';
     lgSync();
     var left = chipsEl.scrollLeft;
     buildChips();
@@ -402,6 +405,10 @@
 
   window.addEventListener('feed-settings',function(){render();});
   feed.addEventListener('click',function(e){if(e.target.closest('[data-clubs]')) F90.openClubs();});
+  var available=RUBRICS.filter(function(r){return r!=='Лига конференций'||ALL.some(function(a){return a.rubric===r;});});
+  tournamentEl.innerHTML='<option value="Все">Все турниры</option>'+available.map(function(r){var count=ALL.filter(function(a){return a.rubric===r;}).length;return '<option value="'+esc(r)+'">'+esc(r)+(count?' · '+count:' · матчи')+'</option>';}).join('');
+  tournamentEl.addEventListener('change',function(){tournament=this.value;lgSync();render();});
+  feed.addEventListener('click',function(e){if(e.target.closest('[data-reset-feed]')){cat='Все';tournament='Все';tournamentEl.value='Все';document.getElementById('clubs-button').hidden=true;document.getElementById('search-clear').click();buildChips();lgSync();render();}});
   buildChips();
   buildRight();
   render();

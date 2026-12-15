@@ -48,7 +48,8 @@
   window.addEventListener('online',online);window.addEventListener('offline',online);online();
   if('serviceWorker' in navigator) window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});});
   var adminAccess=document.getElementById('admin-access');
-  document.getElementById('admin-button').addEventListener('click',function(){
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('[data-admin-access]'))return;
     if(location.hostname==='localhost'||location.hostname==='127.0.0.1'){
       document.getElementById('admin-editor-link').href='/admin/';
       document.getElementById('admin-access-note').textContent='Редактор открыт на этом компьютере. Сохранение обновляет локальную копию новостей.';
