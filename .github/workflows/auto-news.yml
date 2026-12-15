@@ -71,5 +71,6 @@ jobs:
             git add -A assets/news || true
             git add -A assets/video || true
             git commit -m "Автоновости: $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git pull --rebase origin main
             git push
           fi
