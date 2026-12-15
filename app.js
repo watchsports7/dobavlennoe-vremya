@@ -284,6 +284,7 @@
     if(clubLinks)document.getElementById('sheet-body').insertAdjacentHTML('beforeend','<nav class="sheet-clubs" aria-label="Клубы в новости">'+clubLinks+'</nav>');
     sheet.querySelector('.sheet__inner').scrollTop = 0;
     sheet.showModal();
+    if(window.F90Analytics)window.F90Analytics.article(a.id,a.title);
   }
 
   function share(a) {
@@ -357,7 +358,7 @@
   document.getElementById('prev').addEventListener('click', function () { go(-1); });
   document.getElementById('next').addEventListener('click', function () { go(1); });
   document.getElementById('sheet-close').addEventListener('click', function () { sheet.close(); });
-  sheet.addEventListener('close', function () { var m=document.getElementById('sheet-media'); m.querySelectorAll('video').forEach(function(v){v.pause();v.removeAttribute('src');v.load();}); m.innerHTML = ''; });
+  sheet.addEventListener('close', function () { if(window.F90Analytics)window.F90Analytics.feed(); var m=document.getElementById('sheet-media'); m.querySelectorAll('video').forEach(function(v){v.pause();v.removeAttribute('src');v.load();}); m.innerHTML = ''; });
   sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
 
   document.addEventListener('keydown', function (e) {
