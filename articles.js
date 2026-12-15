@@ -5,6 +5,33 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "aoy5zrk-jwiu",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "Матч «Сарагоса» — «Барселона»",
+    "lede": "Встреча 1/16 финала Кубка Испании пройдёт на стадионе «Иберкаха Эстадио» в Сарагосе.",
+    "read": 1,
+    "body": [
+      "Матч между «Сарагосой» и «Барселоной» состоится в рамках 1/16 финала Кубка Испании."
+    ],
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/spain/news/saragosa-barselona-vo-skolko-nachalo-matcha-kubka-ispanii-gde-smotret-translyaciyu-15-dekabrya-2026-2486425/"
+    },
+    "added": "2026-12-15T17:11:09.936Z",
+    "sourcePublished": "2026-12-15T17:00:02.000Z",
+    "origin": "auto",
+    "sourceSnapshot": {
+      "title": "«Сарагоса» — «Барселона»: во сколько начало матча Кубка Испании, где смотреть трансляцию",
+      "text": "Встреча 1/16 финала пройдет на стадионе «Иберкаха Эстадио» в Сарагосе.",
+      "cats": [
+        "Футбол - Испания"
+      ]
+    }
+  },
+  {
     "id": "aow7y5s-zgyi",
     "type": "news",
     "cat": "Трансфер",

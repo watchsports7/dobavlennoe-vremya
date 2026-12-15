@@ -1,15 +1,20 @@
 {
   "runId": null,
   "usage": {
-    "inputTokens": 0,
-    "outputTokens": 0
+    "inputTokens": 2921,
+    "outputTokens": 179
   },
   "photos": 0,
-  "started": "2026-12-15T16:42:07.340Z",
-  "lastSuccess": "2026-12-15T16:42:11.164Z",
+  "started": "2026-12-15T17:11:03.413Z",
+  "lastSuccess": "2026-12-15T17:11:10.216Z",
   "state": "success",
-  "published": 0,
-  "rejected": 0,
-  "events": [],
-  "finished": "2026-12-15T16:42:11.164Z"
+  "published": 1,
+  "rejected": 1,
+  "events": [
+    {
+      "kind": "skipped",
+      "text": "отклонено: «Это вполне оправданное решение». Нигматуллин — о продлении контракта с Максименко → skip: не подходит"
+    }
+  ],
+  "finished": "2026-12-15T17:11:10.216Z"
 }
