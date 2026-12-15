@@ -81,6 +81,7 @@ server {
  error_log /var/log/nginx/football90-error.log warn;
 }
 NGINX
+if [ -f /etc/nginx/snippets/football90-admin.conf ]; then /opt/football90-node/bin/node /home/football90/site/auto/enable-web-admin.mjs; fi
 nginx -t
 systemctl reload nginx
 install -d -m 755 /etc/letsencrypt/renewal-hooks/deploy

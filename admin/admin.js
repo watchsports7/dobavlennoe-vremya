@@ -178,9 +178,15 @@
       .catch(function (e) { say(e.message, true); }).finally(function(){$('save').disabled=false;});
   });
 
+  function toolsLabel(){var on=false;try{on=localStorage.getItem('f90-editor-tools')==='1';}catch(_){}$('editor-tools-toggle').textContent=on?'Скрыть кнопки «Править»':'Показывать кнопки «Править»';}
+  $('editor-tools-toggle').addEventListener('click',function(){try{localStorage.setItem('f90-editor-tools',localStorage.getItem('f90-editor-tools')==='1'?'off':'1');toolsLabel();}catch(_){say('Браузер не разрешает сохранить настройку.',true);}});
   api('/api/data').then(function (d) {
     state.site = d.site; state.articles = d.articles; state.revision=d.revision;
+    try{if(localStorage.getItem('f90-editor-tools')!=='off')localStorage.setItem('f90-editor-tools','1');}catch(_){}
+    toolsLabel();
+    var editId=new URLSearchParams(location.search).get('edit');
+    if(editId){state.cur=state.articles.findIndex(function(a){return a.id===editId;});if(state.cur<0)say('Новость не найдена в актуальной ленте.',true);}
     $('demo').checked = !!d.site.demo;
-    fill(); renderList();
+    fill(state.cur>=0?state.articles[state.cur]:undefined); renderList();
   }).catch(function () { say('Редактор работает только через node server.mjs (см. инструкцию).', true); });
 })();

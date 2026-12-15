@@ -142,6 +142,7 @@
           '<button type="button" data-act="like" aria-pressed="' + has('likes', a.id) + '" aria-label="Огонь">' + ICON.fire + '</button>' +
           '<button type="button" data-act="save" aria-pressed="' + has('saved', a.id) + '" aria-label="Сохранить">' + ICON.save + '</button>' +
           '<button type="button" data-act="share" aria-label="Поделиться">' + ICON.share + '</button>' +
+          '<a class="editor-edit" href="admin/?edit='+encodeURIComponent(a.id)+'" target="_blank" rel="noopener" aria-label="Править новость"><b aria-hidden="true">✎</b><span>Править</span></a>' +
         '</div>' +
         (i === 0 && list.length > 1 ? '<p class="hint" aria-hidden="true">Свайп вверх</p>' : '') +
       '</article>';

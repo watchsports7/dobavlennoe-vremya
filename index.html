@@ -28,7 +28,7 @@
     <a class="header-clubs" href="teams/">Клубы РПЛ</a>
     <span class="demo" id="demo" title="Все клубы, игроки и счета в ленте вымышлены" hidden>ДЕМО</span>
   </div>
-  <div class="feed-tools"><label class="tournament-filter" for="tournament-filter"><span class="sr-only">Фильтр по турниру</span><select id="tournament-filter"><option value="Все">Все турниры</option></select></label><button id="clubs-button" type="button" hidden>Выбрать клубы</button><button id="search-button" type="button" aria-controls="feed-search" aria-expanded="false">Поиск</button><span id="offline-indicator" hidden>Без сети</span></div>
+  <div class="feed-tools"><label class="tournament-filter" for="tournament-filter"><span class="sr-only">Фильтр по турниру</span><select id="tournament-filter"><option value="Все">Все турниры</option></select></label><button id="clubs-button" type="button" hidden>Выбрать клубы</button><button id="search-button" type="button" aria-controls="feed-search" aria-expanded="false">Поиск</button><a class="admin-login" href="admin/" target="_blank" rel="noopener" aria-label="Войти в админку">Войти</a><span id="offline-indicator" hidden>Без сети</span></div>
   <div id="feed-search" class="feed-search" hidden><label class="sr-only" for="search-input">Поиск по новостям</label><input id="search-input" type="search" placeholder="Клуб, игрок, турнир…" autocomplete="off"><button id="search-clear" type="button" aria-label="Очистить поиск">×</button><span id="search-count" role="status" aria-live="polite"></span></div>
   <nav class="chips" id="chips" aria-label="Разделы ленты"></nav>
   <div class="lg" id="lg" hidden>
@@ -70,10 +70,10 @@
 <dialog id="admin-access" class="preferences" aria-labelledby="admin-access-title">
   <div class="preferences__head"><h2 id="admin-access-title">Редактор новостей</h2><button id="admin-access-close" type="button" aria-label="Закрыть">Закрыть</button></div>
   <p>Редактируйте текст, добавляйте фотографии и видео, создавайте и удаляйте новости.</p>
-  <a class="admin-access-link" id="admin-editor-link" href="http://localhost:5180/admin/" target="_blank" rel="noopener">Открыть редактор</a>
-  <p id="admin-access-note">Для входа откройте PowerShell, выполните команду ниже и введите пароль сервера. Оставьте окно подключения открытым, затем нажмите «Открыть редактор».</p>
-  <code id="admin-access-command">ssh -N -L 5180:127.0.0.1:5180 root@135.106.194.76</code>
-  <p id="admin-access-publishing">Соединение защищено SSH. Редактор на Selectel отправляет сохранённые новости на сайт; обновление GitHub Pages занимает несколько минут.</p>
+  <a class="admin-access-link" id="admin-editor-link" href="admin/" target="_blank" rel="noopener">Открыть редактор</a>
+  <p id="admin-access-note">Нажмите «Открыть редактор». Браузер запросит логин и пароль администратора.</p>
+  <code id="admin-access-command" hidden></code>
+  <p id="admin-access-publishing">После сохранения редактор отправляет изменения и обновляет сайт. Для входа используйте защищённый адрес https://90plus.ru/admin/.</p>
 </dialog>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
@@ -82,6 +82,7 @@
 <script src="club-matching.js"></script>
 <script src="reading.js"></script>
 <script src="highlights.js"></script>
+<script src="editor-tools.js"></script>
 <script src="features.js"></script>
 <script src="app.js"></script>
 <script src="sheet-swipe.js"></script>

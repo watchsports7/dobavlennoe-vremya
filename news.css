@@ -11,3 +11,5 @@
 .club-directory a:hover { border-color:#d4ff3f; background:#d4ff3f09; }
 .club-directory img { width:36px; height:36px; object-fit:contain; flex:none; }
 .club-directory span { min-width:0; overflow-wrap:anywhere; font-size:14px; line-height:1.4; }
+
+.editor-edit { display:none; }.editor-mode .editor-edit { display:inline-block; color:#d4ff3f; }
