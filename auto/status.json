@@ -1,20 +1,15 @@
 {
   "runId": null,
   "usage": {
-    "inputTokens": 7180,
-    "outputTokens": 676
+    "inputTokens": 0,
+    "outputTokens": 0
   },
   "photos": 0,
-  "started": "2026-12-15T19:11:03.640Z",
-  "lastSuccess": "2026-12-15T19:11:19.061Z",
+  "started": "2026-12-15T19:42:07.566Z",
+  "lastSuccess": "2026-12-15T19:42:12.577Z",
   "state": "success",
-  "published": 2,
-  "rejected": 1,
-  "events": [
-    {
-      "kind": "skipped",
-      "text": "отклонено: «Краснодару» придётся заплатить € 20+2 млн для покупки Карраскаля — журналист Лемос → skip: проверка фактов: участники трансфера не подтверждены источником"
-    }
-  ],
-  "finished": "2026-12-15T19:11:19.061Z"
+  "published": 0,
+  "rejected": 0,
+  "events": [],
+  "finished": "2026-12-15T19:42:12.577Z"
 }
