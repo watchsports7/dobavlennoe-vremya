@@ -350,3 +350,6 @@ a { color: inherit; }
 
 .sheet__grab { display:none; }
 @media(max-width:640px) { .sheet__grab { display:grid; place-items:center; width:100%; height:30px; padding:0; background:none; border:0; touch-action:none; }.sheet__grab span { width:42px; height:4px; background:#b3b6ac; border-radius:5px; }.sheet__inner { height:calc(100% - 30px); overscroll-behavior-y:contain; padding-top:10px; }.sheet.is-dragging { animation:none; transition:none; } }
+
+.chips .chip { min-width:0; padding:0 5px; font-size:13px; white-space:normal; }.highlight-stamp { color:var(--lime); border:1px solid #d4ff3f55; padding:3px 6px; border-radius:4px; font:600 10px var(--body); }
+@media(max-width:360px) { .chips { gap:4px; }.chips .chip { font-size:12px; padding:0 4px; } }

@@ -74,6 +74,7 @@ const server = http.createServer(async (req, res) => {
         if(REMOTE)await syncEditor(ROOT);
         if(typeof d.revision!=='string'||d.revision!==revision())return json(res,409,{error:'Лента обновилась после открытия редактора. Скопируйте свой текст и обновите редактор, чтобы загрузить новые новости.'});
         if (!Array.isArray(d.articles)) return json(res, 400, { error: 'articles must be an array' });
+        for(const a of d.articles){if(a.featured!==undefined&&typeof a.featured!=='boolean')return json(res,400,{error:'Неверная отметка «Главное»'});if(a.featured===true&&!Number.isFinite(Date.parse(a.featuredUntil)))return json(res,400,{error:'Укажите срок показа в «Главном»'});}
         const previous = new Map(readData().articles.map(a => [a.id,a]));
         for (const article of d.articles) { if (!article.added) { const old=previous.get(article.id); if (old?.added) article.added=old.added; else if (!old) article.added=new Date().toISOString(); } }
         for (const article of d.articles) {
@@ -110,7 +111,7 @@ const server = http.createServer(async (req, res) => {
     // static files
     let rel = decodeURIComponent(url.pathname);
     if (rel.endsWith('/')) rel += 'index.html';
-    if(!/^(?:\/(?:index\.html|styles\.css|app\.js|features\.js|reading\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html|about\.html|contacts\.html|storage\.html|storage\.js|sheet-swipe\.js|news\.css|club-follow\.js|club-matching\.js|sitemap\.xml|migration\.js|robots\.txt)|\/(?:news|teams)\/[a-zA-Z0-9_-]+\.html|\/admin\/(?:index\.html|admin\.js|bot\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
+    if(!/^(?:\/(?:index\.html|styles\.css|app\.js|features\.js|reading\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html|about\.html|contacts\.html|storage\.html|storage\.js|sheet-swipe\.js|news\.css|club-follow\.js|club-matching\.js|highlights\.js|sitemap\.xml|migration\.js|robots\.txt)|\/(?:news|teams)\/[a-zA-Z0-9_-]+\.html|\/admin\/(?:index\.html|admin\.js|bot\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
     const file = path.normalize(path.join(ROOT, rel));
     if (!file.startsWith(ROOT + path.sep) || /(^|[\\/])server\.mjs$/.test(file) || /[\\/]\./.test(file.slice(ROOT.length))) {
       res.writeHead(404); return res.end('Not found');

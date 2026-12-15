@@ -28,7 +28,7 @@
 
   function renderList() {
     $('list').innerHTML = state.articles.map(function (a, i) {
-      return '<div class="item' + (i === state.cur ? ' is-on' : '') + '"><div><b>' + esc(a.title) + '</b><small>' + esc(a.cat) + ' · ' + a.type + '</small></div>' +
+      return '<div class="item' + (i === state.cur ? ' is-on' : '') + '"><div><b>' + esc(a.title) + '</b><small>' + (a.featured&&Date.parse(a.featuredUntil)>Date.now()?'★ Главное · ':'') + esc(a.cat) + ' · ' + a.type + '</small></div>' +
         '<div class="btns"><button type="button" data-up="' + i + '" aria-label="Выше">↑</button><button type="button" data-down="' + i + '" aria-label="Ниже">↓</button>' +
         '<button type="button" data-edit="' + i + '">Править</button></div></div>';
     }).join('') || '<p class="hint">Лента пуста. Нажмите «Новая карточка».</p>';
@@ -46,6 +46,9 @@
     a = a || { type: 'news', cat: '', league: '', title: '', lede: '', body: [], read: 1 };
     $('type').value = a.type; showType();
     $('cat').value = a.cat || ''; $('league').value = a.league || ''; $('rubric').value = a.rubric || '';
+    $('featured').checked=a.featured===true&&Date.parse(a.featuredUntil)>Date.now();
+    var until=Date.parse(a.featuredUntil)>Date.now()?new Date(a.featuredUntil):new Date(Date.now()+86400000);
+    $('featured-until').value=new Date(until.getTime()-until.getTimezoneOffset()*60000).toISOString().slice(0,16);
     $('title').value = a.title || ''; $('lede').value = a.lede || '';
     $('body').value = (a.body || []).join('\n\n');
     $('alt').value = a.alt || '';
@@ -75,6 +78,8 @@
       title: $('title').value.trim(), lede: $('lede').value.trim(),
       read: Math.max(1, Math.round(words / 180)), body: body.length ? body : [$('lede').value.trim()]
     };
+    a.featured=$('featured').checked;
+    if(a.featured){var expires=new Date($('featured-until').value);if(Number.isFinite(+expires))a.featuredUntil=expires.toISOString();}
     if (cur.src) a.src = cur.src;
     if (cur.photo && !state.photo) a.photo = cur.photo;
     if (cur.added) a.added = cur.added;
@@ -136,6 +141,7 @@
   // переносит форму в список; true, если получилось
   function applyForm(quiet) {
     var a = collect(), err = validate(a);
+    if(a.featured&&(!a.featuredUntil||Date.parse(a.featuredUntil)<=Date.now()))err='Для «Главного» укажите время окончания позже текущего.';
     if (err) { say(err, true); return false; }
     if (state.cur < 0) { state.articles.unshift(a); state.cur = 0; } else state.articles[state.cur] = a;
     renderList();

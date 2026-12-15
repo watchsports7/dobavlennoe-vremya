@@ -12,7 +12,7 @@
 
   // Фото без версии 1280px (см. assets/img)
   var NO_FULL = { 'photo-f158515625': true };
-  var cat = 'Все';
+  var cat = !location.hash&&ALL.some(function(a){return F90Highlights.active(a);})?'Главное':'Все';
   var tournament='Все';
   var tournamentEl=document.getElementById('tournament-filter');
   var list = ALL;
@@ -122,7 +122,7 @@
   }
 
   function render() {
-    list = ALL.filter(function(a) { return (cat === 'Все' || (cat === 'Видео' ? F90.isVideo(a) : cat === 'Мои клубы' ? F90.selected(a) : false)) && (tournament==='Все'||a.rubric===tournament) && F90.matches(a); });
+    list = ALL.filter(function(a) { return (cat === 'Все' || (cat==='Главное'?F90Highlights.active(a):cat === 'Видео' ? F90.isVideo(a) : cat === 'Мои клубы' ? F90.selected(a) : false)) && (tournament==='Все'||a.rubric===tournament) && F90.matches(a); });
     document.getElementById('search-count').textContent = F90.hasQuery() ? 'Найдено: ' + list.length : '';
     var html = list.map(function (a, i) {
       var hideTitle = a.type === 'quote';
@@ -130,7 +130,7 @@
       return '<article class="card' + (data ? ' card--data' : ((a.img || a.photo || a.poster) ? '' : ' card--nophoto')) + '" data-id="' + a.id + '" aria-label="Новость ' + (i + 1) + ' из ' + list.length + '">' +
         ((a.img || a.photo || a.poster || (a.type === 'video' && a.video && a.video.src)) ? mediaTag(a, i === 0) : '') + F90.art(a) + playBtn(a) +
         '<div class="card__text">' +
-          '<p class="meta"><span class="tag tag--' + a.type + '">' + esc(a.cat) + '</span>' +
+          '<p class="meta">'+(F90Highlights.active(a)?'<span class="highlight-stamp">Выбор редактора</span>':'')+'<span class="tag tag--' + a.type + '">' + esc(a.cat) + '</span>' +
             (a.video ? '<span class="vlen">' + esc(a.video.len) + '</span>' : '') + esc(a.league || '') + '</p>' +
           '<div class="card-stamps">' + F90.time(a) + F90.mark(a) + '</div>' +
           feature(a) +
@@ -147,7 +147,7 @@
       '</article>';
     }).join('');
     html += '<section class="card end" aria-label="Конец ленты"><h2>' + (list.length ? 'Это всё на сегодня' : (F90.hasQuery() ? 'Ничего не найдено' : cat === 'Мои клубы' && !F90.hasClubs() ? 'Выберите свои клубы' : 'Здесь пока пусто')) + '</h2>' +
-      '<p>' + (DEMO ? 'Клубы, игроки и счета в этой ленте вымышлены. Это демо-версия сайта.' : (list.length ? 'Новые материалы появятся здесь.' : (F90.hasQuery()?'Попробуйте другое имя или название клуба.':cat==='Мои клубы'&&!F90.hasClubs()?'Выберите команды, чтобы собрать свою ленту.':tournament!=='Все'?'Свежих новостей пока нет. Таблица, календарь и результаты доступны в меню турнира выше.':'Подходящих материалов пока нет. Посмотрите другие новости.'))) + '</p>' +
+      '<p>' + (DEMO ? 'Клубы, игроки и счета в этой ленте вымышлены. Это демо-версия сайта.' : (list.length ? 'Новые материалы появятся здесь.' : (F90.hasQuery()?'Попробуйте другое имя или название клуба.':cat==='Мои клубы'&&!F90.hasClubs()?'Выберите команды, чтобы собрать свою ленту.':cat==='Главное'?'В этой подборке пока нет материалов. Откройте все новости.':tournament!=='Все'?'Свежих новостей пока нет. Таблица, календарь и результаты доступны в меню турнира выше.':'Подходящих материалов пока нет. Посмотрите другие новости.'))) + '</p>' +
       (cat === 'Мои клубы' ? '<button class="more" type="button" data-clubs>Выбрать клубы</button>' : (list.length?'<button class="more" type="button" data-top>Наверх</button>':'<button class="more" type="button" data-reset-feed>Все новости</button>')) +
       '<a class="credit-link" href="contacts.html">Контакты</a><a class="credit-link" href="storage.html">Cookies и настройки</a><a class="credit-link" href="about.html">О проекте</a><a class="credit-link" href="teams/">Клубы РПЛ</a><a class="credit-link" href="news/">Новости списком</a><button class="credit-link admin-footer" type="button" data-admin-access>Вход для редактора</button></section>';
     feed.innerHTML = html;
@@ -177,7 +177,7 @@
 
   var RUBRICS = ["Россия","Англия","Испания","Франция","Германия","Лига чемпионов","Лига Европы","Лига конференций"];
   function buildChips() {
-    var cats = ['Все','Видео','Мои клубы'];
+    var cats = ['Главное','Все','Видео','Мои клубы'];
     chipsEl.innerHTML = cats.map(function (c) {
       return '<button class="chip" type="button" aria-pressed="' + (c === cat) + '" data-section="'+esc(c)+'">' + (c==='Все'?'Все новости':esc(c)) + '</button>';
     }).join('');
@@ -424,6 +424,6 @@
     if (at > -1) feed.scrollTop = at * feed.clientHeight;
     update();
   }
-  setInterval(function(){feed.querySelectorAll('.card-time').forEach(function(el){el.textContent=ago({added:el.dateTime});});},60000);
+  setInterval(function(){if(cat==='Главное'&&list.some(function(a){return !F90Highlights.active(a);})){if(!ALL.some(function(a){return F90Highlights.active(a);}))cat='Все';buildChips();render();}feed.querySelectorAll('.card-time').forEach(function(el){el.textContent=ago({added:el.dateTime});});},60000);
   feed.focus({ preventScroll: true });
 })();
