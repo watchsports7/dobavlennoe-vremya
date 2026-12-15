@@ -5,6 +5,77 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "aoe5vds-la9d",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "«Барселона» рассматривает Малена из «Ромы» как приоритетную цель на лето",
+    "lede": "По сообщению СМИ, каталонцы видят в нападающем римлян главную цель в летнем трансферном окне. Подтверждённых переговоров в тексте нет.",
+    "read": 1,
+    "body": [
+      "Сообщается, что «Барселона» рассматривает Дониэлла Малена, нападающего итальянской «Ромы», как приоритетную цель для летнего трансферного окна.",
+      "В заголовке источник называет Малена лучшим бомбардиром Серии А. Официальных предложений или договорённостей в материале не упоминается."
+    ],
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6740984-barselona-hochet-podpisat-luchshego-bombardira-serii-a-v-letnee-okno-the-touchline.html"
+    },
+    "added": "2026-12-15T08:26:21.017Z",
+    "sourcePublished": "2026-12-15T07:40:04.000Z",
+    "origin": "auto",
+    "sourceSnapshot": {
+      "title": "«Барселона» хочет подписать лучшего бомбардира Серии А в летнее окно — The Touchline",
+      "text": "«Барселона» рассматривает нападающего итальянской «Ромы» Дониэлла Малена в качестве приоритетной цели для летнего трансферного окна.",
+      "cats": [
+        "Футбол",
+        "Испания",
+        "Италия",
+        "Трансферы",
+        "ФК Барселона",
+        "ФК Рома",
+        "Серия А",
+        "Дониэлл Мален",
+        "news",
+        "breaking"
+      ]
+    }
+  },
+  {
+    "id": "aocovz4-xgle",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Франция",
+    "league": "Франция",
+    "title": "ПСЖ не проявляет интереса к Батракову, сообщил журналист L'Équipe",
+    "lede": "Журналист L'Équipe Жозе Барросо сообщил, что «ПСЖ» не интересуется полузащитником «Галатасарая» и сборной России Алексеем Батраковым.",
+    "read": 1,
+    "body": [
+      "По словам Жозе Барросо, парижский клуб не проявляет интереса к Алексею Батракову, который играет за «Галатасарай» и выступает за сборную России."
+    ],
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6740974-zhurnalist-l-equipe-zayavil-chto-pszh-ne-interesuetsya-batrakovym.html"
+    },
+    "added": "2026-12-15T08:26:40.688Z",
+    "sourcePublished": "2026-12-15T06:58:52.000Z",
+    "origin": "auto",
+    "sourceSnapshot": {
+      "title": "Журналист L’Équipe заявил, что «ПСЖ» не интересуется Батраковым",
+      "text": "Журналист L’Equipe Жозе Барросо сообщил, что «ПСЖ» не проявляет интереса к полузащитнику «Галатасарая» и сборной России Алексею Батракову.",
+      "cats": [
+        "Футбол",
+        "Франция",
+        "Турция",
+        "ФК ПСЖ",
+        "РБ Спорт",
+        "ФК Галатасарай",
+        "Алексей Батраков",
+        "news"
+      ]
+    }
+  },
+  {
     "id": "ao7pvj4-sjmn",
     "type": "news",
     "cat": "Новости",
@@ -92,7 +163,7 @@ window.ARTICLES = [
     },
     "tg": "championat/90184",
     "poster": "https://cdn4.telesco.pe/file/p4xtYmf1U-z9Mjzc2NTQm873v6H8H3tHiRb1ZAR25pYTCpAkQX2_kAFANSK8fcOgoxOstqXouzmB6XOb02s0ysvi6UdbhvMDYFdVv281JL7wvtNHYiVq4vzJSDIfdudN55LUgP0zRkEhQTd1XCmy57eEKUJVOdwIfvv8RC4khGfuXPtrbnAjua5lIZzXezn0VIDA11zJDHETPasWE2CZJvJIpWIs5vFMP3ywYBe4mwrZ7oxAul1SZis6zKyxz-hUjy13OSHH0TSEXxhaFB2LLGI500VYYrQazWVNe2A9yjjpD-vJiShhUxRWMEe3xsrkPNsdoH5hcxzuaLVS0Ikfbg",
-    "posterUpdated": "2026-12-15T06:49:55.282Z",
+    "posterUpdated": "2026-12-15T08:26:45.430Z",
     "clip": "assets/video/telegram-championat-90184.mp4"
   },
   {
@@ -184,7 +255,7 @@ window.ARTICLES = [
     "tg": "baza_sport/5807",
     "added": "2026-12-14T18:23:31.590Z",
     "poster": "https://cdn4.telesco.pe/file/pNP91sL4zRTiUWNKDYZU1_2JUbG3eIM_9PCfEQdQW9fj3vYTGoETkoFwwpqxgHcj86SktXwq9c2t-Hey6pw9teexRmVrd_vFrkXym-AV2yTnwjsu2Gk58SV4GK_9M8-v33p5MdPDCHWXhyzjci1MAL-sGtrutfzoIETQy2HfYB8K57f5O3-F60UVOFg06QUwV7EOo92iZ99AIxo1-AGjp1OptKkIrpOz3oSYCsI2xmCWOkH02ynmcWpafIJ9ADL2oNRk-rNJ1qRwrP4LFYgf0S5dfA7h-7x6xBLAkyBjaEkofu4nzQjN-rysQBYgavifn5OTO9Ka6T1PkOEgcMlkKA",
-    "posterUpdated": "2026-12-15T06:49:55.458Z",
+    "posterUpdated": "2026-12-15T08:26:45.711Z",
     "clip": "assets/video/telegram-baza_sport-5807.mp4"
   },
   {
