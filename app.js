@@ -149,7 +149,7 @@
     html += '<section class="card end" aria-label="Конец ленты"><h2>' + (list.length ? 'Это всё на сегодня' : (F90.hasQuery() ? 'Ничего не найдено' : cat === 'Мои клубы' && !F90.hasClubs() ? 'Выберите свои клубы' : 'Здесь пока пусто')) + '</h2>' +
       '<p>' + (DEMO ? 'Клубы, игроки и счета в этой ленте вымышлены. Это демо-версия сайта.' : (list.length ? 'Новые материалы появятся здесь.' : (F90.hasQuery()?'Попробуйте другое имя или название клуба.':cat==='Мои клубы'&&!F90.hasClubs()?'Выберите команды, чтобы собрать свою ленту.':tournament!=='Все'?'Свежих новостей пока нет. Таблица, календарь и результаты доступны в меню турнира выше.':'Подходящих материалов пока нет. Посмотрите другие новости.'))) + '</p>' +
       (cat === 'Мои клубы' ? '<button class="more" type="button" data-clubs>Выбрать клубы</button>' : (list.length?'<button class="more" type="button" data-top>Наверх</button>':'<button class="more" type="button" data-reset-feed>Все новости</button>')) +
-      '<a class="credit-link" href="contacts.html">Контакты</a><a class="credit-link" href="storage.html">Cookies и настройки</a><a class="credit-link" href="about.html">О проекте</a><a class="credit-link" href="teams/">Клубы РПЛ</a><a class="credit-link" href="news/">Новости списком</a><button class="credit-link admin-footer" type="button" data-admin-access>Вход для редактора</button><a class="credit-link" href="credits.html">Авторы фотографий</a></section>';
+      '<a class="credit-link" href="contacts.html">Контакты</a><a class="credit-link" href="storage.html">Cookies и настройки</a><a class="credit-link" href="about.html">О проекте</a><a class="credit-link" href="teams/">Клубы РПЛ</a><a class="credit-link" href="news/">Новости списком</a><button class="credit-link admin-footer" type="button" data-admin-access>Вход для редактора</button></section>';
     feed.innerHTML = html;
     feed.scrollTop = 0;
     segs.innerHTML = list.map(function () { return '<i></i>'; }).join('');
@@ -396,7 +396,7 @@
           return '<li><button type="button" class="side__item" data-open="' + esc(x.id) + '"><span class="side__t">' + esc(x.title) + '</span><span class="side__m">' + esc(x.cat) + '</span></button></li>';
         }).join('') + '</ul>'
       : '<p class="side__empty">Нажмите закладку на карточке, и новость появится здесь. Список хранится только в вашем браузере.</p>') +
-      '<p class="side__foot"><a href="contacts.html">Контакты</a> · <a href="storage.html">Cookies и настройки</a> · <a href="about.html">О проекте</a> · <a href="credits.html">Авторы фотографий</a></p>';
+      '<p class="side__foot"><a href="contacts.html">Контакты</a> · <a href="storage.html">Cookies и настройки</a> · <a href="about.html">О проекте</a></p>';
   }
   sideL.addEventListener('click', function (e) {
     var b = e.target.closest('[data-go]');
