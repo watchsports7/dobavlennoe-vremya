@@ -1,20 +1,15 @@
 {
   "runId": null,
   "usage": {
-    "inputTokens": 4486,
-    "outputTokens": 314
+    "inputTokens": 0,
+    "outputTokens": 0
   },
   "photos": 0,
-  "started": "2026-12-15T13:11:04.084Z",
-  "lastSuccess": "2026-12-15T13:11:20.272Z",
+  "started": "2026-12-15T13:42:07.789Z",
+  "lastSuccess": "2026-12-15T13:42:12.311Z",
   "state": "success",
-  "published": 2,
-  "rejected": 1,
-  "events": [
-    {
-      "kind": "skipped",
-      "text": "отклонено: Уэйн Руни ждёт признания от «Ман Юнайтед», что они сражаются за сохранение прописки в АПЛ → skip: не подходит"
-    }
-  ],
-  "finished": "2026-12-15T13:11:20.272Z"
+  "published": 0,
+  "rejected": 0,
+  "events": [],
+  "finished": "2026-12-15T13:42:12.311Z"
 }
