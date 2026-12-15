@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
-import {excludedReason,rubricOf,validateCard,duplicateOf,parseModelJson,remainingBudget} from '../auto/quality.mjs';
+import {excludedReason,rubricOf,validateCard,duplicateOf,parseModelJson,remainingBudget,remainingVideoBudget} from '../auto/quality.mjs';
 import {createCardModel,createFactVerifier} from '../auto/model.mjs';
 import {articleLinks,imageCandidates,matchArticle,createPhotoFinder} from '../auto/photos.mjs';
 
@@ -44,6 +44,20 @@ test('Общий часовой лимит учитывает новости и 
  assert.equal(remainingBudget(recent,config,now),1);
  assert.equal(remainingBudget([...recent,{origin:'auto',added:new Date(now-60000).toISOString()}],config,now),0);
  assert.equal(remainingBudget([{origin:'manual',added:new Date(now).toISOString()}],config,now),3);
+});
+
+test('Видео публикуется не чаще одного за 60 минут, независимо от числа запусков',()=>{
+ const now=Date.parse('2026-12-15T14:41:00Z'),config={maxPerHour:3,telegram:{maxPerHour:1},sources:[]};
+ const recent=[{origin:'auto',type:'news',added:new Date(now-10000).toISOString()}];
+ assert.equal(remainingVideoBudget(recent,config,now),1);
+ const video={origin:'auto',type:'telegram',added:new Date(now-30*60000).toISOString()};
+ assert.equal(remainingVideoBudget([...recent,video],config,now),0);
+ assert.equal(remainingBudget([...recent,video],config,now),1);
+ assert.equal(remainingVideoBudget([video],config,now+30*60000-1),0);
+ assert.equal(remainingVideoBudget([video],config,now+30*60000),1);
+ assert.equal(remainingVideoBudget([{...video,type:'video'}],config,now),0);
+ assert.equal(remainingVideoBudget([{...video,origin:'manual'}],config,now),1);
+ assert.equal(remainingVideoBudget([],{...config,telegram:{maxPerHour:0}},now),0);
 });
 test('JSON разбирается даже с ограждением и скобками внутри строк',()=>{
  assert.deepEqual(parseModelJson('```json\n{"skip":false,"title":"{пример}"}\n```'),{skip:false,title:'{пример}'});

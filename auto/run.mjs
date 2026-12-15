@@ -10,7 +10,7 @@
 //  - цитата принимается, только если она дословно есть в исходнике;
 //  - к каждой карточке сохраняется ссылка на источник; фото чужих сайтов не берутся.
 import fs from 'node:fs';
-import {rubricOf,excludedReason,validateCard,duplicateOf,remainingBudget,sourceQualityIssue} from './quality.mjs';
+import {rubricOf,excludedReason,validateCard,duplicateOf,remainingBudget,remainingVideoBudget,sourceQualityIssue} from './quality.mjs';
 import {createCardModel,createFactVerifier} from './model.mjs';
 import {factChecklist} from './required-facts.mjs';
 import {createPhotoFinder} from './photos.mjs';
@@ -373,29 +373,11 @@ async function main() {
   const added = [];
   const available=remainingBudget(articles,CONFIG);
   if(!available)log('лимит публикаций за час достигнут');
-  let attempts = 0;
-  for (const item of fresh) {
-    if (added.length >= Math.min(CONFIG.maxPerRun,available) || attempts >= (CONFIG.maxAttempts || 8)) break;
-    attempts++;
-    if (have.has(item.link)) { seen.add(item.guid); continue; }
-    const incomplete=sourceQualityIssue(item);
-    if(incomplete){seen.add(item.guid);log('отклонено:',item.title,'→ '+incomplete);continue;}
-    try {
-      const out = await askClaude(item, added.concat(articles).slice(0, 25).map((a) => a.title));
-      const why = check(out, item);
-      if (why) { seen.add(item.guid); log('отклонено:', item.title, '→', why); continue; }
-      const card = toCard(out, item);
-      const dup=duplicateOf(card,added.concat(articles));
-      if(dup){seen.add(item.guid);log('отклонено:',item.title,'→ дубль: '+dup.title);continue;}
-      const ev = await eventPhoto(item, card.id);
-      if (ev) { card.photo = ev; card.alt = card.title; log('фото события:', ev.url); }
-      added.push(card); seen.add(item.guid);
-      log('добавлено:', out.title);
-    } catch (e) { log('ошибка обработки:', item.title, '→', e.message); }
-  }
+  const videoAvailable=Math.min(available,remainingVideoBudget(articles,CONFIG));
+  if(!videoAvailable&&available)log('лимит видео за 60 минут достигнут');
   let tgAdded = 0, tgTry = 0;
   for (const item of tgItems) {
-    if (added.length>=available || tgAdded >= ((CONFIG.telegram && CONFIG.telegram.maxPerRun) || 1) || tgTry >= ((CONFIG.telegram && CONFIG.telegram.maxAttempts) || 4)) break;
+    if (added.length>=available || tgAdded >= Math.min(CONFIG.telegram?.maxPerRun??1,videoAvailable) || tgTry >= ((CONFIG.telegram && CONFIG.telegram.maxAttempts) || 4)) break;
     tgTry++;
     if(articles.concat(added).some(a=>a.tg===item.tg)){seen.add(item.guid);continue;}
     try {
@@ -413,6 +395,26 @@ async function main() {
       added.unshift(card); tgAdded++; seen.add(item.guid);
       log('видео добавлено:', out.title, '←', item.link);
     } catch (e) { log('ошибка видео:', item.title, '→', e.message); }
+  }
+  let attempts = 0, newsAdded = 0;
+  for (const item of fresh) {
+    if (newsAdded >= CONFIG.maxPerRun || added.length >= available || attempts >= (CONFIG.maxAttempts || 8)) break;
+    attempts++;
+    if (have.has(item.link)) { seen.add(item.guid); continue; }
+    const incomplete=sourceQualityIssue(item);
+    if(incomplete){seen.add(item.guid);log('отклонено:',item.title,'→ '+incomplete);continue;}
+    try {
+      const out = await askClaude(item, added.concat(articles).slice(0, 25).map((a) => a.title));
+      const why = check(out, item);
+      if (why) { seen.add(item.guid); log('отклонено:', item.title, '→', why); continue; }
+      const card = toCard(out, item);
+      const dup=duplicateOf(card,added.concat(articles));
+      if(dup){seen.add(item.guid);log('отклонено:',item.title,'→ дубль: '+dup.title);continue;}
+      const ev = await eventPhoto(item, card.id);
+      if (ev) { card.photo = ev; card.alt = card.title; log('фото события:', ev.url); }
+      added.push(card); newsAdded++; seen.add(item.guid);
+      log('добавлено:', out.title);
+    } catch (e) { log('ошибка обработки:', item.title, '→', e.message); }
   }
   fs.writeFileSync(SEEN_FILE, JSON.stringify([...seen].slice(-1500), null, 0));
   let posterChanged = false;

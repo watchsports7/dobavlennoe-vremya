@@ -251,6 +251,7 @@
   "telegram": {
     "enabled": true,
     "maxPerRun": 1,
+    "maxPerHour": 1,
     "maxAttempts": 4,
     "maxAgeHours": 12,
     "note": "Вертикальные футбольные видео: кадр в ленте и обычный плеер внутри новости, со ссылкой на канал.",

@@ -86,11 +86,17 @@ export function parseModelJson(text){
 }
 export const CARD_SCHEMA={type:'object',additionalProperties:false,properties:{skip:{type:'boolean'},reason:{type:'string'},type:{type:'string',enum:types},cat:{type:'string',enum:cats},league:{type:'string'},title:{type:'string'},lede:{type:'string'},body:{type:'array',items:{type:'string'}},match:{type:['object','null'],additionalProperties:false,properties:{home:{type:'string'},away:{type:'string'},hs:{type:'integer'},as:{type:'integer'},min:{type:'string'}},required:['home','away','hs','as','min']},transfer:{type:['object','null'],additionalProperties:false,properties:{player:{type:'string'},from:{type:'string'},to:{type:'string'},fee:{type:'string'}},required:['player','from','to','fee']},quote:{type:['object','null'],additionalProperties:false,properties:{text:{type:'string'},by:{type:'string'}},required:['text','by']}},required:['skip','reason','type','cat','league','title','lede','body']};
 
-export function remainingBudget(articles,config,now=Date.now()){
- const count=articles.filter(a=>{
+function recentAutomaticCards(articles,config,now){
+ return articles.filter(a=>{
   const date=Date.parse(a.added);
   const automatic=a.origin==='auto'||(!a.origin&&a.src&&(config.sources||[]).some(s=>s.name===a.src.name))||(!a.origin&&a.type==='telegram'&&/^a[a-z0-9]+-/.test(a.id));
   return automatic&&date>now-3600000&&date<=now+60000;
- }).length;
- return Math.max(0,(config.maxPerHour||3)-count);
+ });
+}
+export function remainingBudget(articles,config,now=Date.now()){
+ return Math.max(0,(config.maxPerHour??3)-recentAutomaticCards(articles,config,now).length);
+}
+export function remainingVideoBudget(articles,config,now=Date.now()){
+ const count=recentAutomaticCards(articles,config,now).filter(a=>a.type==='telegram'||a.type==='video').length;
+ return Math.max(0,(config.telegram?.maxPerHour??1)-count);
 }
