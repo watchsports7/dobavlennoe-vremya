@@ -1,5 +1,7 @@
 import {CARD_SCHEMA,parseModelJson} from './quality.mjs';
-export function createCardModel(config,system,{fetchImpl=fetch,apiKey=process.env.ANTHROPIC_API_KEY,onUsage=()=>{}}={}){
+import {modelProvider} from './yandex.mjs';
+export function createCardModel(config,system,{fetchImpl=fetch,apiKey,onUsage=()=>{}}={}){
+ ({fetchImpl,apiKey}=modelProvider(config,{fetchImpl,apiKey}));
  return async function ask(item,recent){
   const prompt='Источник: '+item.source+'\nРубрика: '+item.rubric+'\nЗаголовок: '+item.title+'\nОписание: '+item.text+(item.note?'\n'+item.note:'')+'\nУже опубликованные заголовки (повтор события нужно пропустить):\n'+recent.slice(0,40).map(t=>'- '+t).join('\n');
   let schema=true,lastError;
@@ -16,7 +18,8 @@ export function createCardModel(config,system,{fetchImpl=fetch,apiKey=process.en
  };
 }
 
-export function createFactVerifier(config,{fetchImpl=fetch,apiKey=process.env.ANTHROPIC_API_KEY,onUsage=()=>{}}={}){
+export function createFactVerifier(config,{fetchImpl=fetch,apiKey,onUsage=()=>{}}={}){
+ ({fetchImpl,apiKey}=modelProvider(config,{fetchImpl,apiKey}));
  const schema={type:'object',additionalProperties:false,properties:{supported:{type:'boolean'},issues:{type:'array',items:{type:'string'}}},required:['supported','issues']};
  return async function verify(card,item){
   const response=await fetchImpl('https://api.anthropic.com/v1/messages',{
@@ -25,7 +28,7 @@ export function createFactVerifier(config,{fetchImpl=fetch,apiKey=process.env.AN
   });
   if(!response.ok)throw Error('API фактчекинга '+response.status);
   const data=await response.json();onUsage({inputTokens:data.usage?.input_tokens||0,outputTokens:data.usage?.output_tokens||0,stop:data.stop_reason,stage:'fact-check'});
-  if(data.stop_reason==='max_tokens')throw Error('ответ проверки фактов обрезан');
+  if(data.stop_reason!=='end_turn')throw Error('ответ проверки фактов не завершён');
   const result=parseModelJson((data.content||[]).map(c=>c.text||'').join(''));
   if(typeof result.supported!=='boolean'||!Array.isArray(result.issues))throw Error('неверный ответ проверки фактов');
   return result;

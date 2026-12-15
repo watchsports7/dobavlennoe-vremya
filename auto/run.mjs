@@ -338,7 +338,10 @@ async function updateTables() {
 // ---------- main ----------
 async function main() {
   if (!CONFIG.enabled) return log('выключено в auto/config.json (enabled: false)');
-  if (!DRY && !process.env.AUTO_MOCK && !process.env.ANTHROPIC_API_KEY) throw new Error('нет ANTHROPIC_API_KEY');
+  if (!DRY && !process.env.AUTO_MOCK) {
+   const provider=process.env.AI_PROVIDER||CONFIG.provider||'anthropic';
+   if(provider==='yandex'?!process.env.YANDEX_API_KEY:!process.env.ANTHROPIC_API_KEY)throw new Error('нет API-ключа для '+provider);
+  }
 
   let items = [];
   for (const s of CONFIG.sources) {
