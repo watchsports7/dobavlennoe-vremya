@@ -5,6 +5,75 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "aow7y5s-zgyi",
+    "type": "news",
+    "cat": "Трансфер",
+    "rubric": "Россия",
+    "league": "Россия",
+    "title": "Агенты Ндомбеле запросили у «Рубина» € 800 тыс. за полгода",
+    "lede": "Танги Ндомбеле не перешёл в казанский «Рубин», поскольку агенты игрока запросили высокую сумму",
+    "read": 1,
+    "body": [
+      "Агенты бывшего полузащитника «Тоттенхэма», «Наполи» и сборной Франции Танги Ндомбеле запросили у «Рубина» € 800 тыс. за полгода."
+    ],
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6741612-agenty-ndombele-zaprosili-u-rubina-eur-800-tys-za-polgoda-igrok-interesen-elimayu-ef.html"
+    },
+    "added": "2026-12-15T16:11:15.173Z",
+    "sourcePublished": "2026-12-15T16:05:34.000Z",
+    "origin": "auto",
+    "sourceSnapshot": {
+      "title": "Агенты Ндомбеле запросили у «Рубина» € 800 тыс. за полгода, игрок интересен «Елимаю» — EF",
+      "text": "Бывший полузащитник «Тоттенхэма», «Наполи» и сборной Франции Танги Ндомбеле не перешёл в казанский «Рубин», поскольку агенты игрока запросили у российского клуба € 800 тыс.",
+      "cats": [
+        "Футбол",
+        "РПЛ",
+        "Прочие",
+        "Трансферы",
+        "ФК Рубин Казань",
+        "Танги Ндомбеле",
+        "news"
+      ]
+    }
+  },
+  {
+    "id": "aovgasg-wumx",
+    "type": "news",
+    "cat": "Трансфер",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "«Челси» и «Манчестер Юнайтед» интересуются Куансе",
+    "lede": "«Челси» и «Манчестер Юнайтед» проявляют интерес к защитнику сборной Англии и «Байера» Джареллу Куансе.",
+    "read": 1,
+    "body": [
+      "По информации Sky, английский защитник Джарелл Куансе интересен двум клубам АПЛ — «Челси» и «Манчестер Юнайтед»."
+    ],
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6741598-chelsi-i-manchester-yunajted-zainteresovany-v-podpisanii-zaschitnika-sbornoj-anglii-sky.html"
+    },
+    "added": "2026-12-15T16:11:24.226Z",
+    "sourcePublished": "2026-12-15T15:44:04.000Z",
+    "origin": "auto",
+    "sourceSnapshot": {
+      "title": "«Челси» и «Манчестер Юнайтед» заинтересованы в подписании защитника сборной Англии — Sky",
+      "text": "«Челси» и «Манчестер Юнайтед» проявляют интерес к защитнику сборной Англии и «Байера» Джареллу Куансе.",
+      "cats": [
+        "Футбол",
+        "Англия",
+        "Германия",
+        "Трансферы",
+        "ФК Манчестер Юнайтед",
+        "ФК Челси",
+        "ФК Байер",
+        "Джарелл Куанса",
+        "news",
+        "breaking"
+      ]
+    }
+  },
+  {
     "id": "aov7jz4-xz1e",
     "type": "news",
     "cat": "Трансфер",
@@ -636,7 +705,7 @@ window.ARTICLES = [
     "tg": "baza_sport/5807",
     "added": "2026-12-14T18:23:31.590Z",
     "poster": "https://cdn4.telesco.pe/file/pNP91sL4zRTiUWNKDYZU1_2JUbG3eIM_9PCfEQdQW9fj3vYTGoETkoFwwpqxgHcj86SktXwq9c2t-Hey6pw9teexRmVrd_vFrkXym-AV2yTnwjsu2Gk58SV4GK_9M8-v33p5MdPDCHWXhyzjci1MAL-sGtrutfzoIETQy2HfYB8K57f5O3-F60UVOFg06QUwV7EOo92iZ99AIxo1-AGjp1OptKkIrpOz3oSYCsI2xmCWOkH02ynmcWpafIJ9ADL2oNRk-rNJ1qRwrP4LFYgf0S5dfA7h-7x6xBLAkyBjaEkofu4nzQjN-rysQBYgavifn5OTO9Ka6T1PkOEgcMlkKA",
-    "posterUpdated": "2026-12-15T08:26:45.711Z",
+    "posterUpdated": "2026-12-15T16:11:24.709Z",
     "clip": "assets/video/telegram-baza_sport-5807.mp4"
   },
   {
