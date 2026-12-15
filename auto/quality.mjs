@@ -93,10 +93,12 @@ function recentAutomaticCards(articles,config,now){
   return automatic&&date>now-3600000&&date<=now+60000;
  });
 }
-export function remainingBudget(articles,config,now=Date.now()){
- return Math.max(0,(config.maxPerHour??3)-recentAutomaticCards(articles,config,now).length);
+const isVideoCard=card=>card.type==='telegram'||card.type==='video';
+export function remainingNewsBudget(articles,config,now=Date.now()){
+ const count=recentAutomaticCards(articles,config,now).filter(a=>!isVideoCard(a)).length;
+ return Math.max(0,(config.maxPerHour??3)-count);
 }
 export function remainingVideoBudget(articles,config,now=Date.now()){
- const count=recentAutomaticCards(articles,config,now).filter(a=>a.type==='telegram'||a.type==='video').length;
+ const count=recentAutomaticCards(articles,config,now).filter(isVideoCard).length;
  return Math.max(0,(config.telegram?.maxPerHour??1)-count);
 }

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
-import {excludedReason,rubricOf,validateCard,duplicateOf,parseModelJson,remainingBudget,remainingVideoBudget} from '../auto/quality.mjs';
+import {excludedReason,rubricOf,validateCard,duplicateOf,parseModelJson,remainingNewsBudget,remainingVideoBudget} from '../auto/quality.mjs';
 import {createCardModel,createFactVerifier} from '../auto/model.mjs';
 import {articleLinks,imageCandidates,matchArticle,createPhotoFinder} from '../auto/photos.mjs';
 
@@ -38,12 +38,20 @@ test('Дубли и новые события одной команды разл
  assert.equal(duplicateOf({type:'transfer',cat:'Трансфер',title:'Зенит подписал Иванова'},[{type:'news',cat:'Слух',title:'Зенит интересуется Ивановым'}]),null);
  assert.equal(duplicateOf({type:'telegram',tg:'baza_sport/5807',title:'Другой заголовок'},[{type:'telegram',tg:'baza_sport/5807',title:'Ролик'}]).tg,'baza_sport/5807');
 });
-test('Общий часовой лимит учитывает новости и видео',()=>{
- const now=Date.now(),config={maxPerHour:3,sources:[]};
+test('Три новости и одно видео имеют независимые часовые лимиты',()=>{
+ const now=Date.now(),config={maxPerHour:3,telegram:{maxPerHour:1},sources:[]};
  const recent=[{origin:'auto',added:new Date(now-10000).toISOString()},{origin:'auto',type:'telegram',added:new Date(now-30000).toISOString()}];
- assert.equal(remainingBudget(recent,config,now),1);
- assert.equal(remainingBudget([...recent,{origin:'auto',added:new Date(now-60000).toISOString()}],config,now),0);
- assert.equal(remainingBudget([{origin:'manual',added:new Date(now).toISOString()}],config,now),3);
+ assert.equal(remainingNewsBudget(recent,config,now),2);
+ assert.equal(remainingVideoBudget(recent,config,now),0);
+ const threeNews=[0,1,2].map(i=>({origin:'auto',type:'news',added:new Date(now-i*60000).toISOString()}));
+ assert.equal(remainingNewsBudget(threeNews,config,now),0);
+ assert.equal(remainingVideoBudget(threeNews,config,now),1);
+ const complete=[...threeNews,recent[1]];
+ assert.equal(remainingNewsBudget(complete,config,now),0);
+ assert.equal(remainingVideoBudget(complete,config,now),0);
+ assert.equal(remainingNewsBudget([recent[1]],config,now),3);
+ assert.equal(remainingNewsBudget([{...recent[1],type:'video'}],config,now),3);
+ assert.equal(remainingNewsBudget([{origin:'manual',added:new Date(now).toISOString()}],config,now),3);
 });
 
 test('Видео публикуется не чаще одного за 60 минут, независимо от числа запусков',()=>{
@@ -52,7 +60,7 @@ test('Видео публикуется не чаще одного за 60 ми�
  assert.equal(remainingVideoBudget(recent,config,now),1);
  const video={origin:'auto',type:'telegram',added:new Date(now-30*60000).toISOString()};
  assert.equal(remainingVideoBudget([...recent,video],config,now),0);
- assert.equal(remainingBudget([...recent,video],config,now),1);
+ assert.equal(remainingNewsBudget([...recent,video],config,now),2);
  assert.equal(remainingVideoBudget([video],config,now+30*60000-1),0);
  assert.equal(remainingVideoBudget([video],config,now+30*60000),1);
  assert.equal(remainingVideoBudget([{...video,type:'video'}],config,now),0);

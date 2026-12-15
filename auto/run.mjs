@@ -10,7 +10,7 @@
 //  - цитата принимается, только если она дословно есть в исходнике;
 //  - к каждой карточке сохраняется ссылка на источник; фото чужих сайтов не берутся.
 import fs from 'node:fs';
-import {rubricOf,excludedReason,validateCard,duplicateOf,remainingBudget,remainingVideoBudget,sourceQualityIssue} from './quality.mjs';
+import {rubricOf,excludedReason,validateCard,duplicateOf,remainingNewsBudget,remainingVideoBudget,sourceQualityIssue} from './quality.mjs';
 import {createCardModel,createFactVerifier} from './model.mjs';
 import {factChecklist} from './required-facts.mjs';
 import {createPhotoFinder} from './photos.mjs';
@@ -371,13 +371,13 @@ async function main() {
   const { site, articles } = readArticles();
   const have = new Set(articles.map((a) => a.src && a.src.url));
   const added = [];
-  const available=remainingBudget(articles,CONFIG);
-  if(!available)log('лимит публикаций за час достигнут');
-  const videoAvailable=Math.min(available,remainingVideoBudget(articles,CONFIG));
-  if(!videoAvailable&&available)log('лимит видео за 60 минут достигнут');
+  const newsAvailable=remainingNewsBudget(articles,CONFIG);
+  if(!newsAvailable)log('лимит новостей за 60 минут достигнут');
+  const videoAvailable=remainingVideoBudget(articles,CONFIG);
+  if(!videoAvailable)log('лимит видео за 60 минут достигнут');
   let tgAdded = 0, tgTry = 0;
   for (const item of tgItems) {
-    if (added.length>=available || tgAdded >= Math.min(CONFIG.telegram?.maxPerRun??1,videoAvailable) || tgTry >= ((CONFIG.telegram && CONFIG.telegram.maxAttempts) || 4)) break;
+    if (tgAdded >= Math.min(CONFIG.telegram?.maxPerRun??1,videoAvailable) || tgTry >= ((CONFIG.telegram && CONFIG.telegram.maxAttempts) || 4)) break;
     tgTry++;
     if(articles.concat(added).some(a=>a.tg===item.tg)){seen.add(item.guid);continue;}
     try {
@@ -398,7 +398,7 @@ async function main() {
   }
   let attempts = 0, newsAdded = 0;
   for (const item of fresh) {
-    if (newsAdded >= CONFIG.maxPerRun || added.length >= available || attempts >= (CONFIG.maxAttempts || 8)) break;
+    if (newsAdded >= Math.min(CONFIG.maxPerRun,newsAvailable) || attempts >= (CONFIG.maxAttempts || 8)) break;
     attempts++;
     if (have.has(item.link)) { seen.add(item.guid); continue; }
     const incomplete=sourceQualityIssue(item);
