@@ -319,3 +319,24 @@ a { color: inherit; }
 .admin-footer { background:none; border:0; font:inherit; padding:0; text-decoration:underline; }
 .top:has(#lg:not([hidden])) ~ .stage .card:has(.tgbox) .card__text { top:220px; }
 @media(max-width:359px) { .chips { gap:5px; } .chips .chip { padding:0 7px; font-size:13px; } }
+
+/* Информация о событии вместо большой декоративной заглушки. */
+.card--nophoto:has(.news-art) { display:flex; flex-direction:column; justify-content:center; padding-top:180px; padding-bottom:38px; }
+.card--nophoto:has(.news-art) .news-art { position:relative; inset:auto; flex:none; height:auto; min-height:102px; margin:0 76px 24px 16px; padding:15px 16px; display:block; border:1px solid #ffffff21; border-radius:12px; background:linear-gradient(130deg,#ffffff08,#ffffff02); opacity:1; }
+.card--nophoto:has(.news-art) .card__text { position:relative; inset:auto; padding:0 76px 0 16px; }
+.event-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; font:600 11px var(--body); text-transform:uppercase; letter-spacing:.09em; color:#b4bfb0; }
+.event-icon { color:var(--lime); font:600 25px/1 var(--head); }
+.event-clubs { display:flex; align-items:center; gap:12px; margin-top:14px; color:#fff; }
+.event-club { display:flex; align-items:center; gap:8px; min-width:0; flex:1; }
+.event-club img { width:34px; height:34px; object-fit:contain; flex:none; }
+.event-club b { font:600 15px/1.2 var(--head); overflow-wrap:anywhere; }
+.event-separator { color:#83927c; }
+.event-league { font:600 23px/1.2 var(--head); }
+.card h2 { text-transform:none; font-size:clamp(28px,7.8vw,36px); line-height:1.12; text-wrap:pretty; }
+.card__lede { font-size:15px; line-height:1.55; color:#d7dfd3; }
+.card-stamps { margin-bottom:10px; }
+.more small { font:500 11px var(--body); }
+.top:has(#lg:not([hidden])) ~ .stage .card--nophoto:has(.news-art) { padding-top:220px; }
+@media(max-height:740px) { .card--nophoto:has(.news-art) .news-art { min-height:0; padding:10px 12px; margin-bottom:14px; } .event-clubs { margin-top:7px; } .card h2 { font-size:28px; } }
+@media(max-height:660px) { .card--nophoto:has(.news-art) .news-art { display:none; } .card h2 { font-size:25px; } .card__lede { font-size:14px; line-height:1.4; margin-bottom:10px; } }
+@media(max-height:660px) { .card--nophoto:has(.score) .card__lede { display:none; } .score__num strong { font-size:34px; } }

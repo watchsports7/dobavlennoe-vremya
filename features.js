@@ -23,13 +23,15 @@
   function time(a){var s=ago(a);return s?'<time class="card-time" datetime="'+esc(a.added)+'" title="Добавлено на сайт: '+esc(new Date(a.added).toLocaleString('ru-RU'))+'">'+esc(s)+'</time>':'';}
   function mark(a){var rumor=a.isRumor===true||a.cat==='Слух'||/^(слух|по данным)\b/i.test(a.title||'');if(rumor)return '<span class="editorial-mark is-rumor">Слух</span>';if(a.confirmed===true)return '<span class="editorial-mark">Подтверждено</span>';return '';}
   function art(a){
-    if(a.img||a.photo||['telegram','video','table','tour'].indexOf(a.type)>=0)return '';
-    var hit=articleClubs(a), c=hit.length===1?hit[0]:null;
-    var kind=a.cat==='Судейство'?'referee':a.cat==='Слух'?'rumor':a.type;
-    var icon={transfer:'↗',injury:'+',referee:'▯',rumor:'?',stat:'№',match:'VS'}[kind]||'90+';
-    var label={transfer:'Трансфер',injury:'Вне игры',referee:'Судейство',rumor:'Трансферный радар',stat:'Футбол в цифрах',match:'День матча'}[kind]||a.rubric||'Футбол';
-    return '<div class="news-art art--'+esc(kind)+'" aria-hidden="true"><div class="news-art__pitch"></div>'+(c&&/^https:\/\/pictures\.cdn\.sports\.ru\//.test(c.logo||'')?'<img class="news-art__crest" src="'+esc(c.logo)+'" alt="" loading="lazy" onerror="this.hidden=true">':'')+'<span class="news-art__symbol">'+esc(icon)+'</span><span class="news-art__label">'+esc(c?c.name:label)+'</span></div>';
+    if(a.img||a.photo||['telegram','video','table','tour','match','transfer','stat','quote'].indexOf(a.type)>=0)return '';
+    var hit=articleClubs(a).slice(0,2);
+    var kind=a.cat==='Судейство'?'referee':a.cat==='Слух'?'rumor':a.cat==='Трансфер'?'transfer':a.type;
+    var label={transfer:'Трансферы',injury:'Здоровье игроков',referee:'Судейство',rumor:'Трансферный радар'}[kind]||'События футбола';
+    var icon={transfer:'↗',injury:'+',referee:'▯',rumor:'?'}[kind]||'●';
+    var teams=hit.map(function(c){return '<span class="event-club">'+(/^https:\/\/pictures\.cdn\.sports\.ru\//.test(c.logo||'')?'<img src="'+esc(c.logo)+'" alt="" loading="lazy" onerror="this.hidden=true">':'')+'<b>'+esc(c.name)+'</b></span>';}).join('<span class="event-separator">·</span>');
+    return '<div class="news-art art--'+esc(kind)+'" aria-hidden="true"><div class="event-heading"><span>'+esc(label)+'</span><span class="event-icon">'+icon+'</span></div><div class="event-clubs">'+(teams||'<b class="event-league">'+esc(a.league||a.rubric||'Футбол')+'</b>')+'</div></div>';
   }
+
   var dialog=document.getElementById('clubs-dialog'), grid=document.getElementById('club-options'), search=document.getElementById('club-query');
   function drawClubs(){var text=norm(search.value);grid.innerHTML=clubs.filter(function(c){return !text||norm(c.name+' '+c.rubric).indexOf(text)>=0;}).map(function(c){return '<label class="club-option"><input type="checkbox" value="'+c.id+'" '+(prefs.clubs.indexOf(c.id)>=0?'checked':'')+'>'+(c.logo?'<img src="'+esc(c.logo)+'" alt="" loading="lazy" onerror="this.hidden=true">':'')+'<span>'+esc(c.name)+'<small>'+esc(c.rubric)+'</small></span></label>';}).join('');document.getElementById('club-count').textContent='Выбрано: '+prefs.clubs.length;}
   function openClubs(){drawClubs();dialog.showModal();}
