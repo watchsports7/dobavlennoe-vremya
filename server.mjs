@@ -5,7 +5,7 @@ import http from 'node:http';
 import {verifyEditorPassword} from './auto/editor-password.mjs';
 import {createSessions} from './auto/editor-session.mjs';
 const editorSessions=createSessions();
-import {createHash} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
 import {editorLock,syncEditor,publishEditor} from './auto/editor-publish.mjs';
 import {telegramPreview,cacheTelegramVideo} from './auto/telegram-preview.mjs';
 import {botStatus,setBotEnabled} from './auto/dashboard.mjs';
@@ -65,7 +65,7 @@ const server = http.createServer(async (req, res) => {
     if(url.pathname==='/_editor-auth'){res.writeHead(editorSessions.valid(req.headers.cookie)?204:401,{'cache-control':'no-store'});return res.end();}
     if (url.pathname.startsWith('/api/')) {
       if (!guard(req)) return json(res, 403, { error: 'forbidden' });
-      if(url.pathname==='/api/login'&&req.method==='POST'){let credentials;try{credentials=JSON.parse(await body(req,4096));}catch{return json(res,400,{error:'invalid request'});}let valid;try{valid=await verifyEditorPassword(credentials?.username,credentials?.password);}catch{return json(res,503,{error:'password verification unavailable'});}if(!valid)return json(res,401,{error:'invalid credentials'});res.setHeader('Set-Cookie',editorSessions.issue());return json(res,200,{ok:true});}
+      if(url.pathname==='/api/login'&&req.method==='POST'){let credentials;try{credentials=JSON.parse(await body(req,4096));}catch{return json(res,400,{error:'invalid request'});}let valid;try{valid=await verifyEditorPassword(credentials?.username,credentials?.password);}catch{return json(res,503,{error:'password verification unavailable'});}if(!valid){const incident=randomUUID();console.warn('[editor-login]',JSON.stringify({incident,client:credentials?.client==='web-form-v3'?'web-form-v3':'other',usernameValid:credentials?.username==='admin',passwordPresent:typeof credentials?.password==='string'&&credentials.password.length>0,passwordFormatValid:typeof credentials?.password==='string'&&Buffer.byteLength(credentials.password)<=512&&!/[\r\n\0]/.test(credentials.password)}));return json(res,401,{error:'invalid credentials',incident});}res.setHeader('Set-Cookie',editorSessions.issue());return json(res,200,{ok:true});}
       if(url.pathname==='/api/logout'&&req.method==='POST'){res.setHeader('Set-Cookie',editorSessions.revoke(req.headers.cookie));return json(res,200,{ok:true});}
       if(REMOTE&&req.method==='POST')release=await editorLock();
       if(REMOTE&&url.pathname==='/api/bot'){

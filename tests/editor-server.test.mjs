@@ -19,6 +19,9 @@ test('Editor: stale drafts cannot overwrite news; private files and foreign host
   const url='http://127.0.0.1:'+port;
   const headers={'x-admin':'1','content-type':'application/json'};
   assert.equal((await fetch(url+'/api/data')).status,403);
+  const denied=await fetch(url+'/api/login',{method:'POST',headers,body:JSON.stringify({username:'invalid-user',password:'synthetic-test-only',client:'web-form-v3'})});
+  assert.equal(denied.status,401);const failure=await denied.json();assert.match(failure.incident,/^[a-f0-9-]{36}$/);assert.equal(failure.error,'invalid credentials');assert.ok(!JSON.stringify(failure).includes('synthetic-test-only'));
+
   assert.equal((await fetch(url+'/auto/config.json')).status,404);
   assert.equal((await fetch(url+'/server.mjs')).status,404);
   const data=await(await fetch(url+'/api/data',{headers})).json();
