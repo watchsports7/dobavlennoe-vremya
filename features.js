@@ -47,5 +47,16 @@
   function online(){document.getElementById('offline-indicator').hidden=navigator.onLine;}
   window.addEventListener('online',online);window.addEventListener('offline',online);online();
   if('serviceWorker' in navigator) window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});});
+  var adminAccess=document.getElementById('admin-access');
+  document.getElementById('admin-button').addEventListener('click',function(){
+    if(location.hostname==='localhost'||location.hostname==='127.0.0.1'){
+      document.getElementById('admin-editor-link').href='/admin/';
+      document.getElementById('admin-access-note').textContent='Редактор открыт на этом компьютере. Сохранение обновляет локальную копию новостей.';
+      document.getElementById('admin-access-command').hidden=true;
+    }
+    adminAccess.showModal();
+  });
+  document.getElementById('admin-access-close').addEventListener('click',function(){adminAccess.close();});
+  adminAccess.addEventListener('click',function(e){if(e.target===adminAccess)adminAccess.close();});
   window.F90={isVideo:function(a){return ['video','telegram'].indexOf(a.type)>=0;},selected:selected,matches:matches,art:art,time:time,mark:mark,openClubs:openClubs,clubMatch:clubMatch,hasClubs:function(){return prefs.clubs.length>0;},hasQuery:function(){return !!query;}};
 })();
