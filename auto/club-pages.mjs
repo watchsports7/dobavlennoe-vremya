@@ -36,11 +36,12 @@ export function clubPage(c,articles,league={},now=Date.now()){
 }
 export function buildClubPages(root,articles,clubs=readRussianClubs(root)){
  if(!clubs.length)return [];
+ clubs=[...clubs].sort((a,b)=>a.name.localeCompare(b.name,'ru'));
  const ctx={window:{}};
  if(fs.existsSync(path.join(root,'tables.js')))vm.runInNewContext(fs.readFileSync(path.join(root,'tables.js'),'utf8'),ctx,{timeout:1000});
  const league=ctx.window.TABLES?.['Россия']||{};
  const dir=path.join(root,'teams');fs.mkdirSync(dir,{recursive:true});
  for(const c of clubs)fs.writeFileSync(path.join(dir,c.id+'.html'),clubPage(c,articles,league));
- fs.writeFileSync(path.join(dir,'index.html'),`<!-- f90-generated --><!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="../"><title>Клубы РПЛ — Футбол 90+</title><meta name="description" content="Клубы РПЛ: новости команд, видео, ближайшие матчи и результаты."><link rel="canonical" href="${BASE}teams/"><link rel="stylesheet" href="news.css"></head><body><header><a class="brand" href="./">Футбол <b>90+</b></a><a href="news/">Новости</a></header><main><h1>Клубы РПЛ</h1><div class="club-directory">${clubs.map(c=>`<a href="teams/${c.id}.html">${esc(c.name)}</a>`).join('')}</div></main></body></html>`);
+ fs.writeFileSync(path.join(dir,'index.html'),`<!-- f90-generated --><!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="../"><title>Клубы РПЛ — Футбол 90+</title><meta name="description" content="Клубы РПЛ: новости команд, видео, ближайшие матчи и результаты."><link rel="canonical" href="${BASE}teams/"><link rel="stylesheet" href="news.css"></head><body><header><a class="brand" href="./">Футбол <b>90+</b></a><a href="news/">Новости</a></header><main><h1>Клубы РПЛ</h1><div class="club-directory">${clubs.map(c=>`<a href="teams/${c.id}.html">${/^https:\/\/pictures\.cdn\.sports\.ru\//.test(c.logo||'')?`<img src="${esc(c.logo)}" alt="" width="36" height="36" loading="lazy" onerror="this.hidden=true">`:''}<span>${esc(c.name)}</span></a>`).join('')}</div></main></body></html>`);
  return [BASE+'teams/',...clubs.map(c=>BASE+'teams/'+c.id+'.html')];
 }
