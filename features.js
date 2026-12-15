@@ -9,7 +9,7 @@
   function clubMatch(a,c) {
     if (Array.isArray(a.clubs) && a.clubs.indexOf(c.id)>=0) return true;
     var h=norm([a.title,a.lede,a.league,(a.body||[]).join(' ')].join(' '));
-    return c.aliases.some(function(x){
+    return c.aliases.filter(function(x){return c.name!=='Динамо'||/моск/.test(norm(x));}).some(function(x){
       // Generic 'Динамо' needs its city; avoid confusing clubs with the same name.
       return new RegExp('(^|[^а-яa-z0-9])'+norm(x).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[а-я]{0,4}(?=$|[^а-яa-z0-9])','iu').test(h) || h.indexOf(norm(x))>=0 && norm(x).length>=6;
     });
@@ -61,5 +61,5 @@
   });
   document.getElementById('admin-access-close').addEventListener('click',function(){adminAccess.close();});
   adminAccess.addEventListener('click',function(e){if(e.target===adminAccess)adminAccess.close();});
-  window.F90={isVideo:function(a){return ['video','telegram'].indexOf(a.type)>=0;},selected:selected,matches:matches,art:art,time:time,mark:mark,openClubs:openClubs,clubMatch:clubMatch,hasClubs:function(){return prefs.clubs.length>0;},hasQuery:function(){return !!query;}};
+  window.F90={clubLinks:function(a){return articleClubs(a).filter(function(c){return c.rubric==='Россия';}).map(function(c){return '<a href="teams/'+esc(c.id)+'.html">'+esc(c.name)+'</a>';}).join('');},isVideo:function(a){return ['video','telegram'].indexOf(a.type)>=0;},selected:selected,matches:matches,art:art,time:time,mark:mark,openClubs:openClubs,clubMatch:clubMatch,hasClubs:function(){return prefs.clubs.length>0;},hasQuery:function(){return !!query;}};
 })();
