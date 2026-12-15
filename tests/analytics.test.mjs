@@ -41,3 +41,7 @@ test('New articles and club pages retain the analytics integration',()=>{
  assert.ok(articlePage({id:'test',title:'Тест',body:[]}).includes('analytics.js?v=1'));
  assert.ok(clubPage({id:'club-1',name:'Клуб'},[]).includes('analytics.js?v=1'));
 });
+test('Campaign labels are retained while private URL parameters are excluded',()=>{
+ const f=fixture({url:'https://90plus.ru/?utm_source=telegram&utm_medium=social&utm_campaign=launch&email=private#secret'});f.choose('granted');
+ const hit=f.calls().find(c=>c[1]==='hit');assert.ok(hit[2].includes('utm_source=telegram'));assert.ok(!hit[2].includes('private'));assert.ok(!hit[2].includes('secret'));
+});

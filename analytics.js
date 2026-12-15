@@ -18,7 +18,12 @@
       var url = new URL(value);
       if (!/^https?:$/.test(url.protocol)) return '';
       if (url.origin === location.origin && /^\/(admin|api)(\/|$)|^\/login\.html$/.test(url.pathname)) return url.origin + '/';
-      return url.origin + url.pathname;
+      var safe = new URL(url.origin + url.pathname);
+      ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function (key) {
+        var value = url.searchParams.get(key);
+        if (value && /^[a-zA-Z0-9_-]{1,80}$/.test(value)) safe.searchParams.set(key, value);
+      });
+      return safe.href;
     } catch (_) { return ''; }
   }
   function sendPage(url, title) {

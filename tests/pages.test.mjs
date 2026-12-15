@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {articlePage,buildPages} from '../auto/build-pages.mjs';
+import {updateArchive} from '../auto/article-archive.mjs';
 test('Article HTML escapes text, has its own canonical and does not invent dates',()=>{
  const html=articlePage({id:'test-news',title:'Тест </script><img>',lede:'Анонс "новости"',body:['Подробности.'],src:{name:'Источник',url:'javascript:alert(1)'}});
  assert.ok(html.includes('news/test-news.html'));
@@ -13,7 +14,7 @@ test('Article HTML escapes text, has its own canonical and does not invent dates
  assert.equal(json.headline,'Тест </script><img>');assert.equal(json.datePublished,undefined);
  assert.throws(()=>articlePage({id:'../../outside'}),/ID/);
 });
-test('Pages and sitemap follow the feed; deleted generated pages are removed safely',()=>{
+test('Archive survives feed rotation; explicit editorial deletion removes the page',()=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'f90-pages-'));
  try{
   fs.writeFileSync(path.join(root,'articles.js'),'window.ARTICLES=[{id:"a1",title:"Новость",lede:"Факт",body:["Факт"]}];');
@@ -21,7 +22,23 @@ test('Pages and sitemap follow the feed; deleted generated pages are removed saf
   assert.ok(fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').includes('/news/a1.html'));
   fs.writeFileSync(path.join(root,'news','manual.html'),'Preserve this file');
   fs.writeFileSync(path.join(root,'articles.js'),'window.ARTICLES=[];');buildPages(root);
+  assert.equal(fs.existsSync(path.join(root,'news','a1.html')),true);
+  assert.ok(fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').includes('/news/a1.html'));
+  updateArchive(root,[],{remove:['a1']});buildPages(root);
   assert.equal(fs.existsSync(path.join(root,'news','a1.html')),false);
   assert.equal(fs.readFileSync(path.join(root,'news','manual.html'),'utf8'),'Preserve this file');
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
+
+ test('Archive pages are paginated, canonical and linked from the sitemap',()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'f90-archive-pages-'));
+ try{
+ const all=Array.from({length:65},(_,i)=>({id:'a'+i,title:'News '+i,body:[],added:new Date(1700000000000+i*1000).toISOString()}));
+ fs.writeFileSync(path.join(root,'articles.js'),'window.ARTICLES='+JSON.stringify(all)+';');buildPages(root);
+ const second=fs.readFileSync(path.join(root,'news','page-2.html'),'utf8');
+ assert.ok(second.includes('canonical" href="https://90plus.ru/news/page-2.html'));
+ assert.ok(second.includes('news/page-3.html'));assert.ok(second.includes('Страница 2 из 3'));
+ fs.writeFileSync(path.join(root,'articles.js'),'window.ARTICLES=[];');assert.equal(buildPages(root),65);
+ assert.ok(fs.existsSync(path.join(root,'news','a0.html')));
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+ });

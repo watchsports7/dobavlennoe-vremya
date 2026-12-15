@@ -2,6 +2,7 @@
 // Сайт: http://localhost:5180/   Редактор: http://localhost:5180/admin/
 // Слушает только этот компьютер (127.0.0.1). Редактор пишет только articles.js и фото в assets/img.
 import http from 'node:http';
+import {updateArchive} from './auto/article-archive.mjs';
 import {verifyEditorPassword} from './auto/editor-password.mjs';
 import {completeEditorRecovery} from './auto/editor-recovery.mjs';
 import {createSessions} from './auto/editor-session.mjs';
@@ -102,6 +103,7 @@ const server = http.createServer(async (req, res) => {
         }
         for (const article of d.articles) { const old=previous.get(article.id); if(old) for(const key of ['sourceSnapshot','sourcePublished','origin','isRumor'])if(!Object.hasOwn(article,key)&&old[key]!==undefined)article[key]=old[key]; }
         const out = HEADER + 'window.SITE = ' + JSON.stringify({ demo: !!(d.site && d.site.demo) }) + ';\nwindow.ARTICLES = ' + JSON.stringify(d.articles, null, 2) + ';\n';
+        updateArchive(ROOT,d.articles,{remove:[...previous.keys()].filter(id=>!d.articles.some(a=>a.id===id))});
         fs.copyFileSync(path.join(ROOT, 'articles.js'), path.join(ROOT, 'articles.backup.js'));
         fs.writeFileSync(path.join(ROOT, 'articles.js'), out);
         if(REMOTE)await publishEditor(ROOT);
@@ -125,7 +127,7 @@ const server = http.createServer(async (req, res) => {
     // static files
     let rel = decodeURIComponent(url.pathname);
     if (rel.endsWith('/')) rel += 'index.html';
-    if(!/^(?:\/(?:index\.html|analytics\.js|analytics\.css|styles\.css|app\.js|features\.js|reading\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html|about\.html|contacts\.html|storage\.html|storage\.js|sheet-swipe\.js|news\.css|club-follow\.js|club-matching\.js|highlights\.js|editor-tools\.js|login\.html|login\.js|sitemap\.xml|migration\.js|robots\.txt)|\/(?:news|teams)\/[a-zA-Z0-9_-]+\.html|\/admin\/(?:index\.html|admin\.js|bot\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
+    if(!/^(?:\/(?:index\.html|analytics\.js|analytics\.css|styles\.css|app\.js|features\.js|reading\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html|about\.html|contacts\.html|storage\.html|storage\.js|sheet-swipe\.js|news\.css|club-follow\.js|club-matching\.js|highlights\.js|editor-tools\.js|login\.html|login\.js|sitemap\.xml|migration\.js|robots\.txt)|\/(?:news|teams|guides)\/[a-zA-Z0-9_-]+\.html|\/admin\/(?:index\.html|admin\.js|bot\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
     const file = path.normalize(path.join(ROOT, rel));
     if (!file.startsWith(ROOT + path.sep) || /(^|[\\/])server\.mjs$/.test(file) || /[\\/]\./.test(file.slice(ROOT.length))) {
       res.writeHead(404); return res.end('Not found');

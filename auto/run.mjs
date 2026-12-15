@@ -10,6 +10,7 @@
 //  - цитата принимается, только если она дословно есть в исходнике;
 //  - к каждой карточке сохраняется ссылка на источник; фото чужих сайтов не берутся.
 import fs from 'node:fs';
+import {updateArchive} from './article-archive.mjs';
 import {rubricOf,excludedReason,validateCard,duplicateOf,remainingNewsBudget,remainingVideoBudget,sourceQualityIssue} from './quality.mjs';
 import {createCardModel,createFactVerifier} from './model.mjs';
 import {factChecklist} from './required-facts.mjs';
@@ -427,8 +428,9 @@ async function main() {
   const dataIds = new Set(dataNow.map((d) => d.id));
   const next = dataNow.concat(added, articles.filter((a) => !dataIds.has(a.id) && a.id !== 'rpl-table' && a.id !== 'rpl-tour')).slice(0, CONFIG.keepCards);
   writeArticles({ ...site, demo: false }, next);
-  cleanupNews(next);
-  cleanupTelegramVideos(next);
+  const archived=updateArchive(ROOT,dataNow.concat(added,articles));
+  cleanupNews(archived);
+  cleanupTelegramVideos(archived);
   log('сохранено карточек: ' + (added.length + dataNow.length) + ', всего в ленте: ' + next.length);
 }
 

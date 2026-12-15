@@ -22,7 +22,7 @@ export async function syncEditor(root){
 }
 export async function publishEditor(root){
  await exec(process.execPath,['auto/build-pages.mjs'],{cwd:root,timeout:30000});
- const files=['articles.js','auto/config.json','assets/img','assets/news','assets/video','news','teams','sitemap.xml'].filter(f=>fs.existsSync(path.join(root,f)));
+ const files=['articles.js','auto/config.json','auto/article-archive.json','assets/img','assets/news','assets/video','news','teams','guides','sitemap.xml'].filter(f=>fs.existsSync(path.join(root,f)));
  try{
   await git(root,['add','-A','--',...files]);
   if(await git(root,['diff','--cached','--name-only']))await git(root,['commit','-m','Редактор: обновить новости']);
