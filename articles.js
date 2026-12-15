@@ -5,6 +5,38 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "aoofu20-ggsz",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "Ламин Ямаль обновил рекорд по трансферной стоимости",
+    "lede": "Transfermarkt повысил рыночную стоимость футболиста Ламина Ямаля, играющего в испанской Ла Лиге.",
+    "read": 1,
+    "body": [
+      "Интернет-портал Transfermarkt обновил рыночные стоимости футболистов испанской Ла Лиги. Ламин Ямаль установил мировой рекорд по трансферной стоимости."
+    ],
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6741362-lamin-yamal-ustanovil-mirovoj-rekord-po-transfernoj-stoimosti.html"
+    },
+    "added": "2026-12-15T12:42:20.783Z",
+    "sourcePublished": "2026-12-15T12:27:45.000Z",
+    "origin": "auto",
+    "sourceSnapshot": {
+      "title": "Ламин Ямаль установил мировой рекорд по трансферной стоимости",
+      "text": "Известный интернет-портал Transfermarkt обновил рыночные стоимости футболистов испанской Ла Лиги.",
+      "cats": [
+        "Футбол",
+        "Испания",
+        "ФК Барселона",
+        "Ламин Ямаль",
+        "news",
+        "breaking"
+      ]
+    }
+  },
+  {
     "id": "aoly4w0-rpmp",
     "type": "news",
     "cat": "Слух",
