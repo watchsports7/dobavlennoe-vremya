@@ -8,7 +8,7 @@ function response(value,status='ALTERNATIVE_STATUS_FINAL'){
 }
 test('Yandex: drafting and fact checking use native API, schema and token accounting',async()=>{
  const requests=[],usage=[];
- const fetchImpl=async(url,options)=>{requests.push({url,...options,body:JSON.parse(options.body)});return response(requests.length===1?{skip:true,reason:'мнение'}:{supported:false,issues:['нет факта']});};
+ const fetchImpl=async(url,options)=>{requests.push({url,...options,body:JSON.parse(options.body)});return response(requests.length===1?{skip:true,reason:'мнение'}:{supported:false,complete:true,issues:['нет факта']});};
  const options={apiKey:'test-only',fetchImpl,onUsage:u=>usage.push(u)};
  const ask=createCardModel(config,'system',options);
  assert.equal((await ask({source:'test',title:'title',text:'text'},[])).skip,true);

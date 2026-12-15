@@ -1,0 +1,45 @@
+const norm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();
+const textOf=a=>norm([a.title,a.lede,...(a.body||[])].join(' '));
+const numberWords={один:'1',одна:'1',два:'2',две:'2',три:'3',четыре:'4',пять:'5',шесть:'6',семь:'7',восемь:'8',девять:'9',десять:'10'};
+const money=s=>[...norm(s).matchAll(/(\d+(?:[.,]\d+)?)\s*(млн|миллион[а-я]*|млрд|миллиард[а-я]*)\s*(евро|доллар[а-я]*|рубл[а-я]*)?/gu)].map(m=>({raw:m[0],key:m[1].replace(',','.')+'|'+(/млрд|миллиард/.test(m[2])?'b':'m'),currency:m[3]?.slice(0,4)}));
+export function requiredFacts(item){
+ const title=norm(item.title),source=norm(item.title+' '+item.text),facts=[];
+ let kind='news',sourceIssue='';
+ if(/рекорд/u.test(title)&&/стоимост|оценк|transfermarkt/u.test(source)){
+  kind='valuation';const values=money(source);
+  if(!values.length)sourceIssue='рекорд стоимости: в источнике нет суммы с единицей измерения';
+  for(const value of values)if(!facts.some(f=>f.key===value.key&&f.currency===value.currency))facts.push({type:'money',label:'сумма оценки: '+value.raw,...value});
+ }else if(/продл[а-я]*[\s\S]*контракт|контракт[\s\S]*продл[а-я]*|переподпис/u.test(title)){
+  kind='contract';
+  const until=source.match(/до\s+(?:(\d{1,2})\s+([а-я]+)\s+)?(20\d{2})(?:\s*\/\s*(\d{2,4}))?/u);
+  if(until)facts.push({type:'deadline',label:'срок контракта: '+until[0],year:until[3],day:until[1],month:until[2]?.slice(0,3),endYear:until[4]});
+  const duration=source.match(/на\s+(\d+|один|одна|два|две|три|четыре|пять|шесть|семь|восемь|девять|десять)\s+(год[а-я]*|лет|сезон[а-я]*|месяц[а-я]*)/u);
+  if(duration)facts.push({type:'duration',label:'длительность: '+duration[0],number:numberWords[duration[1]]||duration[1],unit:/год|лет/.test(duration[2])?'year':/сезон/.test(duration[2])?'season':'month'});
+ }else if(/обыгра|разгром|сыгра[а-я]*[\s\S]*вничью/u.test(title)||(/победил|победила|проигра|уступ/u.test(title)&&/матч|встреч|счет|тайм|туре|тура|пенальти/u.test(source))){
+  kind='result';const score=source.match(/\b(\d{1,2})\s*[:–-]\s*(\d{1,2})\b/u);
+  if(score)facts.push({type:'score',label:'счёт: '+score[1]+':'+score[2],home:score[1],away:score[2]});
+  else sourceIssue='результат матча: в источнике нет счёта';
+ }else if(/назнач|возглав|стал/u.test(title)&&/тренер|директор|президент|должност|руковод/u.test(source))kind='appointment';
+ else if(/травм|поврежден|перелом|растяжен|операци|восстановлен/u.test(title))kind='injury';
+ return {kind,facts,sourceIssue};
+}
+export function missingRequiredFact(card,item){
+ const required=requiredFacts(item);if(required.sourceIssue)return required.sourceIssue;
+ const text=textOf(card),values=money(norm(card.title+' '+card.lede));
+ for(const f of required.facts){
+  if(f.type==='money'&&!values.some(v=>v.key===f.key&&(!f.currency||v.currency===f.currency)))return 'пропущен обязательный факт — '+f.label;
+  if(f.type==='deadline'&&(!text.includes(f.year)||(f.day&&!new RegExp('(^|[^0-9])'+f.day+'(?=$|[^0-9])').test(text))||(f.month&&!text.includes(f.month))||(f.endYear&&!text.includes(f.endYear))))return 'пропущен обязательный факт — '+f.label;
+  if(f.type==='duration'){
+   const expanded=text.replace(/\b[a-z]+\b/g,'').replace(/[а-я]+/gu,w=>numberWords[w]||w);
+   const unit=f.unit==='year'?'(?:год[а-я]*|лет)':f.unit==='season'?'сезон[а-я]*':'месяц[а-я]*';
+   if(!new RegExp('(^|[^0-9])'+f.number+'\\s+'+unit,'u').test(expanded))return 'пропущен обязательный факт — '+f.label;
+  }
+  if(f.type==='score'&&!new RegExp('(^|[^0-9])'+f.home+'\\s*[:–-]\\s*'+f.away+'(?=$|[^0-9])','u').test(text))return 'пропущен обязательный факт — '+f.label;
+ }
+ return '';
+}
+export function factChecklist(item){
+ const r=requiredFacts(item);
+ const descriptions={valuation:'Назови игрока, денежную сумму, единицу и предмет оценки. Рыночная оценка не является ценой состоявшейся сделки.',contract:'Назови игрока и клуб; сохрани срок продления, если он указан.',result:'Назови обе команды и счёт, сохрани порядок команд и результат.',appointment:'Назови назначенного человека, должность и клуб или организацию.',injury:'Назови игрока и подтверждённое состояние. Не добавляй диагноз, срок восстановления или дату возвращения без источника.'};
+ return (descriptions[r.kind]||'Сохрани главный конкретный факт.')+'\n'+r.facts.map(f=>'- '+f.label).join('\n');
+}

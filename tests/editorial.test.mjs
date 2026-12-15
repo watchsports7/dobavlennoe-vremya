@@ -65,7 +65,7 @@ test('Отдельная проверка фактов возвращает за
  let request;
  const verify=createFactVerifier({model:'test-model'},{apiKey:'local-test-only',fetchImpl:async(_url,options)=>{
   request=JSON.parse(options.body);
-  return new Response(JSON.stringify({stop_reason:'end_turn',content:[{type:'text',text:JSON.stringify({supported:false,issues:['Способ поездки не указан']})}]}));
+  return new Response(JSON.stringify({stop_reason:'end_turn',content:[{type:'text',text:JSON.stringify({supported:false,complete:true,issues:['Способ поездки не указан']})}]}));
  }});
  const result=await verify({...news,title:'Команда полетела в Доху'},{title:'Команда отправилась в Доху',text:''});
  assert.equal(result.supported,false);assert.equal(result.issues.length,1);assert.equal(request.output_config.format.schema.properties.supported.type,'boolean');

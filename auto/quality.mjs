@@ -1,4 +1,5 @@
 // Проверки источника, рубрик и повторов. Здесь нет обращений к модели.
+import {requiredFacts,missingRequiredFact} from './required-facts.mjs';
 export const normalize=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[«»"“”]/g,'').replace(/\s+/g,' ').trim();
 const words=s=>normalize(s).match(/[а-яa-z0-9]+/gu)||[];
 const numberWords={'ноль':0,'один':1,'одна':1,'одно':1,'одну':1,'два':2,'две':2,'двух':2,'три':3,'трех':3,'четыре':4,'четырех':4,'пять':5,'пяти':5,'шесть':6,'шести':6,'семь':7,'семи':7,'восемь':8,'восьми':8,'девять':9,'девяти':9,'десять':10,'десяти':10,'одиннадцать':11,'двенадцать':12,'тринадцать':13,'четырнадцать':14,'пятнадцать':15,'шестнадцать':16,'семнадцать':17,'восемнадцать':18,'девятнадцать':19,'двадцать':20};
@@ -35,6 +36,7 @@ export function duplicateOf(card,recent){
 const types=['news','match','transfer','injury','quote'];const cats=['Матч','Трансфер','Травма','Цитата','Новости','Слух','Судейство'];
 const entityPresent=(s,name)=>{const n=normalize(name);return n.length>=2&&s.includes(n);};
 export function sourceQualityIssue(item){
+ const required=requiredFacts(item);if(required.sourceIssue)return required.sourceIssue;
  const text=normalize(item.title+' '+item.text);
  if(/(?:объявил[а-я]*|назвал[а-я]*) имя (?:первого )?соперника/u.test(text)){
   const generic=/^(пресс|служб|сборн|росси|объяв|назва|имя|перв|соперник|год|матч|футбол)/u;
@@ -54,6 +56,7 @@ export function validateCard(out,item){
  if(typeof out.title!=='string'||!out.title.trim()||out.title.length>90||typeof out.lede!=='string'||!out.lede.trim()||out.lede.length>170)return 'пустой или слишком длинный заголовок/анонс';
  if(!Array.isArray(out.body)||out.body.length<1||out.body.length>2||out.body.some(s=>typeof s!=='string'||!s.trim()||s.length>700))return 'неверный текст';
  const editorial=sourceQualityIssue(item)||editorialIssue(out);if(editorial)return editorial;
+ const missing=missingRequiredFact(out,item);if(missing)return missing;
  const src=normalize(item.title+' '+item.text);
  const match=out.type==='match'&&out.match?{home:out.match.home,away:out.match.away,hs:out.match.hs,as:out.match.as,min:out.match.min}:null;
  const all=JSON.stringify([out.title,out.lede,out.body,match,out.type==='transfer'?out.transfer:null,out.type==='quote'?out.quote:null]);

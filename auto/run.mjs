@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import {rubricOf,excludedReason,validateCard,duplicateOf,remainingBudget,sourceQualityIssue} from './quality.mjs';
 import {createCardModel,createFactVerifier} from './model.mjs';
+import {factChecklist} from './required-facts.mjs';
 import {createPhotoFinder} from './photos.mjs';
 import {thumbnail,telegramPreview,videoSource,cacheTelegramVideo,cleanupTelegramVideos} from './telegram-preview.mjs';
 import path from 'node:path';
@@ -88,7 +89,7 @@ const SYSTEM = `Ты редактор футбольного сайта «Фут
 4. Тон дерзкий, короткий, как футбольный паблик, но без оскорблений, мата и кликбейта. Смысл заметки не искажай.
 5. Если в заметке слух или неподтверждённое («по данным», «источник»), рубрика «Слух», и так же скажи в тексте.
 6. Заголовок до 90 знаков, lede до 170 знаков, body это 1–2 абзаца по 1–2 предложения, только пересказ. Главный факт сообщи сразу: кто соперник, кто назначен, какой результат. Заголовки «назвал имя», «стал известен», «объявил соперника» без самого ответа недопустимы. Если ответа нет в источнике, верни skip:true. Не растягивай короткий факт повторениями. В анонсе дай конкретику, в body — только известные подробности; при их отсутствии достаточно одного короткого предложения. Запрещены фразы о тексте источника: «в заголовке», «в описании», «в подписи отмечается», «в тексте не названы причины», «подтверждений в материале нет». Нехватку сведений не превращай в новость.
-7. type match только если счёт матча прямо назван в тексте. type transfer только если названы игрок и оба клуба. type quote только с дословной цитатой из текста.
+7. Рекорд стоимости: игрок, сумма, валюта/единица и предмет оценки обязательны; сумму сообщи в заголовке или анонсе. Не называй рыночную оценку суммой состоявшегося трансфера. Продление контракта: игрок, клуб и известный срок. Результат матча: обе команды и счёт. Назначение: человек, должность, клуб или организация. Травма: игрок и подтверждённое состояние, без выдуманных сроков. Даты, цифры и единицы сохраняй в исходном формате.\n8. type match только если счёт матча прямо назван в тексте. type transfer только если названы игрок и оба клуба. type quote только с дословной цитатой из текста.
 
 Ответь одним JSON без пояснений:
 {"skip":false,"type":"news|match|transfer|injury|quote","cat":"Матч|Трансфер|Травма|Цитата|Новости|Слух|Судейство","league":"короткая подпись, например РПЛ","title":"","lede":"","body":["",""],
@@ -99,13 +100,14 @@ const modelAsk=createCardModel(CONFIG,SYSTEM,{onUsage:u=>log('модель:',JSO
 const factVerifier=createFactVerifier(CONFIG,{onUsage:u=>log('модель:',JSON.stringify(u))});
 async function askClaude(item,recent){
  if(process.env.AUTO_MOCK)return {skip:false,type:'news',cat:'Новости',league:item.rubric,title:item.title.slice(0,90),lede:item.text.slice(0,170),body:[item.text.slice(0,400)]};
- let draftItem=item,lastReason='';
+ const requirements='\nОбязательные факты для этого события:\n'+factChecklist(item);
+ let draftItem={...item,note:(item.note||'')+requirements},lastReason='';
  for(let attempt=0;attempt<2;attempt++){
   const out=await modelAsk(draftItem,recent);
   if(out.skip)return out;
   lastReason=validateCard(out,item);
   if(!lastReason){const facts=await factVerifier(out,item);if(facts.supported)return out;lastReason=facts.issues.join('; ')||'неподтверждённые факты';}
-  draftItem={...item,note:(item.note||'')+'\nПредыдущий вариант не прошёл проверку: '+lastReason+'. Перепиши кратко, убрав неподтверждённые детали и служебные объяснения.'};
+  draftItem={...item,note:(item.note||'')+requirements+'\nПредыдущий вариант не прошёл проверку: '+lastReason+'. Перепиши кратко: верни пропущенные обязательные факты, только если они есть в источнике; убери неподтверждённые детали и служебные объяснения. Если главного факта в источнике нет, верни skip:true.'};
  }
  return {skip:true,reason:'проверка фактов: '+lastReason};
 }
