@@ -1,15 +1,20 @@
 {
   "runId": null,
   "usage": {
-    "inputTokens": 1616,
-    "outputTokens": 124
+    "inputTokens": 4530,
+    "outputTokens": 317
   },
   "photos": 0,
-  "started": "2026-12-15T14:11:03.491Z",
-  "lastSuccess": "2026-12-15T14:11:09.912Z",
+  "started": "2026-12-15T14:42:08.574Z",
+  "lastSuccess": "2026-12-15T14:42:20.516Z",
   "state": "success",
-  "published": 1,
-  "rejected": 0,
-  "events": [],
-  "finished": "2026-12-15T14:11:09.912Z"
+  "published": 2,
+  "rejected": 1,
+  "events": [
+    {
+      "kind": "skipped",
+      "text": "отклонено: Экс-агент Роналду Мендеш: Ямаль — следующий Криштиану. Ламин лучший в мире прямо сейчас → skip: мнение"
+    }
+  ],
+  "finished": "2026-12-15T14:42:20.516Z"
 }
