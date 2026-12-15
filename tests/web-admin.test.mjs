@@ -11,8 +11,10 @@ test('Web admin configuration is inserted once in the main domain server',()=>{
 });
 test('Both editor and API routes require credentials and are not cached',()=>{
  const text=fs.readFileSync(new URL('../auto/football90-admin.conf',import.meta.url),'utf8');
+ assert.equal((text.match(/auth_request \/_editor-auth;/g)||[]).length,2);
+ assert.ok(text.includes('location = /api/login'));
  assert.ok(text.includes('location ^~ /admin/'));assert.ok(text.includes('location ^~ /api/'));
- assert.equal((text.match(/auth_basic_user_file/g)||[]).length,2);
- assert.equal((text.match(/no-store/g)||[]).length,2);
- assert.equal((text.match(/proxy_set_header Authorization ""/g)||[]).length,2);
+ assert.equal((text.match(/auth_basic_user_file/g)||[]).length,1);
+ assert.equal((text.match(/no-store/g)||[]).length,3);
+ assert.equal((text.match(/proxy_set_header Authorization ""/g)||[]).length,4);
 });

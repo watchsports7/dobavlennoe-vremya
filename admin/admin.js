@@ -178,6 +178,7 @@
       .catch(function (e) { say(e.message, true); }).finally(function(){$('save').disabled=false;});
   });
 
+  $('admin-logout').addEventListener('click',function(){api('/api/logout',{}).then(function(){try{localStorage.setItem('f90-editor-tools','off');}catch(_){}location.href='/login.html';}).catch(function(e){say(e.message,true);});});
   function toolsLabel(){var on=false;try{on=localStorage.getItem('f90-editor-tools')==='1';}catch(_){}$('editor-tools-toggle').textContent=on?'Скрыть кнопки «Править»':'Показывать кнопки «Править»';}
   $('editor-tools-toggle').addEventListener('click',function(){try{localStorage.setItem('f90-editor-tools',localStorage.getItem('f90-editor-tools')==='1'?'off':'1');toolsLabel();}catch(_){say('Браузер не разрешает сохранить настройку.',true);}});
   api('/api/data').then(function (d) {

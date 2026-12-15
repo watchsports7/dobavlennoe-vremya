@@ -33,6 +33,6 @@ systemctl reload nginx
 runuser -u football90 -- /opt/football90-node/bin/node "$project/auto/build-pages.mjs"
 runuser -u football90 -- /opt/football90-node/bin/node "$project/auto/publish-public.mjs"
 code=$(curl -s -o /dev/null -w '%{http_code}' --resolve 90plus.ru:443:127.0.0.1 https://90plus.ru/admin/)
-if [ "$code" != 401 ]; then echo 'Проверка защиты не прошла: HTTP' "$code"; false; fi
+if [ "$code" != 302 ]; then echo 'Проверка защиты не прошла: HTTP' "$code"; false; fi
 trap - ERR
 echo 'Готово. Откройте https://90plus.ru/admin/ — логин admin и заданный пароль.'

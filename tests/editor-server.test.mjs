@@ -9,7 +9,7 @@ import {once} from 'node:events';
 test('Editor: stale drafts cannot overwrite news; private files and foreign hosts are blocked',async()=>{
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'f90-editor-test-'));
  const free=net.createServer();free.listen(0,'127.0.0.1');await once(free,'listening');const port=free.address().port;await new Promise(r=>free.close(r));
- for(const file of ['server.mjs','auto/editor-publish.mjs','auto/dashboard.mjs','auto/telegram-preview.mjs']){
+ for(const file of ['server.mjs','auto/editor-publish.mjs','auto/editor-session.mjs','auto/dashboard.mjs','auto/telegram-preview.mjs']){
   await fs.mkdir(path.dirname(path.join(root,file)),{recursive:true});await fs.copyFile(new URL('../'+file,import.meta.url),path.join(root,file));
  }
  await fs.writeFile(path.join(root,'articles.js'),'window.SITE={demo:false};window.ARTICLES=[{id:"one",title:"Initial"}];');

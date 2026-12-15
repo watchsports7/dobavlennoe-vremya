@@ -2,6 +2,8 @@
 // Сайт: http://localhost:5180/   Редактор: http://localhost:5180/admin/
 // Слушает только этот компьютер (127.0.0.1). Редактор пишет только articles.js и фото в assets/img.
 import http from 'node:http';
+import {createSessions} from './auto/editor-session.mjs';
+const editorSessions=createSessions();
 import {createHash} from 'node:crypto';
 import {editorLock,syncEditor,publishEditor} from './auto/editor-publish.mjs';
 import {telegramPreview,cacheTelegramVideo} from './auto/telegram-preview.mjs';
@@ -59,8 +61,11 @@ const server = http.createServer(async (req, res) => {
     res.setHeader('X-Frame-Options','DENY');
     res.setHeader('Referrer-Policy','no-referrer');
     const url = new URL(req.url, 'http://localhost');
+    if(url.pathname==='/_editor-auth'){res.writeHead(editorSessions.valid(req.headers.cookie)?204:401,{'cache-control':'no-store'});return res.end();}
     if (url.pathname.startsWith('/api/')) {
       if (!guard(req)) return json(res, 403, { error: 'forbidden' });
+      if(url.pathname==='/api/login'&&req.method==='POST'){if(req.headers['x-editor-authenticated']!=='1')return json(res,403,{error:'forbidden'});res.setHeader('Set-Cookie',editorSessions.issue());return json(res,200,{ok:true});}
+      if(url.pathname==='/api/logout'&&req.method==='POST'){res.setHeader('Set-Cookie',editorSessions.revoke(req.headers.cookie));return json(res,200,{ok:true});}
       if(REMOTE&&req.method==='POST')release=await editorLock();
       if(REMOTE&&url.pathname==='/api/bot'){
         const file=path.join(ROOT,'auto/config.json');
@@ -112,7 +117,7 @@ const server = http.createServer(async (req, res) => {
     // static files
     let rel = decodeURIComponent(url.pathname);
     if (rel.endsWith('/')) rel += 'index.html';
-    if(!/^(?:\/(?:index\.html|styles\.css|app\.js|features\.js|reading\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html|about\.html|contacts\.html|storage\.html|storage\.js|sheet-swipe\.js|news\.css|club-follow\.js|club-matching\.js|highlights\.js|editor-tools\.js|sitemap\.xml|migration\.js|robots\.txt)|\/(?:news|teams)\/[a-zA-Z0-9_-]+\.html|\/admin\/(?:index\.html|admin\.js|bot\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
+    if(!/^(?:\/(?:index\.html|styles\.css|app\.js|features\.js|reading\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html|about\.html|contacts\.html|storage\.html|storage\.js|sheet-swipe\.js|news\.css|club-follow\.js|club-matching\.js|highlights\.js|editor-tools\.js|login\.html|login\.js|sitemap\.xml|migration\.js|robots\.txt)|\/(?:news|teams)\/[a-zA-Z0-9_-]+\.html|\/admin\/(?:index\.html|admin\.js|bot\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
     const file = path.normalize(path.join(ROOT, rel));
     if (!file.startsWith(ROOT + path.sep) || /(^|[\\/])server\.mjs$/.test(file) || /[\\/]\./.test(file.slice(ROOT.length))) {
       res.writeHead(404); return res.end('Not found');
