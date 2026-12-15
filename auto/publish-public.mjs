@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const TARGET='/var/www/football90';
-const ROOT_FILES=new Set(['robots.txt','migration.js','index.html','styles.css','news.css','app.js','features.js','reading.js','clubs.js','club-follow.js','articles.js','tables.js','sw.js','manifest.webmanifest','favicon.svg','credits.html','about.html','sitemap.xml']);
+const ROOT_FILES=new Set(['contacts.html','storage.html','storage.js','robots.txt','migration.js','index.html','styles.css','news.css','app.js','features.js','reading.js','clubs.js','club-follow.js','articles.js','tables.js','sw.js','manifest.webmanifest','favicon.svg','credits.html','about.html','sitemap.xml']);
 export function publicFiles(root){
  const files=[];
  function walk(dir,rel=''){
