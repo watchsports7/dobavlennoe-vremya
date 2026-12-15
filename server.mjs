@@ -110,7 +110,7 @@ const server = http.createServer(async (req, res) => {
     // static files
     let rel = decodeURIComponent(url.pathname);
     if (rel.endsWith('/')) rel += 'index.html';
-    if(!/^(?:\/(?:index\.html|styles\.css|app\.js|features\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html)|\/admin\/(?:index\.html|admin\.js|bot\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
+    if(!/^(?:\/(?:index\.html|styles\.css|app\.js|features\.js|reading\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html)|\/admin\/(?:index\.html|admin\.js|bot\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
     const file = path.normalize(path.join(ROOT, rel));
     if (!file.startsWith(ROOT + path.sep) || /(^|[\\/])server\.mjs$/.test(file) || /[\\/]\./.test(file.slice(ROOT.length))) {
       res.writeHead(404); return res.end('Not found');

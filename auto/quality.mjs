@@ -34,11 +34,26 @@ export function duplicateOf(card,recent){
 }
 const types=['news','match','transfer','injury','quote'];const cats=['Матч','Трансфер','Травма','Цитата','Новости','Слух','Судейство'];
 const entityPresent=(s,name)=>{const n=normalize(name);return n.length>=2&&s.includes(n);};
+export function sourceQualityIssue(item){
+ const text=normalize(item.title+' '+item.text);
+ if(/(?:объявил[а-я]*|назвал[а-я]*) имя (?:первого )?соперника/u.test(text)){
+  const generic=/^(пресс|служб|сборн|росси|объяв|назва|имя|перв|соперник|год|матч|футбол)/u;
+  if(!words(text).some(w=>!/^\d+$/.test(w)&&!generic.test(w)&&!['для','на','в','и','по'].includes(w)))return 'источник обещает назвать соперника, но не называет его';
+ }
+ return '';
+}
+export function editorialIssue(out){
+ const text=normalize([out.title,out.lede,...(out.body||[])].join(' '));
+ if(/в (?:заголовке|тексте|описании|материале|подписи) (?:источник|источника|отмечается|не названы|не упомина|не указан)|в (?:кратком описании|предоставленном тексте|переданном тексте|исходном тексте)|в тексте нет|в материале не упомина|пишет источник|работ[а-я]* модели|я не вижу/u.test(text))return 'служебный текст вместо новости';
+ if(/подтвержденных [а-я ]+ в тексте нет/u.test(text))return 'служебный текст вместо новости';
+ return '';
+}
 export function validateCard(out,item){
  if(!out||out.skip)return 'skip: '+(out?.reason||'не подходит');
  if(!types.includes(out.type)||!cats.includes(out.cat))return 'неверный type/cat';
  if(typeof out.title!=='string'||!out.title.trim()||out.title.length>90||typeof out.lede!=='string'||!out.lede.trim()||out.lede.length>170)return 'пустой или слишком длинный заголовок/анонс';
  if(!Array.isArray(out.body)||out.body.length<1||out.body.length>2||out.body.some(s=>typeof s!=='string'||!s.trim()||s.length>700))return 'неверный текст';
+ const editorial=sourceQualityIssue(item)||editorialIssue(out);if(editorial)return editorial;
  const src=normalize(item.title+' '+item.text);
  const match=out.type==='match'&&out.match?{home:out.match.home,away:out.match.away,hs:out.match.hs,as:out.match.as,min:out.match.min}:null;
  const all=JSON.stringify([out.title,out.lede,out.body,match,out.type==='transfer'?out.transfer:null,out.type==='quote'?out.quote:null]);

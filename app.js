@@ -134,7 +134,7 @@
           feature(a) +
           '<h2>' + esc(a.title) + '</h2>' +
           '<p class="card__lede">' + esc(a.lede) + '</p>' +
-          '<button class="more" type="button" data-open="' + a.id + '">' + (a.type === 'telegram' ? 'Смотреть видео' : 'Подробнее') + ' <small>' + a.read + ' мин</small></button>' +
+          '<button class="more" type="button" data-open="' + a.id + '">' + (a.type === 'telegram' ? 'Смотреть видео' : F90Reading.details(a).length ? 'Подробнее' : 'Источник') + (a.type === 'telegram' ? '' : ' <small>' + F90Reading.time(a) + '</small>') + '</button>' +
         '</div>' +
         '<div class="rail">' +
           '<button type="button" data-act="like" aria-pressed="' + has('likes', a.id) + '" aria-label="Огонь">' + ICON.fire + '</button>' +
@@ -263,7 +263,7 @@
   function openSheet(id) {
     var a = byId(id);
     if (!a) return;
-    document.getElementById('sheet-meta').textContent = a.cat + ' · ' + a.read + ' мин чтения';
+    document.getElementById('sheet-meta').textContent = a.cat + (a.type==='telegram'?'':' · '+F90Reading.time(a)+' чтения');
     document.getElementById('sheet-title').textContent = a.title;
     var media = document.getElementById('sheet-media');
     var videoSrc = a.clip || a.stream || '';
@@ -271,7 +271,7 @@
     media.innerHTML = a.type === 'telegram' && validVideo ? '<video class="article-video" controls playsinline preload="metadata" src="' + esc(videoSrc) + '"' + (a.poster ? ' poster="' + esc(a.poster) + '"' : '') + ' aria-label="Видео к новости" onerror="this.nextElementSibling.hidden=false"></video><p class="video-error" hidden>Видео не загрузилось. Ссылка на источник — ниже.</p>' : (a.type === 'telegram' ? '<p class="video-error">Ролик пока недоступен. Ссылка на источник — ниже.</p>' : '');
     media.hidden = !media.innerHTML;
     document.getElementById('sheet-lede').textContent = a.lede;
-    document.getElementById('sheet-body').innerHTML = a.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+    document.getElementById('sheet-body').innerHTML = F90Reading.details(a).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
       (a.type === 'telegram' && a.tg ? '<p class="sheet__src">Видео: <a href="https://t.me/' + esc(a.tg) + '" target="_blank" rel="noopener nofollow">Telegram-канал @' + esc(a.tg.split('/')[0]) + '</a></p>' : '') +
       (a.photo && a.photo.credit ? '<p class="sheet__src">Фото: ' + (/^https?:\/\//.test(a.photo.url || '') ? '<a href="' + esc(a.photo.url) + '" target="_blank" rel="noopener nofollow">' + esc(a.photo.credit) + '</a>' : esc(a.photo.credit)) + '</p>' : '') +
       (a.src && /^https?:\/\//.test(a.src.url) ? '<p class="sheet__src">Источник: <a href="' + esc(a.src.url) + '" target="_blank" rel="noopener nofollow">' + esc(a.src.name) + '</a></p>' : '');

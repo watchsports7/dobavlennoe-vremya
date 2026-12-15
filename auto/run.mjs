@@ -10,7 +10,7 @@
 //  - цитата принимается, только если она дословно есть в исходнике;
 //  - к каждой карточке сохраняется ссылка на источник; фото чужих сайтов не берутся.
 import fs from 'node:fs';
-import {rubricOf,excludedReason,validateCard,duplicateOf,remainingBudget} from './quality.mjs';
+import {rubricOf,excludedReason,validateCard,duplicateOf,remainingBudget,sourceQualityIssue} from './quality.mjs';
 import {createCardModel,createFactVerifier} from './model.mjs';
 import {createPhotoFinder} from './photos.mjs';
 import {thumbnail,telegramPreview,videoSource,cacheTelegramVideo,cleanupTelegramVideos} from './telegram-preview.mjs';
@@ -87,7 +87,7 @@ const SYSTEM = `Ты редактор футбольного сайта «Фут
 3. Никакой политики, личных мнений, оценок, прогнозов и ставок. Комментарии, оценки и советы экспертов, тренеров, футболистов, бывших игроков и функционеров о командах, игре или других людях это МНЕНИЕ: верни {"skip":true,"reason":"мнение"}. То же для политики, ставок и всего, что не про футбол. Подходят только факты: результаты матчей, составы, трансферы, травмы, дисквалификации, календарь, решения РФС и клубов.
 4. Тон дерзкий, короткий, как футбольный паблик, но без оскорблений, мата и кликбейта. Смысл заметки не искажай.
 5. Если в заметке слух или неподтверждённое («по данным», «источник»), рубрика «Слух», и так же скажи в тексте.
-6. Заголовок до 90 знаков, lede до 170 знаков, body это 1–2 абзаца по 1–2 предложения, только пересказ.
+6. Заголовок до 90 знаков, lede до 170 знаков, body это 1–2 абзаца по 1–2 предложения, только пересказ. Главный факт сообщи сразу: кто соперник, кто назначен, какой результат. Заголовки «назвал имя», «стал известен», «объявил соперника» без самого ответа недопустимы. Если ответа нет в источнике, верни skip:true. Не растягивай короткий факт повторениями. В анонсе дай конкретику, в body — только известные подробности; при их отсутствии достаточно одного короткого предложения. Запрещены фразы о тексте источника: «в заголовке», «в описании», «в подписи отмечается», «в тексте не названы причины», «подтверждений в материале нет». Нехватку сведений не превращай в новость.
 7. type match только если счёт матча прямо назван в тексте. type transfer только если названы игрок и оба клуба. type quote только с дословной цитатой из текста.
 
 Ответь одним JSON без пояснений:
@@ -376,6 +376,8 @@ async function main() {
     if (added.length >= Math.min(CONFIG.maxPerRun,available) || attempts >= (CONFIG.maxAttempts || 8)) break;
     attempts++;
     if (have.has(item.link)) { seen.add(item.guid); continue; }
+    const incomplete=sourceQualityIssue(item);
+    if(incomplete){seen.add(item.guid);log('отклонено:',item.title,'→ '+incomplete);continue;}
     try {
       const out = await askClaude(item, added.concat(articles).slice(0, 25).map((a) => a.title));
       const why = check(out, item);
