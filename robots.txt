@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /auto/
+Disallow: /.git/
+
+Sitemap: https://90plus.ru/sitemap.xml
