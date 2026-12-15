@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 if [ "$(id -u)" != 0 ]; then echo 'Выполните от root.'; exit 1; fi
-file=/etc/nginx/football90-editor.htpasswd
+file=/home/football90/.config/football90/editor-password.hash
 if [ ! -f "$file" ]; then echo 'Файл пароля отсутствует.'; exit 1; fi
 IFS=: read -r username stored < "$file"
 if [ "$username" != admin ]; then echo 'Логин в файле отличается от admin.'; exit 1; fi

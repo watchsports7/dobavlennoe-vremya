@@ -8,4 +8,5 @@ test('Editor sessions expire, are revocable and require a random token',()=>{
  assert.equal(s.valid(cookie),true);assert.equal(s.valid('other=x; '+cookie),true);
  now+=5000;assert.equal(s.valid(cookie),false);
  const another=s.issue();s.revoke(another);assert.equal(s.valid(another),false);
+ const beforeReset=s.issue();s.clear();assert.equal(s.valid(beforeReset),false);
 });

@@ -15,7 +15,9 @@ nginx -t
 runuser -u football90 -- /opt/football90-node/bin/node "$project/auto/build-pages.mjs"
 runuser -u football90 -- /opt/football90-node/bin/node "$project/auto/publish-public.mjs"
 install -d -o football90 -g football90 -m 700 /home/football90/.config/football90
-install -o football90 -g football90 -m 600 /etc/nginx/football90-editor.htpasswd /home/football90/.config/football90/editor-password.hash
+if [ ! -s /home/football90/.config/football90/editor-password.hash ]; then
+ install -o football90 -g football90 -m 600 /etc/nginx/football90-editor.htpasswd /home/football90/.config/football90/editor-password.hash
+fi
 systemctl restart football90-editor
 systemctl reload nginx
 sleep 1
