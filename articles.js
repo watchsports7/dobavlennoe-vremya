@@ -5,6 +5,44 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "apzteio-tq1r",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "Юрриен Тимбер продлил контракт с «Арсеналом»",
+    "lede": "Защитник «Арсенала» Юрриен Тимбер подписал новый долгосрочный контракт с клубом.",
+    "read": 1,
+    "body": [
+      "Срок действия соглашения с 25-летним нидерландским футболистом не уточняется. Тимбер выступает за «Арсенал» с лета 2023 года, когда перешёл из «Аякса». В нынешнем сезоне он провёл 16 матчей и забил 2 гола."
+    ],
+    "background": [
+      "В сезоне-2025/26 нидерландец стал чемпионом Англии. Портал Transfermarkt оценивает стоимость футболиста в 70 миллионов евро."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/england/news/arsenal-prodlil-kontrakt-s-zaschitnikom-timberom-2486867/"
+    },
+    "added": "2026-12-16T10:42:12.985Z",
+    "sourcePublished": "2026-12-16T10:34:00.000Z",
+    "origin": "auto",
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Арсенал» продлил контракт с защитником Тимбером",
+      "text": "Защитник «Арсенала» Юрриен Тимбер подписал новый долгосрочный контракт с клубом.",
+      "cats": [
+        "Футбол - Англия"
+      ]
+    },
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/england/news/arsenal-prodlil-kontrakt-s-zaschitnikom-timberom-2486867/",
+      "checkedAt": "2026-12-16T10:42:09.716Z",
+      "hash": "46dd8bb144ace3bae47c158a9b36a9e686c6dc2ba3b2bd2eccba60ecb57733ca"
+    }
+  },
+  {
     "id": "apwo8g0-sq30",
     "type": "news",
     "cat": "Новости",
