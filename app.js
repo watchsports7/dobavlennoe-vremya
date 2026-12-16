@@ -2,7 +2,7 @@
   // Поставьте false, когда замените демо-новости на настоящие: значок ДЕМО исчезнет.
   var DEMO = window.SITE ? !!window.SITE.demo : true;
 
-  var ALL = (window.ARTICLES || []).filter(function(a){return !a.supersededBy;});
+  var ALL = (window.ARTICLES || []).filter(F90Video.visible);
   var feed = document.getElementById('feed');
   var chipsEl = document.getElementById('chips');
   var segs = document.getElementById('segs');
@@ -273,8 +273,8 @@
     document.getElementById('sheet-meta').textContent = a.cat + (a.type==='telegram'?'':' · '+F90Reading.time(a)+' чтения');
     document.getElementById('sheet-title').textContent = a.title;
     var media = document.getElementById('sheet-media');
-    var videoSrc = a.clip || a.stream || '';
-    var validVideo = /^assets\/video\/telegram-[A-Za-z0-9_-]+-\d+\.mp4$/.test(videoSrc) || /^https:\/\/([A-Za-z0-9-]+\.)*(telesco\.pe|cdn-telegram\.org|telegram\.org|t\.me)\//.test(videoSrc);
+    var videoSrc = F90Video.telegramSource(a);
+    var validVideo = !!videoSrc;
     media.innerHTML = a.type === 'telegram' && validVideo ? '<video class="article-video" controls playsinline preload="metadata" src="' + esc(videoSrc) + '"' + (a.poster ? ' poster="' + esc(a.poster) + '"' : '') + ' aria-label="Видео к новости" onerror="this.nextElementSibling.hidden=false"></video><p class="video-error" hidden>Видео не загрузилось. Ссылка на источник — ниже.</p>' : (a.type === 'telegram' ? '<p class="video-error">Ролик пока недоступен. Ссылка на источник — ниже.</p>' : '');
     media.hidden = !media.innerHTML;
     document.getElementById('sheet-lede').textContent = a.lede;

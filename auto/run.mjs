@@ -19,7 +19,7 @@ import {updateArchive} from './article-archive.mjs';
 import {rubricOf,excludedReason,validateCard,duplicateOf,remainingNewsBudget,remainingVideoBudget,sourceQualityIssue} from './quality.mjs';
 import {createCardModel,createFactVerifier,createEvidenceSelector} from './model.mjs';
 import {createPhotoFinder} from './photos.mjs';
-import {thumbnail,telegramPreview,videoSource,cacheTelegramVideo,cleanupTelegramVideos} from './telegram-preview.mjs';
+import {thumbnail,videoSource,prepareTelegramVideo,cleanupTelegramVideos} from './telegram-preview.mjs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
@@ -173,6 +173,7 @@ async function readTelegram(ch) {
     const dt = (m.match(/datetime="([^"]+)"/) || [])[1];
     const body = (m.match(/tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/) || [])[1];
     if (!post || !dt || ratio < 120 || !body || m.includes('tgme_widget_message_forwarded_from')) continue;   // только вертикальное видео со своей подписью
+    if(!videoSource(m)||m.includes('not_supported')){log('видео недоступно в веб-версии Telegram:',post);continue;}
     const text = decode(body);
     if (text.length < 25) continue;
     out.push({
@@ -377,8 +378,10 @@ async function main() {
       card.type = 'telegram'; card.cat = 'Видео'; card.tg = item.tg;
       if(out.cat==='Слух')card.isRumor=true;
       const dup=duplicateOf(card,added.concat(articles)); if(dup){seen.add(item.guid);log('видео отклонено:',item.title,'→ дубль: '+dup.title);continue;}
-      if (item.poster) { card.poster=item.poster; card.posterUpdated=new Date().toISOString(); }
-      if (item.stream) { try { card.clip=await cacheTelegramVideo(item.tg,item.stream); } catch {} if (!card.clip) card.stream=item.stream; }
+      const media=await prepareTelegramVideo({tg:item.tg,poster:item.poster},{root:ROOT});
+      if(!media.clip){log('видео отклонено:',item.title,'→ файл не сохранён ('+media.videoIssue+')');continue;}
+      card.clip=media.clip;
+      if (media.poster) { card.poster=media.poster; card.posterUpdated=media.posterUpdated||new Date().toISOString(); }
       delete card.match; delete card.transfer; delete card.quote; delete card.src; delete card.photo; delete card.alt;
       if (!item.rubric) delete card.rubric;
       added.unshift(card); tgAdded++; seen.add(item.guid);
@@ -410,8 +413,10 @@ async function main() {
   }
   fs.writeFileSync(SEEN_FILE, JSON.stringify([...seen].slice(-1500), null, 0));
   let posterChanged = false;
-  for (const card of articles.filter(a => a.type === 'telegram' && a.tg && (!a.poster || (!a.clip && !a.stream) || !a.posterUpdated || Date.now()-Date.parse(a.posterUpdated)>3600000)).slice(0,12)) {
-    try { const preview=await telegramPreview(card.tg); if(preview.poster) { if(!card.clip&&preview.stream) { try { card.clip=await cacheTelegramVideo(card.tg,preview.stream); } catch {} } if(card.clip)delete preview.stream; Object.assign(card,preview); if(card.clip)delete card.stream; posterChanged=true; } } catch(e) { log('обложка недоступна:', card.tg); }
+  for (const card of articles.filter(a => a.type === 'telegram' && a.tg)) {
+    const ready=await prepareTelegramVideo(card,{root:ROOT});
+    if(JSON.stringify(ready)!==JSON.stringify(card)){for(const key of ['clip','stream','videoUnavailable','videoIssue'])delete card[key];Object.assign(card,ready);posterChanged=true;}
+    if(card.videoUnavailable)log('видео скрыто из ленты:',card.tg,'→ '+card.videoIssue);
   }
   const oldTech = readArticles().articles.some((a) => a.id === 'rpl-table' || a.id === 'rpl-tour');
   if (!added.length && !oldTech && !posterChanged) return log('новых карточек нет');

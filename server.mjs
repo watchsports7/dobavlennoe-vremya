@@ -10,7 +10,7 @@ import {createSessions} from './auto/editor-session.mjs';
 const editorSessions=createSessions();
 import {createHash,randomUUID} from 'node:crypto';
 import {editorLock,syncEditor,publishEditor} from './auto/editor-publish.mjs';
-import {telegramPreview,cacheTelegramVideo} from './auto/telegram-preview.mjs';
+import {prepareTelegramVideo} from './auto/telegram-preview.mjs';
 import {botStatus,setBotEnabled} from './auto/dashboard.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -99,9 +99,10 @@ const server = http.createServer(async (req, res) => {
           const old=previous.get(article.id);
           if(old?.tg===article.tg) { if(old.clip&&!article.clip)article.clip=old.clip; if(old.stream&&!article.stream)article.stream=old.stream; }
           if (!article.poster && old?.tg===article.tg && old.poster) { article.poster=old.poster; article.posterUpdated=old.posterUpdated; }
-          if (!article.poster || (!article.clip && !article.stream)) { try { const p=await telegramPreview(article.tg); if(p.poster) Object.assign(article,p); } catch {} }
-          if(!article.clip&&article.stream) { try { article.clip=await cacheTelegramVideo(article.tg,article.stream); } catch {} }
-          if(article.clip)delete article.stream;
+          const media=await prepareTelegramVideo(article,{root:ROOT,force:true});
+          if(media.videoUnavailable&&old?.tg!==article.tg)return json(res,400,{error:'Видео недоступно для публикации на сайте. Telegram не отдал файл либо файл не удалось сохранить. Выберите другой ролик.'});
+          for(const key of ['clip','stream','videoUnavailable','videoIssue'])delete article[key];
+          Object.assign(article,media);
         }
         for (const article of d.articles) { const old=previous.get(article.id); if(old) for(const key of ['sourceSnapshot','sourcePublished','origin','isRumor'])if(!Object.hasOwn(article,key)&&old[key]!==undefined)article[key]=old[key]; }
         const out = HEADER + 'window.SITE = ' + JSON.stringify({ demo: !!(d.site && d.site.demo) }) + ';\nwindow.ARTICLES = ' + JSON.stringify(d.articles, null, 2) + ';\n';
@@ -129,7 +130,7 @@ const server = http.createServer(async (req, res) => {
     // static files
     let rel = decodeURIComponent(url.pathname);
     if (rel.endsWith('/')) rel += 'index.html';
-    if(!/^(?:\/(?:index\.html|analytics\.js|analytics\.css|styles\.css|app\.js|features\.js|reading\.js|reader\.js|engagement\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html|about\.html|advertising\.html|contacts\.html|storage\.html|storage\.js|sheet-swipe\.js|news\.css|club-follow\.js|club-matching\.js|highlights\.js|editor-tools\.js|login\.html|login\.js|sitemap\.xml|migration\.js|robots\.txt)|\/(?:news|teams|guides|insights|digest)\/[a-zA-Z0-9_-]+\.html|\/admin\/(?:index\.html|admin\.js|bot\.js|review\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
+    if(!/^(?:\/(?:index\.html|analytics\.js|analytics\.css|styles\.css|app\.js|features\.js|reading\.js|video-media\.js|reader\.js|engagement\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html|about\.html|advertising\.html|contacts\.html|storage\.html|storage\.js|sheet-swipe\.js|news\.css|club-follow\.js|club-matching\.js|highlights\.js|editor-tools\.js|login\.html|login\.js|sitemap\.xml|migration\.js|robots\.txt)|\/(?:news|teams|guides|insights|digest)\/[a-zA-Z0-9_-]+\.html|\/admin\/(?:index\.html|admin\.js|bot\.js|review\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
     const file = path.normalize(path.join(ROOT, rel));
     if (!file.startsWith(ROOT + path.sep) || /(^|[\\/])server\.mjs$/.test(file) || /[\\/]\./.test(file.slice(ROOT.length))) {
       res.writeHead(404); return res.end('Not found');

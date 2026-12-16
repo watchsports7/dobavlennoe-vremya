@@ -6,12 +6,14 @@ import path from 'node:path';
 import {spawn} from 'node:child_process';
 import net from 'node:net';
 import {once} from 'node:events';
+import {fileURLToPath} from 'node:url';
 test('Editor: stale drafts cannot overwrite news; private files and foreign hosts are blocked',async()=>{
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'f90-editor-test-'));
  const free=net.createServer();free.listen(0,'127.0.0.1');await once(free,'listening');const port=free.address().port;await new Promise(r=>free.close(r));
- for(const file of ['auto/source-evidence.mjs','reading.js','auto/quality.mjs','auto/required-facts.mjs','auto/content-review.mjs','auto/article-archive.mjs','server.mjs','auto/editor-publish.mjs','auto/editor-session.mjs','auto/editor-password.mjs','auto/editor-recovery.mjs','auto/dashboard.mjs','auto/telegram-preview.mjs']){
+ for(const file of ['auto/source-evidence.mjs','reading.js','video-media.js','auto/quality.mjs','auto/required-facts.mjs','auto/content-review.mjs','auto/article-archive.mjs','server.mjs','auto/editor-publish.mjs','auto/editor-session.mjs','auto/editor-password.mjs','auto/editor-recovery.mjs','auto/dashboard.mjs','auto/telegram-preview.mjs']){
   await fs.mkdir(path.dirname(path.join(root,file)),{recursive:true});await fs.copyFile(new URL('../'+file,import.meta.url),path.join(root,file));
  }
+ await fs.symlink(fileURLToPath(new URL('../node_modules',import.meta.url)),path.join(root,'node_modules'),'junction');
  await fs.writeFile(path.join(root,'articles.js'),'window.SITE={demo:false};window.ARTICLES=[{id:"one",title:"Initial"}];');
  const child=spawn(process.execPath,['server.mjs'],{cwd:root,env:{...process.env,PORT:String(port),SELECTEL_EDITOR:'0'},stdio:['ignore','pipe','pipe']});
  try{
@@ -25,6 +27,9 @@ test('Editor: stale drafts cannot overwrite news; private files and foreign host
   assert.equal((await fetch(url+'/auto/config.json')).status,404);
   assert.equal((await fetch(url+'/server.mjs')).status,404);
   const data=await(await fetch(url+'/api/data',{headers})).json();
+  const invalidVideo=await fetch(url+'/api/save',{method:'POST',headers,body:JSON.stringify({...data,articles:[...data.articles,{id:'missing-video',type:'telegram',tg:'invalid'}]})});
+  assert.equal(invalidVideo.status,400);assert.match((await invalidVideo.json()).error,/Видео недоступно/);
+  assert.equal((await fetch(url+'/video-media.js')).status,200);
   const save=await fetch(url+'/api/save',{method:'POST',headers,body:JSON.stringify({...data,articles:[{id:'one',title:'Edited'}]})});
   assert.equal(save.status,200);const saved=await save.json();assert.notEqual(saved.revision,data.revision);
   const stale=await fetch(url+'/api/save',{method:'POST',headers,body:JSON.stringify(data)});assert.equal(stale.status,409);
