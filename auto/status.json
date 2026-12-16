@@ -1,20 +1,15 @@
 {
   "runId": null,
   "usage": {
-    "inputTokens": 8343,
-    "outputTokens": 654
+    "inputTokens": 0,
+    "outputTokens": 0
   },
-  "photos": 1,
-  "started": "2026-12-16T09:42:04.698Z",
-  "lastSuccess": "2026-12-16T09:42:23.504Z",
+  "photos": 0,
+  "started": "2026-12-16T10:11:03.766Z",
+  "lastSuccess": "2026-12-16T10:11:09.823Z",
   "state": "success",
-  "published": 2,
-  "rejected": 1,
-  "events": [
-    {
-      "kind": "skipped",
-      "text": "отклонено: Райан Аит-Нури покинет «Манчестер Сити» в зимнее трансферное окно — Романо → skip: проверка фактов: участники трансфера не подтверждены источником"
-    }
-  ],
-  "finished": "2026-12-16T09:42:23.504Z"
+  "published": 0,
+  "rejected": 0,
+  "events": [],
+  "finished": "2026-12-16T10:11:09.823Z"
 }
