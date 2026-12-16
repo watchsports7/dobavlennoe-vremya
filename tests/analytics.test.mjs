@@ -45,3 +45,12 @@ test('Campaign labels are retained while private URL parameters are excluded',()
  const f=fixture({url:'https://90plus.ru/?utm_source=telegram&utm_medium=social&utm_campaign=launch&email=private#secret'});f.choose('granted');
  const hit=f.calls().find(c=>c[1]==='hit');assert.ok(hit[2].includes('utm_source=telegram'));assert.ok(!hit[2].includes('private'));assert.ok(!hit[2].includes('secret'));
 });
+
+test('Product events require consent, allow only safe parameters and do not inflate page views on closing',()=>{
+ const f=fixture();assert.equal(f.window.F90Analytics.event('card_view',{article_id:'news'}),false);
+ f.choose('granted');
+ assert.equal(f.window.F90Analytics.event('card_view',{article_id:'news-1',email:'private',seconds:9999}),true);
+ const goal=f.calls().at(-1);assert.equal(goal[1],'reachGoal');assert.equal(goal[3].email,undefined);assert.equal(goal[3].seconds,600);
+ const count=f.calls().filter(c=>c[1]==='hit').length;f.window.F90Analytics.feed();assert.equal(f.calls().filter(c=>c[1]==='hit').length,count);
+ const n=f.calls().length;assert.equal(f.window.F90Analytics.event('free_text',{method:'email@private'}),false);assert.equal(f.calls().length,n);
+});

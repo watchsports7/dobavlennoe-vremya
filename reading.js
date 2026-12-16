@@ -1,16 +1,30 @@
 (function(root){
   function words(s){return String(s||'').toLowerCase().replace(/ё/g,'е').match(/[а-яa-z0-9]+/g)||[];}
   function details(a){
-    var summary=words(a.lede).join(' '),title=words(a.title).join(' ');
+    var seen=[a.title||'',a.lede||''];
     return (a.body||[]).filter(function(p){
-      var text=words(p).join(' ');
-      return text&&text!==summary&&text!==title;
+      if(!words(p).length)return false;
+      var repeat=seen.some(function(s){return sameFact(p,s);});
+      seen.push(p);return !repeat;
     });
+  }
+  // A new number or name must survive; only remove close restatements.
+  function sameFact(a,b){
+    var wa=words(a),wb=words(b);
+    if(wa.join(' ')===wb.join(' '))return true;
+    var stems=function(w){return w.filter(function(x){return x.length>3||/^\d/.test(x);}).map(function(x){return x.replace(/[ьъ]/g,'').slice(0,6);});};
+    var sa=new Set(stems(wa)),sb=new Set(stems(wb));
+    if(sa.size<4||sb.size<4)return false;
+    if(wa.some(function(w){return /^\d/.test(w)&&wb.indexOf(w)<0;}))return false;
+    var newName=(String(a).match(/[А-ЯЁ][а-яё-]{3,}/g)||[]).some(function(name){var key=words(name)[0].replace(/[ьъ]/g,'').slice(0,6);return !sb.has(key)&&!/^Встреч|Команд|Напада|Защит|Футбол|Полуза|Клуб|Матч|Теперь|После|Также|Соглас|Портал|Игрок/.test(name);});
+    if(newName)return false;
+    var common=Array.from(sa).filter(function(w){return sb.has(w);}).length;
+    return common/sa.size>=0.88&&common/sb.size>=0.70;
   }
   function time(a){
     var count=words([a.title,a.lede].concat(details(a)).join(' ')).length;
     var seconds=Math.max(10,Math.ceil(count/200*60/5)*5);
     return seconds<60?seconds+' сек':Math.ceil(seconds/60)+' мин';
   }
-  root.F90Reading={details:details,time:time};
+  root.F90Reading={details:details,time:time,sameFact:sameFact};
 })(globalThis);

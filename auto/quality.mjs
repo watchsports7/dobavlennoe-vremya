@@ -1,5 +1,6 @@
 // Проверки источника, рубрик и повторов. Здесь нет обращений к модели.
 import {requiredFacts,missingRequiredFact} from './required-facts.mjs';
+import '../reading.js';
 export const normalize=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[«»"“”]/g,'').replace(/\s+/g,' ').trim();
 const words=s=>normalize(s).match(/[а-яa-z0-9]+/gu)||[];
 const numberWords={'ноль':0,'один':1,'одна':1,'одно':1,'одну':1,'два':2,'две':2,'двух':2,'три':3,'трех':3,'четыре':4,'четырех':4,'пять':5,'пяти':5,'шесть':6,'шести':6,'семь':7,'семи':7,'восемь':8,'восьми':8,'девять':9,'девяти':9,'десять':10,'десяти':10,'одиннадцать':11,'двенадцать':12,'тринадцать':13,'четырнадцать':14,'пятнадцать':15,'шестнадцать':16,'семнадцать':17,'восемнадцать':18,'девятнадцать':19,'двадцать':20};
@@ -17,6 +18,17 @@ export function rubricOf(item){
  return null;
 }
 function eventGroup(a){const s=normalize(a.title+' '+(a.lede||''));if(a.cat==='Слух'||/интересу[а-я]*|по данным|может (?:перейти|покинуть)|не исключает ухода/u.test(s))return 'rumor';if(/возглав|назнач[а-я]* тренер|стал[а-я]* тренер|стал главным тренер/u.test(s))return 'appointment';if(a.type==='transfer'||/подписал[а-я]* контракт|объявил[а-я]* переход/u.test(s))return 'transfer';return a.type||'news';}
+function valuation(a){
+ const text=normalize([a.title,a.lede,...(a.body||[])].join(' '));
+ if(!/стоимост|оценк|transfermarkt/u.test(text))return null;
+ const amount=(text.match(/\d+(?:[.,]\d+)?\s*(?:млн|млрд|миллион[а-я]*|миллиард[а-я]*)\s*(?:евро|доллар[а-я]*|рубл[а-я]*)/u)||[])[0];
+ const ignored=/^(стоим|оцен|трансф|transfer|рекорд|перв|игрок|футбол|милли|евро|долла|рубл|самы|дорог|обнов|новы|стои|стал|достиг|получ|превы|повыс)/u;
+ const subjects=new Set(words(a.title+' '+(a.lede||'')).filter(w=>w.length>3&&!ignored.test(w)&&!/^\d/.test(w)).map(w=>w.replace(/[ьъ]/g,'').slice(0,5)));
+ const key=amount?amount.replace(/миллиард[а-я]*|млрд/u,'b').replace(/миллион[а-я]*|млн/u,'m').replace(/доллар[а-я]*/u,'usd').replace(/рубл[а-я]*/u,'rub').replace(/евро/u,'eur').replace(/\s/g,''):null;
+ return key?{amount:key,subjects}:null;
+}
+function sameValuation(a,b){const x=valuation(a),y=valuation(b);if(!x||!y||x.amount!==y.amount)return false;const common=[...x.subjects].filter(w=>y.subjects.has(w)).length;return common>=2&&common/Math.min(x.subjects.size,y.subjects.size)>=0.6;}
+
 const stop=new Set(['футбол','новость','новости','стал','стала','стали','главный','новый','бывший','команды','клуба','видео']);
 function tokens(s){return new Set(words(s.replace(/[ьъ]/g,'')).filter(w=>w.length>3&&!stop.has(w)).map(w=>/возглав|назнач|тренер/u.test(w)?'appoint':(w.length>=5?w.replace(/[аяеуы]$/u,''):w).slice(0,6)));}
 export function duplicateOf(card,recent){
@@ -33,6 +45,7 @@ export function duplicateOf(card,recent){
   if(Number.isFinite(leftDate)&&Number.isFinite(rightDate)&&Math.abs(leftDate-rightDate)>48*3600000)continue;
   if(normalize(card.title).replace(/[ьъ]/g,'')===normalize(old.title).replace(/[ьъ]/g,''))return old;
   if(eventGroup(card)!==eventGroup(old))continue;
+  if(sameValuation(card,old))return old;
   const right=tokens(old.title),common=[...left].filter(t=>right.has(t)).length,union=new Set([...left,...right]).size;
   if(common>=3&&union&&common/union>=0.70)return old;
   if(card.type==='match'&&old.type==='match'&&card.match&&old.match){const a=card.match,b=old.match;const day=x=>String(x.sourcePublished||x.added||'').slice(0,10);if(day(card)===day(old)&&normalize(a.home)===normalize(b.home)&&normalize(a.away)===normalize(b.away)&&a.hs===b.hs&&a.as===b.as)return old;}
@@ -60,7 +73,7 @@ export function validateCard(out,item){
  if(!out||out.skip)return 'skip: '+(out?.reason||'не подходит');
  if(!types.includes(out.type)||!cats.includes(out.cat))return 'неверный type/cat';
  if(typeof out.title!=='string'||!out.title.trim()||out.title.length>90||typeof out.lede!=='string'||!out.lede.trim()||out.lede.length>170)return 'пустой или слишком длинный заголовок/анонс';
- if(!Array.isArray(out.body)||out.body.length<1||out.body.length>2||out.body.some(s=>typeof s!=='string'||!s.trim()||s.length>700))return 'неверный текст';
+ if(!Array.isArray(out.body)||out.body.length>2||out.body.some(s=>typeof s!=='string'||!s.trim()||s.length>700))return 'неверный текст';
  const editorial=sourceQualityIssue(item)||editorialIssue(out);if(editorial)return editorial;
  const missing=missingRequiredFact(out,item);if(missing)return missing;
  const src=normalize(item.title+' '+item.text);

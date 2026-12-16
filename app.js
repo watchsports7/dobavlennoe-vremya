@@ -2,7 +2,7 @@
   // Поставьте false, когда замените демо-новости на настоящие: значок ДЕМО исчезнет.
   var DEMO = window.SITE ? !!window.SITE.demo : true;
 
-  var ALL = window.ARTICLES || [];
+  var ALL = (window.ARTICLES || []).filter(function(a){return !a.supersededBy;});
   var feed = document.getElementById('feed');
   var chipsEl = document.getElementById('chips');
   var segs = document.getElementById('segs');
@@ -13,6 +13,7 @@
   // Фото без версии 1280px (см. assets/img)
   var NO_FULL = { 'photo-f158515625': true };
   var cat = !location.hash&&ALL.some(function(a){return F90Highlights.active(a);})?'Главное':'Все';
+  var readerMode="all";
   var tournament='Все';
   var tournamentEl=document.getElementById('tournament-filter');
   var list = ALL;
@@ -123,6 +124,9 @@
 
   function render() {
     list = ALL.filter(function(a) { return (cat === 'Все' || (cat==='Главное'?F90Highlights.active(a):cat === 'Видео' ? F90.isVideo(a) : cat === 'Мои клубы' ? F90.selected(a) : false)) && (tournament==='Все'||a.rubric===tournament) && F90.matches(a); });
+    list=F90Reader.filter(list,readerMode);
+    var readerStatus=document.getElementById('reader-status');
+    readerStatus.textContent=readerMode==='catchup'?(F90Reader.previous?'Новых материалов: '+list.length:'Откройте сайт позже — здесь появятся новые материалы.'):readerMode==='digest'?'Свежие новости за сутки · ≈90 сек':readerMode==='unread'?'Осталось: '+list.length:'';
     document.getElementById('search-count').textContent = F90.hasQuery() ? 'Найдено: ' + list.length : '';
     var html = list.map(function (a, i) {
       var hideTitle = a.type === 'quote';
@@ -136,7 +140,7 @@
           feature(a) +
           '<h2><a class="card-title-link" href="news/'+encodeURIComponent(a.id)+'.html" data-open="'+esc(a.id)+'">' + esc(a.title) + '</a></h2>' +
           '<p class="card__lede">' + esc(a.lede) + '</p>' +
-          '<button class="more" type="button" data-open="' + a.id + '">' + (a.type === 'telegram' ? 'Смотреть видео' : F90Reading.details(a).length ? 'Подробнее' : 'Источник') + (a.type === 'telegram' ? '' : ' <small>' + F90Reading.time(a) + '</small>') + '</button>' +
+          '<button class="more" type="button" data-open="' + a.id + '">' + (a.type === 'telegram' ? 'Смотреть видео' : F90Reading.details(a).length ? 'Подробнее' : 'Коротко') + (a.type === 'telegram' ? '' : ' <small>' + F90Reading.time(a) + '</small>') + '</button>' +
         '</div>' +
         '<div class="rail">' +
           '<button type="button" data-act="like" aria-pressed="' + has('likes', a.id) + '" aria-label="Огонь">' + ICON.fire + '</button>' +
@@ -150,7 +154,7 @@
     html += '<section class="card end" aria-label="Конец ленты"><h2>' + (list.length ? 'Это всё на сегодня' : (F90.hasQuery() ? 'Ничего не найдено' : cat === 'Мои клубы' && !F90.hasClubs() ? 'Выберите свои клубы' : 'Здесь пока пусто')) + '</h2>' +
       '<p>' + (DEMO ? 'Клубы, игроки и счета в этой ленте вымышлены. Это демо-версия сайта.' : (list.length ? 'Новые материалы появятся здесь.' : (F90.hasQuery()?'Попробуйте другое имя или название клуба.':cat==='Мои клубы'&&!F90.hasClubs()?'Выберите команды, чтобы собрать свою ленту.':cat==='Главное'?'В этой подборке пока нет материалов. Откройте все новости.':tournament!=='Все'?'Свежих новостей пока нет. Таблица, календарь и результаты доступны в меню турнира выше.':'Подходящих материалов пока нет. Посмотрите другие новости.'))) + '</p>' +
       (cat === 'Мои клубы' ? '<button class="more" type="button" data-clubs>Выбрать клубы</button>' : (list.length?'<button class="more" type="button" data-top>Наверх</button>':'<button class="more" type="button" data-reset-feed>Все новости</button>')) +
-      '<a class="credit-link" href="contacts.html">Контакты</a><a class="credit-link" href="storage.html">Cookies и настройки</a><a class="credit-link" href="about.html">О проекте</a><a class="credit-link" href="teams/">Клубы РПЛ</a><a class="credit-link" href="news/">Архив новостей</a><a class="credit-link" href="guides/">Справочник</a><button class="credit-link admin-footer" type="button" data-admin-access>Вход для редактора</button></section>';
+      '<a class="credit-link" href="contacts.html">Контакты</a><a class="credit-link" href="storage.html">Cookies и настройки</a><a class="credit-link" href="about.html">О проекте</a><a class="credit-link" href="teams/">Клубы РПЛ</a><a class="credit-link" href="news/">Архив новостей</a><a class="credit-link" href="guides/">Справочник</a><a class="credit-link" href="digest/">Подборки «90 секунд»</a><a class="credit-link" href="insights/">РПЛ в цифрах</a><a class="credit-link" href="advertising.html">Рекламодателям</a><button class="credit-link admin-footer" type="button" data-admin-access>Вход для редактора</button></section>';
     feed.innerHTML = html;
     feed.scrollTop = 0;
     segs.innerHTML = list.map(function () { return '<i></i>'; }).join('');
@@ -280,17 +284,21 @@
       (a.src && /^https?:\/\//.test(a.src.url) ? '<p class="sheet__src">Источник: <a href="' + esc(a.src.url) + '" target="_blank" rel="noopener nofollow">' + esc(a.src.name) + '</a></p>' : '');
     var correction='mailto:jekator@mail.ru?subject='+encodeURIComponent('Ошибка в новости: '+String(a.title).replace(/[\r\n]/g,' '))+'&body='+encodeURIComponent('Ссылка на материал: https://90plus.ru/news/'+a.id+'.html\n\nЧто нужно исправить:\n');
     document.getElementById('sheet-body').insertAdjacentHTML('beforeend','<p class="sheet__src"><a href="'+esc(correction)+'">Сообщить об ошибке</a></p>');
+    document.getElementById('sheet-body').insertAdjacentHTML('beforeend','<button type="button" class="more share-image" data-share-image="'+esc(a.id)+'">Карточка картинкой</button>');
     var clubLinks=F90.clubLinks(a);
     if(clubLinks)document.getElementById('sheet-body').insertAdjacentHTML('beforeend','<nav class="sheet-clubs" aria-label="Клубы в новости">'+clubLinks+'</nav>');
     sheet.querySelector('.sheet__inner').scrollTop = 0;
     sheet.showModal();
+    F90Reader.mark(id);
+    if(window.F90Analytics)window.F90Analytics.event("article_open",{article_id:id});
+    media.querySelectorAll("video").forEach(function(v){v.dataset.articleId=id;});
     if(window.F90Analytics)window.F90Analytics.article(a.id,a.title);
   }
 
   function share(a) {
     var url = new URL('news/'+encodeURIComponent(a.id)+'.html',location.href.split('#')[0]).href;
-    if (navigator.share) navigator.share({ title: a.title, text: a.lede, url: url }).catch(function () {});
-    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('Ссылка скопирована'); }, function () { toast(url); });
+    if (navigator.share) navigator.share({ title: a.title, text: a.lede, url: url }).then(function(){if(window.F90Analytics)window.F90Analytics.event('share_success',{article_id:a.id,method:'native'});}).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('Ссылка скопирована');if(window.F90Analytics)window.F90Analytics.event('share_success',{article_id:a.id,method:'clipboard'}); }, function () { toast(url); });
     else toast(url);
   }
 
@@ -312,7 +320,7 @@
     var id = btn.closest('.card').getAttribute('data-id');
     var act = btn.getAttribute('data-act');
     if (act === 'like') btn.setAttribute('aria-pressed', flip('likes', id));
-    if (act === 'save') { var on = flip('saved', id); btn.setAttribute('aria-pressed', on); toast(on ? 'Сохранено на этом устройстве' : 'Убрано из сохранённых'); buildRight(); }
+    if (act === 'save') { var on = flip('saved', id); btn.setAttribute('aria-pressed', on); toast(on ? 'Сохранено на этом устройстве' : 'Убрано из сохранённых'); buildRight(); if(on&&window.F90Analytics)window.F90Analytics.event('bookmark_add',{article_id:id}); }
     if (act === 'share') share(byId(id));
   });
   feed.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
@@ -358,6 +366,7 @@
   document.getElementById('prev').addEventListener('click', function () { go(-1); });
   document.getElementById('next').addEventListener('click', function () { go(1); });
   document.getElementById('sheet-close').addEventListener('click', function () { sheet.close(); });
+  sheet.addEventListener('click',function(e){var b=e.target.closest('[data-share-image]');if(!b)return;b.disabled=true;F90ShareImage(byId(b.dataset.shareImage)).then(function(method){toast(method==='download'?'Картинка сохранена':'Карточка отправлена');if(method==='image'&&window.F90Analytics)window.F90Analytics.event('share_success',{article_id:b.dataset.shareImage,method:method});}).catch(function(err){if(err.name!=='AbortError')toast('Не удалось сохранить картинку');}).finally(function(){b.disabled=false;});});
   sheet.addEventListener('close', function () { if(window.F90Analytics)window.F90Analytics.feed(); var m=document.getElementById('sheet-media'); m.querySelectorAll('video').forEach(function(v){v.pause();v.removeAttribute('src');v.load();}); m.innerHTML = ''; });
   sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
 
@@ -414,9 +423,10 @@
   var available=RUBRICS.filter(function(r){return r!=='Лига конференций'||ALL.some(function(a){return a.rubric===r;});});
   tournamentEl.innerHTML='<option value="Все">Все турниры</option>'+available.map(function(r){var count=ALL.filter(function(a){return a.rubric===r;}).length;return '<option value="'+esc(r)+'">'+esc(r)+(count?' · '+count:' · матчи')+'</option>';}).join('');
   tournamentEl.addEventListener('change',function(){tournament=this.value;lgSync();render();});
-  feed.addEventListener('click',function(e){if(e.target.closest('[data-reset-feed]')){cat='Все';tournament='Все';tournamentEl.value='Все';document.getElementById('clubs-button').hidden=true;document.getElementById('search-clear').click();buildChips();lgSync();render();}});
+  feed.addEventListener('click',function(e){if(e.target.closest('[data-reset-feed]')){cat='Все';readerMode='all';document.getElementById('reader-mode').value='all';tournament='Все';tournamentEl.value='Все';document.getElementById('clubs-button').hidden=true;document.getElementById('search-clear').click();buildChips();lgSync();render();}});
   buildChips();
   buildRight();
+  document.getElementById('reader-mode').addEventListener('change',function(){readerMode=this.value;if(window.F90Analytics)window.F90Analytics.event(readerMode==='digest'?'digest_open':'reader_mode',{mode:readerMode});render();});
   render();
   chipEdge();
 

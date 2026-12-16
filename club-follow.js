@@ -5,5 +5,5 @@
  function draw(){var on=prefs.clubs.indexOf(id)>=0;b.setAttribute('aria-pressed',String(on));b.textContent=on?'В моих клубах ✓':'В мои клубы';}
  read();draw();
  window.addEventListener('storage',function(){read();draw();});
- b.addEventListener('click',function(){read();var at=prefs.clubs.indexOf(id);if(at>=0)prefs.clubs.splice(at,1);else prefs.clubs.push(id);try{localStorage.setItem('f90-preferences',JSON.stringify(prefs));draw();document.querySelector('.follow-status').textContent=at>=0?'Команда удалена из ваших клубов.':'Команда добавлена. Её новости появятся в разделе «Мои клубы».';}catch(_){document.querySelector('.follow-status').textContent='Браузер не разрешает сохранить выбор.';}});
+ b.addEventListener('click',function(){read();var at=prefs.clubs.indexOf(id);if(at>=0)prefs.clubs.splice(at,1);else {prefs.clubs.push(id);if(window.F90Analytics)window.F90Analytics.event('club_follow',{club_id:id});}try{localStorage.setItem('f90-preferences',JSON.stringify(prefs));draw();document.querySelector('.follow-status').textContent=at>=0?'Команда удалена из ваших клубов.':'Команда добавлена. Её новости появятся в разделе «Мои клубы».';}catch(_){document.querySelector('.follow-status').textContent='Браузер не разрешает сохранить выбор.';}});
 })();

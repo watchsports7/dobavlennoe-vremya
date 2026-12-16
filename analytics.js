@@ -6,7 +6,7 @@
   if (location.origin !== 'https://90plus.ru' || /^\/(admin|api)(\/|$)|^\/login\.html$/.test(location.pathname)) return;
   if (window.F90Analytics) return;
 
-  var started = false, choice = readChoice(), banner;
+  var started = false, choice = readChoice(), banner, lastPage='';
   function readChoice() {
     try {
       var record = JSON.parse(localStorage.getItem(KEY));
@@ -28,7 +28,17 @@
   }
   function sendPage(url, title) {
     if (!started || choice !== 'granted') return;
+    if(lastPage===url)return;
+    lastPage=url;
     window.ym(COUNTER_ID, 'hit', url, {title: title || document.title, referer: cleanUrl(document.referrer)});
+  }
+  var goals=['card_view','card_attention','article_open','bookmark_add','club_follow','video_play','video_complete','share_success','reader_mode','digest_open'];
+  function event(name,params){
+    if(!started||choice!=='granted'||goals.indexOf(name)<0)return false;
+    var safe={};
+    ['article_id','club_id','mode','method'].forEach(function(k){if(typeof params?.[k]==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(params[k]))safe[k]=params[k];});
+    if(Number.isFinite(params?.seconds))safe.seconds=Math.max(0,Math.min(600,Math.round(params.seconds)));
+    window.ym(COUNTER_ID,'reachGoal',name,safe);return true;
   }
   function start() {
     if (started || choice !== 'granted') return;
@@ -47,10 +57,12 @@
     choice = value;
     try { localStorage.setItem(KEY, JSON.stringify({value: value, expires: Date.now() + MAX_AGE})); } catch (_) {}
     banner.hidden = true;
+    reserveSpace();
     updateStatus();
     if (value === 'granted') start();
     // Reload removes the loaded counter and its timers after withdrawing consent.
     else if (started) location.reload();
+    if(typeof Event!=='undefined'&&window.dispatchEvent)window.dispatchEvent(new Event('f90-consent'));
   }
   function updateStatus() {
     var status = document.getElementById('analytics-choice');
@@ -58,25 +70,31 @@
   }
   function openSettings() {
     banner.hidden = false;
+    reserveSpace();
     banner.querySelector('button').focus();
   }
   window.F90Analytics = {
     settings: openSettings,
+    allowed:function(){return started&&choice==='granted';},event:event,
     article: function (id, title) {
       if (/^[a-zA-Z0-9_-]+$/.test(id)) sendPage(location.origin + '/news/' + id + '.html', title);
     },
-    feed: function () { sendPage(cleanUrl(location.href)); }
+    // Closing a dialog is not another visit to the home page.
+    feed: function () {}
   };
   banner = document.createElement('section');
   banner.className = 'analytics-notice';
   banner.setAttribute('aria-label', 'Настройки статистики посещений');
-  banner.innerHTML = '<p><strong>Поможете улучшить сайт?</strong> С вашего согласия Яндекс Метрика соберёт статистику посещений с помощью cookies. Можно отказаться и продолжить чтение. <a href="/storage.html#analytics">Какие данные собираются</a></p><div><button type="button" data-analytics-choice="granted">Разрешить статистику</button><button type="button" data-analytics-choice="denied">Без статистики</button></div>';
+  banner.innerHTML = '<p>Разрешить Яндекс Метрике собирать статистику с cookies? <a href="/storage.html#analytics">Подробнее</a></p><div><button type="button" data-analytics-choice="granted">Разрешить</button><button type="button" data-analytics-choice="denied">Отказаться</button></div>';
   banner.hidden = choice !== null;
   banner.addEventListener('click', function (event) {
     var button = event.target.closest('[data-analytics-choice]');
     if (button) setChoice(button.getAttribute('data-analytics-choice'));
   });
   document.body.appendChild(banner);
+  function reserveSpace(){if(document.documentElement?.style&&banner.getBoundingClientRect)document.documentElement.style.setProperty('--analytics-space',!banner.hidden&&window.innerWidth<=600?(Math.ceil(banner.getBoundingClientRect().height)+24)+'px':'0px');}
+  if(typeof ResizeObserver!=='undefined')new ResizeObserver(reserveSpace).observe(banner);
+  window.addEventListener('resize',reserveSpace);reserveSpace();
   document.addEventListener('click', function (event) {
     if (event.target.closest('[data-analytics-settings]')) openSettings();
   });
@@ -84,7 +102,7 @@
     if (event.key === KEY || event.key === null) {
       choice = readChoice();
       if (started && choice !== 'granted') location.reload();
-      else { banner.hidden = choice !== null; updateStatus(); if (choice === 'granted') start(); }
+      else { banner.hidden = choice !== null; reserveSpace();updateStatus(); if (choice === 'granted') start(); }
     }
   });
   updateStatus();start();

@@ -2,6 +2,7 @@
 // Сайт: http://localhost:5180/   Редактор: http://localhost:5180/admin/
 // Слушает только этот компьютер (127.0.0.1). Редактор пишет только articles.js и фото в assets/img.
 import http from 'node:http';
+import {reviewContent} from './auto/content-review.mjs';
 import {updateArchive} from './auto/article-archive.mjs';
 import {verifyEditorPassword} from './auto/editor-password.mjs';
 import {completeEditorRecovery} from './auto/editor-recovery.mjs';
@@ -67,6 +68,7 @@ const server = http.createServer(async (req, res) => {
     if(url.pathname==='/_editor-auth'){res.writeHead(editorSessions.valid(req.headers.cookie)?204:401,{'cache-control':'no-store'});return res.end();}
     if (url.pathname.startsWith('/api/')) {
       if (!guard(req)) return json(res, 403, { error: 'forbidden' });
+      if(url.pathname==='/api/review'&&req.method==='GET')return json(res,200,{items:reviewContent(readData().articles)});
       if(url.pathname==='/api/recover'&&req.method==='POST'){
         let data;try{data=JSON.parse(await body(req,4096));}catch{return json(res,400,{error:'invalid request'});}
         let result;try{result=await completeEditorRecovery(data?.token,data?.password);}catch{return json(res,503,{error:'recovery unavailable'});}
@@ -127,7 +129,7 @@ const server = http.createServer(async (req, res) => {
     // static files
     let rel = decodeURIComponent(url.pathname);
     if (rel.endsWith('/')) rel += 'index.html';
-    if(!/^(?:\/(?:index\.html|analytics\.js|analytics\.css|styles\.css|app\.js|features\.js|reading\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html|about\.html|contacts\.html|storage\.html|storage\.js|sheet-swipe\.js|news\.css|club-follow\.js|club-matching\.js|highlights\.js|editor-tools\.js|login\.html|login\.js|sitemap\.xml|migration\.js|robots\.txt)|\/(?:news|teams|guides)\/[a-zA-Z0-9_-]+\.html|\/admin\/(?:index\.html|admin\.js|bot\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
+    if(!/^(?:\/(?:index\.html|analytics\.js|analytics\.css|styles\.css|app\.js|features\.js|reading\.js|reader\.js|share-card\.js|engagement\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html|about\.html|advertising\.html|contacts\.html|storage\.html|storage\.js|sheet-swipe\.js|news\.css|club-follow\.js|club-matching\.js|highlights\.js|editor-tools\.js|login\.html|login\.js|sitemap\.xml|migration\.js|robots\.txt)|\/(?:news|teams|guides|insights|digest)\/[a-zA-Z0-9_-]+\.html|\/admin\/(?:index\.html|admin\.js|bot\.js|review\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
     const file = path.normalize(path.join(ROOT, rel));
     if (!file.startsWith(ROOT + path.sep) || /(^|[\\/])server\.mjs$/.test(file) || /[\\/]\./.test(file.slice(ROOT.length))) {
       res.writeHead(404); return res.end('Not found');

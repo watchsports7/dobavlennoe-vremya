@@ -21,6 +21,6 @@ test('Club pages hide missing sections and separate upcoming matches from result
  const league={table:[{team:'ЦСКА',n:5,pts:26,p:17,gd:'-1'}],calendar:[{h:'ЦСКА',a:'Зенит',t:'2027-02-20T10:00:00Z'},{h:'ЦСКА',a:'Рубин',t:'2026-01-20T10:00:00Z'}],results:[{games:[{h:'ЦСКА',a:'Балтика',hs:2,as:1,t:'2026-12-01T10:00:00Z'}]}]};
  const html=clubPage(club,[],league,now);
  assert.ok(html.includes('Ближайшие матчи'));assert.ok(html.includes('Последние результаты'));assert.ok(html.includes('2:1'));
- assert.ok(!html.includes('Рубин'));assert.ok(!html.includes('Новости команды'));assert.ok(!html.includes('Видео команды'));
+ assert.ok(!html.includes('Рубин'));assert.ok(html.includes('Пока нет опубликованных новостей'));assert.ok(!html.includes('Видео команды'));
  assert.ok(html.includes('data-follow-club="club-5"'));assert.ok(html.includes('teams/club-5.html'));
 });

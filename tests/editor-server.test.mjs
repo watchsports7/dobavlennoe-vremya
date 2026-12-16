@@ -9,7 +9,7 @@ import {once} from 'node:events';
 test('Editor: stale drafts cannot overwrite news; private files and foreign hosts are blocked',async()=>{
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'f90-editor-test-'));
  const free=net.createServer();free.listen(0,'127.0.0.1');await once(free,'listening');const port=free.address().port;await new Promise(r=>free.close(r));
- for(const file of ['auto/article-archive.mjs','server.mjs','auto/editor-publish.mjs','auto/editor-session.mjs','auto/editor-password.mjs','auto/editor-recovery.mjs','auto/dashboard.mjs','auto/telegram-preview.mjs']){
+ for(const file of ['reading.js','auto/quality.mjs','auto/required-facts.mjs','auto/content-review.mjs','auto/article-archive.mjs','server.mjs','auto/editor-publish.mjs','auto/editor-session.mjs','auto/editor-password.mjs','auto/editor-recovery.mjs','auto/dashboard.mjs','auto/telegram-preview.mjs']){
   await fs.mkdir(path.dirname(path.join(root,file)),{recursive:true});await fs.copyFile(new URL('../'+file,import.meta.url),path.join(root,file));
  }
  await fs.writeFile(path.join(root,'articles.js'),'window.SITE={demo:false};window.ARTICLES=[{id:"one",title:"Initial"}];');
@@ -31,5 +31,5 @@ test('Editor: stale drafts cannot overwrite news; private files and foreign host
   assert.match(await fs.readFile(path.join(root,'articles.js'),'utf8'),/Edited/);
   const foreign=await new Promise((resolve,reject)=>{import('node:http').then(({default:http})=>{http.get(url+'/api/data',{headers:{host:'attacker.test','x-admin':'1'}},res=>{res.resume();resolve(res.statusCode);}).on('error',reject);});});
   assert.equal(foreign,403);
- }finally{child.kill();await once(child,'exit');await fs.rm(root,{recursive:true,force:true});}
+ }finally{if(child.exitCode===null){child.kill();await once(child,'exit');}await fs.rm(root,{recursive:true,force:true});}
 });

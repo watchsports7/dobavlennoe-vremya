@@ -10,6 +10,7 @@
 //  - цитата принимается, только если она дословно есть в исходнике;
 //  - к каждой карточке сохраняется ссылка на источник; фото чужих сайтов не берутся.
 import fs from 'node:fs';
+import {readOfficialSources} from './official-sources.mjs';
 import {updateArchive} from './article-archive.mjs';
 import {rubricOf,excludedReason,validateCard,duplicateOf,remainingNewsBudget,remainingVideoBudget,sourceQualityIssue} from './quality.mjs';
 import {createCardModel,createFactVerifier} from './model.mjs';
@@ -89,7 +90,7 @@ const SYSTEM = `Ты редактор футбольного сайта «Фут
 3. Никакой политики, личных мнений, оценок, прогнозов и ставок. Комментарии, оценки и советы экспертов, тренеров, футболистов, бывших игроков и функционеров о командах, игре или других людях это МНЕНИЕ: верни {"skip":true,"reason":"мнение"}. То же для политики, ставок и всего, что не про футбол. Подходят только факты: результаты матчей, составы, трансферы, травмы, дисквалификации, календарь, решения РФС и клубов.
 4. Тон дерзкий, короткий, как футбольный паблик, но без оскорблений, мата и кликбейта. Смысл заметки не искажай.
 5. Если в заметке слух или неподтверждённое («по данным», «источник»), рубрика «Слух», и так же скажи в тексте.
-6. Заголовок до 90 знаков, lede до 170 знаков, body это 1–2 абзаца по 1–2 предложения, только пересказ. Главный факт сообщи сразу: кто соперник, кто назначен, какой результат. Заголовки «назвал имя», «стал известен», «объявил соперника» без самого ответа недопустимы. Если ответа нет в источнике, верни skip:true. Не растягивай короткий факт повторениями. В анонсе дай конкретику, в body — только известные подробности; при их отсутствии достаточно одного короткого предложения. Запрещены фразы о тексте источника: «в заголовке», «в описании», «в подписи отмечается», «в тексте не названы причины», «подтверждений в материале нет». Нехватку сведений не превращай в новость.
+6. Заголовок до 90 знаков, lede до 170 знаков, body это 0–2 абзаца по 1–2 предложения, только пересказ. Главный факт сообщи сразу: кто соперник, кто назначен, какой результат. Заголовки «назвал имя», «стал известен», «объявил соперника» без самого ответа недопустимы. Если ответа нет в источнике, верни skip:true. Не растягивай короткий факт повторениями. В анонсе дай конкретику, в body — только известные подробности; при их отсутствии верни пустой body: []. Запрещены фразы о тексте источника: «в заголовке», «в описании», «в подписи отмечается», «в тексте не названы причины», «подтверждений в материале нет». Нехватку сведений не превращай в новость.
 7. Рекорд стоимости: игрок, сумма, валюта/единица и предмет оценки обязательны; сумму сообщи в заголовке или анонсе. Не называй рыночную оценку суммой состоявшегося трансфера. Продление контракта: игрок, клуб и известный срок. Результат матча: обе команды и счёт. Назначение: человек, должность, клуб или организация. Травма: игрок и подтверждённое состояние, без выдуманных сроков. Даты, цифры и единицы сохраняй в исходном формате.\n8. type match только если счёт матча прямо назван в тексте. type transfer только если названы игрок и оба клуба. type quote только с дословной цитатой из текста.
 
 Ответь одним JSON без пояснений:
@@ -106,6 +107,7 @@ async function askClaude(item,recent){
  for(let attempt=0;attempt<2;attempt++){
   const out=await modelAsk(draftItem,recent);
   if(out.skip)return out;
+  out.body=globalThis.F90Reading.details(out);
   lastReason=validateCard(out,item);
   if(!lastReason){const facts=await factVerifier(out,item);if(facts.supported)return out;lastReason=facts.issues.join('; ')||'неподтверждённые факты';}
   draftItem={...item,note:(item.note||'')+requirements+'\nПредыдущий вариант не прошёл проверку: '+lastReason+'. Перепиши кратко: верни пропущенные обязательные факты, только если они есть в источнике; убери неподтверждённые детали и служебные объяснения. Если главного факта в источнике нет, верни skip:true.'};
@@ -129,6 +131,7 @@ function toCard(out, item) {
     added: new Date().toISOString(),
     sourcePublished: new Date(item.date).toISOString(),
     origin: 'auto',
+    primarySource: item.primary===true,
     sourceSnapshot: { title:item.title, text:item.text, cats:item.cats||[] }
   };
   if (out.type === 'match') card.match = { home: out.match.home, away: out.match.away, hs: out.match.hs, as: out.match.as, min: out.match.min || 'Финал', hc: colorFor(out.match.home), ac: colorFor(out.match.away) };
@@ -352,10 +355,11 @@ async function main() {
     catch (e) { log('ошибка ленты', e.message); }
   }
   const seen = new Set(readSeen());
+  items.push(...await readOfficialSources({seen,maxAgeHours:CONFIG.maxAgeHours,log}));
   const cutoff = Date.now() - CONFIG.maxAgeHours * 3600e3;
   const fresh = items
     .filter((i) => !seen.has(i.guid) && !isNaN(i.date) && i.date.getTime() >= cutoff && relevant(i))
-    .sort((a, b) => b.date - a.date);
+    .sort((a, b) => Number(!!b.primary)-Number(!!a.primary)||b.date - a.date);
   // чередуем рубрики, чтобы три новости за час не оказались все про одну лигу
   const byR = {};
   fresh.forEach((i) => (byR[i.rubric] = byR[i.rubric] || []).push(i));

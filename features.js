@@ -15,7 +15,7 @@
   function persist(){try{localStorage.setItem('f90-preferences',JSON.stringify(prefs));}catch(_){} changed();}
   function ago(a){var d=new Date(a.added);if(!a.added || !Number.isFinite(+d))return '';var mins=Math.max(0,Math.floor((Date.now()-d)/60000));return mins<1?'только что':mins<60?mins+' мин назад':mins<1440?Math.floor(mins/60)+' ч назад':d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'});}
   function time(a){var s=ago(a);return s?'<time class="card-time" datetime="'+esc(a.added)+'" title="Добавлено на сайт: '+esc(new Date(a.added).toLocaleString('ru-RU'))+'">'+esc(s)+'</time>':'';}
-  function mark(a){var rumor=a.isRumor===true||a.cat==='Слух'||/^(слух|по данным)\b/i.test(a.title||'');if(rumor)return '<span class="editorial-mark is-rumor">Слух</span>';if(a.confirmed===true)return '<span class="editorial-mark">Подтверждено</span>';return '';}
+  function mark(a){var rumor=a.isRumor===true||a.cat==='Слух'||/^(слух|по данным)(?:\s|:)/i.test(a.title||'');if(rumor&&a.cat!=='Слух')return '<span class="editorial-mark is-rumor">Слух</span>';if(!rumor&&a.confirmed===true)return '<span class="editorial-mark">Подтверждено</span>';return '';}
   function art(a){
     if(a.img||a.photo||['telegram','video','table','tour','match','transfer','stat','quote'].indexOf(a.type)>=0)return '';
     var hit=articleClubs(a).slice(0,2);
@@ -32,7 +32,7 @@
   document.getElementById('clubs-button').addEventListener('click',openClubs);
   document.getElementById('clubs-done').addEventListener('click',function(){dialog.close();});
   document.getElementById('clubs-reset').addEventListener('click',function(){prefs.clubs=[];persist();drawClubs();});
-  grid.addEventListener('change',function(e){var id=e.target.value;if(e.target.checked){if(prefs.clubs.indexOf(id)<0)prefs.clubs.push(id);}else prefs.clubs=prefs.clubs.filter(function(x){return x!==id;});persist();document.getElementById('club-count').textContent='Выбрано: '+prefs.clubs.length;});
+  grid.addEventListener('change',function(e){var id=e.target.value;if(e.target.checked){if(window.F90Analytics)window.F90Analytics.event('club_follow',{club_id:id});if(prefs.clubs.indexOf(id)<0)prefs.clubs.push(id);}else prefs.clubs=prefs.clubs.filter(function(x){return x!==id;});persist();document.getElementById('club-count').textContent='Выбрано: '+prefs.clubs.length;});
   search.addEventListener('input',drawClubs);
   dialog.addEventListener('click',function(e){if(e.target===dialog)dialog.close();});
   var searchBox=document.getElementById('feed-search'), input=document.getElementById('search-input');

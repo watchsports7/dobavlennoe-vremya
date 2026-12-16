@@ -52,6 +52,7 @@
   <span class="status" id="status" role="status"></span>
 </header>
 <section class="bot-dashboard" aria-labelledby="bot-title"><div class="bot-dashboard__head"><h2 id="bot-title">Контроль бота</h2><div><button type="button" id="bot-refresh">Обновить</button> <button type="button" id="bot-toggle" disabled>Загрузка…</button></div></div><p id="bot-summary" role="status">Получаем состояние GitHub…</p><div id="bot-metrics"></div><details><summary>Почему новости пропущены</summary><ul id="bot-events"></ul></details><p id="bot-message" role="status"></p><a id="bot-run" target="_blank" rel="noopener">Последний запуск</a></section>
+<section class="bot-dashboard"><h2>Проверка публикаций</h2><p>Повторы, полнота фактов и учёт прав. Документы о разрешениях проверяются отдельно.</p><button id="content-review-button" type="button">Проверить ленту</button><div id="content-review-output" role="status"></div></section>
 <main>
   <div class="list" id="list" aria-label="Карточки ленты"></div>
   <form id="form" autocomplete="off">
@@ -104,7 +105,7 @@
     </fieldset>
     <fieldset data-for="telegram"><legend>Видео из Telegram</legend>
       <div class="row"><label>Ссылка на пост (откройте пост в Telegram, нажмите «Копировать ссылку»)<input id="tg-link" placeholder="https://t.me/championat/12345"></label></div>
-      <p class="hint">Видео остаётся на серверах Telegram, на сайте оно показывается встроенным постом с именем канала.</p>
+      <p class="hint">Сайт показывает видеоплеер. Для публикации проверьте права на ролик, а не только доступность поста.</p>
     </fieldset>
     <fieldset data-for="video"><legend>Видео</legend>
       <div class="row"><label>Путь к файлу (положите .mp4 в папку assets/video)<input id="v-src" placeholder="assets/video/clip.mp4"></label><label>Длительность<input id="v-len" placeholder="0:30"></label></div>
@@ -118,6 +119,15 @@
       <p class="hint" id="photo-hint">Фото можно не добавлять: тогда карточка будет на тёмном фоне с полосами поля. Не загружайте чужие снимки без прав.</p>
     </fieldset>
 
+    <fieldset><legend>Авторство и проверка прав</legend>
+      <label>Автор текста (только реальное имя)<input id="author"></label>
+      <div class="row"><label>Название первоисточника<input id="source-name"></label><label>Ссылка на первоисточник<input id="source-url" type="url"></label></div>
+      <label>Автор фото или видео<input id="media-author"></label>
+      <label>Основание использования<select id="rights-basis"><option value="unknown">Не проверено</option><option value="own">Собственный материал</option><option value="permission">Разрешение правообладателя</option><option value="license">Лицензия</option><option value="other">Иное основание, проверено редактором</option></select></label>
+      <label>Публичная ссылка на условия или лицензию<input id="rights-url" type="url"></label>
+      <div class="row"><label>Дата проверки<input id="rights-checked" type="date"></label><label>Ответственный редактор<input id="rights-editor"></label></div>
+      <p class="hint">Ссылка на официальный сайт сама по себе не подтверждает разрешение. Не указывайте здесь закрытые документы и личные данные. Храните подтверждения отдельно.</p>
+    </fieldset>
     <label>Полный текст (абзацы через пустую строку)<textarea id="body" style="min-height:180px"></textarea></label>
     <div class="row"><button type="submit" class="primary">Добавить в список</button><button type="button" id="delete" class="danger">Удалить карточку</button></div>
     <p class="status" id="form-status" role="alert"></p>
@@ -126,5 +136,6 @@
 </main>
 <script src="bot.js"></script>
 <script src="admin.js"></script>
+<script src="review.js"></script>
 </body>
 </html>

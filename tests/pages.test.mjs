@@ -14,6 +14,14 @@ test('Article HTML escapes text, has its own canonical and does not invent dates
  assert.equal(json.headline,'Тест </script><img>');assert.equal(json.datePublished,undefined);
  assert.throws(()=>articlePage({id:'../../outside'}),/ID/);
 });
+
+test('A merged duplicate keeps its old page while pointing readers and search to the complete version',()=>{
+ const html=articlePage({id:'old',supersededBy:'complete',title:'Событие',lede:'Кратко',body:[]});
+ assert.ok(html.includes('rel="canonical" href="https://90plus.ru/news/complete.html"'));
+ assert.ok(html.includes('уточнённая публикация'));
+ const schema=JSON.parse(articlePage({id:'updated',title:'Факт',author:'Редактор',rubric:'Россия',added:'2026-12-15T10:00:00Z',modified:'2026-12-16T10:00:00Z',body:[]}).match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+ assert.equal(schema.author.name,'Редактор');assert.equal(schema.dateModified,'2026-12-16T10:00:00.000Z');assert.ok(schema.publisher.logo.url.endsWith('.png'));
+});
 test('Archive survives feed rotation; explicit editorial deletion removes the page',()=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'f90-pages-'));
  try{

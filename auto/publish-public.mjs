@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const TARGET='/var/www/football90';
-const ROOT_FILES=new Set(['analytics.js','analytics.css','login.html','login.js','editor-tools.js','highlights.js','club-matching.js','contacts.html','storage.html','storage.js','sheet-swipe.js','robots.txt','migration.js','index.html','styles.css','news.css','app.js','features.js','reading.js','clubs.js','club-follow.js','articles.js','tables.js','sw.js','manifest.webmanifest','favicon.svg','credits.html','about.html','sitemap.xml']);
+const ROOT_FILES=new Set(['analytics.js','analytics.css','login.html','login.js','editor-tools.js','highlights.js','club-matching.js','contacts.html','storage.html','storage.js','sheet-swipe.js','robots.txt','migration.js','index.html','styles.css','news.css','app.js','features.js','reading.js','reader.js','share-card.js','engagement.js','clubs.js','club-follow.js','articles.js','tables.js','sw.js','manifest.webmanifest','favicon.svg','credits.html','about.html','advertising.html','sitemap.xml']);
 export function publicFiles(root){
  const files=[];
  function walk(dir,rel=''){
@@ -11,8 +11,8 @@ export function publicFiles(root){
    const name=rel?rel+'/'+e.name:e.name;
    if(e.name.startsWith('.')||e.isSymbolicLink())continue;
    if(e.isDirectory()){
-    if(name==='news'||name==='teams'||name==='guides'||name==='assets'||name.startsWith('assets/'))walk(path.join(dir,e.name),name);
-   }else if(e.isFile()&&(ROOT_FILES.has(name)||/^(news|teams|guides)\/[a-zA-Z0-9_-]+\.html$/.test(name)||/^assets\/[a-zA-Z0-9_./-]+\.(webp|png|jpg|jpeg|svg|woff2|mp4|webm|css)$/.test(name)||name==='assets/img/credits.json'))files.push(name);
+    if(name==='news'||name==='teams'||name==='guides'||name==='insights'||name==='digest'||name==='assets'||name.startsWith('assets/'))walk(path.join(dir,e.name),name);
+   }else if(e.isFile()&&(ROOT_FILES.has(name)||/^(news|teams|guides|insights|digest)\/[a-zA-Z0-9_-]+\.html$/.test(name)||/^assets\/[a-zA-Z0-9_./-]+\.(webp|png|jpg|jpeg|svg|woff2|mp4|webm|css)$/.test(name)||name==='assets/img/credits.json'))files.push(name);
   }
  }
  walk(root);return files;

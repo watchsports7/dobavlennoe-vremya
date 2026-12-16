@@ -17,3 +17,5 @@
 #login-form { display:grid; gap:12px; }#login-form input { width:100%; min-height:46px; padding:10px 12px; border:1px solid #ffffff40; border-radius:7px; background:#152017; color:white; font:16px Inter,system-ui; }#login-form button { margin-top:12px; }#login-status { min-height:2em; }
 
 #password-visibility { justify-self:start; border:0; background:none; color:#d4ff3f; padding:4px 0; font:14px Inter,system-ui; cursor:pointer; }
+
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 5px;text-align:left;border-bottom:1px solid #ffffff21}th{overflow-wrap:anywhere}td{font-variant-numeric:tabular-nums}.share-image{color:#d4ff3f;background:#152017;border:1px solid #d4ff3f;padding:10px;border-radius:8px}

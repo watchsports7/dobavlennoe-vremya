@@ -50,6 +50,9 @@
     var until=Date.parse(a.featuredUntil)>Date.now()?new Date(a.featuredUntil):new Date(Date.now()+86400000);
     $('featured-until').value=new Date(until.getTime()-until.getTimezoneOffset()*60000).toISOString().slice(0,16);
     $('title').value = a.title || ''; $('lede').value = a.lede || '';
+    $('author').value=a.author||'';
+    $('source-name').value=a.src?.name||'';$('source-url').value=a.src?.url||'';
+    $('media-author').value=a.rights?.author||'';$('rights-basis').value=a.rights?.basis||'unknown';$('rights-url').value=a.rights?.url||'';$('rights-checked').value=a.rights?.checked||'';$('rights-editor').value=a.rights?.editor||'';
     $('body').value = (a.body || []).join('\n\n');
     $('alt').value = a.alt || '';
     state.photo = a.img || null;
@@ -72,15 +75,20 @@
     var body = $('body').value.split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean);
     var words = (body.join(' ') + ' ' + $('lede').value).split(/\s+/).length;
     var cur = state.articles[state.cur] || {};
-    var a = {
+    var a = Object.assign({},cur,{
       id: cur.id || slug($('title').value) + '-' + Date.now().toString(36).slice(-4),
       type: type, cat: $('cat').value.trim(), league: $('league').value.trim(), rubric: $('rubric').value,
       title: $('title').value.trim(), lede: $('lede').value.trim(),
-      read: Math.max(1, Math.round(words / 180)), body: body.length ? body : [$('lede').value.trim()]
-    };
+      read: Math.max(1, Math.round(words / 180)), body: body
+    });
+    ['match','transfer','quote','big','table','tour','video'].forEach(function(key){delete a[key];});
+    a.author=$('author').value.trim();
+    var sourceUrl=$('source-url').value.trim();if(sourceUrl)a.src={name:$('source-name').value.trim(),url:sourceUrl};else delete a.src;
+    a.rights={author:$('media-author').value.trim(),basis:$('rights-basis').value,url:$('rights-url').value.trim(),checked:$('rights-checked').value,editor:$('rights-editor').value.trim()};
+    if(JSON.stringify(a)!==JSON.stringify(cur))a.modified=new Date().toISOString();
     a.featured=$('featured').checked;
     if(a.featured){var expires=new Date($('featured-until').value);if(Number.isFinite(+expires))a.featuredUntil=expires.toISOString();}
-    if (cur.src) a.src = cur.src;
+
     if (cur.photo && !state.photo) a.photo = cur.photo;
     if (cur.added) a.added = cur.added;
     if (state.photo) { a.img = state.photo; a.alt = $('alt').value.trim() || a.title; }
@@ -102,6 +110,9 @@
   }
 
   function validate(a) {
+    if(a.src&&!/^https:\/\//.test(a.src.url))return 'Укажите защищённую ссылку https:// на источник.';
+    if(a.rights.url&&!/^https:\/\//.test(a.rights.url))return 'Ссылка на лицензию должна начинаться с https://.';
+    if(a.rights.basis!=='unknown'&&(!a.rights.checked||!a.rights.editor))return 'Укажите дату проверки прав и редактора.';
     if (!a.cat || !a.title || !a.lede) return 'Заполните рубрику, заголовок и описание.';
     if (a.type === 'telegram' && !a.tg) return 'Вставьте ссылку на пост вида https://t.me/название_канала/12345.';
     if (a.type === 'match' && (!a.match.home || !a.match.away)) return 'Укажите оба клуба.';
