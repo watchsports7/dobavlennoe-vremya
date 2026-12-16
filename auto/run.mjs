@@ -16,7 +16,7 @@ import {createResearcher} from './research.mjs';
 import {saveSourceEvidence,publicSourceSnapshot} from './source-evidence.mjs';
 import {readOfficialSources} from './official-sources.mjs';
 import {updateArchive,readArchive} from './article-archive.mjs';
-import {shortlistNews,editorialSelection} from './news-selection.mjs';
+import {shortlistNews,editorialSelection,limitValuationCoverage} from './news-selection.mjs';
 import {createEditorialAssessor} from './editorial-model.mjs';
 import {readEditorialQueue,saveEditorialQueue,queueEntry,expireQueue} from './editorial-queue.mjs';
 import {rubricOf,excludedReason,validateCard,duplicateOf,remainingNewsBudget,remainingVideoBudget,sourceQualityIssue} from './quality.mjs';
@@ -384,7 +384,6 @@ async function main() {
       catch(e){log('ошибка редакционного отбора:',e.message,'— новости не публикуются до успешной оценки');}
     }else newsPlan=candidates.map(item=>({item,assessment:{action:'publish',reason:'Редакционный отбор выключен'}}));
   }
-  log('отбор:',JSON.stringify(newsPlan.map(({item,assessment})=>({title:item.title,rubric:item.rubric,...assessment}))));
   for(const row of newsPlan)if(row.assessment.action==='skip'){seen.add(row.item.guid);log('отклонено:',row.item.title,'→ редакционный отбор: '+row.assessment.reason);}
   let tgAdded = 0, tgQueued=0, tgTry = 0;
   const reviewVideos=CONFIG.editorial?.reviewVideos===true;
@@ -415,6 +414,8 @@ async function main() {
   }
   let attempts = 0, newsAdded = 0;
   for (const row of newsPlan.filter(row=>row.assessment.action!=='skip')) {
+    row.assessment=limitValuationCoverage(row,articles.concat(added),CONFIG.editorial);
+    if(row.assessment.action==='defer'){log('отложено:',row.item.title,'→ '+row.assessment.reason);continue;}
     if (attempts >= (CONFIG.maxAttempts || 8)) break;
     let item={...row.item,editorialPriority:{importance:row.assessment.importance,score:row.assessment.score}};const review=row.assessment.action==='review';
     if(review&&(queuedDrafts>=draftLimit||editorialQueue.length>=60))continue;
@@ -440,6 +441,7 @@ async function main() {
       log('добавлено:', out.title);
     } catch (e) { log('ошибка обработки:', item.title, '→', e.message); }
   }
+  log('отбор:',JSON.stringify(newsPlan.map(({item,assessment})=>({title:item.title,rubric:item.rubric,...assessment}))));
   saveEditorialQueue(ROOT,editorialQueue);
   fs.writeFileSync(SEEN_FILE, JSON.stringify([...seen].slice(-1500), null, 0));
   let posterChanged = false;

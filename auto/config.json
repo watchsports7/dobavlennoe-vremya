@@ -12,7 +12,12 @@
     "focusBonus": 8,
     "reviewSensitive": true,
     "reviewVideos": true,
-    "maxDraftsPerRun": 2
+    "maxDraftsPerRun": 2,
+    "valuationCoverage": {
+      "enabled": true,
+      "windowHours": 6,
+      "maxPerRubric": 1
+    }
   },
   "research": {
     "enabled": true,

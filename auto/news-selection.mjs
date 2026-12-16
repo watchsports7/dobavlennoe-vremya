@@ -2,6 +2,30 @@
 import {requiredFacts,needsAnswer} from './required-facts.mjs';
 import {normalize,duplicateOf} from './quality.mjs';
 const rumor=text=>/по данным|источник|может перейти|интересует|переговор|не исключает переход/u.test(normalize(text));
+// Only the headline defines this topic. A player's price in background is not a valuation story.
+function valuationHeadline(card){
+ if(['video','telegram','table','tour'].includes(card.type))return '';
+ const title=normalize(card.sourceSnapshot?.title||card.title);
+ const kind=requiredFacts({title,text:''}).kind;
+ if(kind==='contract')return '';
+ const valuation=kind==='valuation'||/transfermarkt/u.test(title)&&/стоимост|оценк|рейтинг|дорог|подорож|подешев/u.test(title)||/рыночн[а-я]* (?:стоимост|оценк)|стоимост[а-я]* состава|сам[а-я]* (?:дорог[а-я]*|подорожавш[а-я]*|подешевевш[а-я]*) (?:игрок|футболист)/u.test(title);
+ return valuation?title:'';
+}
+export function limitValuationCoverage(row,recent=[],config={},now=Date.now()){
+ const rule=config.valuationCoverage;
+ if(config.enabled===false||!rule||rule.enabled===false||row.assessment.action!=='publish'||!valuationHeadline(row.item))return row.assessment;
+ const hours=Number.isFinite(rule.windowHours)&&rule.windowHours>0?rule.windowHours:6;
+ const limit=Number.isInteger(rule.maxPerRubric)&&rule.maxPerRubric>0?rule.maxPerRubric:1;
+ const counted=new Set();
+ for(const card of recent){
+  const published=Date.parse(card.added||card.sourcePublished);
+  if(card.rubric!==row.item.rubric||!valuationHeadline(card)||!Number.isFinite(published)||published>now||published<=now-hours*3600e3)continue;
+  counted.add(card.id||card.src?.url||normalize(card.title));
+ }
+ if(counted.size<limit)return row.assessment;
+ const exceptional=/рекорд|исправ[а-я]*.*оцен|ошиб[а-я]*.*оцен/u.test(valuationHeadline(row.item));
+ return {...row.assessment,action:exceptional?'review':'defer',reason:exceptional?'Проверьте рекорд или исправление оценки: лимит обычных обновлений стоимости в рубрике уже достигнут.':`Лимит темы: обновлений рыночных оценок в рубрике за ${hours} ч. — не более ${limit}. Материал отложен, а не помечен обработанным.`};
+}
 export function shortlistNews(items,recent=[],config={}){
  const unique=[];
  for(const item of items){

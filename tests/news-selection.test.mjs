@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {shortlistNews,editorialSelection} from '../auto/news-selection.mjs';
+import {shortlistNews,editorialSelection,limitValuationCoverage} from '../auto/news-selection.mjs';
 import {createEditorialAssessor} from '../auto/editorial-model.mjs';
 import {queueEntry,expireQueue} from '../auto/editorial-queue.mjs';
 import {validateCard} from '../auto/quality.mjs';
@@ -32,10 +32,39 @@ test('Candidate shortlisting is bounded and removes already published URLs befor
  assert.ok(!shortlistNews(candidates,[{src:{url:candidates[0].link},title:'Был другой заголовок'}]).includes(candidates[0]));
  const final=item('Определился победитель финала','Лига чемпионов');assert.ok(shortlistNews(candidates.concat(final),[],{maxCandidates:24}).includes(final));
 });
+
+const coverage={enabled:true,valuationCoverage:{enabled:true,windowHours:6,maxPerRubric:1}},clock=Date.parse('2026-12-16T12:00:00Z');
+const valuationRow=()=>({item:item('Кисляк возглавил список самых подорожавших игроков РПЛ по версии Transfermarkt'),assessment:grade('n0')});
+const publishedValuation=changes=>({id:'valuation',rubric:'Россия',title:'Transfermarkt: стоимость состава Ростова выросла',added:'2026-12-16T11:00:00Z',...changes});
+test('Valuation coverage is limited by rubric and actual publication time, without consuming the assessment',()=>{
+ const row=valuationRow(),first=limitValuationCoverage(row,[],coverage,clock);assert.equal(first.action,'publish');
+ assert.equal(limitValuationCoverage(row,[publishedValuation()],coverage,clock).action,'defer');
+ assert.equal(row.assessment.action,'publish');
+ for(const change of [{rubric:'Англия'},{type:'telegram'},{added:'2026-12-16T06:00:00Z'},{added:'2026-12-16T12:01:00Z'},{added:'invalid'}])assert.equal(limitValuationCoverage(row,[publishedValuation(change)],coverage,clock).action,'publish');
+ assert.equal(limitValuationCoverage(row,[publishedValuation({added:'2026-12-16T10:00:00Z',sourcePublished:'2026-12-15T01:00:00Z'})],coverage,clock).action,'defer');
+ assert.equal(limitValuationCoverage(row,[publishedValuation(),publishedValuation()],{...coverage,valuationCoverage:{maxPerRubric:2}},clock).action,'publish');
+ assert.equal(limitValuationCoverage(row,[publishedValuation()],{...coverage,enabled:false},clock).action,'publish');
+});
+test('Only successful publications use the topic limit; records go to the editor instead of disappearing',()=>{
+ const first=valuationRow(),second={...valuationRow(),item:item('Transfermarkt представил рейтинг самых дорогих игроков РПЛ')};
+ assert.equal(limitValuationCoverage(second,[],coverage,clock).action,'publish');
+ const published=[publishedValuation({title:first.item.title})];
+ assert.equal(limitValuationCoverage(second,published,coverage,clock).action,'defer');
+ const record={...first,item:item('Рыночная стоимость Кисляка достигла рекордных 50 миллионов евро')};
+ assert.equal(limitValuationCoverage(record,published,coverage,clock).action,'review');
+ assert.equal(limitValuationCoverage({...first,item:item('Кисляк установил рекорд стоимости в 50 миллионов евро')},published,coverage,clock).action,'review');
+ assert.equal(limitValuationCoverage({...first,assessment:grade('n0',{action:'review'})},published,coverage,clock).action,'review');
+});
+test('Transfer fees, renewals and a valuation mentioned only in background are outside the topic cap',()=>{
+ const recent=[publishedValuation()],row=valuationRow();
+ for(const candidate of [item('Зенит купит Петрова за 30 миллионов евро'),{...item('Клуб назначил нового тренера'),text:'Transfermarkt оценивает состав в 100 миллионов евро.'},item('Transfermarkt: Зенит продлил контракт с Петровым до 2029 года')])assert.equal(limitValuationCoverage({...row,item:candidate},recent,coverage,clock).action,'publish');
+ const rewritten=publishedValuation({title:'Ростов прибавил после обновления',sourceSnapshot:{title:'Transfermarkt обновил стоимость состава Ростова'}});
+ assert.equal(limitValuationCoverage(row,[rewritten],coverage,clock).action,'defer');
+});
 test('The assessor uses the existing Yandex provider and refuses truncated or filtered assessments',async()=>{
  const config={provider:'yandex',yandex:{folderId:'b1gtest',model:'yandexgpt/latest'}};let request;
  const assess=createEditorialAssessor(config,{apiKey:'synthetic',fetchImpl:async(_url,options)=>{request=JSON.parse(options.body);return Response.json({result:{alternatives:[{status:'ALTERNATIVE_STATUS_FINAL',message:{text:JSON.stringify({items:[grade('n0')]})}}],usage:{}}});}});
- assert.equal((await assess([item('Клуб назначил тренера')]))[0].id,'n0');assert.equal(request.jsonSchema.schema.properties.items.type,'array');assert.equal(JSON.parse(request.messages[1].text).candidates[0].id,'n0');
+ assert.equal((await assess([{...item('Клуб назначил тренера'),cats:['Футбол - ФНЛ-2']}]))[0].id,'n0');assert.equal(request.jsonSchema.schema.properties.items.type,'array');const candidate=JSON.parse(request.messages[1].text).candidates[0];assert.equal(candidate.id,'n0');assert.deepEqual(candidate.categories,['Футбол - ФНЛ-2']);
  const denied=createEditorialAssessor(config,{apiKey:'synthetic',fetchImpl:async()=>Response.json({result:{alternatives:[{status:'ALTERNATIVE_STATUS_CONTENT_FILTER',message:{text:'{}'}}],usage:{}}})});await assert.rejects(()=>denied([]),/не завершён/);
 });
 test('The queue preserves source provenance without publishing; body length is flexible but bounded',()=>{
