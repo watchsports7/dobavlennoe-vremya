@@ -1,5 +1,45 @@
 [
   {
+    "id": "q3b67a7fbc8eab61bac41",
+    "receivedAt": "2026-12-16T20:42:31.562Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743278-v-turcii-soobschili-kakuyu-summu-cska-trebuet-za-kislyaka-vozmozhna-arenda-s-opciej-vykupa.html",
+      "published": "2026-12-16T20:34:18.000Z"
+    },
+    "teaser": "Московский ЦСКА не в восторге от возможного ухода полузащитника Матвея Кисляка в зимнее трансферное окно.",
+    "reason": "Нужно проверить и дописать: skip: проверка фактов: пустой или слишком длинный заголовок/анонс",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n2",
+      "importance": 2,
+      "novelty": 2,
+      "reason": "Информация о возможной аренде игрока с опцией выкупа",
+      "usefulness": 2,
+      "score": 80,
+      "rank": 88
+    },
+    "draft": {
+      "id": "review-8a75xe",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Россия",
+      "league": "Россия",
+      "title": "В Турции сообщили, какую сумму ЦСКА требует за Кисляка, возможна аренда с опцией",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6743278-v-turcii-soobschili-kakuyu-summu-cska-trebuet-za-kislyaka-vozmozhna-arenda-s-opciej-vykupa.html"
+      },
+      "origin": "manual",
+      "editorialReviewId": "q3b67a7fbc8eab61bac41"
+    }
+  },
+  {
     "id": "q93e665218021cacc1956",
     "receivedAt": "2026-12-16T20:11:29.204Z",
     "kind": "news",
