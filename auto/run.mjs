@@ -1,22 +1,23 @@
-// Автоматический редактор ленты: читает RSS, отбирает футбол по рубрикам, просит Claude
-// пересказать новость и дописывает карточки в articles.js.
+// Автоматический редактор: читает RSS и статьи, сверяет дополнения из других источников,
+// получает проверенный рерайт у выбранной модели и дописывает карточки в articles.js.
 //
 //   node auto/run.mjs --dry     только показать, что было бы отобрано (ключ не нужен)
-//   node auto/run.mjs           полный запуск (нужна переменная окружения ANTHROPIC_API_KEY)
+//   node auto/run.mjs           полный запуск (нужен ключ выбранного провайдера)
 //
 // Защиты (не отключаются настройкой):
-//  - модель видит только заголовок и краткое описание из ленты, поэтому выдумать детали ей не из чего;
-//  - каждое число в готовой карточке должно быть в исходной заметке, иначе карточка отбрасывается;
+//  - дополнительные факты допускаются только из прочитанных совпадающих статей;
+//  - каждое число должно подтверждаться переданными сведениями, иначе карточка отбрасывается;
 //  - цитата принимается, только если она дословно есть в исходнике;
 //  - к каждой карточке сохраняется ссылка на источник; фото чужих сайтов не берутся.
 import fs from 'node:fs';
 import {EDITORIAL_SYSTEM,createRewriter} from './rewrite.mjs';
 import {createSourceReader} from './source-text.mjs';
+import {createResearcher} from './research.mjs';
 import {saveSourceEvidence,publicSourceSnapshot} from './source-evidence.mjs';
 import {readOfficialSources} from './official-sources.mjs';
 import {updateArchive} from './article-archive.mjs';
 import {rubricOf,excludedReason,validateCard,duplicateOf,remainingNewsBudget,remainingVideoBudget,sourceQualityIssue} from './quality.mjs';
-import {createCardModel,createFactVerifier} from './model.mjs';
+import {createCardModel,createFactVerifier,createEvidenceSelector} from './model.mjs';
 import {createPhotoFinder} from './photos.mjs';
 import {thumbnail,telegramPreview,videoSource,cacheTelegramVideo,cleanupTelegramVideos} from './telegram-preview.mjs';
 import path from 'node:path';
@@ -89,6 +90,7 @@ const readSourceText=createSourceReader({log});
 
 const modelAsk=createCardModel(CONFIG,SYSTEM,{onUsage:u=>log('модель:',JSON.stringify(u))});
 const factVerifier=createFactVerifier(CONFIG,{onUsage:u=>log('модель:',JSON.stringify(u))});
+const supplement=createResearcher({readSource:readSourceText,select:createEvidenceSelector(CONFIG,{onUsage:u=>log('модель:',JSON.stringify(u))}),config:{...CONFIG.research,exclude:CONFIG.exclude},log});
 const rewrite=createRewriter({ask:modelAsk,verify:factVerifier});
 async function askClaude(item,recent){
  if(process.env.AUTO_MOCK)return {skip:false,type:'news',cat:'Новости',league:item.rubric,title:item.title.slice(0,80),lede:item.text.slice(0,170),body:[],background:[]};
@@ -389,6 +391,7 @@ async function main() {
     attempts++;
     if (have.has(item.link)) { seen.add(item.guid); continue; }
     item=await readSourceText(item);
+    if(!process.env.AUTO_MOCK)item=await supplement(item,items);
     const incomplete=sourceQualityIssue(item);
     if(incomplete){seen.add(item.guid);log('отклонено:',item.title,'→ '+incomplete);continue;}
     try {

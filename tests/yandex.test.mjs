@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {modelProvider} from '../auto/yandex.mjs';
-import {createCardModel,createFactVerifier} from '../auto/model.mjs';
+import {createCardModel,createFactVerifier,createEvidenceSelector} from '../auto/model.mjs';
 const config={provider:'yandex',yandex:{folderId:'b1gtest',model:'yandexgpt/latest'}};
 function response(value,status='ALTERNATIVE_STATUS_FINAL'){
  return Response.json({result:{alternatives:[{status,message:{text:JSON.stringify(value)}}],usage:{inputTextTokens:'12',completionTokens:'7'}}});
@@ -21,6 +21,15 @@ test('Yandex: drafting and fact checking use native API, schema and token accoun
  assert.ok(requests[1].body.jsonSchema.schema.properties.supported);
  assert.equal(usage[0].inputTokens,12);assert.equal(usage[1].outputTokens,7);
 });
+test('Yandex: supplemental source comparison uses the existing provider and fails closed on filtering',async()=>{
+ let request;
+ const select=createEvidenceSelector(config,{apiKey:'test-only',fetchImpl:async(_url,options)=>{request=JSON.parse(options.body);return response({sameEvent:true,conflict:false,issues:[],quotes:['Подтверждённый фрагмент статьи.']});}});
+ const result=await select({title:'Первичный заголовок',text:'Первичная статья'},{title:'Другая статья',text:'Подтверждённый фрагмент статьи.'});
+ assert.equal(result.sameEvent,true);assert.equal(request.jsonSchema.schema.properties.conflict.type,'boolean');assert.equal(JSON.parse(request.messages[1].text).candidate.text,result.quotes[0]);
+ const blocked=createEvidenceSelector(config,{apiKey:'test-only',fetchImpl:async()=>response({},'ALTERNATIVE_STATUS_CONTENT_FILTER')});
+ await assert.rejects(()=>blocked({},{}),/не завершена/);
+});
+
 test('Yandex: truncated response is retried; filtered fact-check fails closed',async()=>{
  let calls=0;
  const ask=createCardModel(config,'system',{apiKey:'test-only',fetchImpl:async()=>response({skip:true,reason:'skip'},++calls===1?'ALTERNATIVE_STATUS_TRUNCATED_FINAL':'ALTERNATIVE_STATUS_FINAL')});

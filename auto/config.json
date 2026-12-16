@@ -4,6 +4,11 @@
   "maxPerHour": 3,
   "keepCards": 120,
   "maxAgeHours": 6,
+  "research": {
+    "enabled": true,
+    "maxCandidates": 2,
+    "maxAgeHours": 72
+  },
   "model": "claude-haiku-5-5",
   "sources": [
     {

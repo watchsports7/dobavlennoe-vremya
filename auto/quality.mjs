@@ -74,6 +74,7 @@ export function entityPosition(text,name){
 }
 const entityPresent=(s,name)=>entityPosition(s,name)>=0;
 export function sourceQualityIssue(item){
+ if(item.researchConflict)return 'конфликт источников: '+item.researchConflict;
  const required=requiredFacts(item);if(required.sourceIssue)return required.sourceIssue;
  const text=normalize(item.title+' '+item.text);
  if(/(?:объявил[а-я]*|назвал[а-я]*) имя (?:первого )?соперника/u.test(text)){
