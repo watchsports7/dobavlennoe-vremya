@@ -64,7 +64,7 @@ export function sourceQualityIssue(item){
  return '';
 }
 export function editorialIssue(out){
- const text=normalize([out.title,out.lede,...(out.body||[])].join(' '));
+ const text=normalize([out.title,out.lede,...(out.body||[]),...(out.background||[])].join(' '));
  if(/в (?:заголовке|тексте|описании|материале|подписи) (?:источник|источника|отмечается|не названы|не упомина|не указан)|в (?:кратком описании|предоставленном тексте|переданном тексте|исходном тексте)|в тексте нет|в материале не упомина|пишет источник|работ[а-я]* модели|я не вижу/u.test(text))return 'служебный текст вместо новости';
  if(/подтвержденных [а-я ]+ в тексте нет/u.test(text))return 'служебный текст вместо новости';
  return '';
@@ -72,13 +72,15 @@ export function editorialIssue(out){
 export function validateCard(out,item){
  if(!out||out.skip)return 'skip: '+(out?.reason||'не подходит');
  if(!types.includes(out.type)||!cats.includes(out.cat))return 'неверный type/cat';
- if(typeof out.title!=='string'||!out.title.trim()||out.title.length>90||typeof out.lede!=='string'||!out.lede.trim()||out.lede.length>170)return 'пустой или слишком длинный заголовок/анонс';
+ if(typeof out.title!=='string'||!out.title.trim()||out.title.length>80||typeof out.lede!=='string'||!out.lede.trim()||out.lede.length>170)return 'пустой или слишком длинный заголовок/анонс';
  if(!Array.isArray(out.body)||out.body.length>2||out.body.some(s=>typeof s!=='string'||!s.trim()||s.length>700))return 'неверный текст';
+ if(out.background!==undefined&&(!Array.isArray(out.background)||out.background.length>2||out.background.some(s=>typeof s!=='string'||!s.trim()||s.length>700)))return 'неверный бэкграунд';
+ if(/^(?:стало известно|стал известен|стала известна|вот кто|шок|сенсация|названо имя)(?:\s|:|!|$)/iu.test(out.title.trim()))return 'заголовок скрывает событие';
  const editorial=sourceQualityIssue(item)||editorialIssue(out);if(editorial)return editorial;
  const missing=missingRequiredFact(out,item);if(missing)return missing;
  const src=normalize(item.title+' '+item.text);
  const match=out.type==='match'&&out.match?{home:out.match.home,away:out.match.away,hs:out.match.hs,as:out.match.as,min:out.match.min}:null;
- const all=JSON.stringify([out.title,out.lede,out.body,match,out.type==='transfer'?out.transfer:null,out.type==='quote'?out.quote:null]);
+ const all=JSON.stringify([out.title,out.lede,out.body,out.background||[],match,out.type==='transfer'?out.transfer:null,out.type==='quote'?out.quote:null]);
  if(/в кратком описании|в предоставленном тексте|в переданном тексте|в исходном тексте|я не вижу/u.test(normalize(all)))return 'служебный текст вместо новости';
  if(/https?:\/\//i.test(all))return 'ссылка в тексте';
  const sourceNumbers=new Set(numbers(src));const bad=numbers(all).find(n=>!sourceNumbers.has(n));if(bad)return 'число «'+bad+'» отсутствует в источнике';
@@ -97,7 +99,7 @@ export function parseModelJson(text){
  const s=String(text||'');for(let start=0;start<s.length;start++){if(s[start]!=='{')continue;let depth=0,inString=false,escape=false;for(let i=start;i<s.length;i++){const c=s[i];if(inString){if(escape)escape=false;else if(c==='\\')escape=true;else if(c==='"')inString=false;}else if(c==='"')inString=true;else if(c==='{')depth++;else if(c==='}'&&--depth===0){try{return JSON.parse(s.slice(start,i+1));}catch{break;}}}}
  throw Error('неполный или неверный JSON');
 }
-export const CARD_SCHEMA={type:'object',additionalProperties:false,properties:{skip:{type:'boolean'},reason:{type:'string'},type:{type:'string',enum:types},cat:{type:'string',enum:cats},league:{type:'string'},title:{type:'string'},lede:{type:'string'},body:{type:'array',items:{type:'string'}},match:{type:['object','null'],additionalProperties:false,properties:{home:{type:'string'},away:{type:'string'},hs:{type:'integer'},as:{type:'integer'},min:{type:'string'}},required:['home','away','hs','as','min']},transfer:{type:['object','null'],additionalProperties:false,properties:{player:{type:'string'},from:{type:'string'},to:{type:'string'},fee:{type:'string'}},required:['player','from','to','fee']},quote:{type:['object','null'],additionalProperties:false,properties:{text:{type:'string'},by:{type:'string'}},required:['text','by']}},required:['skip','reason','type','cat','league','title','lede','body']};
+export const CARD_SCHEMA={type:'object',additionalProperties:false,properties:{skip:{type:'boolean'},reason:{type:'string'},type:{type:'string',enum:types},cat:{type:'string',enum:cats},league:{type:'string'},title:{type:'string'},lede:{type:'string'},body:{type:'array',items:{type:'string'}},background:{type:'array',items:{type:'string'},maxItems:2},match:{type:['object','null'],additionalProperties:false,properties:{home:{type:'string'},away:{type:'string'},hs:{type:'integer'},as:{type:'integer'},min:{type:'string'}},required:['home','away','hs','as','min']},transfer:{type:['object','null'],additionalProperties:false,properties:{player:{type:'string'},from:{type:'string'},to:{type:'string'},fee:{type:'string'}},required:['player','from','to','fee']},quote:{type:['object','null'],additionalProperties:false,properties:{text:{type:'string'},by:{type:'string'}},required:['text','by']}},required:['skip','reason','type','cat','league','title','lede','body','background']};
 
 function recentAutomaticCards(articles,config,now){
  return articles.filter(a=>{

@@ -10,7 +10,7 @@
 
   function articleClubs(a) { return clubs.filter(function(c){return clubMatch(a,c);}); }
   function selected(a) { return articleClubs(a).some(function(c){return prefs.clubs.indexOf(c.id)>=0;}); }
-  function matches(a) { if(!query)return true; var h=norm([a.title,a.lede,a.league,a.rubric,a.cat,(a.body||[]).join(' ')].join(' '));return norm(query).split(' ').every(function(w){return h.indexOf(w)>=0;}); }
+  function matches(a) { if(!query)return true; var h=norm([a.title,a.lede,a.league,a.rubric,a.cat,(a.body||[]).concat(a.background||[]).join(' ')].join(' '));return norm(query).split(' ').every(function(w){return h.indexOf(w)>=0;}); }
   function changed(){window.dispatchEvent(new Event('feed-settings'));}
   function persist(){try{localStorage.setItem('f90-preferences',JSON.stringify(prefs));}catch(_){} changed();}
   function ago(a){var d=new Date(a.added);if(!a.added || !Number.isFinite(+d))return '';var mins=Math.max(0,Math.floor((Date.now()-d)/60000));return mins<1?'только что':mins<60?mins+' мин назад':mins<1440?Math.floor(mins/60)+' ч назад':d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'});}

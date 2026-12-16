@@ -1,12 +1,13 @@
 const norm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();
-const textOf=a=>norm([a.title,a.lede,...(a.body||[])].join(' '));
+const textOf=a=>norm([a.title,a.lede,...(a.body||[]),...(a.background||[])].join(' '));
 const numberWords={один:'1',одна:'1',два:'2',две:'2',три:'3',четыре:'4',пять:'5',шесть:'6',семь:'7',восемь:'8',девять:'9',десять:'10'};
 const money=s=>[...norm(s).matchAll(/(\d+(?:[.,]\d+)?)\s*(млн|миллион[а-я]*|млрд|миллиард[а-я]*)\s*(евро|доллар[а-я]*|рубл[а-я]*)?/gu)].map(m=>({raw:m[0],key:m[1].replace(',','.')+'|'+(/млрд|миллиард/.test(m[2])?'b':'m'),currency:m[3]?.slice(0,4)}));
 export function requiredFacts(item){
  const title=norm(item.title),source=norm(item.title+' '+item.text),facts=[];
  let kind='news',sourceIssue='';
  if(/рекорд/u.test(title)&&/стоимост|оценк|transfermarkt/u.test(source)){
-  kind='valuation';const values=money(source);
+  // The record amount belongs in the summary; historical prices belong in background.
+  kind='valuation';const headlineValues=money(title),values=headlineValues.length?headlineValues:money(source).slice(0,1);
   if(!values.length)sourceIssue='рекорд стоимости: в источнике нет суммы с единицей измерения';
   for(const value of values)if(!facts.some(f=>f.key===value.key&&f.currency===value.currency))facts.push({type:'money',label:'сумма оценки: '+value.raw,...value});
  }else if(/продл[а-я]*[\s\S]*контракт|контракт[\s\S]*продл[а-я]*|переподпис/u.test(title)){

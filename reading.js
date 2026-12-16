@@ -1,13 +1,16 @@
 (function(root){
   function words(s){return String(s||'').toLowerCase().replace(/ё/g,'е').match(/[а-яa-z0-9]+/g)||[];}
-  function details(a){
+  function sections(a){
     var seen=[a.title||'',a.lede||''];
-    return (a.body||[]).filter(function(p){
+    function unique(paragraphs){return (paragraphs||[]).filter(function(p){
       if(!words(p).length)return false;
       var repeat=seen.some(function(s){return sameFact(p,s);});
       seen.push(p);return !repeat;
-    });
+    });}
+    var body=unique(a.body),background=unique(a.background);
+    return {body:body,background:background};
   }
+  function details(a){var parts=sections(a);return parts.body.concat(parts.background);}
   // A new number or name must survive; only remove close restatements.
   function sameFact(a,b){
     var wa=words(a),wb=words(b);
@@ -26,5 +29,5 @@
     var seconds=Math.max(10,Math.ceil(count/200*60/5)*5);
     return seconds<60?seconds+' сек':Math.ceil(seconds/60)+' мин';
   }
-  root.F90Reading={details:details,time:time,sameFact:sameFact};
+  root.F90Reading={details:details,sections:sections,time:time,sameFact:sameFact};
 })(globalThis);

@@ -91,7 +91,7 @@ const server = http.createServer(async (req, res) => {
         if(REMOTE)await syncEditor(ROOT);
         if(typeof d.revision!=='string'||d.revision!==revision())return json(res,409,{error:'Лента обновилась после открытия редактора. Скопируйте свой текст и обновите редактор, чтобы загрузить новые новости.'});
         if (!Array.isArray(d.articles)) return json(res, 400, { error: 'articles must be an array' });
-        for(const a of d.articles){if(a.featured!==undefined&&typeof a.featured!=='boolean')return json(res,400,{error:'Неверная отметка «Главное»'});if(a.featured===true&&!Number.isFinite(Date.parse(a.featuredUntil)))return json(res,400,{error:'Укажите срок показа в «Главном»'});}
+        for(const a of d.articles){if(a.background!==undefined&&(!Array.isArray(a.background)||a.background.length>20||a.background.some(p=>typeof p!=='string'||p.length>7000)))return json(res,400,{error:'Неверный формат бэкграунда'});if(a.featured!==undefined&&typeof a.featured!=='boolean')return json(res,400,{error:'Неверная отметка «Главное»'});if(a.featured===true&&!Number.isFinite(Date.parse(a.featuredUntil)))return json(res,400,{error:'Укажите срок показа в «Главном»'});}
         const previous = new Map(readData().articles.map(a => [a.id,a]));
         for (const article of d.articles) { if (!article.added) { const old=previous.get(article.id); if (old?.added) article.added=old.added; else if (!old) article.added=new Date().toISOString(); } }
         for (const article of d.articles) {

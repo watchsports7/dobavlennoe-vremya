@@ -1,5 +1,6 @@
 // Offline inventory, never changes published articles or asserts ownership.
 import fs from 'node:fs';
+import {readSourceEvidence} from './source-evidence.mjs';
 import path from 'node:path';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
@@ -12,7 +13,7 @@ export function reviewContent(articles){
   const issues=[];
   if(duplicate)issues.push('Возможный дубль: '+duplicate.id);
   if(a.body?.length&&!globalThis.F90Reading.details(a).length)issues.push('Продолжение повторяет краткую карточку');
-  if(a.sourceSnapshot&&a.origin==='auto'&&!['telegram','video'].includes(a.type)){const issue=validateCard({...a,skip:false},a.sourceSnapshot);if(issue)issues.push(issue);}
+  if(a.origin==='auto'&&!['telegram','video'].includes(a.type)){const evidence=a.sourceProof?readSourceEvidence(a.id,a.sourceProof):a.sourceSnapshot;if(evidence){const issue=validateCard({...a,skip:false},evidence);if(issue)issues.push(issue);}else if(a.sourceProof)issues.push('Сохранённый текст для проверки недоступен: требуется повторная сверка источника');}
   if(!a.src?.url&&!a.tg)issues.push('Нет ссылки на первоисточник');
   return {id:a.id,title:a.title,source:a.src?.name||(a.tg?'Telegram':''),primary:a.primarySource===true,media,rights,issues};
  });

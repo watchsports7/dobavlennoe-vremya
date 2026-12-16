@@ -11,8 +11,8 @@ export function parseOfficialArticle(html,url,source){
  const $=load(html),title=$('h1').first().text().replace(/\s+/g,' ').trim();
  let date=$('meta[property="article:published_time"]').attr('content')||$('time[datetime]').first().attr('datetime');
  if(!date&&source.date){const m=$(source.date).first().text().trim().match(/(\d{1,2}):(\d{2}),\s*(\d{1,2})\s+([а-я]+)\s+(20\d{2})/u);if(m&&MONTHS.includes(m[4]))date=`${m[5]}-${String(MONTHS.indexOf(m[4])+1).padStart(2,'0')}-${m[3].padStart(2,'0')}T${m[1].padStart(2,'0')}:${m[2]}:00+03:00`;}
- const paragraphs=$(source.body).map((_,p)=>$(p).text().replace(/\s+/g,' ').trim()).get().filter(p=>p.length>30).slice(0,4);
- const text=paragraphs.join('\n').slice(0,2200)||$('meta[property="og:description"]').attr('content')||'';
+ const paragraphs=$(source.body).map((_,p)=>$(p).text().replace(/\s+/g,' ').trim()).get().filter(p=>p.length>30).slice(0,12);
+ const text=paragraphs.join('\n').slice(0,6000)||$('meta[property="og:description"]').attr('content')||'';
  if(title.length<12||text.length<35||!Number.isFinite(Date.parse(date)))return null;
  return {title,text,link:url,guid:url,date:new Date(date),source:source.name,primary:true,cats:['Футбол','Россия']};
 }

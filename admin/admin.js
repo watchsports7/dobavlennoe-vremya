@@ -53,6 +53,7 @@
     $('author').value=a.author||'';
     $('source-name').value=a.src?.name||'';$('source-url').value=a.src?.url||'';
     $('media-author').value=a.rights?.author||'';$('rights-basis').value=a.rights?.basis||'unknown';$('rights-url').value=a.rights?.url||'';$('rights-checked').value=a.rights?.checked||'';$('rights-editor').value=a.rights?.editor||'';
+    $('background').value=(a.background||[]).join('\n\n');
     $('body').value = (a.body || []).join('\n\n');
     $('alt').value = a.alt || '';
     state.photo = a.img || null;
@@ -73,13 +74,14 @@
   function collect() {
     var type = $('type').value;
     var body = $('body').value.split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean);
-    var words = (body.join(' ') + ' ' + $('lede').value).split(/\s+/).length;
+    var background=$('background').value.split(/\n\s*\n/).map(function(p){return p.trim();}).filter(Boolean);
+    var words = (body.concat(background).join(' ') + ' ' + $('lede').value).split(/\s+/).length;
     var cur = state.articles[state.cur] || {};
     var a = Object.assign({},cur,{
       id: cur.id || slug($('title').value) + '-' + Date.now().toString(36).slice(-4),
       type: type, cat: $('cat').value.trim(), league: $('league').value.trim(), rubric: $('rubric').value,
       title: $('title').value.trim(), lede: $('lede').value.trim(),
-      read: Math.max(1, Math.round(words / 180)), body: body
+      read: Math.max(1, Math.round(words / 180)), body: body, background:background
     });
     ['match','transfer','quote','big','table','tour','video'].forEach(function(key){delete a[key];});
     a.author=$('author').value.trim();
