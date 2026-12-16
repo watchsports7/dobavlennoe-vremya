@@ -1,5 +1,54 @@
 [
   {
+    "id": "aqnlh6w-mu4e",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Франция",
+    "league": "Франция",
+    "title": "Хвича Кварацхелия и Дезире Дуэ получили медали за победу в Кубке ФИФА",
+    "lede": "Форварды «ПСЖ» Хвича Кварацхелия и Дезире Дуэ награждены медалями за победу в Межконтинентальном кубке ФИФА.",
+    "read": 1,
+    "body": [
+      "На церемонии награждения Хвича присутствовал хромая, а Дезире Дуэ — на костылях."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743338-due-i-hvicha-poluchili-medali-za-pobedu-v-kubke-fifa-pervyj-na-kostylyah-vtoroj-hromaya.html"
+    },
+    "added": "2026-12-16T21:42:20.524Z",
+    "sourcePublished": "2026-12-16T21:39:41.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 70
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Дуэ и Хвича получили медали за победу в Кубке ФИФА, первый — на костылях, второй — хромая",
+      "text": "Форварды «ПСЖ» Хвича Кварацхелия и Дезире Дуэ получили медали за победу в Межконтинентальном кубке ФИФА.",
+      "cats": [
+        "Футбол",
+        "Франция",
+        "Фото",
+        "ФК ПСЖ",
+        "Травмы — футбол",
+        "Хвича Кварацхелия",
+        "Дезире Дуэ",
+        "Мамелоди Сандаунз",
+        "news",
+        "breaking"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6743338-due-i-hvicha-poluchili-medali-za-pobedu-v-kubke-fifa-pervyj-na-kostylyah-vtoroj-hromaya.html",
+      "checkedAt": "2026-12-16T21:42:16.910Z",
+      "hash": "ce07dc5a0be2305cb64e5c68381f684ecbd0044221fd8127f159f9dd8b31feb1"
+    }
+  },
+  {
     "id": "aqkr5js-7wtc",
     "type": "news",
     "cat": "Новости",
