@@ -10,8 +10,9 @@ test('Public export includes pages and assets, excludes editor, secrets and bot 
   const list=['index.html','articles.js','analytics.js','analytics.css','news/a1.html','teams/club-1.html','assets/img/photo.webp','assets/img/credits.json','server.mjs','auto/config.json','admin/index.html','.env','assets/.private/key.webp','assets/img/secret.env'];
   for(const f of list){fs.mkdirSync(path.dirname(path.join(root,f)),{recursive:true});fs.writeFileSync(path.join(root,f),f);}
   fs.mkdirSync(path.join(root,'sections'));for(const name of ['russia.html','private.env','internal.json'])fs.writeFileSync(path.join(root,'sections',name),'fixture');
+  fs.writeFileSync(path.join(root,'related.js'),'fixture');
   const files=publicFiles(root);
-  assert.deepEqual(files.sort(),list.slice(0,8).concat('sections/russia.html').sort());
+  assert.deepEqual(files.sort(),list.slice(0,8).concat('sections/russia.html','related.js').sort());
   assert.deepEqual(publishPublic(root,path.join(root,'not-installed')),{skipped:true});
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });

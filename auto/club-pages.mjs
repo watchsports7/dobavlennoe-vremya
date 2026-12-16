@@ -8,11 +8,12 @@ export function plural(n,one,few,many){const value=Math.abs(Number(n)),last=valu
 const norm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[«»"“”]/g,'').replace(/\s+/g,' ').trim();
 export function matchesClub(a,c){return globalThis.F90ClubMatching.matches(a,c);}
 
-export function readRussianClubs(root){
+export function readClubs(root){
  if(!fs.existsSync(path.join(root,'clubs.js')))return [];
  const c={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'clubs.js'),'utf8'),c,{timeout:1000});
- return (c.window.CLUBS||[]).filter(x=>x.rubric==='Россия'&&/^[a-zA-Z0-9_-]+$/.test(x.id));
+ return (c.window.CLUBS||[]).filter(x=>/^[a-zA-Z0-9_-]+$/.test(x.id));
 }
+export function readRussianClubs(root){return readClubs(root).filter(x=>x.rubric==='Россия');}
 const date=s=>Number.isFinite(Date.parse(s))?new Date(s).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' МСК':'';
 function gamesSection(title,games,finished){
  if(!games.length)return '';

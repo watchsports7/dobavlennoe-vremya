@@ -3,6 +3,7 @@
   var DEMO = window.SITE ? !!window.SITE.demo : true;
 
   var ALL = (window.ARTICLES || []).filter(F90Video.visible);
+  var relatedTo = F90Related.create(ALL,window.CLUBS||[]);
   var feed = document.getElementById('feed');
   var chipsEl = document.getElementById('chips');
   var segs = document.getElementById('segs');
@@ -285,6 +286,8 @@
     document.getElementById('sheet-body').insertAdjacentHTML('beforeend','<p class="sheet__src"><a href="'+esc(correction)+'">Сообщить об ошибке</a></p>');
     var clubLinks=F90.clubLinks(a);
     if(clubLinks)document.getElementById('sheet-body').insertAdjacentHTML('beforeend','<nav class="sheet-clubs" aria-label="Клубы в новости">'+clubLinks+'</nav>');
+    var related=relatedTo(a);
+    if(related.length)document.getElementById('sheet-body').insertAdjacentHTML('beforeend','<nav class="sheet-related" aria-label="Другие новости"><h3>Ещё по теме</h3>'+related.map(function(item){return '<a href="news/'+esc(item.id)+'.html" data-related-open="'+esc(item.id)+'">'+esc(item.title)+'</a>';}).join('')+'</nav>');
     sheet.querySelector('.sheet__inner').scrollTop = 0;
     sheet.showModal();
     F90Reader.mark(id);
@@ -292,6 +295,8 @@
     media.querySelectorAll("video").forEach(function(v){v.dataset.articleId=id;});
     if(window.F90Analytics)window.F90Analytics.article(a.id,a.title);
   }
+
+  sheet.addEventListener('click',function(e){var link=e.target.closest('[data-related-open]');if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button>0)return;e.preventDefault();openSheet(link.getAttribute('data-related-open'));});
 
   function share(a) {
     var url = new URL('news/'+encodeURIComponent(a.id)+'.html',location.href.split('#')[0]).href;
