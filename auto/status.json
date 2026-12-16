@@ -1,15 +1,20 @@
 {
   "runId": null,
   "usage": {
-    "inputTokens": 5707,
-    "outputTokens": 478
+    "inputTokens": 2778,
+    "outputTokens": 235
   },
   "photos": 0,
-  "started": "2026-12-16T06:42:02.823Z",
-  "lastSuccess": "2026-12-16T06:42:19.294Z",
+  "started": "2026-12-16T07:11:03.275Z",
+  "lastSuccess": "2026-12-16T07:11:14.422Z",
   "state": "success",
-  "published": 2,
-  "rejected": 0,
-  "events": [],
-  "finished": "2026-12-16T06:42:19.294Z"
+  "published": 0,
+  "rejected": 1,
+  "events": [
+    {
+      "kind": "skipped",
+      "text": "видео отклонено: Фанаты «Сарагосы» разгромили автобус «Барселоны» на подъезде к стадиону 🚌 «Барселона» в ответ разгромила «Сар → skip: проверка фактов: результат матча: в источнике нет счёта"
+    }
+  ],
+  "finished": "2026-12-16T07:11:14.422Z"
 }
