@@ -6,9 +6,12 @@ const TARGET='/var/www/football90';
 const ROOT_FILES=new Set(['analytics.js','analytics.css','login.html','login.js','editor-tools.js','highlights.js','club-matching.js','contacts.html','storage.html','storage.js','sheet-swipe.js','robots.txt','migration.js','index.html','styles.css','news.css','app.js','features.js','reading.js','video-media.js','reader.js','engagement.js','clubs.js','club-follow.js','articles.js','tables.js','sw.js','manifest.webmanifest','favicon.svg','credits.html','about.html','advertising.html','sitemap.xml']);
 export function publicFiles(root){
  const files=[];
+ const queueFile=path.join(root,'auto/editorial-queue.json');
+ const held=new Set(fs.existsSync(queueFile)?JSON.parse(fs.readFileSync(queueFile,'utf8')).map(q=>q.draft?.clip).filter(Boolean):[]);
  function walk(dir,rel=''){
   for(const e of fs.readdirSync(dir,{withFileTypes:true})){
    const name=rel?rel+'/'+e.name:e.name;
+   if(held.has(name))continue;
    if(e.name.startsWith('.')||e.isSymbolicLink())continue;
    if(e.isDirectory()){
     if(name==='news'||name==='teams'||name==='guides'||name==='insights'||name==='digest'||name==='assets'||name.startsWith('assets/'))walk(path.join(dir,e.name),name);

@@ -53,6 +53,7 @@
 </header>
 <section class="bot-dashboard" aria-labelledby="bot-title"><div class="bot-dashboard__head"><h2 id="bot-title">Контроль бота</h2><div><button type="button" id="bot-refresh">Обновить</button> <button type="button" id="bot-toggle" disabled>Загрузка…</button></div></div><p id="bot-summary" role="status">Получаем состояние GitHub…</p><div id="bot-metrics"></div><details><summary>Почему новости пропущены</summary><ul id="bot-events"></ul></details><p id="bot-message" role="status"></p><a id="bot-run" target="_blank" rel="noopener">Последний запуск</a></section>
 <section class="bot-dashboard"><h2>Проверка публикаций</h2><p>Повторы, полнота фактов и учёт прав. Документы о разрешениях проверяются отдельно.</p><button id="content-review-button" type="button">Проверить ленту</button><div id="content-review-output" role="status"></div></section>
+<section class="bot-dashboard" aria-labelledby="editorial-title"><div class="bot-dashboard__head"><h2 id="editorial-title">Ожидают проверки редактора</h2><button type="button" id="editorial-refresh">Обновить очередь</button></div><p>Спорные новости и видео публикуются только после вашей проверки. Открытие черновика ничего не публикует.</p><p id="editorial-status" role="status"></p><div id="editorial-items" class="list"></div><details><summary>Как бот выбирал новости в последнем сборе</summary><ul id="editorial-selection"></ul></details></section>
 <main>
   <div class="list" id="list" aria-label="Карточки ленты"></div>
   <form id="form" autocomplete="off">
@@ -138,5 +139,6 @@
 <script src="bot.js"></script>
 <script src="admin.js"></script>
 <script src="review.js"></script>
+<script src="editorial.js"></script>
 </body>
 </html>

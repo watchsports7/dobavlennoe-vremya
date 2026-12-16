@@ -7,10 +7,12 @@ import {spawn} from 'node:child_process';
 import net from 'node:net';
 import {once} from 'node:events';
 import {fileURLToPath} from 'node:url';
+import {queueEntry} from '../auto/editorial-queue.mjs';
+import {publicFiles} from '../auto/publish-public.mjs';
 test('Editor: stale drafts cannot overwrite news; private files and foreign hosts are blocked',async()=>{
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'f90-editor-test-'));
  const free=net.createServer();free.listen(0,'127.0.0.1');await once(free,'listening');const port=free.address().port;await new Promise(r=>free.close(r));
- for(const file of ['auto/source-evidence.mjs','reading.js','video-media.js','auto/quality.mjs','auto/required-facts.mjs','auto/content-review.mjs','auto/article-archive.mjs','server.mjs','auto/editor-publish.mjs','auto/editor-session.mjs','auto/editor-password.mjs','auto/editor-recovery.mjs','auto/dashboard.mjs','auto/telegram-preview.mjs']){
+ for(const file of ['auto/source-evidence.mjs','reading.js','video-media.js','auto/quality.mjs','auto/required-facts.mjs','auto/content-review.mjs','auto/article-archive.mjs','auto/editorial-queue.mjs','server.mjs','auto/editor-publish.mjs','auto/editor-session.mjs','auto/editor-password.mjs','auto/editor-recovery.mjs','auto/dashboard.mjs','auto/telegram-preview.mjs']){
   await fs.mkdir(path.dirname(path.join(root,file)),{recursive:true});await fs.copyFile(new URL('../'+file,import.meta.url),path.join(root,file));
  }
  await fs.symlink(fileURLToPath(new URL('../node_modules',import.meta.url)),path.join(root,'node_modules'),'junction');
@@ -36,5 +38,22 @@ test('Editor: stale drafts cannot overwrite news; private files and foreign host
   assert.match(await fs.readFile(path.join(root,'articles.js'),'utf8'),/Edited/);
   const foreign=await new Promise((resolve,reject)=>{import('node:http').then(({default:http})=>{http.get(url+'/api/data',{headers:{host:'attacker.test','x-admin':'1'}},res=>{res.resume();resolve(res.statusCode);}).on('error',reject);});});
   assert.equal(foreign,403);
+  const draft=queueEntry({guid:'synthetic-editorial',source:'Test',link:'https://www.rfs.ru/news/test',text:'Факт'}, {id:'editorial-news',type:'news',title:'Проверенный факт',lede:'Содержательный ответ',body:[],background:[]},'Проверьте перед публикацией',null);
+  const pendingFile=path.join(root,'auto/editorial-queue.json');await fs.writeFile(pendingFile,JSON.stringify([draft]));
+  assert.equal((await fetch(url+'/api/editorial')).status,403);
+  assert.equal((await fetch(url+'/auto/editorial-queue.json')).status,404);
+  const pending=await(await fetch(url+'/api/editorial',{headers})).json();assert.equal(pending.items.length,1);
+  assert.ok(!(await fs.readFile(path.join(root,'articles.js'),'utf8')).includes('editorial-news'));
+  assert.equal((await fetch(url+'/api/editorial',{method:'POST',headers,body:JSON.stringify({action:'dismiss',id:draft.id,revision:'stale'})})).status,409);
+  let current=await(await fetch(url+'/api/data',{headers})).json();
+  const blankApproval=await fetch(url+'/api/save',{method:'POST',headers,body:JSON.stringify({...current,articles:current.articles.concat({...draft.draft,lede:''})})});assert.equal(blankApproval.status,400);
+  assert.equal(JSON.parse(await fs.readFile(pendingFile)).length,1);
+  const approved=await fetch(url+'/api/save',{method:'POST',headers,body:JSON.stringify({...current,articles:current.articles.concat(draft.draft)})});assert.equal(approved.status,200);assert.deepEqual((await approved.json()).resolvedReviews,[draft.id]);
+  current=await(await fetch(url+'/api/data',{headers})).json();const published=current.articles.find(a=>a.id==='editorial-news');assert.equal(published.origin,'manual');assert.equal(published.editorialReviewId,undefined);assert.equal(JSON.parse(await fs.readFile(pendingFile)).length,0);
+  const clip='assets/video/telegram-test_channel-123.mp4',clipFile=path.join(root,'.editorial-media',clip),bytes=Buffer.alloc(1200);bytes.write('ftyp',4);await fs.mkdir(path.dirname(clipFile),{recursive:true});await fs.writeFile(clipFile,bytes);
+  const video=queueEntry({guid:'tg:test_channel/123',tg:'test_channel/123',source:'Test',link:'https://t.me/test_channel/123',text:'Видео'}, {id:'editorial-video',type:'telegram',tg:'test_channel/123',clip,mediaPending:true,poster:'https://cdn4.telesco.pe/file/test.jpg',posterUpdated:new Date().toISOString(),title:'Проверенный ролик',lede:'Событие в видео',body:[]},'Просмотрите видео',null);
+  await fs.writeFile(pendingFile,JSON.stringify([video]));assert.ok(!publicFiles(root).includes(clip));
+  assert.equal((await fetch(url+'/api/editorial-media?id='+video.id)).status,403);const media=await fetch(url+'/api/editorial-media?id='+video.id,{headers});assert.equal(media.status,200);assert.equal((await media.arrayBuffer()).byteLength,1200);
+  const videoApproval=await fetch(url+'/api/save',{method:'POST',headers,body:JSON.stringify({...current,articles:current.articles.concat(video.draft)})});assert.equal(videoApproval.status,200);assert.ok(publicFiles(root).includes(clip));
  }finally{if(child.exitCode===null){child.kill();await once(child,'exit');}await fs.rm(root,{recursive:true,force:true});}
 });

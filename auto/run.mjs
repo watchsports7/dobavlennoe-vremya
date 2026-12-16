@@ -15,7 +15,10 @@ import {createSourceReader} from './source-text.mjs';
 import {createResearcher} from './research.mjs';
 import {saveSourceEvidence,publicSourceSnapshot} from './source-evidence.mjs';
 import {readOfficialSources} from './official-sources.mjs';
-import {updateArchive} from './article-archive.mjs';
+import {updateArchive,readArchive} from './article-archive.mjs';
+import {shortlistNews,editorialSelection} from './news-selection.mjs';
+import {createEditorialAssessor} from './editorial-model.mjs';
+import {readEditorialQueue,saveEditorialQueue,queueEntry,expireQueue} from './editorial-queue.mjs';
 import {rubricOf,excludedReason,validateCard,duplicateOf,remainingNewsBudget,remainingVideoBudget,sourceQualityIssue} from './quality.mjs';
 import {createCardModel,createFactVerifier,createEvidenceSelector,createAnswerPlanner} from './model.mjs';
 import {createPhotoFinder} from './photos.mjs';
@@ -92,6 +95,7 @@ const modelAsk=createCardModel(CONFIG,SYSTEM,{onUsage:u=>log('модель:',JSO
 const factVerifier=createFactVerifier(CONFIG,{onUsage:u=>log('модель:',JSON.stringify(u))});
 const supplement=createResearcher({readSource:readSourceText,select:createEvidenceSelector(CONFIG,{onUsage:u=>log('модель:',JSON.stringify(u))}),config:{...CONFIG.research,exclude:CONFIG.exclude},log});
 const rewrite=createRewriter({ask:modelAsk,verify:factVerifier,planAnswer:createAnswerPlanner(CONFIG,{onUsage:u=>log('модель:',JSON.stringify(u))})});
+const assessEditorial=createEditorialAssessor(CONFIG,{onUsage:u=>log('модель:',JSON.stringify(u))});
 async function askClaude(item,recent){
  if(process.env.AUTO_MOCK)return {skip:false,type:'news',cat:'Новости',league:item.rubric,title:item.title.slice(0,80),lede:item.text.slice(0,170),body:[],background:[]};
  return rewrite(item,recent);
@@ -115,6 +119,7 @@ function toCard(out, item) {
     added: new Date().toISOString(),
     sourcePublished: new Date(item.date).toISOString(),
     origin: 'auto',
+    ...(item.editorialPriority?{editorialPriority:item.editorialPriority}:{}),
     primarySource: item.primary===true,
     sourceSnapshot: publicSourceSnapshot(item)
   };
@@ -345,12 +350,8 @@ async function main() {
   const fresh = items
     .filter((i) => !seen.has(i.guid) && !isNaN(i.date) && i.date.getTime() >= cutoff && relevant(i))
     .sort((a, b) => Number(!!b.primary)-Number(!!a.primary)||b.date - a.date);
-  // чередуем рубрики, чтобы три новости за час не оказались все про одну лигу
   const byR = {};
   fresh.forEach((i) => (byR[i.rubric] = byR[i.rubric] || []).push(i));
-  const mixed = [];
-  for (let n = 0; Object.values(byR).some((l) => l[n]); n++) for (const l of Object.values(byR)) if (l[n]) mixed.push(l[n]);
-  fresh.length = 0; fresh.push(...mixed);
   log('подходит под ваши параметры: ' + fresh.length + ' (' + Object.entries(byR).map(([r, l]) => r + ' ' + l.length).join(', ') + ')');
 
   const tgItems = await telegramCandidates(seen);
@@ -359,58 +360,87 @@ async function main() {
   if (DRY) { fresh.slice(0, 12).forEach((i) => log('•', i.rubric, '|', i.source, '|', i.title)); tgItems.slice(0, 8).forEach((i) => log('▶', i.rubric || 'без рубрики', '|', i.source, '|', i.title)); dataNow.forEach((d) => log('▦', d.title, '|', d.lede)); return; }
 
   const { site, articles } = readArticles();
+  const editorialQueue=expireQueue(readEditorialQueue(ROOT));
+  let queuedDrafts=0;
+  const draftLimit=CONFIG.editorial?.maxDraftsPerRun??2;
+  function hold(item,draft,reason,assessment){
+    if(queuedDrafts>=draftLimit||editorialQueue.length>=60)return false;
+    const entry=queueEntry(item,draft,reason,assessment);
+    if(editorialQueue.some(q=>q.id===entry.id||q.draft.tg&&q.draft.tg===draft.tg))return false;
+    editorialQueue.unshift(entry);queuedDrafts++;seen.add(item.guid);log('на проверку:',draft.title,'→ '+reason);return true;
+  }
+  function blankDraft(item){return {id:'review-'+Math.abs([...item.guid].reduce((n,c)=>(n*31+c.charCodeAt(0))|0,7)).toString(36),type:item.tg?'telegram':'news',cat:item.tg?'Видео':'Новости',rubric:item.rubric||'',league:item.rubric||'Футбол',title:item.title.slice(0,80),lede:'',body:[],background:[],src:{name:item.source,url:item.link},...(item.tg?{tg:item.tg}:{}),origin:'manual'};}
   const have = new Set(articles.map((a) => a.src && a.src.url));
   const added = [];
   const newsAvailable=remainingNewsBudget(articles,CONFIG);
   if(!newsAvailable)log('лимит новостей за 60 минут достигнут');
   const videoAvailable=remainingVideoBudget(articles,CONFIG);
   if(!videoAvailable)log('лимит видео за 60 минут достигнут');
-  let tgAdded = 0, tgTry = 0;
+  const candidates=shortlistNews(fresh.filter(item=>!have.has(item.link)),articles.concat(editorialQueue.map(q=>q.draft)),CONFIG.editorial);
+  let newsPlan=[];
+  if(candidates.length){
+    if(CONFIG.editorial?.enabled&&!process.env.AUTO_MOCK){
+      try{newsPlan=editorialSelection(candidates,await assessEditorial(candidates,articles),CONFIG.editorial);}
+      catch(e){log('ошибка редакционного отбора:',e.message,'— новости не публикуются до успешной оценки');}
+    }else newsPlan=candidates.map(item=>({item,assessment:{action:'publish',reason:'Редакционный отбор выключен'}}));
+  }
+  log('отбор:',JSON.stringify(newsPlan.map(({item,assessment})=>({title:item.title,rubric:item.rubric,...assessment}))));
+  for(const row of newsPlan)if(row.assessment.action==='skip'){seen.add(row.item.guid);log('отклонено:',row.item.title,'→ редакционный отбор: '+row.assessment.reason);}
+  let tgAdded = 0, tgQueued=0, tgTry = 0;
+  const reviewVideos=CONFIG.editorial?.reviewVideos===true;
+  const tgLimit=reviewVideos?(CONFIG.telegram?.maxPerRun??1):Math.min(CONFIG.telegram?.maxPerRun??1,videoAvailable);
   for (const item of tgItems) {
-    if (tgAdded >= Math.min(CONFIG.telegram?.maxPerRun??1,videoAvailable) || tgTry >= ((CONFIG.telegram && CONFIG.telegram.maxAttempts) || 4)) break;
+    if (tgAdded+tgQueued >= tgLimit || tgTry >= ((CONFIG.telegram && CONFIG.telegram.maxAttempts) || 4)) break;
+    if(reviewVideos&&(queuedDrafts>=draftLimit||editorialQueue.filter(q=>q.kind==='video').length>=6))break;
     tgTry++;
-    if(articles.concat(added).some(a=>a.tg===item.tg)){seen.add(item.guid);continue;}
+    if(articles.concat(added,editorialQueue.map(q=>q.draft)).some(a=>a.tg===item.tg)){seen.add(item.guid);continue;}
     try {
-      const out = await askClaude(item, added.concat(articles).slice(0, 25).map((a) => a.title));
+      let out;try{out=await askClaude(item, added.concat(articles).slice(0, 25).map((a) => a.title));}catch(e){if(!reviewVideos)throw e;out={skip:true,reason:'Текст нужно подготовить редактору: '+e.message};}
       const why = check(out, item);
-      if (why) { seen.add(item.guid); log('видео отклонено:', item.title, '→', why); continue; }
-      const card = toCard(out, item);
+      if (why&&!reviewVideos) { seen.add(item.guid); log('видео отклонено:', item.title, '→', why); continue; }
+      const card = why?blankDraft(item):toCard(out, item);
       card.type = 'telegram'; card.cat = 'Видео'; card.tg = item.tg;
       if(out.cat==='Слух')card.isRumor=true;
       const dup=duplicateOf(card,added.concat(articles)); if(dup){seen.add(item.guid);log('видео отклонено:',item.title,'→ дубль: '+dup.title);continue;}
-      const media=await prepareTelegramVideo({tg:item.tg,poster:item.poster},{root:ROOT});
+      const media=await prepareTelegramVideo({tg:item.tg,poster:item.poster},{root:reviewVideos?path.join(ROOT,'.editorial-media'):ROOT});
       if(!media.clip){log('видео отклонено:',item.title,'→ файл не сохранён ('+media.videoIssue+')');continue;}
       card.clip=media.clip;
       if (media.poster) { card.poster=media.poster; card.posterUpdated=media.posterUpdated||new Date().toISOString(); }
       delete card.match; delete card.transfer; delete card.quote; delete card.src; delete card.photo; delete card.alt;
       if (!item.rubric) delete card.rubric;
+      if(reviewVideos){card.mediaPending=true;if(hold(item,card,'Просмотрите ролик, сверьте подпись и права перед публикацией'+(why?'. Текст нужно дописать: '+why:''),null))tgQueued++;continue;}
       added.unshift(card); tgAdded++; seen.add(item.guid);
       log('видео добавлено:', out.title, '←', item.link);
     } catch (e) { log('ошибка видео:', item.title, '→', e.message); }
   }
   let attempts = 0, newsAdded = 0;
-  for (let item of fresh) {
-    if (newsAdded >= Math.min(CONFIG.maxPerRun,newsAvailable) || attempts >= (CONFIG.maxAttempts || 8)) break;
+  for (const row of newsPlan.filter(row=>row.assessment.action!=='skip')) {
+    if (attempts >= (CONFIG.maxAttempts || 8)) break;
+    let item={...row.item,editorialPriority:{importance:row.assessment.importance,score:row.assessment.score}};const review=row.assessment.action==='review';
+    if(review&&(queuedDrafts>=draftLimit||editorialQueue.length>=60))continue;
+    if(!review&&newsAdded>=Math.min(CONFIG.maxPerRun,newsAvailable))continue;
     attempts++;
     if (have.has(item.link)) { seen.add(item.guid); continue; }
     item=await readSourceText(item);
     if(!process.env.AUTO_MOCK)item=await supplement(item,items);
     const incomplete=sourceQualityIssue(item);
-    if(incomplete){seen.add(item.guid);log('отклонено:',item.title,'→ '+incomplete);continue;}
+    if(incomplete){if(CONFIG.editorial?.reviewSensitive)hold(item,blankDraft(item),incomplete,row.assessment);else seen.add(item.guid);log('отклонено:',item.title,'→ '+incomplete);continue;}
     try {
       const out = await askClaude(item, added.concat(articles).slice(0, 25).map((a) => a.title));
       const why = check(out, item);
-      if (why) { seen.add(item.guid); log('отклонено:', item.title, '→', why); continue; }
+      if (why) { if(review)hold(item,blankDraft(item),'Нужно проверить и дописать: '+why,row.assessment);else seen.add(item.guid);log('отклонено:', item.title, '→', why); continue; }
       const card = toCard(out, item);
       const dup=duplicateOf(card,added.concat(articles));
       if(dup){seen.add(item.guid);log('отклонено:',item.title,'→ дубль: '+dup.title);continue;}
       card.sourceProof=saveSourceEvidence(card.id,{...item,...(out.answerBrief?{answerBrief:out.answerBrief}:{})});
+      if(review){hold(item,card,row.assessment.reason,row.assessment);continue;}
       const ev = await eventPhoto(item, card.id);
       if (ev) { card.photo = ev; card.alt = card.title; log('фото события:', ev.url); }
       added.push(card); newsAdded++; seen.add(item.guid);
       log('добавлено:', out.title);
     } catch (e) { log('ошибка обработки:', item.title, '→', e.message); }
   }
+  saveEditorialQueue(ROOT,editorialQueue);
   fs.writeFileSync(SEEN_FILE, JSON.stringify([...seen].slice(-1500), null, 0));
   let posterChanged = false;
   for (const card of articles.filter(a => a.type === 'telegram' && a.tg)) {
@@ -419,6 +449,8 @@ async function main() {
     if(card.videoUnavailable)log('видео скрыто из ленты:',card.tg,'→ '+card.videoIssue);
   }
   const oldTech = readArticles().articles.some((a) => a.id === 'rpl-table' || a.id === 'rpl-tour');
+  cleanupTelegramVideos(readArchive(ROOT).concat(articles,added,editorialQueue.map(q=>q.draft)));
+  cleanupTelegramVideos(editorialQueue.filter(q=>q.draft.mediaPending).map(q=>q.draft),{root:path.join(ROOT,'.editorial-media')});
   if (!added.length && !oldTech && !posterChanged) return log('новых карточек нет');
   dataNow.forEach((d) => log('данные обновлены:', d.title));
   const dataIds = new Set(dataNow.map((d) => d.id));
@@ -426,7 +458,6 @@ async function main() {
   writeArticles({ ...site, demo: false }, next);
   const archived=updateArchive(ROOT,dataNow.concat(added,articles));
   cleanupNews(archived);
-  cleanupTelegramVideos(archived);
   log('сохранено карточек: ' + (added.length + dataNow.length) + ', всего в ленте: ' + next.length);
 }
 

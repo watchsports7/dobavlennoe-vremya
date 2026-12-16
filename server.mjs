@@ -10,7 +10,8 @@ import {createSessions} from './auto/editor-session.mjs';
 const editorSessions=createSessions();
 import {createHash,randomUUID} from 'node:crypto';
 import {editorLock,syncEditor,publishEditor} from './auto/editor-publish.mjs';
-import {prepareTelegramVideo} from './auto/telegram-preview.mjs';
+import {prepareTelegramVideo,cachedTelegramVideo} from './auto/telegram-preview.mjs';
+import {readEditorialQueue,saveEditorialQueue,queueRevision,editorialMediaFile} from './auto/editorial-queue.mjs';
 import {botStatus,setBotEnabled} from './auto/dashboard.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -58,7 +59,7 @@ function guard(req) {
 }
 
 const server = http.createServer(async (req, res) => {
-  let release;
+  let release,mediaCommitted=false;const copiedMedia=[];
   try {
     if(!['localhost','127.0.0.1'].includes((req.headers.host||'').split(':')[0]))return json(res,403,{error:'forbidden'});
     res.setHeader('X-Content-Type-Options','nosniff');
@@ -78,6 +79,21 @@ const server = http.createServer(async (req, res) => {
       if(url.pathname==='/api/login'&&req.method==='POST'){let credentials;try{credentials=JSON.parse(await body(req,4096));}catch{return json(res,400,{error:'invalid request'});}let valid;try{valid=await verifyEditorPassword(credentials?.username,credentials?.password);}catch{return json(res,503,{error:'password verification unavailable'});}if(!valid){const incident=randomUUID();console.warn('[editor-login]',JSON.stringify({incident,client:credentials?.client==='web-form-v3'?'web-form-v3':'other',usernameValid:credentials?.username==='admin',passwordPresent:typeof credentials?.password==='string'&&credentials.password.length>0,passwordFormatValid:typeof credentials?.password==='string'&&Buffer.byteLength(credentials.password)<=512&&!/[\r\n\0]/.test(credentials.password)}));return json(res,401,{error:'invalid credentials',incident});}res.setHeader('Set-Cookie',editorSessions.issue());return json(res,200,{ok:true});}
       if(url.pathname==='/api/logout'&&req.method==='POST'){res.setHeader('Set-Cookie',editorSessions.revoke(req.headers.cookie));return json(res,200,{ok:true});}
       if(REMOTE&&req.method==='POST')release=await editorLock();
+      if(url.pathname==='/api/editorial'&&req.method==='GET'){const items=readEditorialQueue(ROOT);return json(res,200,{items,revision:queueRevision(items)});}
+      if(url.pathname==='/api/editorial-media'&&req.method==='GET'){
+        const entry=readEditorialQueue(ROOT).find(q=>q.id===url.searchParams.get('id'));
+        if(!entry||!/^assets\/video\/telegram-[A-Za-z0-9_-]+-\d+\.mp4$/.test(entry.draft.clip||''))return json(res,404,{error:'Видеофайл не найден'});
+        const media=editorialMediaFile(ROOT,entry.draft);if(!media||!fs.existsSync(media)||!fs.lstatSync(media).isFile()||fs.lstatSync(media).isSymbolicLink())return json(res,404,{error:'Видеофайл не найден'});
+        res.writeHead(200,{'content-type':'video/mp4','content-length':fs.statSync(media).size,'cache-control':'private, no-store'});fs.createReadStream(media).pipe(res);return;
+      }
+      if(url.pathname==='/api/editorial'&&req.method==='POST'){
+        const d=JSON.parse(await body(req,4096));if(d.action!=='dismiss')return json(res,400,{error:'Неизвестное действие'});
+        if(REMOTE)await syncEditor(ROOT);
+        const items=readEditorialQueue(ROOT);if(d.revision!==queueRevision(items))return json(res,409,{error:'Очередь изменилась. Обновите список.'});
+        if(!items.some(q=>q.id===d.id))return json(res,404,{error:'Материал уже обработан'});
+        saveEditorialQueue(ROOT,items.filter(q=>q.id!==d.id));if(REMOTE)await publishEditor(ROOT);
+        return json(res,200,{ok:true});
+      }
       if(REMOTE&&url.pathname==='/api/bot'){
         const file=path.join(ROOT,'auto/config.json');
         if(req.method==='GET')return json(res,200,{enabled:JSON.parse(fs.readFileSync(file)).enabled,report:JSON.parse(fs.readFileSync(path.join(ROOT,'auto/status.json'))),runs:[],scheduleConfirmed:false,server:'Selectel'});
@@ -91,6 +107,13 @@ const server = http.createServer(async (req, res) => {
         if(REMOTE)await syncEditor(ROOT);
         if(typeof d.revision!=='string'||d.revision!==revision())return json(res,409,{error:'Лента обновилась после открытия редактора. Скопируйте свой текст и обновите редактор, чтобы загрузить новые новости.'});
         if (!Array.isArray(d.articles)) return json(res, 400, { error: 'articles must be an array' });
+        const pending=readEditorialQueue(ROOT),resolvedReviews=[];
+        for(const article of d.articles)if(article.editorialReviewId){
+          const q=pending.find(q=>q.id===article.editorialReviewId);
+          if(!q||q.draft.id!==article.id)return json(res,409,{error:'Материал уже обработан или очередь изменилась. Обновите редактор.'});
+          if(!article.title?.trim()||!article.lede?.trim())return json(res,400,{error:'Перед публикацией заполните заголовок и лид проверенной новости.'});
+          resolvedReviews.push(q.id);article.origin='manual';article.editorialReviewed={queueId:q.id,at:new Date().toISOString()};if(!readData().articles.some(a=>a.id===article.id))article.added=new Date().toISOString();delete article.editorialReviewId;
+        }
         for(const a of d.articles){if(a.background!==undefined&&(!Array.isArray(a.background)||a.background.length>20||a.background.some(p=>typeof p!=='string'||p.length>7000)))return json(res,400,{error:'Неверный формат бэкграунда'});if(a.featured!==undefined&&typeof a.featured!=='boolean')return json(res,400,{error:'Неверная отметка «Главное»'});if(a.featured===true&&!Number.isFinite(Date.parse(a.featuredUntil)))return json(res,400,{error:'Укажите срок показа в «Главном»'});}
         const previous = new Map(readData().articles.map(a => [a.id,a]));
         for (const article of d.articles) { if (!article.added) { const old=previous.get(article.id); if (old?.added) article.added=old.added; else if (!old) article.added=new Date().toISOString(); } }
@@ -99,6 +122,13 @@ const server = http.createServer(async (req, res) => {
           const old=previous.get(article.id);
           if(old?.tg===article.tg) { if(old.clip&&!article.clip)article.clip=old.clip; if(old.stream&&!article.stream)article.stream=old.stream; }
           if (!article.poster && old?.tg===article.tg && old.poster) { article.poster=old.poster; article.posterUpdated=old.posterUpdated; }
+          const pendingVideo=pending.find(q=>resolvedReviews.includes(q.id)&&q.draft.id===article.id&&q.draft.mediaPending&&q.draft.tg===article.tg);
+          if(pendingVideo){
+            const clip=cachedTelegramVideo(article.tg,{root:path.join(ROOT,'.editorial-media')});
+            if(!clip||clip!==pendingVideo.draft.clip)return json(res,400,{error:'Файл черновика недоступен. Обновите очередь.'});
+            const target=path.join(ROOT,clip);fs.mkdirSync(path.dirname(target),{recursive:true});if(!fs.existsSync(target)){fs.copyFileSync(editorialMediaFile(ROOT,pendingVideo.draft),target);copiedMedia.push(target);}
+          }
+          delete article.mediaPending;
           const media=await prepareTelegramVideo(article,{root:ROOT,force:true});
           if(media.videoUnavailable&&old?.tg!==article.tg)return json(res,400,{error:'Видео недоступно для публикации на сайте. Telegram не отдал файл либо файл не удалось сохранить. Выберите другой ролик.'});
           for(const key of ['clip','stream','videoUnavailable','videoIssue'])delete article[key];
@@ -109,8 +139,10 @@ const server = http.createServer(async (req, res) => {
         updateArchive(ROOT,d.articles,{remove:[...previous.keys()].filter(id=>!d.articles.some(a=>a.id===id))});
         fs.copyFileSync(path.join(ROOT, 'articles.js'), path.join(ROOT, 'articles.backup.js'));
         fs.writeFileSync(path.join(ROOT, 'articles.js'), out);
+        if(resolvedReviews.length)saveEditorialQueue(ROOT,pending.filter(q=>!resolvedReviews.includes(q.id)));
+        mediaCommitted=true;
         if(REMOTE)await publishEditor(ROOT);
-        return json(res, 200, { ok: true, count: d.articles.length,revision:revision(),published:REMOTE });
+        return json(res, 200, { ok: true, count: d.articles.length,revision:revision(),published:REMOTE,resolvedReviews });
       }
       if (req.method === 'POST' && url.pathname === '/api/photo') {
         const d = JSON.parse(await body(req));
@@ -130,7 +162,7 @@ const server = http.createServer(async (req, res) => {
     // static files
     let rel = decodeURIComponent(url.pathname);
     if (rel.endsWith('/')) rel += 'index.html';
-    if(!/^(?:\/(?:index\.html|analytics\.js|analytics\.css|styles\.css|app\.js|features\.js|reading\.js|video-media\.js|reader\.js|engagement\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html|about\.html|advertising\.html|contacts\.html|storage\.html|storage\.js|sheet-swipe\.js|news\.css|club-follow\.js|club-matching\.js|highlights\.js|editor-tools\.js|login\.html|login\.js|sitemap\.xml|migration\.js|robots\.txt)|\/(?:news|teams|guides|insights|digest)\/[a-zA-Z0-9_-]+\.html|\/admin\/(?:index\.html|admin\.js|bot\.js|review\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
+    if(!/^(?:\/(?:index\.html|analytics\.js|analytics\.css|styles\.css|app\.js|features\.js|reading\.js|video-media\.js|reader\.js|engagement\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html|about\.html|advertising\.html|contacts\.html|storage\.html|storage\.js|sheet-swipe\.js|news\.css|club-follow\.js|club-matching\.js|highlights\.js|editor-tools\.js|login\.html|login\.js|sitemap\.xml|migration\.js|robots\.txt)|\/(?:news|teams|guides|insights|digest)\/[a-zA-Z0-9_-]+\.html|\/admin\/(?:index\.html|admin\.js|bot\.js|review\.js|editorial\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
     const file = path.normalize(path.join(ROOT, rel));
     if (!file.startsWith(ROOT + path.sep) || /(^|[\\/])server\.mjs$/.test(file) || /[\\/]\./.test(file.slice(ROOT.length))) {
       res.writeHead(404); return res.end('Not found');
@@ -153,7 +185,7 @@ const server = http.createServer(async (req, res) => {
     }
   } catch (e) {
     json(res, e.status||500, { error: String(e.message || e) });
-  } finally { if(release)release(); }
+  } finally { if(!mediaCommitted)for(const file of copiedMedia)if(fs.existsSync(file))fs.unlinkSync(file);if(release)release(); }
 });
 
 server.listen(PORT, '127.0.0.1', () => {

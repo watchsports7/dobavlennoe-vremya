@@ -2,7 +2,6 @@ import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} fro
 import {load} from 'cheerio';
 import '../video-media.js';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const DIR=path.join(ROOT,'assets','video');
 const MAX_FILE=8*1024*1024,MAX_POOL=100*1024*1024;
 const mediaUrl=globalThis.F90Video.mediaUrl;
 export function thumbnail(html){
@@ -67,7 +66,8 @@ export async function prepareTelegramVideo(card,{root=ROOT,fetchImpl=fetch,now=D
  else{delete result.clip;result.videoUnavailable=true;result.videoIssue=preview?.stream?'video-not-cached':preview?.reason||'source-unavailable';}
  return result;
 }
-export function cleanupTelegramVideos(articles){
+export function cleanupTelegramVideos(articles,{root=ROOT}={}){
+ const dir=path.join(root,'assets/video');
  const used=new Set(articles.map(a=>a.clip).filter(Boolean));
- if(fs.existsSync(DIR))for(const name of fs.readdirSync(DIR)){if(/^telegram-[A-Za-z0-9_-]+-\d+\.mp4$/.test(name)&&!used.has('assets/video/'+name))fs.unlinkSync(path.join(DIR,name));}
+ if(fs.existsSync(dir))for(const name of fs.readdirSync(dir)){if(/^telegram-[A-Za-z0-9_-]+-\d+\.mp4$/.test(name)&&!used.has('assets/video/'+name))fs.unlinkSync(path.join(dir,name));}
 }

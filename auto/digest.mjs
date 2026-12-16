@@ -4,7 +4,8 @@ import {duplicateOf} from './quality.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function digestItems(items){
  let seconds=0;const selected=[];
- for(const a of items){if(['telegram','video'].includes(a.type)||a.supersededBy||duplicateOf(a,selected))continue;const duration=Math.max(5,Math.ceil(([a.title,a.lede].join(' ').match(/\S+/g)||[]).length/200*60));if(seconds+duration>90||selected.length>=10)continue;selected.push(a);seconds+=duration;}
+ const ranked=items.slice().sort((a,b)=>Number(b.featured===true)-Number(a.featured===true)||(b.editorialPriority?.importance||0)-(a.editorialPriority?.importance||0)||(b.editorialPriority?.score||0)-(a.editorialPriority?.score||0));
+ for(const a of ranked){if(['telegram','video'].includes(a.type)||a.supersededBy||duplicateOf(a,selected))continue;const duration=Math.max(5,Math.ceil(([a.title,a.lede].join(' ').match(/\S+/g)||[]).length/200*60));if(seconds+duration>90||selected.length>=10)continue;selected.push(a);seconds+=duration;}
  return {items:selected,seconds};
 }
 const moscowDay=date=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(date));

@@ -4,6 +4,16 @@
   "maxPerHour": 3,
   "keepCards": 120,
   "maxAgeHours": 6,
+  "editorial": {
+    "enabled": true,
+    "maxCandidates": 24,
+    "minScore": 60,
+    "focusRubric": "Россия",
+    "focusBonus": 8,
+    "reviewSensitive": true,
+    "reviewVideos": true,
+    "maxDraftsPerRun": 2
+  },
   "research": {
     "enabled": true,
     "maxCandidates": 2,

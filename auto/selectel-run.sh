@@ -14,7 +14,7 @@ test -s "$env_file"
 node -e 'const c=require("./auto/config.json");process.exit(c.enabled?0:10)' || {
  code=$?; if [ "$code" = 10 ]; then echo 'Бот выключен в настройках.'; exit 0; fi; exit "$code";
 }
-generated=(articles.js tables.js auto/seen.json auto/results.json auto/status.json auto/config.json auto/article-archive.json news teams guides insights digest sitemap.xml)
+generated=(articles.js tables.js auto/seen.json auto/results.json auto/status.json auto/config.json auto/article-archive.json auto/editorial-queue.json news teams guides insights digest sitemap.xml)
 save_generated() {
  git add -A -- "${generated[@]}"
  for dir in assets/img assets/news assets/video; do

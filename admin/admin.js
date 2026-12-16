@@ -1,6 +1,6 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var state = { site: { demo: true }, articles: [], cur: -1, photo: null };
+  var state = { site: { demo: true }, articles: [], cur: -1, photo: null, reviewDraft:null };
   var statusEl = $('status');
 
   var formStatus = $('form-status');
@@ -76,7 +76,7 @@
     var body = $('body').value.split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean);
     var background=$('background').value.split(/\n\s*\n/).map(function(p){return p.trim();}).filter(Boolean);
     var words = (body.concat(background).join(' ') + ' ' + $('lede').value).split(/\s+/).length;
-    var cur = state.articles[state.cur] || {};
+    var cur = state.articles[state.cur] || state.reviewDraft || {};
     var a = Object.assign({},cur,{
       id: cur.id || slug($('title').value) + '-' + Date.now().toString(36).slice(-4),
       type: type, cat: $('cat').value.trim(), league: $('league').value.trim(), rubric: $('rubric').value,
@@ -157,27 +157,36 @@
     if(a.featured&&(!a.featuredUntil||Date.parse(a.featuredUntil)<=Date.now()))err='Для «Главного» укажите время окончания позже текущего.';
     if (err) { say(err, true); return false; }
     if (state.cur < 0) { state.articles.unshift(a); state.cur = 0; } else state.articles[state.cur] = a;
+    state.reviewDraft=null;
     renderList();
     if (!quiet) say('Карточка добавлена в список слева. Теперь нажмите «Сохранить на сайт».');
     return true;
   }
   function formHasText() { return !!($('title').value.trim() || $('lede').value.trim()); }
   $('form').addEventListener('submit', function (e) { e.preventDefault(); applyForm(); });
-  $('new').addEventListener('click', function () { state.cur = -1; fill(); renderList(); $('title').focus(); say('Новая карточка.'); });
+  $('new').addEventListener('click', function () { state.cur = -1; state.reviewDraft=null;fill(); renderList(); $('title').focus(); say('Новая карточка.'); });
+  document.addEventListener('editorial-draft',function(e){
+    if(!state.revision){say('Подождите загрузки ленты и снова откройте черновик.',true);return;}
+    if(formHasText()&&!confirm('Открыть черновик? Несохранённые изменения формы будут заменены.'))return;
+    var existing=state.articles.findIndex(function(a){return a.id===e.detail.id;});
+    if(existing>=0){state.cur=existing;state.reviewDraft=null;fill(state.articles[existing]);}
+    else{state.cur=-1;state.reviewDraft=Object.assign({},e.detail,{origin:'manual'});fill(state.reviewDraft);}
+    renderList();$('form').scrollIntoView({block:'start',behavior:'smooth'});say('Черновик открыт. Проверьте источник, главный ответ и медиа. Публикация — только по кнопке «Сохранить на сайт».');
+  });
   $('delete').addEventListener('click', function () {
     if (state.cur < 0) return;
     if (!confirm('Удалить карточку «' + state.articles[state.cur].title + '»?')) return;
-    state.articles.splice(state.cur, 1); state.cur = -1; fill(); renderList(); say('Карточка удалена из списка. Сохраните ленту.');
+    state.articles.splice(state.cur, 1); state.cur = -1; state.reviewDraft=null;fill(); renderList(); say('Карточка удалена из списка. Сохраните ленту.');
   });
   $('clear').addEventListener('click', function () {
     if (!confirm('Удалить ВСЕ карточки из списка? Файлы изменятся только после «Сохранить на сайт».')) return;
-    state.articles = []; state.cur = -1; fill(); renderList(); say('Лента очищена в списке.');
+    state.articles = []; state.cur = -1;state.reviewDraft=null; fill(); renderList(); say('Лента очищена в списке.');
   });
   $('demo').addEventListener('change', function () { state.site.demo = this.checked; });
   $('list').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var i;
-    if (b.dataset.edit != null) { state.cur = +b.dataset.edit; fill(state.articles[state.cur]); }
+    if (b.dataset.edit != null) { state.cur = +b.dataset.edit; state.reviewDraft=null;fill(state.articles[state.cur]); }
     if (b.dataset.up != null) { i = +b.dataset.up; if (i > 0) { state.articles.splice(i - 1, 0, state.articles.splice(i, 1)[0]); state.cur = -1; } }
     if (b.dataset.down != null) { i = +b.dataset.down; if (i < state.articles.length - 1) { state.articles.splice(i + 1, 0, state.articles.splice(i, 1)[0]); state.cur = -1; } }
     renderList();
@@ -187,7 +196,7 @@
     if (!state.articles.length && !confirm('В ленте нет ни одной карточки. Сохранить пустую ленту?')) return;
     $('save').disabled=true;
     api('/api/save', { site: state.site, articles: state.articles, revision:state.revision })
-      .then(function (r) { state.revision=r.revision; say('Сохранено: ' + r.count + ' карточек. '+(r.published?'Отправлено на сайт. GitHub Pages обновится через несколько минут.':'Обновите локальную страницу сайта.')); })
+      .then(function (r) { state.revision=r.revision;(r.resolvedReviews||[]).forEach(function(id){state.articles.forEach(function(a){if(a.editorialReviewId===id)delete a.editorialReviewId;});});document.dispatchEvent(new Event('editorial-published'));say('Сохранено: ' + r.count + ' карточек. '+(r.published?'Отправлено на сайт.':'Обновите локальную страницу сайта.')); })
       .catch(function (e) { say(e.message, true); }).finally(function(){$('save').disabled=false;});
   });
 
