@@ -283,7 +283,6 @@
       (a.photo && a.photo.credit ? '<p class="sheet__src">Фото: ' + (/^https?:\/\//.test(a.photo.url || '') ? '<a href="' + esc(a.photo.url) + '" target="_blank" rel="noopener nofollow">' + esc(a.photo.credit) + '</a>' : esc(a.photo.credit)) + '</p>' : '') ;
     var correction='mailto:jekator@mail.ru?subject='+encodeURIComponent('Ошибка в новости: '+String(a.title).replace(/[\r\n]/g,' '))+'&body='+encodeURIComponent('Ссылка на материал: https://90plus.ru/news/'+a.id+'.html\n\nЧто нужно исправить:\n');
     document.getElementById('sheet-body').insertAdjacentHTML('beforeend','<p class="sheet__src"><a href="'+esc(correction)+'">Сообщить об ошибке</a></p>');
-    document.getElementById('sheet-body').insertAdjacentHTML('beforeend','<button type="button" class="more share-image" data-share-image="'+esc(a.id)+'">Карточка картинкой</button>');
     var clubLinks=F90.clubLinks(a);
     if(clubLinks)document.getElementById('sheet-body').insertAdjacentHTML('beforeend','<nav class="sheet-clubs" aria-label="Клубы в новости">'+clubLinks+'</nav>');
     sheet.querySelector('.sheet__inner').scrollTop = 0;
@@ -365,7 +364,6 @@
   document.getElementById('prev').addEventListener('click', function () { go(-1); });
   document.getElementById('next').addEventListener('click', function () { go(1); });
   document.getElementById('sheet-close').addEventListener('click', function () { sheet.close(); });
-  sheet.addEventListener('click',function(e){var b=e.target.closest('[data-share-image]');if(!b)return;b.disabled=true;F90ShareImage(byId(b.dataset.shareImage)).then(function(method){toast(method==='download'?'Картинка сохранена':'Карточка отправлена');if(method==='image'&&window.F90Analytics)window.F90Analytics.event('share_success',{article_id:b.dataset.shareImage,method:method});}).catch(function(err){if(err.name!=='AbortError')toast('Не удалось сохранить картинку');}).finally(function(){b.disabled=false;});});
   sheet.addEventListener('close', function () { if(window.F90Analytics)window.F90Analytics.feed(); var m=document.getElementById('sheet-media'); m.querySelectorAll('video').forEach(function(v){v.pause();v.removeAttribute('src');v.load();}); m.innerHTML = ''; });
   sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
 
