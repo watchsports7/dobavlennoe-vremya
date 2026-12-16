@@ -1,15 +1,15 @@
 {
   "runId": null,
   "usage": {
-    "inputTokens": 2391,
-    "outputTokens": 186
+    "inputTokens": 7831,
+    "outputTokens": 439
   },
   "photos": 0,
-  "started": "2026-12-16T10:42:03.134Z",
-  "lastSuccess": "2026-12-16T10:42:13.533Z",
+  "started": "2026-12-16T11:11:03.735Z",
+  "lastSuccess": "2026-12-16T11:11:19.677Z",
   "state": "success",
-  "published": 1,
+  "published": 2,
   "rejected": 0,
   "events": [],
-  "finished": "2026-12-16T10:42:13.533Z"
+  "finished": "2026-12-16T11:11:19.677Z"
 }
