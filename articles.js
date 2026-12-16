@@ -5,6 +5,50 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "aq6gops-qoxh",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Россия",
+    "league": "Россия",
+    "title": "«Зенит» интересуется защитником «Спартака» Денисовым",
+    "lede": "По информации Metaratings, «Зенит» рассматривает возможность приобретения флангового защитника московского «Спартака» Даниила Денисова.",
+    "read": 1,
+    "body": [
+      "Кандидатура 24-летнего Денисова является одной из приоритетных для «Зенита», однако клуб также изучает и другие варианты усиления правого фланга обороны.",
+      "В соглашении предусмотрена фиксированная сумма отступных для российских клубов."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6742728-radchenko-o-vozmozhnom-perehode-denisova-v-zenit-rebyata-iz-akademii-budut-ne-huzhe.html"
+    },
+    "added": "2026-12-16T13:42:17.499Z",
+    "sourcePublished": "2026-12-16T13:40:04.000Z",
+    "origin": "auto",
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Радченко — о возможном переходе Денисова в «Зенит»: ребята из академии будут не хуже",
+      "text": "Российский экс‑футболист Дмитрий Радченко отреагировал на новости, что фланговый защитник московского «Спартака» Даниил Денисов интересен петербургскому «Зениту».",
+      "cats": [
+        "Футбол",
+        "РПЛ",
+        "ФК Спартак",
+        "ФК Зенит",
+        "Эксклюзив",
+        "Дмитрий Радченко",
+        "Даниил Денисов",
+        "news"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6742728-radchenko-o-vozmozhnom-perehode-denisova-v-zenit-rebyata-iz-akademii-budut-ne-huzhe.html",
+      "checkedAt": "2026-12-16T13:42:10.641Z",
+      "hash": "4b0c7d9234ad7f5bdccc4b1f2bf9ce4264b8bacaad6baf75ce2800981d7e288f"
+    }
+  },
+  {
     "id": "aptjpio-yeun",
     "type": "telegram",
     "cat": "Видео",
@@ -28,7 +72,10 @@ window.ARTICLES = [
     },
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jMzZjamdxnXJNDP6wwuPYSozJvNRs7j5JHfUZfQbqKihZndzk0rSDqmJN7nUZ4iJ4R2g7wobfVkzq132jaxY97-c8UYpDiY9BSJ0d71P0l7mqTDWhEhLrFXSYUGFh_Owg-MQgJ-S8_xvIn-pzx1W-M2WgKvGZgPI9W9rZTw-Ct7aoBx0RweTaEq6axdthr1y6cHagPzBZVf_HHPSTU8pb9BknLcUtMIaiCIPnGNytvNIJhV326fAd33qC0lcShOVGDw4mOcDXD9zchcZhQJhuBvNuyh5SkP7dKjuiMQT-w1oDiKQ2toPLWUGWox64wqLmIhKYKE1L9jSM2NQPYg-Yg",
-    "posterUpdated": "2026-12-16T13:11:13.622Z"
+    "posterUpdated": "2026-12-16T13:11:13.622Z",
+    "videoCheckedAt": "2026-12-16T13:42:17.538Z",
+    "videoUnavailable": true,
+    "videoIssue": "source-unavailable"
   },
   {
     "id": "aq43c6o-jov8",
