@@ -1,5 +1,85 @@
 [
   {
+    "id": "q10a31b9a0bb29d34c40b",
+    "receivedAt": "2026-12-16T18:42:32.311Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743132-lokomotiv-soglasilsya-na-usloviya-berdyeva-trener-soobschil-ob-etom-rukovodstvu-sportinfo.html",
+      "published": "2026-12-16T18:34:31.000Z"
+    },
+    "teaser": "Главный тренер «Турана» Курбан Бердыев сообщил руководству азербайджанского клуба, что московский «Локомотив» согласился на его условия.",
+    "reason": "конфликт источников: Источники расходятся: В основной статье говорится, что «Локомотив» согласился на условия Бердыева, а в дополнительной — что Бердыев не возглавит «Локомотив» из-за разногласий по условиям контракта.",
+    "assessment": {
+      "action": "review",
+      "event": "appointment",
+      "id": "n3",
+      "importance": 2,
+      "novelty": 2,
+      "reason": "Возможное назначение известного тренера в российский клуб",
+      "usefulness": 2,
+      "score": 80,
+      "rank": 88
+    },
+    "draft": {
+      "id": "review-kktccb",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Россия",
+      "league": "Россия",
+      "title": "«Локомотив» согласился на условия Бердыева, тренер сообщил об этом руководству —",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6743132-lokomotiv-soglasilsya-na-usloviya-berdyeva-trener-soobschil-ob-etom-rukovodstvu-sportinfo.html"
+      },
+      "origin": "manual",
+      "editorialReviewId": "q10a31b9a0bb29d34c40b"
+    }
+  },
+  {
+    "id": "qd4c5ccb19debd493df34",
+    "receivedAt": "2026-12-16T18:42:30.842Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743124-matvej-safonov-vyigral-svoj-10-j-trofej-v-sostave-pszh.html",
+      "published": "2026-12-16T18:26:01.000Z"
+    },
+    "teaser": "Голкипер «Пари Сен-Жермен» Матвей Сафонов принял участие в финальном матче Межконтинентального кубка ФИФА, в котором парижане со счётом 2:0 одолели «Мамелоди Сандаунз» из ЮАР.",
+    "reason": "конфликт источников: Дополнительные источники не удалось согласовать",
+    "assessment": {
+      "action": "publish",
+      "event": "result",
+      "id": "n0",
+      "importance": 3,
+      "novelty": 2,
+      "reason": "Матвей Сафонов выиграл свой 10-й трофей в составе «ПСЖ» в значимом матче",
+      "usefulness": 2,
+      "score": 100,
+      "rank": 100
+    },
+    "draft": {
+      "id": "review-u713mb",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Франция",
+      "league": "Франция",
+      "title": "Матвей Сафонов выиграл свой 10-й трофей в составе «ПСЖ»",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6743124-matvej-safonov-vyigral-svoj-10-j-trofej-v-sostave-pszh.html"
+      },
+      "origin": "manual",
+      "editorialReviewId": "qd4c5ccb19debd493df34"
+    }
+  },
+  {
     "id": "q8d59a17b81429490a118",
     "receivedAt": "2026-12-16T18:11:23.211Z",
     "kind": "news",
