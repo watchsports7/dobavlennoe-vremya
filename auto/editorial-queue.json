@@ -1,5 +1,148 @@
 [
   {
+    "id": "qd7e3ca4639088e334041",
+    "receivedAt": "2026-12-16T17:42:25.362Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743060-eks-igrok-niccy-gaetan-laborde-mozhet-perejti-v-marsel-footmercato.html",
+      "published": "2026-12-16T17:24:31.000Z"
+    },
+    "teaser": "Бывший нападающий саудовского клуба «Аль-Дирия» Гаэтан Лаборде заинтересовал марсельский «Олимпик».",
+    "reason": "Возможный трансфер игрока во французский клуб",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n4",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Возможный трансфер игрока во французский клуб",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 60
+    },
+    "draft": {
+      "id": "aqehbx4-ijyr",
+      "type": "news",
+      "cat": "Слух",
+      "rubric": "Франция",
+      "league": "Франция",
+      "title": "Гаэтан Лаборде может перейти в марсельский «Олимпик»",
+      "lede": "Бывший нападающий саудовского клуба «Аль-Дирия» Гаэтан Лаборде заинтересовал марсельский «Олимпик».",
+      "read": 1,
+      "body": [
+        "По информации Footmercato, марсельский «Олимпик» интересуется экс-нападающим «Ниццы» Гаэтаном Лаборде."
+      ],
+      "background": [
+        "Гаэтан Лаборде ранее играл за саудовский клуб «Аль-Дирия»."
+      ],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6743060-eks-igrok-niccy-gaetan-laborde-mozhet-perejti-v-marsel-footmercato.html"
+      },
+      "added": "2026-12-16T17:42:25.357Z",
+      "sourcePublished": "2026-12-16T17:24:31.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 60
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "Экс-игрок «Ниццы» Гаэтан Лаборде может перейти в «Марсель» — Footmercato",
+        "text": "Бывший нападающий саудовского клуба «Аль-Дирия» Гаэтан Лаборде заинтересовал марсельский «Олимпик».",
+        "cats": [
+          "Футбол",
+          "Франция",
+          "Трансферы",
+          "ФК Марсель",
+          "ФК Ницца",
+          "Гаэтан Лаборде",
+          "news"
+        ]
+      },
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6743060-eks-igrok-niccy-gaetan-laborde-mozhet-perejti-v-marsel-footmercato.html",
+        "checkedAt": "2026-12-16T17:42:22.503Z",
+        "hash": "dc9a8125feed8ed1319914503ef394f43acebef89007f5ec4a6e7bf387b13c0b"
+      },
+      "editorialReviewId": "qd7e3ca4639088e334041"
+    }
+  },
+  {
+    "id": "qfed30f7422b20cf6c9df",
+    "receivedAt": "2026-12-16T17:42:22.482Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743058-peregovory-berdyeva-s-lokomotivom-zashli-v-tupik-on-ne-vozglavit-klub-sportinfo-az.html",
+      "published": "2026-12-16T17:14:07.000Z"
+    },
+    "teaser": "Главный тренер азербайджанского «Турана» Курбан Бердыев не возглавит «Локомотив».",
+    "reason": "Новость о несостоявшемся назначении тренера в российский клуб",
+    "assessment": {
+      "action": "review",
+      "event": "appointment",
+      "id": "n0",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Новость о несостоявшемся назначении тренера в российский клуб",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 68
+    },
+    "draft": {
+      "id": "aqe3yfs-kphz",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Россия",
+      "league": "Россия",
+      "title": "Курбан Бердыев не станет главным тренером «Локомотива»",
+      "lede": "Главный тренер азербайджанского «Турана» Курбан Бердыев не возглавит «Локомотив».",
+      "read": 1,
+      "body": [
+        "Переговоры Бердыева с «Локомотивом» зашли в тупик."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6743058-peregovory-berdyeva-s-lokomotivom-zashli-v-tupik-on-ne-vozglavit-klub-sportinfo-az.html"
+      },
+      "added": "2026-12-16T17:42:22.472Z",
+      "sourcePublished": "2026-12-16T17:14:07.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 60
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "Переговоры Бердыева с «Локомотивом» зашли в тупик, он не возглавит клуб — Sportinfo.az",
+        "text": "Главный тренер азербайджанского «Турана» Курбан Бердыев не возглавит «Локомотив».",
+        "cats": [
+          "Футбол",
+          "РПЛ",
+          "Прочие",
+          "ФК Локомотив",
+          "Курбан Бердыев",
+          "Туран Товуз",
+          "news",
+          "breaking"
+        ]
+      },
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6743058-peregovory-berdyeva-s-lokomotivom-zashli-v-tupik-on-ne-vozglavit-klub-sportinfo-az.html",
+        "checkedAt": "2026-12-16T17:42:16.056Z",
+        "hash": "bb5b74e9535490525226435c1fd7f85858e3a0527df238bcbf71602faa3136e9"
+      },
+      "editorialReviewId": "qfed30f7422b20cf6c9df"
+    }
+  },
+  {
     "id": "qcedc356e3240fa5e2fe3",
     "receivedAt": "2026-12-16T17:11:44.665Z",
     "kind": "news",
