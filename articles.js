@@ -5,6 +5,49 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "aq0gjuo-2hpg",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Россия",
+    "league": "Россия",
+    "title": "Александр Лактионов назначен главным тренером «Волгаря»",
+    "lede": "Александр Лактионов занял пост главного тренера астраханского «Волгаря», сообщается в пресс-релизе клуба.",
+    "read": 1,
+    "body": [
+      "40-летний специалист ранее работал в системе московской «Родины», где возглавлял первую и вторую команды. Под его руководством «Родина-2» вышла во Вторую лигу «А».",
+      "В ноябре пост главного тренера «Волгаря» покинул Игорь Колыванов. На момент его отставки команда набрала 15 очков в 17 матчах и потеряла шансы сохранить место в группе «Золото» Второй лиги «А»."
+    ],
+    "background": [
+      "В первой части сезона астраханцы заняли девятое место в группе «Золото» и продолжат выступление в группе «Серебро»."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/rus_d2/news/laktionov-naznachen-glavnym-trenerom-volgarya-2486873/"
+    },
+    "added": "2026-12-16T15:11:44.484Z",
+    "sourcePublished": "2026-12-16T10:52:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Лактионов назначен главным тренером «Волгаря»",
+      "text": "Александр Лактионов назначен главным тренером астраханского «Волгаря».",
+      "cats": [
+        "Футбол - ФНЛ-2"
+      ]
+    },
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/rus_d2/news/laktionov-naznachen-glavnym-trenerom-volgarya-2486873/",
+      "checkedAt": "2026-12-16T15:11:40.381Z",
+      "hash": "3776a85a40463b6fa18349038a161f91594068e6dceff5f9403ea6f58c50e224"
+    }
+  },
+  {
     "id": "aq7cr1c-gkt3",
     "type": "news",
     "cat": "Новости",
@@ -149,7 +192,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jMzZjamdxnXJNDP6wwuPYSozJvNRs7j5JHfUZfQbqKihZndzk0rSDqmJN7nUZ4iJ4R2g7wobfVkzq132jaxY97-c8UYpDiY9BSJ0d71P0l7mqTDWhEhLrFXSYUGFh_Owg-MQgJ-S8_xvIn-pzx1W-M2WgKvGZgPI9W9rZTw-Ct7aoBx0RweTaEq6axdthr1y6cHagPzBZVf_HHPSTU8pb9BknLcUtMIaiCIPnGNytvNIJhV326fAd33qC0lcShOVGDw4mOcDXD9zchcZhQJhuBvNuyh5SkP7dKjuiMQT-w1oDiKQ2toPLWUGWox64wqLmIhKYKE1L9jSM2NQPYg-Yg",
     "posterUpdated": "2026-12-16T13:11:13.622Z",
-    "videoCheckedAt": "2026-12-16T13:42:17.538Z",
+    "videoCheckedAt": "2026-12-16T15:11:49.816Z",
     "videoUnavailable": true,
     "videoIssue": "source-unavailable"
   },
