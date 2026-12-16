@@ -11,9 +11,10 @@ test('Public export includes pages and assets, excludes editor, secrets and bot 
   for(const f of list){fs.mkdirSync(path.dirname(path.join(root,f)),{recursive:true});fs.writeFileSync(path.join(root,f),f);}
   fs.mkdirSync(path.join(root,'sections'));for(const name of ['russia.html','private.env','internal.json'])fs.writeFileSync(path.join(root,'sections',name),'fixture');
   fs.writeFileSync(path.join(root,'related.js'),'fixture');
+  fs.writeFileSync(path.join(root,'site-counter.js'),'fixture');
   for(const f of ['admin/stats.js','auto/metrika-stats.mjs','metrika-report.json']){fs.mkdirSync(path.dirname(path.join(root,f)),{recursive:true});fs.writeFileSync(path.join(root,f),'synthetic private fixture');}
   const files=publicFiles(root);
-  assert.deepEqual(files.sort(),list.slice(0,8).concat('sections/russia.html','related.js').sort());
+  assert.deepEqual(files.sort(),list.slice(0,8).concat('sections/russia.html','related.js','site-counter.js').sort());
   assert.deepEqual(publishPublic(root,path.join(root,'not-installed')),{skipped:true});
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
