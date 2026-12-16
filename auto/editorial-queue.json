@@ -1,5 +1,120 @@
 [
   {
+    "id": "qe216548ff56cf885bb66",
+    "receivedAt": "2026-12-16T16:11:41.740Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6742950-mourinyu-endriku-nado-razvivatsya-s-komandoj-a-ne-menyat-chetyryoh-trenerov-za-god.html",
+      "published": "2026-12-16T15:53:57.000Z"
+    },
+    "teaser": "Главный тренер мадридского «Реала» Жозе Моуринью высказался о ситуации с нападающим команды Эндриком.",
+    "reason": "Главный тренер 'Реала' о ситуации с игроком",
+    "assessment": {
+      "action": "review",
+      "event": "interview",
+      "id": "n9",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Главный тренер 'Реала' о ситуации с игроком",
+      "usefulness": 2,
+      "score": 70,
+      "rank": 70
+    },
+    "draft": {
+      "id": "aqb8v0o-hik0",
+      "type": "quote",
+      "cat": "Цитата",
+      "rubric": "Испания",
+      "league": "Испания",
+      "title": "Моуринью о Эндрике: игроку нужно развиваться с командой",
+      "lede": "Главный тренер мадридского «Реала» Жозе Моуринью высказался о ситуации с нападающим команды Эндриком.",
+      "read": 1,
+      "body": [
+        "Моуринью отметил, что Эндрику следует развиваться вместе с командой, а не менять четырёх тренеров за год."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6742950-mourinyu-endriku-nado-razvivatsya-s-komandoj-a-ne-menyat-chetyryoh-trenerov-za-god.html"
+      },
+      "added": "2026-12-16T16:11:41.732Z",
+      "sourcePublished": "2026-12-16T15:53:57.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 70
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "Моуринью: Эндрику надо развиваться с командой, а не менять четырёх тренеров за год",
+        "text": "Главный тренер мадридского «Реала» Жозе Моуринью высказался о ситуации с нападающим команды Эндриком.",
+        "cats": [
+          "Футбол",
+          "Испания",
+          "ФК Реал Мадрид",
+          "ФК Милан",
+          "Жозе Моуринью",
+          "Килиан Мбаппе",
+          "Эндрик",
+          "news"
+        ]
+      },
+      "quote": {
+        "text": "Эндрику надо развиваться с командой, а не менять четырёх тренеров за год",
+        "by": "Жозе Моуринью"
+      },
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6742950-mourinyu-endriku-nado-razvivatsya-s-komandoj-a-ne-menyat-chetyryoh-trenerov-za-god.html",
+        "checkedAt": "2026-12-16T16:11:34.007Z",
+        "hash": "00844c22234a97ac60af88681a31081b4246930d17524cf20fa6357fb2bb78c3"
+      },
+      "editorialReviewId": "qe216548ff56cf885bb66"
+    }
+  },
+  {
+    "id": "qfb06ea92b2184c6c8665",
+    "receivedAt": "2026-12-16T16:11:34.000Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6742986-eks-direktor-barselony-rasskazal-ob-interese-reala-k-ferminu-lopesu-v-2016-godu.html",
+      "published": "2026-12-16T16:09:16.000Z"
+    },
+    "teaser": "Бывший директор по футболу каталонской «Барселоны» Рауль Санллехи рассказал подробности перехода испанского полузащитника Фермина Лопеса в академию сине-гранатовых.",
+    "reason": "Нужно проверить и дописать: skip: фрагмент, подтверждающий главный ответ, отсутствует в источниках",
+    "assessment": {
+      "action": "review",
+      "event": "interview",
+      "id": "n3",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Интервью о переходе игрока в академию 'Барселоны'",
+      "usefulness": 2,
+      "score": 70,
+      "rank": 70
+    },
+    "draft": {
+      "id": "review-r1it",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Испания",
+      "league": "Испания",
+      "title": "Экс-директор «Барселоны» рассказал об интересе «Реала» к Фермину Лопесу в 2016 г",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6742986-eks-direktor-barselony-rasskazal-ob-interese-reala-k-ferminu-lopesu-v-2016-godu.html"
+      },
+      "origin": "manual",
+      "editorialReviewId": "qfb06ea92b2184c6c8665"
+    }
+  },
+  {
     "id": "q26167bd963f97ba452e8",
     "receivedAt": "2026-12-16T15:11:39.691Z",
     "kind": "news",
