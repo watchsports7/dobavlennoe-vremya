@@ -1,6 +1,6 @@
 // Editorial value is assessed before rewriting; a high score is not fact verification.
 import {requiredFacts,needsAnswer} from './required-facts.mjs';
-import {normalize,duplicateOf,contractUpdateOf} from './quality.mjs';
+import {normalize,duplicateOf,contractUpdateOf,injuryEventOf} from './quality.mjs';
 export function reviewContractUpdate(row,recent=[]){
  if(row.assessment.action!=='publish')return row.assessment;
  const previous=contractUpdateOf(row.item,recent);
@@ -36,7 +36,8 @@ export function shortlistNews(items,recent=[],config={}){
  for(const item of items){
   const kind=requiredFacts(item).kind;
   const candidate={title:item.title,lede:item.text,src:{url:item.link},sourcePublished:item.date,type:kind==='result'?'match':'news',cat:rumor(item.title+' '+item.text)?'Слух':'Новости'};
-  if(duplicateOf(candidate,recent)||unique.some(x=>x.item.link===item.link))continue;
+  // Injury snippets can omit a new diagnosis or recovery estimate: compare the full draft later.
+  if((!injuryEventOf(candidate,recent)&&duplicateOf(candidate,recent))||recent.some(a=>a.src?.url===item.link)||unique.some(x=>x.item.link===item.link))continue;
   const keywords=/официальн|подписал|продлил|возглавил|назначен|дисквалиф|травм|состав|обыграл|победил|финал|рекорд/u.test(normalize(item.title));
   const score=(item.primary?30:0)+(kind!=='news'||keywords?20:0)+(item.rubric===(config.focusRubric||'Россия')?5:0);
   unique.push({item,score});

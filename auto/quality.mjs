@@ -53,12 +53,73 @@ export function contractUpdateOf(card,recent){
  }
  return null;
 }
+function injuryPhase(card){
+ const text=normalize([card.title,card.lede||card.text||''].join(' '));
+ if(!/травм|поврежден|растяж|разрыв|перелом|ушиб|сотряс/u.test(text))return '';
+ if(/не (?:получил|подтвердил).*травм|опроверг.*травм/u.test(text))return 'denial';
+ if(/операци|прооперир/u.test(text))return 'surgery';
+ if(/вернул|восстановил|выздоров|приступил|возобновил/u.test(text))return 'recovery';
+ if(/повторн|новую травм|снова.*(?:травм|поврежден)/u.test(text))return 'recurrence';
+ return 'injury';
+}
+function sameInjuryPerson(a,b){
+ const x=normalize(a).split(/[- ]/u),y=normalize(b).split(/[- ]/u);
+ return x.length===y.length&&x.every((name,i)=>{
+  const other=y[i];if(entityPosition(name,other)>=0||entityPosition(other,name)>=0)return true;
+  const short=name.length<=3?name:other,long=name.length<=3?other:name;
+  return /^[а-я]{2,3}$/u.test(short)&&/[бвгджзклмнпрстфхцчшщ]$/u.test(short)&&['а','у','ом','е'].some(end=>long===short+end);
+ });
+}
+function sameInjuryClub(a,b){
+ const x=normalize(a),y=normalize(b);
+ const madrid=/^реал(?:а|е|у|ом)?(?: мадрид(?:а|е|у|ом)?)?$/u;
+ if(madrid.test(x)&&madrid.test(y))return true;
+ if(x.split(/\s+/u).length!==y.split(/\s+/u).length)return false;
+ return entityPosition(x,y)>=0||entityPosition(y,x)>=0;
+}
+function injuryIdentity(card){
+ if(['telegram','video'].includes(card.type))return null;
+ const main=[card.title,card.lede||card.text||''].join('\n');
+ if(injuryPhase(card)!=='injury')return null;
+ const clubs=[...new Set([...main.matchAll(/[«“"]([^»”"]+)[»”"]/gu)].map(m=>normalize(m[1])))].filter((name,i,all)=>!all.slice(0,i).some(other=>sameInjuryClub(name,other)));
+ const names=main.replace(/[«“"][^»”"]+[»”"]/gu,' ').replace(/(?:Защитник|Нападающий|Полузащитник|Вратарь|Голкипер|Футболист|Игрок|Капитан|Тренер)\s+/gu,' ');
+ const people=[...new Set([...names.matchAll(/[А-ЯЁ][а-яё]{1,}(?:[- ][А-ЯЁ][а-яё]{2,}){1,2}/gu)].map(m=>m[0]))].filter((name,i,all)=>!all.slice(0,i).some(other=>sameInjuryPerson(name,other)));
+ return clubs.length===1&&people.length===1?{club:clubs[0],person:people[0]}:null;
+}
+function sameInjury(card,old){
+ if(card.id&&card.id===old.id||old.supersededBy)return false;
+ const a=injuryIdentity(card),b=injuryIdentity(old);if(!a||!b)return false;
+ const x=Date.parse(card.sourcePublished||card.date||card.added),y=Date.parse(old.sourcePublished||old.date||old.added);
+ return Number.isFinite(x)&&Number.isFinite(y)&&Math.abs(x-y)<=48*3600000&&sameInjuryPerson(a.person,b.person)&&sameInjuryClub(a.club,b.club);
+}
+function injuryFacts(card){
+ // Age and season statistics cannot turn the same injury into a fresh event.
+ const text=normalize([card.title,card.lede||card.text||'',...(card.body||[])].join(' ')).replace(/\d{1,2}[- ]летн[а-я]*/gu,'');
+ const facts=new Set(numbers(text));
+ for(const [key,re] of [['knee',/колен/u],['ankle',/голеностоп/u],['thigh',/бедр/u],['calf',/икронож/u],['groin',/пахов/u],['back',/спин/u],['foot',/стоп[аыуе]/u],['shoulder',/плеч/u],['right',/прав[а-я]*\s+(?:колен|бедр|голеностоп|ног|стоп|плеч)/u],['left',/лев[а-я]*\s+(?:колен|бедр|голеностоп|ног|стоп|плеч)/u],['strain',/растяж/u],['tear',/разрыв|порвал/u],['fracture',/перелом/u],['bruise',/ушиб/u],['concussion',/сотряс/u]])if(re.test(text))facts.add(key);
+ const recovery=text.match(/(?:пропуст[а-я]*|выбыл|восстанов[а-я]*|вернется|вернуться)[^.]*|до конца[^.]*/gu)||[];
+ for(const part of recovery){for(const word of words(part))if(/^(?:недел|месяц|январ|феврал|март|апрел|ма[йяе]|июн|июл|август|сентябр|октябр|ноябр|декабр)/u.test(word))facts.add(word.slice(0,4));}
+ return facts;
+}
+export function injuryEventOf(card,recent){return recent.find(old=>sameInjury(card,old))||null;}
+export function injuryUpdateOf(card,recent){
+ const incoming=injuryFacts(card);
+ return recent.find(old=>sameInjury(card,old)&&[...incoming].some(f=>!injuryFacts(old).has(f)))||null;
+}
 export function duplicateOf(card,recent){
  const medium=card.type==='telegram'||card.type==='video';const left=tokens(card.title);
  for(const old of recent){
+  if(old.supersededBy||card.id&&old.id===card.id)continue;
   if(card.tg&&old.tg===card.tg)return old;
   if(card.src?.url&&old.src?.url===card.src.url)return old;
   if(medium!==(old.type==='telegram'||old.type==='video'))continue;
+  if(injuryPhase(card)&&injuryPhase(old)&&injuryPhase(card)!==injuryPhase(old))continue;
+  if(injuryIdentity(card)||injuryIdentity(old)){
+   if(!sameInjury(card,old))continue;
+   const previous=injuryFacts(old);
+   if([...injuryFacts(card)].every(f=>previous.has(f)))return old;
+   continue;
+  }
   const incoming=new Set(numbers([card.title,card.lede,...(card.body||[])].join(' '))),previous=new Set(numbers([old.title,old.lede,...(old.body||[])].join(' ')));
   if([...incoming].some(n=>!previous.has(n)))continue;
   const neg=x=>/не (?:подпис|перей|продл|переход)|сорвал|отказ/.test(normalize(x.title));

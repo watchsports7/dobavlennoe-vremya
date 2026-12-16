@@ -19,7 +19,7 @@ import {updateArchive,readArchive} from './article-archive.mjs';
 import {shortlistNews,editorialSelection,limitValuationCoverage,reviewContractUpdate} from './news-selection.mjs';
 import {createEditorialAssessor} from './editorial-model.mjs';
 import {readEditorialQueue,saveEditorialQueue,queueEntry,expireQueue} from './editorial-queue.mjs';
-import {rubricOf,excludedReason,validateCard,duplicateOf,remainingNewsBudget,remainingVideoBudget,sourceQualityIssue} from './quality.mjs';
+import {rubricOf,excludedReason,validateCard,duplicateOf,injuryUpdateOf,remainingNewsBudget,remainingVideoBudget,sourceQualityIssue} from './quality.mjs';
 import {createCardModel,createFactVerifier,createEvidenceSelector,createAnswerPlanner} from './model.mjs';
 import {createPhotoFinder} from './photos.mjs';
 import {thumbnail,videoSource,prepareTelegramVideo,cleanupTelegramVideos} from './telegram-preview.mjs';
@@ -360,6 +360,7 @@ async function main() {
   if (DRY) { fresh.slice(0, 12).forEach((i) => log('•', i.rubric, '|', i.source, '|', i.title)); tgItems.slice(0, 8).forEach((i) => log('▶', i.rubric || 'без рубрики', '|', i.source, '|', i.title)); dataNow.forEach((d) => log('▦', d.title, '|', d.lede)); return; }
 
   const { site, articles } = readArticles();
+  const publishedHistory=readArchive(ROOT).filter(a=>!a.supersededBy);
   const editorialQueue=expireQueue(readEditorialQueue(ROOT));
   let queuedDrafts=0;
   const draftLimit=CONFIG.editorial?.maxDraftsPerRun??2;
@@ -432,9 +433,11 @@ async function main() {
       const why = check(out, item);
       if (why) { if(review)hold(item,blankDraft(item),'Нужно проверить и дописать: '+why,row.assessment);else seen.add(item.guid);log('отклонено:', item.title, '→', why); continue; }
       const card = toCard(out, item);
-      const dup=duplicateOf(card,added.concat(articles));
+      const dup=duplicateOf(card,added.concat(articles,publishedHistory));
       if(dup){seen.add(item.guid);log('отклонено:',item.title,'→ дубль: '+dup.title);continue;}
       card.sourceProof=saveSourceEvidence(card.id,{...item,...(out.answerBrief?{answerBrief:out.answerBrief}:{})});
+      const injuryUpdate=injuryUpdateOf(card,added.concat(articles,publishedHistory));
+      if(injuryUpdate){hold(item,card,'Уточнение уже опубликованной травмы: '+injuryUpdate.title+'. Сверьте диагноз и сроки и дополните существующую новость вместо повторной публикации.',row.assessment);continue;}
       if(review){hold(item,card,row.assessment.reason,row.assessment);continue;}
       const ev = await eventPhoto(item, card.id);
       if (ev) { card.photo = ev; card.alt = card.title; log('фото события:', ev.url); }
