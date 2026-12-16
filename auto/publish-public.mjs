@@ -14,8 +14,8 @@ export function publicFiles(root){
    if(held.has(name))continue;
    if(e.name.startsWith('.')||e.isSymbolicLink())continue;
    if(e.isDirectory()){
-    if(name==='news'||name==='teams'||name==='guides'||name==='insights'||name==='digest'||name==='assets'||name.startsWith('assets/'))walk(path.join(dir,e.name),name);
-   }else if(e.isFile()&&(ROOT_FILES.has(name)||/^(news|teams|guides|insights|digest)\/[a-zA-Z0-9_-]+\.html$/.test(name)||/^assets\/[a-zA-Z0-9_./-]+\.(webp|png|jpg|jpeg|svg|woff2|mp4|webm|css)$/.test(name)||name==='assets/img/credits.json'))files.push(name);
+    if(name==='news'||name==='sections'||name==='teams'||name==='guides'||name==='insights'||name==='digest'||name==='assets'||name.startsWith('assets/'))walk(path.join(dir,e.name),name);
+   }else if(e.isFile()&&(ROOT_FILES.has(name)||/^(news|sections|teams|guides|insights|digest)\/[a-zA-Z0-9_-]+\.html$/.test(name)||/^assets\/[a-zA-Z0-9_./-]+\.(webp|png|jpg|jpeg|svg|woff2|mp4|webm|css)$/.test(name)||name==='assets/img/credits.json'))files.push(name);
   }
  }
  walk(root);return files;
