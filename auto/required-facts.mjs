@@ -2,6 +2,20 @@ const norm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' '
 const textOf=a=>norm([a.title,a.lede,...(a.body||[]),...(a.background||[])].join(' '));
 const numberWords={один:'1',одна:'1',два:'2',две:'2',три:'3',четыре:'4',пять:'5',шесть:'6',семь:'7',восемь:'8',девять:'9',десять:'10'};
 const money=s=>[...norm(s).matchAll(/(\d+(?:[.,]\d+)?)\s*(млн|миллион[а-я]*|млрд|миллиард[а-я]*)\s*(евро|доллар[а-я]*|рубл[а-я]*)?/gu)].map(m=>({raw:m[0],key:m[1].replace(',','.')+'|'+(/млрд|миллиард/.test(m[2])?'b':'m'),currency:m[3]?.slice(0,4)}));
+export function needsAnswer(item){return /назвал[а-я]*|назван[а-я]*|объяснил[а-я]*|рассказал[а-я]*|ответил[а-я]*|прокомментировал[а-я]*|высказал[а-я]*|поделил[а-я]*|раскрыл[а-я]*|озвучил[а-я]*|(?:^|\s)о (?:сам[а-я]*|сво[а-я]*|причин[а-я]*|будущ[а-я]*)/u.test(norm(item.title));}
+function hollowAnswer(text){
+ const t=norm(text).replace(/[«»“”"]/g,'');
+ const concrete=/:\s*\S|[—–]\s*\S|потому|из-за|когда|если/u.test(t);
+ if(/поделил[а-я]* (?:своими )?(?:мыслями|мнением)|(?:рассказал|высказался|прокомментировал)[а-я]* (?:о|об|какая|какой|что)/u.test(t)&&!concrete)return true;
+ return /(?:назвал[а-я]*|обозначил[а-я]*)\s+(?:(?:самую|самый|самое|наиболее|главную|основную)\s+)?(?:(?:сложную|трудную|важную|тяжелую)\s+)?(?:ситуацию|причину|соперника|имя|проблему)(?:\s+[^.!?:]+)?[.!?]?$/u.test(t)&&!concrete;
+}
+export function answerBriefIssue(brief,item){
+ if(!brief||brief.available!==true)return 'в прочитанных источниках нет конкретного ответа: '+(brief?.reason||'не установлен главный смысл высказывания');
+ if(typeof brief.question!=='string'||brief.question.trim().length<10||typeof brief.answer!=='string'||!brief.answer.trim()||brief.answer.length>170||typeof brief.evidence!=='string'||brief.evidence.trim().length<15||brief.evidence.length>700)return 'неверный формат главного ответа';
+ if(!norm(item.title+'\n'+item.text).includes(norm(brief.evidence)))return 'фрагмент, подтверждающий главный ответ, отсутствует в источниках';
+ if(hollowAnswer(brief.answer)||hollowAnswer(brief.evidence))return 'вместо главного ответа повторено только сообщение о высказывании';
+ return '';
+}
 export function requiredFacts(item){
  const title=norm(item.title),source=norm(item.title+' '+item.text),facts=[];
  let kind='news',sourceIssue='';
@@ -26,6 +40,13 @@ export function requiredFacts(item){
 }
 export function missingRequiredFact(card,item){
  const required=requiredFacts(item);if(required.sourceIssue)return required.sourceIssue;
+ const brief=item.answerBrief||card.answerBrief;
+ if(brief){
+  const issue=answerBriefIssue(brief,item);if(issue)return issue;
+  if(hollowAnswer(card.title)||/(?:^|\s)о (?:сам[а-я]*|сво[а-я]*|причин[а-я]*|будущ[а-я]*)/u.test(norm(card.title))&&!/:/u.test(card.title))return 'заголовок сообщает о высказывании, но не раскрывает его содержание';
+  const firstScreen=norm(card.title+' '+card.lede).replace(/[«»“”"]/g,''),answer=norm(brief.answer).replace(/[«»“”"]/g,'').replace(/[.!?]+$/u,'');
+  if(!firstScreen.includes(answer))return 'главный ответ должен быть в заголовке или лиде: '+brief.answer;
+ }
  const text=textOf(card),values=money(norm(card.title+' '+card.lede));
  for(const f of required.facts){
   if(f.type==='money'&&!values.some(v=>v.key===f.key&&(!f.currency||v.currency===f.currency)))return 'пропущен обязательный факт — '+f.label;
@@ -42,5 +63,5 @@ export function missingRequiredFact(card,item){
 export function factChecklist(item){
  const r=requiredFacts(item);
  const descriptions={valuation:'Назови игрока, денежную сумму, единицу и предмет оценки. Рыночная оценка не является ценой состоявшейся сделки.',contract:'Назови игрока и клуб; сохрани срок продления, если он указан.',result:'Назови обе команды и счёт, сохрани порядок команд и результат.',appointment:'Назови назначенного человека, должность и клуб или организацию.',injury:'Назови игрока и подтверждённое состояние. Не добавляй диагноз, срок восстановления или дату возвращения без источника.'};
- return (descriptions[r.kind]||'Сохрани главный конкретный факт.')+'\n'+r.facts.map(f=>'- '+f.label).join('\n');
+ return (descriptions[r.kind]||'Сохрани главный конкретный факт.')+(needsAnswer(item)?'\nВысказывание: назови конкретно, что человек сказал, объяснил или назвал. Сообщение «он высказался» без ответа не является новостью.':'')+(item.answerBrief?'\nГлавный вопрос: '+item.answerBrief.question+'\nОбязательный ответ в первом экране: '+item.answerBrief.answer:'')+'\n'+r.facts.map(f=>'- '+f.label).join('\n');
 }

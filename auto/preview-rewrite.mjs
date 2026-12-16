@@ -4,7 +4,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
 import {createSourceReader} from './source-text.mjs';
-import {createCardModel,createFactVerifier,createEvidenceSelector} from './model.mjs';
+import {createCardModel,createFactVerifier,createEvidenceSelector,createAnswerPlanner} from './model.mjs';
 import {createResearcher,readResearchFeeds} from './research.mjs';
 import {EDITORIAL_SYSTEM,createRewriter} from './rewrite.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -17,7 +17,7 @@ export async function previewRewrite(article,config,options={}){
   source=await createResearcher({readSource,select:createEvidenceSelector(config,options),config:{...config.research,exclude:config.exclude},log:options.log})(source,candidates);
  }
  const attempts=[];
- const rewrite=createRewriter({ask:createCardModel(config,EDITORIAL_SYSTEM,options),verify:createFactVerifier(config,options),onAttempt:attempt=>attempts.push(attempt)});
+ const rewrite=createRewriter({ask:createCardModel(config,EDITORIAL_SYSTEM,options),verify:createFactVerifier(config,options),planAnswer:createAnswerPlanner(config,options),onAttempt:attempt=>attempts.push(attempt)});
  return {card:await rewrite(source,[]),sourceKind:source.sourceProof?.kind||'feed',attempts,research:source.research,sources:(source.supportingSources||[]).map(s=>({name:s.source,url:s.url,quotes:s.quotes}))};
 }
 
@@ -37,6 +37,7 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
   console.log('Пример:',article.id,'—',article.title);
   const result=await previewRewrite(article,JSON.parse(fs.readFileSync(path.join(ROOT,'auto/config.json'),'utf8')));
   console.log('Данные для пересказа:',result.sourceKind==='article'?'текст статьи':'доступное описание');
+  if(result.card.answerBrief)console.log('Главный вопрос:',result.card.answerBrief.question,'\nГлавный ответ:',result.card.answerBrief.answer);
   if(result.research)console.log('Дополнительные источники: проверено '+result.research.checked+', использовано '+result.research.used+(result.research.status==='not-found'?' — подходящих публикаций в подключённых лентах не найдено.':result.research.status==='not-confirmed'?' — дополнительные факты не подтверждены: статья недоступна, другое событие либо новых сведений нет.':''));
   for(const source of result.sources){console.log('Дополнение:',source.name,source.url);for(const quote of source.quotes)console.log('Подтверждённый фрагмент:',quote);}
   if(result.card.skip){

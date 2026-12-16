@@ -17,7 +17,7 @@ import {saveSourceEvidence,publicSourceSnapshot} from './source-evidence.mjs';
 import {readOfficialSources} from './official-sources.mjs';
 import {updateArchive} from './article-archive.mjs';
 import {rubricOf,excludedReason,validateCard,duplicateOf,remainingNewsBudget,remainingVideoBudget,sourceQualityIssue} from './quality.mjs';
-import {createCardModel,createFactVerifier,createEvidenceSelector} from './model.mjs';
+import {createCardModel,createFactVerifier,createEvidenceSelector,createAnswerPlanner} from './model.mjs';
 import {createPhotoFinder} from './photos.mjs';
 import {thumbnail,videoSource,prepareTelegramVideo,cleanupTelegramVideos} from './telegram-preview.mjs';
 import path from 'node:path';
@@ -91,7 +91,7 @@ const readSourceText=createSourceReader({log});
 const modelAsk=createCardModel(CONFIG,SYSTEM,{onUsage:u=>log('модель:',JSON.stringify(u))});
 const factVerifier=createFactVerifier(CONFIG,{onUsage:u=>log('модель:',JSON.stringify(u))});
 const supplement=createResearcher({readSource:readSourceText,select:createEvidenceSelector(CONFIG,{onUsage:u=>log('модель:',JSON.stringify(u))}),config:{...CONFIG.research,exclude:CONFIG.exclude},log});
-const rewrite=createRewriter({ask:modelAsk,verify:factVerifier});
+const rewrite=createRewriter({ask:modelAsk,verify:factVerifier,planAnswer:createAnswerPlanner(CONFIG,{onUsage:u=>log('модель:',JSON.stringify(u))})});
 async function askClaude(item,recent){
  if(process.env.AUTO_MOCK)return {skip:false,type:'news',cat:'Новости',league:item.rubric,title:item.title.slice(0,80),lede:item.text.slice(0,170),body:[],background:[]};
  return rewrite(item,recent);
@@ -404,7 +404,7 @@ async function main() {
       const card = toCard(out, item);
       const dup=duplicateOf(card,added.concat(articles));
       if(dup){seen.add(item.guid);log('отклонено:',item.title,'→ дубль: '+dup.title);continue;}
-      card.sourceProof=saveSourceEvidence(card.id,item);
+      card.sourceProof=saveSourceEvidence(card.id,{...item,...(out.answerBrief?{answerBrief:out.answerBrief}:{})});
       const ev = await eventPhoto(item, card.id);
       if (ev) { card.photo = ev; card.alt = card.title; log('фото события:', ev.url); }
       added.push(card); newsAdded++; seen.add(item.guid);
