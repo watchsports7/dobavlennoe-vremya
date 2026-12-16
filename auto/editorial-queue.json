@@ -1,5 +1,111 @@
 [
   {
+    "id": "qcedc356e3240fa5e2fe3",
+    "receivedAt": "2026-12-16T17:11:44.665Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6742960-eks-direktor-barselony-obyasnil-pochemu-otstupnye-za-nejmara-sostavili-eur-222-mln.html",
+      "published": "2026-12-16T15:49:15.000Z"
+    },
+    "teaser": "Бывший директор по футболу «Барселоны» Рауль Санллехи рассказал, как определялась сумма отступных в контракте бразильского нападающего Неймара с каталонским клубом.",
+    "reason": "Нужно проверить и дописать: skip: проверка фактов: главный ответ должен быть в заголовке или лиде: Бывший директор по футболу «Барселоны» Рауль Санллехи объяснил, как определялась сумма отступных за Неймара.",
+    "assessment": {
+      "action": "review",
+      "event": "interview",
+      "id": "n0",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Интервью бывшего директора о сумме отступных за Неймара — полезная информация, но не факт, а комментарий",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 60
+    },
+    "draft": {
+      "id": "review-2qv9w9",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Испания",
+      "league": "Испания",
+      "title": "Экс-директор «Барселоны» объяснил, почему отступные за Неймара составили € 222 м",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6742960-eks-direktor-barselony-obyasnil-pochemu-otstupnye-za-nejmara-sostavili-eur-222-mln.html"
+      },
+      "origin": "manual",
+      "editorialReviewId": "qcedc356e3240fa5e2fe3"
+    }
+  },
+  {
+    "id": "q773fe33ab59d810df1d7",
+    "receivedAt": "2026-12-16T17:11:30.322Z",
+    "kind": "news",
+    "source": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/rfpl/news/istochnik-palmeyras-otkazal-cska-v-transfere-lopesa-na-fone-interesa-barselony-i-manchester-yunayted-2486986/",
+      "published": "2026-12-16T16:50:01.000Z"
+    },
+    "teaser": "Бразильский «Палмейрас» отказался продавать нападающего Хосе Лопеса в ЦСКА за 32 миллиона евро, сообщает Terra.",
+    "reason": "Отказ клуба в трансфере игрока — новое событие с деталями",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n2",
+      "importance": 2,
+      "novelty": 2,
+      "reason": "Отказ клуба в трансфере игрока — новое событие с деталями",
+      "usefulness": 2,
+      "score": 80,
+      "rank": 88
+    },
+    "draft": {
+      "id": "aqd8yp4-v96o",
+      "type": "news",
+      "cat": "Слух",
+      "rubric": "Россия",
+      "league": "Россия",
+      "title": "«Палмейрас» отказал ЦСКА в трансфере Хосе Лопеса за 32 миллиона евро",
+      "lede": "Бразильский клуб «Палмейрас» отклонил предложение ЦСКА о трансфере нападающего Хосе Лопеса за 32 миллиона евро.",
+      "read": 1,
+      "body": [
+        "Московский ЦСКА предложил за 26-летнего аргентинца 26 миллионов евро и ещё 6 миллионов в виде бонусов, но «Палмейрас» рассчитывает на более выгодное предложение от европейских клубов. Интерес к Лопесу проявляют «Манчестер Юнайтед», «Барселона», «Тоттенхэм», «Эвертон», «Атлетико» и «Милан». Ранее предложение по форварду делал московский «Спартак», но также получил отказ."
+      ],
+      "background": [
+        "Хосе Лопес выступает за «Палмейрас» с 2022 года, до этого играл за аргентинский «Ланус». В сезоне 2026 года он провёл 65 матчей во всех турнирах, забил 25 голов и сделал 14 результативных передач. Его контракт с бразильским клубом рассчитан до декабря 2030 года. По данным Transfermarkt, рыночная стоимость форварда составляет 32 миллиона евро."
+      ],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Спорт-Экспресс",
+        "url": "https://www.sport-express.ru/football/rfpl/news/istochnik-palmeyras-otkazal-cska-v-transfere-lopesa-na-fone-interesa-barselony-i-manchester-yunayted-2486986/"
+      },
+      "added": "2026-12-16T17:11:30.316Z",
+      "sourcePublished": "2026-12-16T16:50:01.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 80
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "Источник: «Палмейрас» отказал ЦСКА в трансфере Лопеса на фоне интереса «Барселоны» и «Манчестер Юнайтед»",
+        "text": "Бразильский «Палмейрас» отказался продавать нападающего Хосе Лопеса в ЦСКА за 32 миллиона евро, сообщает Terra.",
+        "cats": [
+          "Футбол - РПЛ"
+        ]
+      },
+      "sourceProof": {
+        "kind": "article",
+        "url": "https://www.sport-express.ru/football/rfpl/news/istochnik-palmeyras-otkazal-cska-v-transfere-lopesa-na-fone-interesa-barselony-i-manchester-yunayted-2486986/",
+        "checkedAt": "2026-12-16T17:11:24.485Z",
+        "hash": "f785d2b07def8d3b2310422d0df604dc9174eebe9eaed8cfc3a0012bd8f8c376"
+      },
+      "editorialReviewId": "q773fe33ab59d810df1d7"
+    }
+  },
+  {
     "id": "qd484cd7c21d53557e1b0",
     "receivedAt": "2026-12-16T16:42:49.622Z",
     "kind": "news",
