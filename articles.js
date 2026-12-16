@@ -5,6 +5,84 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "apuirv4-tqta",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Россия",
+    "league": "РПЛ",
+    "title": "Форвард «Родины» Онугха — лучший игрок РПЛ в ноябре-декабре 2026 года",
+    "lede": "Нападающий «Родины» Онугха получил приз лучшему игроку РПЛ за ноябрь и декабрь 2026 года.",
+    "read": 1,
+    "body": [
+      "Пресс-служба Альфа-Банк Российской Премьер-Лиги объявила Онугху лучшим игроком лиги за указанный период."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6742358-forvard-rodiny-onugha-priznan-luchshim-igrokom-rpl-v-noyabre-dekabre-2026-goda.html"
+    },
+    "added": "2026-12-16T08:11:12.757Z",
+    "sourcePublished": "2026-12-16T08:05:46.000Z",
+    "origin": "auto",
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Форвард «Родины» Онугха признан лучшим игроком РПЛ в ноябре-декабре 2026 года",
+      "text": "Пресс-служба Альфа-Банк Российской Премьер-Лиги объявила обладателя приза лучшему игроку лиги в ноябре-декабре 2026 года.",
+      "cats": [
+        "Футбол",
+        "РПЛ",
+        "ФК Родина",
+        "Герман Онугха",
+        "news",
+        "breaking"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6742358-forvard-rodiny-onugha-priznan-luchshim-igrokom-rpl-v-noyabre-dekabre-2026-goda.html",
+      "checkedAt": "2026-12-16T08:11:09.317Z",
+      "hash": "ffe72e66eed6811b48ba911a72bc2dd94bd2d26f08dc21868d301168382c407e"
+    }
+  },
+  {
+    "id": "apu7i00-x2dj",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "«Барселона» хочет продлить контракт с Фликом",
+    "lede": "Президент «Барселоны» Жоан Лапорта заявил о желании продлить контракт с главным тренером Ханси Фликом.",
+    "read": 1,
+    "body": [
+      "Контракт немецкого специалиста с «Барселоной» рассчитан до 30 июня 2028 года с опцией продления ещё на один сезон.",
+      "«Барселона» с 48 очками в 17 матчах лидирует в чемпионате Испании, опережая мадридский «Реал» на 8 очков."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/spain/news/laporta-zayavil-chto-barselona-hochet-prodlit-kontrakt-s-flikom-2486831/"
+    },
+    "added": "2026-12-16T08:11:17.944Z",
+    "sourcePublished": "2026-12-16T07:57:00.000Z",
+    "origin": "auto",
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Лапорта заявил, что «Барселона» хочет продлить контракт с Фликом",
+      "text": "Президент «Барселоны» Жоан Лапорта заявил, что он и другие члены совета директоров клуба заинтересованы в продлении контракта с главным тренером команды Ханси Фликом.",
+      "cats": [
+        "Футбол - Испания"
+      ]
+    },
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/spain/news/laporta-zayavil-chto-barselona-hochet-prodlit-kontrakt-s-flikom-2486831/",
+      "checkedAt": "2026-12-16T08:11:13.800Z",
+      "hash": "06e5971f548077e09c11430af86e319df8ddbee29ee1728a16bf5e29735f1526"
+    }
+  },
+  {
     "id": "aps6740-oomy",
     "type": "news",
     "cat": "Новости",
