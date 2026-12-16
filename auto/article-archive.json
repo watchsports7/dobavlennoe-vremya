@@ -119,21 +119,21 @@
     "cat": "Новости",
     "rubric": "Россия",
     "league": "Россия",
-    "title": "Вратарь «Спартака» Помазун о самой сложной ситуации для голкипера",
-    "lede": "Голкипер «Спартака» Илья Помазун в беседе со стендап-комиком Динарой Курбановой назвал самую сложную ситуацию для вратаря.",
+    "title": "Помазун назвал выход двух-трёх нападающих самым сложным для вратаря",
+    "lede": "Илья Помазун из «Спартака» считает самой сложной ситуацию, когда несколько нападающих оказываются против одного голкипера.",
     "read": 1,
     "body": [
-      "В рамках юмористической программы на YouTube-канале «Коммент.Шоу» Илья Помазун поделился своими мыслями о том, какая ситуация является наиболее сложной для вратаря."
+      "«Два-три нападающих выходят с одним вратарём», — ответил Помазун."
     ],
     "background": [],
-    "editorialVersion": 2,
+    "editorialVersion": 3,
     "src": {
       "name": "Чемпионат",
       "url": "https://www.championat.com/football/news-6742692-vratar-spartaka-pomazun-nazval-samuyu-slozhnuyu-situaciyu-dlya-golkipera.html"
     },
     "added": "2026-12-16T12:42:20.902Z",
     "sourcePublished": "2026-12-16T12:33:42.000Z",
-    "origin": "auto",
+    "origin": "manual",
     "primarySource": false,
     "sourceSnapshot": {
       "title": "Вратарь «Спартака» Помазун назвал самую сложную ситуацию для голкипера",
@@ -146,11 +146,12 @@
         "news"
       ]
     },
-    "sourceProof": {
-      "kind": "feed",
+    "originalOrigin": "auto",
+    "modified": "2026-12-16T13:55:12.689Z",
+    "editorialCheck": {
+      "checkedAt": "2026-12-16T13:55:12.689Z",
       "url": "https://www.championat.com/football/news-6742692-vratar-spartaka-pomazun-nazval-samuyu-slozhnuyu-situaciyu-dlya-golkipera.html",
-      "checkedAt": "2026-12-16T12:42:18.274Z",
-      "hash": "49300d5a2e2c22358d097981db9bbe808ee1fcde0bb73cff6aebc3f81d287b13"
+      "method": "source-comparison"
     }
   },
   {
