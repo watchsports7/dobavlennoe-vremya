@@ -1,24 +1,15 @@
 {
   "runId": null,
   "usage": {
-    "inputTokens": 6419,
-    "outputTokens": 517
+    "inputTokens": 3335,
+    "outputTokens": 235
   },
   "photos": 0,
-  "started": "2026-12-15T23:42:08.001Z",
-  "lastSuccess": "2026-12-15T23:42:23.360Z",
+  "started": "2026-12-16T00:11:03.134Z",
+  "lastSuccess": "2026-12-16T00:11:30.713Z",
   "state": "success",
-  "published": 2,
-  "rejected": 2,
-  "events": [
-    {
-      "kind": "skipped",
-      "text": "отклонено: Моссаковский отреагировал на комментаторский дебют Радимова на «Матч ТВ» в Кубке Испании → skip: мнение"
-    },
-    {
-      "kind": "skipped",
-      "text": "отклонено: Погребняк высказался о запрете въезда в страны ЕС для российских спортсменов и туристов → skip: отказ модели"
-    }
-  ],
-  "finished": "2026-12-15T23:42:23.360Z"
+  "published": 1,
+  "rejected": 0,
+  "events": [],
+  "finished": "2026-12-16T00:11:30.713Z"
 }
