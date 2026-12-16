@@ -6,16 +6,23 @@ import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
 import {duplicateOf,validateCard} from './quality.mjs';
 import '../reading.js';
-export function reviewContent(articles){
+export function reviewContent(articles,{readEvidence=readSourceEvidence}={}){
  return articles.map((a,i)=>{
-  const duplicate=duplicateOf(a,articles.slice(0,i)),media=!!(a.img||a.photo||a.poster||a.clip||a.stream||a.video);
+  const duplicate=duplicateOf(a,articles.slice(0,i).filter(old=>!old.supersededBy)),media=!!(a.img||a.photo||a.poster||a.clip||a.stream||a.video);
   const rights=media?(a.rights?.basis&&a.rights.basis!=='unknown'&&a.rights.checked&&a.rights.editor?'recorded-needs-evidence':'needs-evidence'):'no-media';
-  const issues=[];
-  if(duplicate)issues.push('Возможный дубль: '+duplicate.id);
-  if(a.body?.length&&!globalThis.F90Reading.details(a).length)issues.push('Продолжение повторяет краткую карточку');
-  if(a.origin==='auto'&&!['telegram','video'].includes(a.type)){const evidence=a.sourceProof?readSourceEvidence(a.id,a.sourceProof):a.sourceSnapshot;if(evidence){const issue=validateCard({...a,skip:false},evidence);if(issue)issues.push(issue);}else if(a.sourceProof)issues.push('Сохранённый текст для проверки недоступен: требуется повторная сверка источника');}
-  if(!a.src?.url&&!a.tg)issues.push('Нет ссылки на первоисточник');
-  return {id:a.id,title:a.title,source:a.src?.name||(a.tg?'Telegram':''),primary:a.primarySource===true,media,rights,issues};
+  const issues=[],warnings=[];let evidenceStatus='not-checked';
+  if(!a.supersededBy){
+   if(duplicate)issues.push('Возможный дубль: '+duplicate.id);
+   if(a.body?.length&&!globalThis.F90Reading.details(a).length)warnings.push('Повтор продолжения уже скрыт при показе новости');
+   if(a.origin==='auto'&&!['telegram','video'].includes(a.type)){
+    const evidence=a.sourceProof?readEvidence(a.id,a.sourceProof):a.sourceSnapshot;
+    evidenceStatus=evidence?(a.sourceProof?'available':'snapshot'):(a.sourceProof?'unavailable':'missing');
+    if(evidence){const issue=validateCard({...a,skip:false},evidence);if(issue)issues.push(issue);}
+    else if(a.sourceProof)warnings.push('Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена.');
+   }
+   if(!a.src?.url&&!a.tg)issues.push('Нет ссылки на первоисточник');
+  }
+  return {id:a.id,title:a.title,source:a.src?.name||(a.tg?'Telegram':''),primary:a.primarySource===true,media,rights,issues,warnings,evidenceStatus,...(a.supersededBy?{supersededBy:a.supersededBy}:{})};
  });
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
@@ -23,5 +30,5 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
  vm.runInNewContext(fs.readFileSync(path.join(root,'articles.js'),'utf8'),ctx,{timeout:1000});
  const report={checkedAt:new Date().toISOString(),note:'Основания использования требуют подтверждающих документов владельца. Наличие поля не доказывает права.',items:reviewContent(ctx.window.ARTICLES||[])};
  fs.mkdirSync(path.join(root,'docs'),{recursive:true});fs.writeFileSync(path.join(root,'docs/content-review.json'),JSON.stringify(report,null,2)+'\n');
- console.log('Проверено:',report.items.length,'С замечаниями:',report.items.filter(i=>i.issues.length).length,'Медиа требуют подтверждения:',report.items.filter(i=>i.rights==='needs-evidence').length);
+ console.log('Проверено:',report.items.filter(i=>!i.supersededBy).length,'С замечаниями:',report.items.filter(i=>i.issues.length).length,'Без полного текста для сверки:',report.items.filter(i=>i.evidenceStatus==='unavailable').length,'Медиа требуют подтверждения:',report.items.filter(i=>!i.supersededBy&&i.rights==='needs-evidence').length);
 }

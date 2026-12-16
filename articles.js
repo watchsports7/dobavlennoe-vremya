@@ -10,7 +10,7 @@ window.ARTICLES = [
     "cat": "Новости",
     "rubric": "Франция",
     "league": "Франция",
-    "title": "Парисом Бруннер продлил контракт с «Монако» до 2030 года",
+    "title": "Парис Бруннер продлил контракт с «Монако» до 2030 года",
     "lede": "Нападающий Парис Бруннер подписал новое соглашение с «Монако», которое будет действовать до июня 2030 года.",
     "read": 1,
     "body": [
@@ -44,7 +44,8 @@ window.ARTICLES = [
       "url": "https://www.sport-express.ru/football/france/news/monako-prodlil-kontrakt-s-brunnerom-do-2030-goda-2486874/",
       "checkedAt": "2026-12-16T15:42:35.298Z",
       "hash": "e630a2ec4c60e6b43967839959d0ce5bffc0b4ed7963b093c715a27cfd60e8f7"
-    }
+    },
+    "modified": "2026-12-16T15:53:05.965Z"
   },
   {
     "id": "aq6yls0-aob2",
@@ -540,7 +541,8 @@ window.ARTICLES = [
       "url": "https://www.championat.com/football/news-6742556-monako-prodlil-kontrakt-s-nemeckim-napadayuschim-brunnerom.html",
       "checkedAt": "2026-12-16T11:11:17.103Z",
       "hash": "7276f7f40e0b7a304024bd8bec3e88cd1af51dc744eadf79af435caeedc490d0"
-    }
+    },
+    "supersededBy": "aq0pkp4-ka19"
   },
   {
     "id": "apzteio-tq1r",

@@ -1,7 +1,310 @@
 {
-  "checkedAt": "2026-12-16T04:32:07.654Z",
+  "checkedAt": "2026-12-16T15:53:06.363Z",
   "note": "Основания использования требуют подтверждающих документов владельца. Наличие поля не доказывает права.",
   "items": [
+    {
+      "id": "aq0pkp4-ka19",
+      "title": "Парис Бруннер продлил контракт с «Монако» до 2030 года",
+      "source": "Спорт-Экспресс",
+      "primary": false,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [
+        "Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена."
+      ],
+      "evidenceStatus": "unavailable"
+    },
+    {
+      "id": "aq6yls0-aob2",
+      "title": "Динамо Москва открывает продажу абонементов на второй круг сезона-2026/27",
+      "source": "Динамо Москва — официальный сайт",
+      "primary": true,
+      "media": true,
+      "rights": "needs-evidence",
+      "issues": [],
+      "warnings": [
+        "Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена."
+      ],
+      "evidenceStatus": "unavailable"
+    },
+    {
+      "id": "aq4yl6o-gcqz",
+      "title": "Манчестер Юнайтед может продать Зиркзе и Хевена",
+      "source": "Спорт-Экспресс",
+      "primary": false,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "not-checked"
+    },
+    {
+      "id": "aq0gjuo-2hpg",
+      "title": "Александр Лактионов назначен главным тренером «Волгаря»",
+      "source": "Спорт-Экспресс",
+      "primary": false,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [
+        "Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена."
+      ],
+      "evidenceStatus": "unavailable"
+    },
+    {
+      "id": "aq7cr1c-gkt3",
+      "title": "Александр Соболев признан лучшим игроком «Зенита» в ноябре-декабре",
+      "source": "Спорт-Экспресс",
+      "primary": false,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [
+        "Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена."
+      ],
+      "evidenceStatus": "unavailable"
+    },
+    {
+      "id": "aq6qw00-5274",
+      "title": "УЕФА выделит 350 тысяч евро пострадавшим от взрывов в Сербии",
+      "source": "Спорт-Экспресс",
+      "primary": false,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [
+        "Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена."
+      ],
+      "evidenceStatus": "unavailable"
+    },
+    {
+      "id": "aq6gops-qoxh",
+      "title": "«Зенит» интересуется защитником «Спартака» Денисовым",
+      "source": "Чемпионат",
+      "primary": false,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [
+        "Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена."
+      ],
+      "evidenceStatus": "unavailable"
+    },
+    {
+      "id": "aptjpio-yeun",
+      "title": "«Мамелоди Сандаунз» из ЮАР настраивается на матчи песнями и танцами",
+      "source": "Telegram",
+      "primary": false,
+      "media": true,
+      "rights": "needs-evidence",
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "not-checked"
+    },
+    {
+      "id": "aq43c6o-jov8",
+      "title": "Помазун назвал выход двух-трёх нападающих самым сложным для вратаря",
+      "source": "Чемпионат",
+      "primary": false,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "not-checked"
+    },
+    {
+      "id": "aq3ydy0-rgkk",
+      "title": "Андони Ираола высказался о положении «Ливерпуля»",
+      "source": "Чемпионат",
+      "primary": false,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [
+        "Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена."
+      ],
+      "evidenceStatus": "unavailable"
+    },
+    {
+      "id": "aq36sw0-wvyp",
+      "title": "УЕФА пожертвует € 350 тыс. пострадавшим после взрывов в районе Белграда",
+      "source": "Чемпионат",
+      "primary": false,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [
+        "Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена."
+      ],
+      "evidenceStatus": "unavailable"
+    },
+    {
+      "id": "aq0qu80-sq30",
+      "title": "Николь Микаелян — лучший нападающий ЮФЛ-девушки до 18 лет",
+      "source": "РФС",
+      "primary": true,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [
+        "Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена."
+      ],
+      "evidenceStatus": "unavailable"
+    },
+    {
+      "id": "aq0rafc-ufr8",
+      "title": "Парисом Бруннер остаётся в «Монако»",
+      "source": "Чемпионат",
+      "primary": false,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "not-checked",
+      "supersededBy": "aq0pkp4-ka19"
+    },
+    {
+      "id": "apzteio-tq1r",
+      "title": "Юрриен Тимбер продлил контракт с «Арсеналом»",
+      "source": "Спорт-Экспресс",
+      "primary": false,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [
+        "Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена."
+      ],
+      "evidenceStatus": "unavailable"
+    },
+    {
+      "id": "apwo8g0-sq30",
+      "title": "Полпред Президента России наградил лучших игроков ЮФЛ",
+      "source": "РФС",
+      "primary": true,
+      "media": true,
+      "rights": "needs-evidence",
+      "issues": [],
+      "warnings": [
+        "Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена."
+      ],
+      "evidenceStatus": "unavailable"
+    },
+    {
+      "id": "apwbdhc-sdze",
+      "title": "Бавария может продать Леннарта Карла за 60 миллионов евро",
+      "source": "Спорт-Экспресс",
+      "primary": false,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [
+        "Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена."
+      ],
+      "evidenceStatus": "unavailable"
+    },
+    {
+      "id": "apwcbfk-x5n5",
+      "title": "Суперкомпьютер Opta: у «Арсенала» 78,03% шансов на чемпионство в АПЛ",
+      "source": "Чемпионат",
+      "primary": false,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [
+        "Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена."
+      ],
+      "evidenceStatus": "unavailable"
+    },
+    {
+      "id": "apuirv4-tqta",
+      "title": "Форвард «Родины» Онугха — лучший игрок РПЛ в ноябре-декабре 2026 года",
+      "source": "Чемпионат",
+      "primary": false,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [
+        "Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена."
+      ],
+      "evidenceStatus": "unavailable"
+    },
+    {
+      "id": "apu7i00-x2dj",
+      "title": "«Барселона» хочет продлить контракт с Фликом",
+      "source": "Спорт-Экспресс",
+      "primary": false,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [
+        "Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена."
+      ],
+      "evidenceStatus": "unavailable"
+    },
+    {
+      "id": "aps6740-oomy",
+      "title": "Сандро Шварц — третий тренер «Динамо» с 11 победами в первых 17 матчах",
+      "source": "Динамо Москва — официальный сайт",
+      "primary": true,
+      "media": true,
+      "rights": "needs-evidence",
+      "issues": [],
+      "warnings": [
+        "Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена."
+      ],
+      "evidenceStatus": "unavailable"
+    },
+    {
+      "id": "apra0xk-f7lf",
+      "title": "Рико Льюис прокомментировал победу «Манчестер Сити» над «Брэдфорд Сити»",
+      "source": "Чемпионат",
+      "primary": false,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [
+        "Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена."
+      ],
+      "evidenceStatus": "unavailable"
+    },
+    {
+      "id": "apr2bxc-od25",
+      "title": "«Сарагоса» извинилась перед «Барселоной» за нападение болельщиков",
+      "source": "Спорт-Экспресс",
+      "primary": false,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [
+        "Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена."
+      ],
+      "evidenceStatus": "unavailable"
+    },
+    {
+      "id": "appvsag-s5le",
+      "title": "Нижегородские спортсмены на упаковке йогурта",
+      "source": "Чемпионат",
+      "primary": false,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [
+        "Полный текст источника недоступен в этом окружении. Это не установленная ошибка новости; сверка не выполнена."
+      ],
+      "evidenceStatus": "unavailable"
+    },
+    {
+      "id": "apnw5l4-zeg6",
+      "title": "Бавария рискует не выйти в плей-офф ЛЧ",
+      "source": "Чемпионат",
+      "primary": false,
+      "media": false,
+      "rights": "no-media",
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
+    },
     {
       "id": "ap79vs0-lecb",
       "title": "Джексон забил три гола в гостевом матче за «Астон Виллу»",
@@ -9,7 +312,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aph7vw8-j2b2",
@@ -18,7 +323,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "ap7eu0o-gemj",
@@ -27,7 +334,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "apc5rkg-q70r",
@@ -36,7 +345,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "ap713f4-ikhu",
@@ -45,7 +356,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "ap37a00-azy4",
@@ -54,7 +367,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "apdi9pk-tg3x",
@@ -63,7 +378,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "apbi8cg-enp3",
@@ -72,7 +389,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "apcbyk8-wxrn",
@@ -81,7 +400,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "ap8k6g0-3bwr",
@@ -90,7 +411,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "ap8pbmo-bdw0",
@@ -99,7 +422,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "ap7ghfk-q4qe",
@@ -108,7 +433,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "ap83lzs-eudr",
@@ -117,7 +444,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "ap5oz60-vht8",
@@ -126,7 +455,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "ap5etfc-5fk4",
@@ -135,7 +466,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "ap3byzc-erai",
@@ -144,7 +477,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "ap2m3nk-rma1",
@@ -153,7 +488,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "ap0dek8-f86s",
@@ -162,7 +499,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "ap1ltbs-9ihj",
@@ -171,7 +510,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aozgp3c-rpbu",
@@ -180,7 +521,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aoy5yzs-6vr7",
@@ -189,7 +532,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aoy5zrk-jwiu",
@@ -198,7 +543,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aow7y5s-zgyi",
@@ -207,7 +554,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aovgasg-wumx",
@@ -216,7 +565,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aov7jz4-xz1e",
@@ -225,7 +576,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aosy6yo-4d23",
@@ -234,9 +587,11 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": [
-        "Продолжение повторяет краткую карточку"
-      ]
+      "issues": [],
+      "warnings": [
+        "Повтор продолжения уже скрыт при показе новости"
+      ],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aosnqf4-soto",
@@ -245,9 +600,11 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": [
-        "Продолжение повторяет краткую карточку"
-      ]
+      "issues": [],
+      "warnings": [
+        "Повтор продолжения уже скрыт при показе новости"
+      ],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aorwx54-sq0e",
@@ -256,7 +613,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aoplfqo-s16o",
@@ -265,7 +624,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aopevmo-5lis",
@@ -274,7 +635,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aoofu20-ggsz",
@@ -283,9 +646,10 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": [
-        "рекорд стоимости: в источнике нет суммы с единицей измерения"
-      ]
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "not-checked",
+      "supersededBy": "aopevmo-5lis"
     },
     {
       "id": "aoly4w0-rpmp",
@@ -294,7 +658,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aok74dc-v03u",
@@ -303,7 +669,9 @@
       "primary": false,
       "media": true,
       "rights": "needs-evidence",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aoh0ruw-td2p",
@@ -312,7 +680,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aojaoxk-8ylc",
@@ -321,7 +691,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aoht1ls-36dw",
@@ -330,7 +702,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aoe5vds-la9d",
@@ -339,9 +713,11 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": [
-        "Продолжение повторяет краткую карточку"
-      ]
+      "issues": [],
+      "warnings": [
+        "Повтор продолжения уже скрыт при показе новости"
+      ],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aocovz4-xgle",
@@ -350,7 +726,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "ao7pvj4-sjmn",
@@ -359,9 +737,11 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": [
-        "Продолжение повторяет краткую карточку"
-      ]
+      "issues": [],
+      "warnings": [
+        "Повтор продолжения уже скрыт при показе новости"
+      ],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "ao3f968-5mz8",
@@ -370,7 +750,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "an51wf4-yeum",
@@ -379,7 +761,9 @@
       "primary": false,
       "media": true,
       "rights": "needs-evidence",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "not-checked"
     },
     {
       "id": "ann7aso-tdvp",
@@ -388,7 +772,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "ann6xog-1s17",
@@ -397,7 +783,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "video-spartak-u17-chile-5807",
@@ -406,7 +794,9 @@
       "primary": false,
       "media": true,
       "rights": "needs-evidence",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "not-checked"
     },
     {
       "id": "an8oqao-jsrd",
@@ -415,7 +805,9 @@
       "primary": false,
       "media": true,
       "rights": "needs-evidence",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "aneh2ao-wsin",
@@ -424,7 +816,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "andjnd4-voni",
@@ -433,7 +827,9 @@
       "primary": false,
       "media": false,
       "rights": "no-media",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "an2yyw0-rx2p",
@@ -442,7 +838,9 @@
       "primary": false,
       "media": true,
       "rights": "needs-evidence",
-      "issues": []
+      "issues": [],
+      "warnings": [],
+      "evidenceStatus": "snapshot"
     },
     {
       "id": "sportivno-kancelyarskaya-drama-7sy0",
@@ -453,7 +851,9 @@
       "rights": "needs-evidence",
       "issues": [
         "Нет ссылки на первоисточник"
-      ]
+      ],
+      "warnings": [],
+      "evidenceStatus": "not-checked"
     }
   ]
 }

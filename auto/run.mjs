@@ -16,7 +16,7 @@ import {createResearcher} from './research.mjs';
 import {saveSourceEvidence,publicSourceSnapshot} from './source-evidence.mjs';
 import {readOfficialSources} from './official-sources.mjs';
 import {updateArchive,readArchive} from './article-archive.mjs';
-import {shortlistNews,editorialSelection,limitValuationCoverage} from './news-selection.mjs';
+import {shortlistNews,editorialSelection,limitValuationCoverage,reviewContractUpdate} from './news-selection.mjs';
 import {createEditorialAssessor} from './editorial-model.mjs';
 import {readEditorialQueue,saveEditorialQueue,queueEntry,expireQueue} from './editorial-queue.mjs';
 import {rubricOf,excludedReason,validateCard,duplicateOf,remainingNewsBudget,remainingVideoBudget,sourceQualityIssue} from './quality.mjs';
@@ -414,6 +414,7 @@ async function main() {
   }
   let attempts = 0, newsAdded = 0;
   for (const row of newsPlan.filter(row=>row.assessment.action!=='skip')) {
+    if(CONFIG.editorial?.reviewSensitive)row.assessment=reviewContractUpdate(row,articles.concat(added));
     row.assessment=limitValuationCoverage(row,articles.concat(added),CONFIG.editorial);
     if(row.assessment.action==='defer'){log('отложено:',row.item.title,'→ '+row.assessment.reason);continue;}
     if (attempts >= (CONFIG.maxAttempts || 8)) break;

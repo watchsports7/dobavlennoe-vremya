@@ -1,6 +1,11 @@
 // Editorial value is assessed before rewriting; a high score is not fact verification.
 import {requiredFacts,needsAnswer} from './required-facts.mjs';
-import {normalize,duplicateOf} from './quality.mjs';
+import {normalize,duplicateOf,contractUpdateOf} from './quality.mjs';
+export function reviewContractUpdate(row,recent=[]){
+ if(row.assessment.action!=='publish')return row.assessment;
+ const previous=contractUpdateOf(row.item,recent);
+ return previous?{...row.assessment,action:'review',reason:'Возможно, уточнение уже опубликованного контракта: '+previous.title.slice(0,95)+'. Сверьте новые условия и дополните существующую новость вместо второго анонса.'}:row.assessment;
+}
 const rumor=text=>/по данным|источник|может перейти|интересует|переговор|не исключает переход/u.test(normalize(text));
 // Only the headline defines this topic. A player's price in background is not a valuation story.
 function valuationHeadline(card){

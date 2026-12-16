@@ -31,6 +31,28 @@ function sameValuation(a,b){const x=valuation(a),y=valuation(b);if(!x||!y||x.amo
 
 const stop=new Set(['футбол','новость','новости','стал','стала','стали','главный','новый','бывший','команды','клуба','видео']);
 function tokens(s){return new Set(words(s.replace(/[ьъ]/g,'')).filter(w=>w.length>3&&!stop.has(w)).map(w=>/возглав|назнач|тренер/u.test(w)?'appoint':(w.length>=5?w.replace(/[аяеуы]$/u,''):w).slice(0,6)));}
+function renewalIdentity(card){
+ if(['telegram','video'].includes(card.type))return null;
+ const text=[card.sourceSnapshot?.title||card.title,card.lede||card.text||card.sourceSnapshot?.text||''].join('\n'),plain=normalize(text);
+ if(!/продл[а-я]*[\s\S]*контракт|контракт[\s\S]*продл[а-я]*/u.test(plain)||/может|хочет|планир|намерен|готов[а-я]* продл|не продл|отказ|расторг|расторж/u.test(plain))return null;
+ const clubs=[...new Set([...text.matchAll(/[«“"]([^»”"]+)[»”"]/gu)].map(m=>normalize(m[1])))];
+ const people=[...text.replace(/[«“"][^»”"]+[»”"]/gu,' ').matchAll(/[А-ЯЁ][а-яё]{2,}(?:[- ][А-ЯЁ][а-яё]{2,})+/gu)].map(m=>m[0].split(/[- ]/u));
+ // Be conservative: a named person and one named club are required. Background is never used.
+ return clubs.length===1&&people.length?{club:clubs[0],people}:null;
+}
+export function contractUpdateOf(card,recent){
+ const incoming=renewalIdentity(card);if(!incoming)return null;
+ const date=Date.parse(card.sourcePublished||card.date||card.added);if(!Number.isFinite(date))return null;
+ const samePerson=(a,b)=>normalize(a[0]).slice(0,5)===normalize(b[0]).slice(0,5)&&(entityPosition(a.join(' '),b.at(-1))>=0||entityPosition(b.join(' '),a.at(-1))>=0);
+ for(const old of recent){
+  if(old.id&&old.id===card.id||old.supersededBy)continue;
+  const oldDate=Date.parse(old.sourcePublished||old.date||old.added);
+  if(!Number.isFinite(oldDate)||Math.abs(date-oldDate)>48*3600000)continue;
+  const previous=renewalIdentity(old);
+  if(previous&&(entityPosition(incoming.club,previous.club)>=0||entityPosition(previous.club,incoming.club)>=0)&&incoming.people.every(a=>previous.people.some(b=>samePerson(a,b)))&&previous.people.every(a=>incoming.people.some(b=>samePerson(a,b))))return old;
+ }
+ return null;
+}
 export function duplicateOf(card,recent){
  const medium=card.type==='telegram'||card.type==='video';const left=tokens(card.title);
  for(const old of recent){
