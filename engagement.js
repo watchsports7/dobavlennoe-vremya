@@ -5,7 +5,7 @@
  function event(name,params){return window.F90Analytics&&window.F90Analytics.event(name,params);}
  function finish(){
   clearTimeout(timer);timer=null;
-  if(current&&analyticsEntered&&window.F90Analytics&&window.F90Analytics.allowed())event('card_attention',{article_id:current.dataset.id,seconds:Math.min(600,Math.floor((Date.now()-analyticsEntered)/1000))});
+  if(current&&analyticsEntered&&window.F90Analytics&&window.F90Analytics.allowed()){var seconds=Math.min(600,Math.floor((Date.now()-analyticsEntered)/1000));if(seconds>=2)event('card_attention',{article_id:current.dataset.id,seconds:seconds});}
   current=null;entered=analyticsEntered=0;
  }
  function select(){
