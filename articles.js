@@ -5,6 +5,51 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "aqkr5js-7wtc",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "Виктор Дьёкереш признан лучшим футболистом Швеции в 2026 году",
+    "lede": "Нападающий лондонского «Арсенала» Виктор Дьёкереш признан лучшим футболистом Швеции по итогам 2026 года.",
+    "read": 1,
+    "body": [
+      "28-летний Виктор Дьёкереш получил признание в Швеции, выступая за лондонский «Арсенал»."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743276-napadayuschij-arsenala-viktor-dyokeresh-priznan-luchshim-futbolistom-shvecii-v-2026-godu.html"
+    },
+    "added": "2026-12-16T21:11:37.318Z",
+    "sourcePublished": "2026-12-16T20:20:07.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 60
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Нападающий «Арсенала» Виктор Дьёкереш признан лучшим футболистом Швеции в 2026 году",
+      "text": "28-летний нападающий лондонского «Арсенала» Виктор Дьёкереш признан лучшим футболистом Швеции по итогам 2026 года.",
+      "cats": [
+        "Футбол",
+        "Англия",
+        "ФК Арсенал Лондон",
+        "Сборная Швеции — Футбол",
+        "Виктор Дьёкереш",
+        "news"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6743276-napadayuschij-arsenala-viktor-dyokeresh-priznan-luchshim-futbolistom-shvecii-v-2026-godu.html",
+      "checkedAt": "2026-12-16T21:11:33.672Z",
+      "hash": "73a892333e60a9c933110b245d0a0c6f0a57ceeb4815bd1ad5883cf04673a511"
+    }
+  },
+  {
     "id": "aqic0z4-f61w",
     "type": "injury",
     "cat": "Травма",
@@ -754,7 +799,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jMzZjamdxnXJNDP6wwuPYSozJvNRs7j5JHfUZfQbqKihZndzk0rSDqmJN7nUZ4iJ4R2g7wobfVkzq132jaxY97-c8UYpDiY9BSJ0d71P0l7mqTDWhEhLrFXSYUGFh_Owg-MQgJ-S8_xvIn-pzx1W-M2WgKvGZgPI9W9rZTw-Ct7aoBx0RweTaEq6axdthr1y6cHagPzBZVf_HHPSTU8pb9BknLcUtMIaiCIPnGNytvNIJhV326fAd33qC0lcShOVGDw4mOcDXD9zchcZhQJhuBvNuyh5SkP7dKjuiMQT-w1oDiKQ2toPLWUGWox64wqLmIhKYKE1L9jSM2NQPYg-Yg",
     "posterUpdated": "2026-12-16T13:11:13.622Z",
-    "videoCheckedAt": "2026-12-16T19:42:45.297Z",
+    "videoCheckedAt": "2026-12-16T21:11:37.336Z",
     "videoUnavailable": true,
     "videoIssue": "source-unavailable"
   },

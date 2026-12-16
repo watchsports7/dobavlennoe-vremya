@@ -1,5 +1,77 @@
 [
   {
+    "id": "q0e8152da0cb589f496c1",
+    "receivedAt": "2026-12-16T21:11:33.664Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743314-galatasaraj-proyavlyaet-interes-e-forvardu-zenita-felipe-augusto-star.html",
+      "published": "2026-12-16T20:57:42.000Z"
+    },
+    "teaser": "«Галатасарай» проявляет интерес к форварду «Зенита» Фелипе Аугусто.",
+    "reason": "Слухи о трансфере Фелипе Аугусто в «Галатасарай»",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n1",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Слухи о трансфере Фелипе Аугусто в «Галатасарай»",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 68
+    },
+    "draft": {
+      "id": "aqm3hio-6qxh",
+      "type": "news",
+      "cat": "Слух",
+      "rubric": "Россия",
+      "league": "Россия",
+      "title": "«Галатасарай» интересуется форвардом «Зенита» Фелипе Аугусто",
+      "lede": "Турецкий клуб «Галатасарай» проявляет интерес к нападающему санкт-петербургского «Зенита» Фелипе Аугусто.",
+      "read": 1,
+      "body": [
+        "По данным источника, «Галатасарай» рассматривает возможность подписания контракта с Фелипе Аугусто."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6743314-galatasaraj-proyavlyaet-interes-e-forvardu-zenita-felipe-augusto-star.html"
+      },
+      "added": "2026-12-16T21:11:33.644Z",
+      "sourcePublished": "2026-12-16T20:57:42.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 60
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "«Галатасарай» проявляет интерес е форварду «Зенита» Фелипе Аугусто — Star",
+        "text": "«Галатасарай» проявляет интерес к форварду «Зенита» Фелипе Аугусто.",
+        "cats": [
+          "Футбол",
+          "РПЛ",
+          "Турция",
+          "ФК Зенит",
+          "Трансферы",
+          "ФК Галатасарай",
+          "Фелипе Аугусто",
+          "news",
+          "breaking"
+        ]
+      },
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6743314-galatasaraj-proyavlyaet-interes-e-forvardu-zenita-felipe-augusto-star.html",
+        "checkedAt": "2026-12-16T21:11:30.708Z",
+        "hash": "c965c7daadddd1b9ec8d719d8269469f70a0b89a930c07c6c57afe0ed2bc46dd"
+      },
+      "editorialReviewId": "q0e8152da0cb589f496c1"
+    }
+  },
+  {
     "id": "q3b67a7fbc8eab61bac41",
     "receivedAt": "2026-12-16T20:42:31.562Z",
     "kind": "news",
