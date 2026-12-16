@@ -1,20 +1,15 @@
 {
   "runId": null,
   "usage": {
-    "inputTokens": 9056,
-    "outputTokens": 849
+    "inputTokens": 2424,
+    "outputTokens": 140
   },
   "photos": 0,
-  "started": "2026-12-16T12:42:05.243Z",
-  "lastSuccess": "2026-12-16T12:42:25.919Z",
+  "started": "2026-12-16T13:11:04.082Z",
+  "lastSuccess": "2026-12-16T13:11:14.167Z",
   "state": "success",
-  "published": 2,
-  "rejected": 1,
-  "events": [
-    {
-      "kind": "skipped",
-      "text": "отклонено: Перед матчем «Црвена Звезда» — «Трабзонспор» в Лиге конференций почтут память погибших при взрыве в Сербии → skip: проверка фактов: пустой или слишком длинный заголовок/анонс"
-    }
-  ],
-  "finished": "2026-12-16T12:42:25.919Z"
+  "published": 1,
+  "rejected": 0,
+  "events": [],
+  "finished": "2026-12-16T13:11:14.167Z"
 }
