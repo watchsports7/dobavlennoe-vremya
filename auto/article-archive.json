@@ -1,5 +1,61 @@
 [
   {
+    "id": "aq4yl6o-gcqz",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "Манчестер Юнайтед может продать Зиркзе и Хевена",
+    "lede": "По информации Mirror, «Манчестер Юнайтед» может расстаться с нападающим Джошуа Зиркзе и защитником Эйденом Хевеном в зимнее трансферное окно.",
+    "read": 1,
+    "body": [
+      "Клуб рассчитывает приобрести новых игроков, но ограничен в средствах из-за растущих долгов. Деньги от возможных продаж могут помочь «Манчестер Юнайтед» усилить состав."
+    ],
+    "background": [
+      "Летом клуб потратил 155 миллионов фунтов на Карлоса Балеба, Юри Тилеманса и Андрея Сантоса. В нынешнем сезоне Зиркзе провёл 17 матчей во всех турнирах, забил 2 гола и сделал 1 результативную передачу. На счету Хевена 12 матчей. «Манчестер Юнайтед» с 11 очками занимает 19-е место в турнирной таблице чемпионата Англии."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/england/news/istochnik-manchester-yunayted-mozhet-rasstatsya-s-zirkze-i-hevenom-radi-usileniya-sostava-2486931/"
+    },
+    "added": "2026-12-16T15:28:00.641Z",
+    "sourcePublished": "2026-12-16T12:58:00.000Z",
+    "origin": "manual",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Источник: «Манчестер Юнайтед» может расстаться с Зиркзе и Хевеном ради усиления состава",
+      "text": "«Манчестер Юнайтед» может расстаться с нападающим Джошуа Зиркзе и защитником Эйденом Хевеном в зимнее трансферное окно.",
+      "cats": [
+        "Футбол - Англия"
+      ]
+    },
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/england/news/istochnik-manchester-yunayted-mozhet-rasstatsya-s-zirkze-i-hevenom-radi-usileniya-sostava-2486931/",
+      "checkedAt": "2026-12-16T15:11:45.383Z",
+      "hash": "793b40624bc5167d9fb29505818fd66b02e35ad62b341aa97f7092c65d788dd3"
+    },
+    "author": "",
+    "rights": {
+      "author": "",
+      "basis": "unknown",
+      "url": "",
+      "checked": "",
+      "editor": ""
+    },
+    "modified": "2026-12-16T15:28:04.300Z",
+    "featured": false,
+    "editorialReviewed": {
+      "queueId": "q109c7867a415588fc2f3",
+      "at": "2026-12-16T15:28:00.638Z"
+    }
+  },
+  {
     "id": "aq0gjuo-2hpg",
     "type": "news",
     "cat": "Новости",
@@ -187,7 +243,7 @@
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jMzZjamdxnXJNDP6wwuPYSozJvNRs7j5JHfUZfQbqKihZndzk0rSDqmJN7nUZ4iJ4R2g7wobfVkzq132jaxY97-c8UYpDiY9BSJ0d71P0l7mqTDWhEhLrFXSYUGFh_Owg-MQgJ-S8_xvIn-pzx1W-M2WgKvGZgPI9W9rZTw-Ct7aoBx0RweTaEq6axdthr1y6cHagPzBZVf_HHPSTU8pb9BknLcUtMIaiCIPnGNytvNIJhV326fAd33qC0lcShOVGDw4mOcDXD9zchcZhQJhuBvNuyh5SkP7dKjuiMQT-w1oDiKQ2toPLWUGWox64wqLmIhKYKE1L9jSM2NQPYg-Yg",
     "posterUpdated": "2026-12-16T13:11:13.622Z",
-    "videoCheckedAt": "2026-12-16T15:11:49.816Z",
+    "videoCheckedAt": "2026-12-16T15:28:00.643Z",
     "videoUnavailable": true,
     "videoIssue": "source-unavailable"
   },
