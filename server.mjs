@@ -13,6 +13,8 @@ import {editorLock,syncEditor,publishEditor} from './auto/editor-publish.mjs';
 import {prepareTelegramVideo,cachedTelegramVideo} from './auto/telegram-preview.mjs';
 import {readEditorialQueue,saveEditorialQueue,queueRevision,editorialMediaFile} from './auto/editorial-queue.mjs';
 import {botStatus,setBotEnabled} from './auto/dashboard.mjs';
+import {createStats} from './auto/metrika-stats.mjs';
+const visitorStats=createStats();
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -69,6 +71,11 @@ const server = http.createServer(async (req, res) => {
     if(url.pathname==='/_editor-auth'){res.writeHead(editorSessions.valid(req.headers.cookie)?204:401,{'cache-control':'no-store'});return res.end();}
     if (url.pathname.startsWith('/api/')) {
       if (!guard(req)) return json(res, 403, { error: 'forbidden' });
+      if(url.pathname==='/api/analytics'){
+        if(!editorSessions.valid(req.headers.cookie))return json(res,401,{error:'Требуется вход редактора.'});
+        if(req.method!=='GET')return json(res,405,{error:'Метод не разрешён.'});
+        return json(res,200,await visitorStats(url.searchParams.get('period')||'today'));
+      }
       if(url.pathname==='/api/review'&&req.method==='GET')return json(res,200,{items:reviewContent(readData().articles)});
       if(url.pathname==='/api/recover'&&req.method==='POST'){
         let data;try{data=JSON.parse(await body(req,4096));}catch{return json(res,400,{error:'invalid request'});}
@@ -162,7 +169,7 @@ const server = http.createServer(async (req, res) => {
     // static files
     let rel = decodeURIComponent(url.pathname);
     if (rel.endsWith('/')) rel += 'index.html';
-    if(!/^(?:\/(?:index\.html|analytics\.js|analytics\.css|styles\.css|app\.js|features\.js|reading\.js|video-media\.js|reader\.js|engagement\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html|about\.html|advertising\.html|contacts\.html|storage\.html|storage\.js|sheet-swipe\.js|news\.css|club-follow\.js|club-matching\.js|highlights\.js|editor-tools\.js|login\.html|login\.js|sitemap\.xml|migration\.js|robots\.txt)|\/(?:news|teams|guides|insights|digest)\/[a-zA-Z0-9_-]+\.html|\/admin\/(?:index\.html|admin\.js|bot\.js|review\.js|editorial\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
+    if(!/^(?:\/(?:index\.html|analytics\.js|analytics\.css|styles\.css|app\.js|features\.js|reading\.js|video-media\.js|reader\.js|engagement\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html|about\.html|advertising\.html|contacts\.html|storage\.html|storage\.js|sheet-swipe\.js|news\.css|club-follow\.js|club-matching\.js|highlights\.js|editor-tools\.js|login\.html|login\.js|sitemap\.xml|migration\.js|robots\.txt)|\/(?:news|teams|guides|insights|digest)\/[a-zA-Z0-9_-]+\.html|\/admin\/(?:index\.html|admin\.js|bot\.js|stats\.js|review\.js|editorial\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
     const file = path.normalize(path.join(ROOT, rel));
     if (!file.startsWith(ROOT + path.sep) || /(^|[\\/])server\.mjs$/.test(file) || /[\\/]\./.test(file.slice(ROOT.length))) {
       res.writeHead(404); return res.end('Not found');

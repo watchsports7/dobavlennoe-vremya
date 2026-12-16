@@ -38,6 +38,7 @@
   .status.err { color: var(--red); }
   [hidden] { display: none !important; }
 .bot-dashboard{max-width:1160px;margin:20px auto 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.bot-dashboard__head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.bot-dashboard h2{font-size:18px;margin:0}.bot-dashboard a{color:var(--lime)}#bot-metrics{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted)}#bot-events{max-height:240px;overflow:auto;padding-left:24px;font-size:13px}#bot-events li{margin:8px 0}.bot-dashboard details{margin-top:16px}#bot-message{color:var(--lime)}
+.stats-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}.stats-value{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px}.stats-value strong{display:block;font-size:32px;color:var(--lime)}.stats-value span{color:var(--muted)}#stats-period{width:auto;display:inline-block}
 </style>
 </head>
 <body>
@@ -52,6 +53,7 @@
   <span id="editor-analytics-status" class="status"></span>
   <span class="status" id="status" role="status"></span>
 </header>
+<section class="bot-dashboard" aria-labelledby="stats-title"><div class="bot-dashboard__head"><h2 id="stats-title">Посещаемость</h2><div><label for="stats-period">Период</label> <select id="stats-period"><option value="today">Сегодня</option><option value="yesterday">Вчера</option><option value="week">7 дней</option><option value="month">30 дней</option></select> <button type="button" id="stats-refresh">Обновить</button></div></div><p id="stats-status" role="status">Получаем статистику…</p><div id="stats-values" class="stats-values"></div><p id="stats-details" class="hint"></p><p class="hint">Посетители — уникальные браузеры по оценке Метрики; визиты — посещения; просмотры — открытые страницы и новости. Ваши заходы исключаются после входа в редактор на каждом используемом устройстве. Автоматические проверки сайта не отправляют события. Фильтр Метрики убирает распознанных роботов и не гарантирует обнаружение каждого бота. Статистика учитывает только посетителей, согласившихся на аналитику, и поступает с задержкой.</p><a href="https://metrika.yandex.ru/dashboard?id=115109079" target="_blank" rel="noopener noreferrer">Открыть Метрику</a></section>
 <section class="bot-dashboard" aria-labelledby="bot-title"><div class="bot-dashboard__head"><h2 id="bot-title">Контроль бота</h2><div><button type="button" id="bot-refresh">Обновить</button> <button type="button" id="bot-toggle" disabled>Загрузка…</button></div></div><p id="bot-summary" role="status">Получаем состояние GitHub…</p><div id="bot-metrics"></div><details><summary>Почему новости пропущены</summary><ul id="bot-events"></ul></details><p id="bot-message" role="status"></p><a id="bot-run" target="_blank" rel="noopener">Последний запуск</a></section>
 <section class="bot-dashboard"><h2>Проверка публикаций</h2><p>Повторы, полнота фактов и учёт прав. Документы о разрешениях проверяются отдельно.</p><button id="content-review-button" type="button">Проверить ленту</button><div id="content-review-output" role="status"></div></section>
 <section class="bot-dashboard" aria-labelledby="editorial-title"><div class="bot-dashboard__head"><h2 id="editorial-title">Ожидают проверки редактора</h2><button type="button" id="editorial-refresh">Обновить очередь</button></div><p>Спорные новости и видео публикуются только после вашей проверки. Открытие черновика ничего не публикует.</p><p id="editorial-status" role="status"></p><div id="editorial-items" class="list"></div><details><summary>Как бот выбирал новости в последнем сборе</summary><ul id="editorial-selection"></ul></details></section>
@@ -137,6 +139,7 @@
     <p class="hint">«Добавить в список» кладёт карточку в список слева. «Сохранить на сайт» записывает весь список на сайт и сам добавляет открытую в форме карточку.</p>
   </form>
 </main>
+<script src="stats.js"></script>
 <script src="bot.js"></script>
 <script src="admin.js"></script>
 <script src="review.js"></script>

@@ -12,7 +12,7 @@ import {publicFiles} from '../auto/publish-public.mjs';
 test('Editor: stale drafts cannot overwrite news; private files and foreign hosts are blocked',async()=>{
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'f90-editor-test-'));
  const free=net.createServer();free.listen(0,'127.0.0.1');await once(free,'listening');const port=free.address().port;await new Promise(r=>free.close(r));
- for(const file of ['auto/source-evidence.mjs','reading.js','video-media.js','auto/quality.mjs','auto/required-facts.mjs','auto/content-review.mjs','auto/article-archive.mjs','auto/editorial-queue.mjs','server.mjs','auto/editor-publish.mjs','auto/editor-session.mjs','auto/editor-password.mjs','auto/editor-recovery.mjs','auto/dashboard.mjs','auto/telegram-preview.mjs']){
+ for(const file of ['auto/metrika-stats.mjs','auto/source-evidence.mjs','reading.js','video-media.js','auto/quality.mjs','auto/required-facts.mjs','auto/content-review.mjs','auto/article-archive.mjs','auto/editorial-queue.mjs','server.mjs','auto/editor-publish.mjs','auto/editor-session.mjs','auto/editor-password.mjs','auto/editor-recovery.mjs','auto/dashboard.mjs','auto/telegram-preview.mjs']){
   await fs.mkdir(path.dirname(path.join(root,file)),{recursive:true});await fs.copyFile(new URL('../'+file,import.meta.url),path.join(root,file));
  }
  await fs.symlink(fileURLToPath(new URL('../node_modules',import.meta.url)),path.join(root,'node_modules'),'junction');
@@ -23,6 +23,8 @@ test('Editor: stale drafts cannot overwrite news; private files and foreign host
   const url='http://127.0.0.1:'+port;
   const headers={'x-admin':'1','content-type':'application/json'};
   assert.equal((await fetch(url+'/api/data')).status,403);
+  assert.equal((await fetch(url+'/api/analytics',{headers})).status,401);
+  assert.equal((await fetch(url+'/api/analytics')).status,403);
   const denied=await fetch(url+'/api/login',{method:'POST',headers,body:JSON.stringify({username:'invalid-user',password:'synthetic-test-only',client:'web-form-v3'})});
   assert.equal(denied.status,401);const failure=await denied.json();assert.match(failure.incident,/^[a-f0-9-]{36}$/);assert.equal(failure.error,'invalid credentials');assert.ok(!JSON.stringify(failure).includes('synthetic-test-only'));
 
