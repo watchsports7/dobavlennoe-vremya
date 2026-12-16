@@ -28,6 +28,24 @@ test('An invented background year is rejected before the model fact-check and ca
  const card=await rewrite(item);assert.equal(card.skip,false);assert.equal(calls,2);assert.equal(checks,1);assert.match(notes[1],/2001/);
 });
 
+test('Rejected drafts are available for diagnosis and never returned as publishable cards',async()=>{
+ const attempts=[];let checks=0;
+ const invalid={...structuredClone(draft),background:['Петров выступает за клуб с 2001 года.']};
+ const rewrite=createRewriter({ask:async()=>structuredClone(invalid),verify:async()=>{checks++;return {supported:true,complete:true};},onAttempt:entry=>attempts.push(entry)});
+ const card=await rewrite(item);
+ assert.equal(card.skip,true);assert.equal(checks,0);assert.equal(attempts.length,2);
+ assert.deepEqual(attempts.map(a=>a.attempt),[1,2]);assert.match(attempts[1].issue,/2001/);
+ assert.deepEqual(attempts[1].draft,invalid);attempts[0].draft.title='Изменено';assert.equal(attempts[1].draft.title,draft.title);
+ assert.equal(card.title,undefined);
+});
+
+test('A player record remains news even when the source also contains a match score',async()=>{
+ const source={title:'Джексон первым с 2006 года оформил выездной хет-трик за Астон Виллу',text:'Николас Джексон забил три гола за Астон Виллу в гостевом матче с Ковентри (6:0). Последний такой хет-трик был в 2006 году.'};
+ const card={skip:false,type:'news',cat:'Новости',title:'Джексон оформил первый с 2006 года выездной хет-трик за Астон Виллу',lede:'Николас Джексон забил три мяча за Астон Виллу во встрече с Ковентри (6:0).',body:[],background:[]};
+ let checks=0;const rewrite=createRewriter({ask:async()=>structuredClone(card),verify:async()=>{checks++;return {supported:true,complete:true,issues:[]};}});
+ const result=await rewrite(source);assert.equal(result.type,'news');assert.equal(result.match,undefined);assert.equal(checks,1);
+});
+
 test('A short source never forces invented context; clickbait and long headlines are rejected',async()=>{
  const rewrite=createRewriter({ask:async()=>({...structuredClone(draft),background:[]}),verify:async()=>({supported:true,complete:true,issues:[]})});
  assert.deepEqual((await rewrite(item)).background,[]);

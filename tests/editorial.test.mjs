@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
-import {excludedReason,rubricOf,validateCard,duplicateOf,parseModelJson,remainingNewsBudget,remainingVideoBudget} from '../auto/quality.mjs';
+import {excludedReason,rubricOf,validateCard,duplicateOf,parseModelJson,remainingNewsBudget,remainingVideoBudget,entityPosition} from '../auto/quality.mjs';
 import {createCardModel,createFactVerifier} from '../auto/model.mjs';
 import {articleLinks,imageCandidates,matchArticle,createPhotoFinder} from '../auto/photos.mjs';
 
@@ -32,6 +32,24 @@ test('Счёт проверяется вместе с командами; цве
  assert.match(validateCard({...card,match:{...card.match,home:'Байер',away:'Вердер'}},item),/порядок/);
  assert.match(validateCard({...card,match:{...card.match,home:'Зенит'}},item),/команды/);
 });
+test('Названия клубов распознаются в падежах без совпадений с чужими клубами',()=>{
+ for(const text of ['игрок Астон Виллы','выступает за «Астон Виллу»','встреча с Астон Виллой'])assert.ok(entityPosition(text,'Астон Вилла')>=0,text);
+ assert.ok(entityPosition('матч против Санкт-Петербурга','Санкт-Петербург')>=0);
+ assert.ok(entityPosition('игра с «Балтикой»','ФК Балтика')>=0);
+ for(const [text,name] of [['Байерн','Байер'],['Байерна','Байер'],['Спартаковец','Спартак'],['Динамо Махачкала','Динамо Москва'],['Манчестер Сити','Манчестер Юнайтед'],['Зенитовый','Зенит']])assert.equal(entityPosition(text,name),-1,text+' / '+name);
+});
+
+test('Склонение названия не мешает проверить матч, но неверный счёт и команды отклоняются',()=>{
+ const item={title:'Зенит дома обыграл Балтику 3:0',text:'Зенит победил Балтику со счётом 3:0.'};
+ const card={...news,type:'match',cat:'Матч',title:item.title,lede:item.text,body:[],match:{home:'Зенит',away:'Балтика',hs:3,as:0}};
+ assert.equal(validateCard(card,item),'');
+ assert.match(validateCard({...card,match:{...card.match,hs:0,as:3}},item),/счёт/);
+ assert.match(validateCard({...card,match:{...card.match,home:'Балтика',away:'Зенит'}},item),/порядок/);
+ assert.match(validateCard({...card,match:{...card.match,away:'Бавария'}},item),/команды/);
+ assert.match(validateCard({...card,match:{...card.match,away:'Зенит'}},item),/одна/);
+ assert.match(validateCard({...card,match:{...card.match,hs:'3'}},item),/целых числа/);
+});
+
 test('Дубли и новые события одной команды различаются',()=>{
  const old={type:'news',title:'Валид Реграги возглавил Ренн'};
  assert.equal(duplicateOf({...old,title:'Валид Реграги стал тренером Ренна'},[old]),old);

@@ -10,8 +10,14 @@ const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 
 export async function previewRewrite(article,config,options={}){
  const source=await createSourceReader(options)({title:article.sourceSnapshot?.title||article.title,text:article.sourceSnapshot?.text||article.lede,source:article.src.name,link:article.src.url,rubric:article.rubric,cats:article.sourceSnapshot?.cats||[]});
- const rewrite=createRewriter({ask:createCardModel(config,EDITORIAL_SYSTEM,options),verify:createFactVerifier(config,options)});
- return {card:await rewrite(source,[]),sourceKind:source.sourceProof?.kind||'feed'};
+ const attempts=[];
+ const rewrite=createRewriter({ask:createCardModel(config,EDITORIAL_SYSTEM,options),verify:createFactVerifier(config,options),onAttempt:attempt=>attempts.push(attempt)});
+ return {card:await rewrite(source,[]),sourceKind:source.sourceProof?.kind||'feed',attempts};
+}
+
+function printDraft(card){
+ console.log('\nЗАГОЛОВОК\n'+(card.title||'')+'\n\nЛИД\n'+(card.lede||'')+'\n\nСОБЫТИЕ\n'+(Array.isArray(card.body)?card.body.join('\n\n'):'Некорректный формат тела'));
+ console.log('\nБЭКГРАУНД\n'+(Array.isArray(card.background)&&card.background.length?card.background.join('\n\n'):'Подтверждённая предыстория не добавлена.'));
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
@@ -22,12 +28,15 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
   const article=id?list.find(a=>a.id===id):list.find(a=>a.src.name==='Спорт-Экспресс')||list[0];
   if(!article)throw Error('Не найдена новость для примера');
   console.log('Проверка рерайта. Сайт и список новостей не изменяются.');
+  console.log('Пример:',article.id,'—',article.title);
   const result=await previewRewrite(article,JSON.parse(fs.readFileSync(path.join(ROOT,'auto/config.json'),'utf8')));
   console.log('Данные для пересказа:',result.sourceKind==='article'?'текст статьи':'доступное описание');
-  if(result.card.skip)console.log('Не прошла проверку:',result.card.reason);
-  else{
-   console.log('\nЗАГОЛОВОК\n'+result.card.title+'\n\nЛИД\n'+result.card.lede+'\n\nСОБЫТИЕ\n'+(result.card.body.join('\n\n')||'Нет дополнительных подтверждённых подробностей.'));
-   console.log('\nБЭКГРАУНД\n'+(result.card.background.join('\n\n')||'В переданных данных нет подтверждённой предыстории. В публикацию служебная фраза не добавляется.'));
+  if(result.card.skip){
+   console.log('Не прошла проверку:',result.card.reason);
+   for(const attempt of result.attempts)console.log('Попытка '+attempt.attempt+': '+attempt.issue);
+   const last=result.attempts.at(-1)?.draft;
+   if(last){console.log('\nОТКЛОНЁННЫЙ ВАРИАНТ — только для проверки, не публикуется.');printDraft(last);if(last.match)console.log('\nПОЛЯ МАТЧА\n'+JSON.stringify(last.match,null,2));}
   }
+  else printDraft(result.card);
  }catch(e){console.error('Проверка не завершена:',e.message);process.exitCode=1;}
 }

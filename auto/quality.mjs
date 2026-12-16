@@ -53,7 +53,26 @@ export function duplicateOf(card,recent){
  return null;
 }
 const types=['news','match','transfer','injury','quote'];const cats=['Матч','Трансфер','Травма','Цитата','Новости','Слух','Судейство'];
-const entityPresent=(s,name)=>{const n=normalize(name);return n.length>=2&&s.includes(n);};
+const entityText=s=>normalize(s).replace(/[‐‑‒–—−]/g,'-');
+const reEscape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function entityWordForms(word){
+ const forms=new Set([word]);
+ if(/^[а-я]{4,}$/u.test(word)){
+  if(word.endsWith('а'))for(const end of ['а','ы','е','у','ой','ою'])forms.add(word.slice(0,-1)+end);
+  else if(word.endsWith('я'))for(const end of ['я','и','е','ю','ей','ею'])forms.add(word.slice(0,-1)+end);
+  else if(/[йь]$/u.test(word))for(const end of [word.slice(-1),'я','ю','ем','е'])forms.add(word.slice(0,-1)+end);
+  else if(/[бвгджзклмнпрстфхцчшщ]$/u.test(word))for(const end of ['а','у','ом','е'])forms.add(word+end);
+ }
+ return [...forms].map(reEscape).join('|');
+}
+export function entityPosition(text,name){
+ if(typeof name!=='string')return -1;
+ const n=entityText(name).replace(/^фк\s+/u,'');if(n.length<2)return -1;
+ const pattern=n.split(/[\s-]+/).map(w=>'(?:'+entityWordForms(w)+')').join('[\\s-]+');
+ const found=new RegExp('(^|[^\\p{L}\\p{N}])('+pattern+')(?=$|[^\\p{L}\\p{N}])','u').exec(entityText(text));
+ return found?found.index+found[1].length:-1;
+}
+const entityPresent=(s,name)=>entityPosition(s,name)>=0;
 export function sourceQualityIssue(item){
  const required=requiredFacts(item);if(required.sourceIssue)return required.sourceIssue;
  const text=normalize(item.title+' '+item.text);
@@ -87,9 +106,13 @@ export function validateCard(out,item){
  if(src.includes('пенальти')&&!src.includes('штрафных')&&normalize(all).includes('штрафных'))return 'пенальти ошибочно названы штрафными';
  if(/официально|подтвердил[а-я]* переход/u.test(normalize(out.title))&&!/официальн|пресс-служб|объявил|подтвердил|подписал/u.test(src))return 'неподтверждённая официальность';
  if(out.type==='match'){
-  const m=out.match;if(!m||!entityPresent(src,m.home)||!entityPresent(src,m.away)||normalize(m.home)===normalize(m.away)||![m.hs,m.as].every(n=>Number.isInteger(n)&&n>=0&&n<=30))return 'команды или счёт не подтверждены источником';
+  const m=out.match;if(!m)return 'не заполнены команды и счёт матча';
+  if(!entityPresent(src,m.home))return 'название команды «'+String(m.home||'')+'» не подтверждено текстом';
+  if(!entityPresent(src,m.away))return 'название команды «'+String(m.away||'')+'» не подтверждено текстом';
+  if(entityPresent(m.home,m.away)||entityPresent(m.away,m.home))return 'вместо двух разных команд указана одна';
+  if(![m.hs,m.as].every(n=>Number.isInteger(n)&&n>=0&&n<=30))return 'счёт должен содержать два целых числа от 0 до 30';
   const score=new RegExp('(^|[^0-9])'+m.hs+'\\s*[:–-]\\s*'+m.as+'(?=$|[^0-9])','u');if(!score.test(src))return 'счёт не найден в источнике';
-  if(src.indexOf(normalize(m.home))>src.indexOf(normalize(m.away)))return 'порядок команд у счёта не подтверждён';
+  if(entityPosition(src,m.home)>entityPosition(src,m.away))return 'порядок команд у счёта не подтверждён; не угадывай хозяев и гостей, при неопределённости используй news';
  }
  if(out.type==='transfer'){const t=out.transfer;if(!t||![t.player,t.from,t.to].every(n=>entityPresent(src,n)))return 'участники трансфера не подтверждены источником';}
  if(out.type==='quote'){const q=out.quote;if(!q?.text||!src.includes(normalize(q.text)))return 'цитата не дословная';}
