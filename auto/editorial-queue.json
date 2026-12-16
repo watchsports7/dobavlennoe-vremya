@@ -1,5 +1,140 @@
 [
   {
+    "id": "qeec3f9aa276390f252ff",
+    "receivedAt": "2026-12-16T19:42:45.295Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743198-mourinyu-soobschil-o-povrezhdenii-vinisiusa-pered-matchem-kubka-ispanii.html",
+      "published": "2026-12-16T19:27:36.000Z"
+    },
+    "teaser": "Главный тренер мадридского «Реала» Жозе Моуринью рассказал о состоянии бразильского нападающего Винисиуса Жуниора в преддверии встречи 1/16 финала Кубка Испании с «Реалом Авила».",
+    "reason": "Информация о состоянии игрока перед матчем",
+    "assessment": {
+      "action": "review",
+      "event": "injury",
+      "id": "n0",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Информация о состоянии игрока перед матчем",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 60
+    },
+    "draft": {
+      "id": "aqivm80-md6c",
+      "type": "news",
+      "cat": "Травма",
+      "rubric": "Испания",
+      "league": "Испания",
+      "title": "Винисиус Жуниор получил повреждение перед матчем Кубка Испании",
+      "lede": "Главный тренер мадридского «Реала» Жозе Моуринью сообщил о состоянии бразильского нападающего Винисиуса Жуниора перед встречей 1/16 финала Кубка Испании с «Реалом Авила».",
+      "read": 1,
+      "body": [
+        "Главный тренер мадридского «Реала» Жозе Моуринью рассказал о повреждении Винисиуса Жуниора."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6743198-mourinyu-soobschil-o-povrezhdenii-vinisiusa-pered-matchem-kubka-ispanii.html"
+      },
+      "added": "2026-12-16T19:42:45.290Z",
+      "sourcePublished": "2026-12-16T19:27:36.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 60
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "Моуринью сообщил о повреждении Винисиуса перед матчем Кубка Испании",
+        "text": "Главный тренер мадридского «Реала» Жозе Моуринью рассказал о состоянии бразильского нападающего Винисиуса Жуниора в преддверии встречи 1/16 финала Кубка Испании с «Реалом Авила».",
+        "cats": [
+          "Футбол",
+          "Испания",
+          "ФК Реал Мадрид",
+          "Винисиус Жуниор",
+          "Сантьяго Моуриньо",
+          "news"
+        ]
+      },
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6743198-mourinyu-soobschil-o-povrezhdenii-vinisiusa-pered-matchem-kubka-ispanii.html",
+        "checkedAt": "2026-12-16T19:42:40.244Z",
+        "hash": "58e7c144546829d2da5d7a970769eeaaa50718dcb12d19bc5dc4a97ee7505312"
+      },
+      "editorialReviewId": "qeec3f9aa276390f252ff"
+    }
+  },
+  {
+    "id": "q3842c8dc159364a9a587",
+    "receivedAt": "2026-12-16T19:42:40.230Z",
+    "kind": "news",
+    "source": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/rfpl/news/istochnik-lokomotiv-soglasilsya-na-usloviya-berdyeva-trener-mozhet-prinyat-reshenie-posle-20-dekabrya-2487051/",
+      "published": "2026-12-16T19:14:00.000Z"
+    },
+    "teaser": "Главный тренер «Турана» Курбан Бердыев сообщил руководству азербайджанского клуба, что «Локомотив» готов принять его условия, сообщает Sportinfo.az.",
+    "reason": "Слухи о возможном назначении тренера",
+    "assessment": {
+      "action": "review",
+      "event": "appointment",
+      "id": "n3",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Слухи о возможном назначении тренера",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 68
+    },
+    "draft": {
+      "id": "aqie4lc-38d9",
+      "type": "news",
+      "cat": "Слух",
+      "rubric": "Россия",
+      "league": "Россия",
+      "title": "Бердыев может возглавить «Локомотив» после 20 декабря",
+      "lede": "Главный тренер «Турана» Курбан Бердыев сообщил, что «Локомотив» готов принять его условия и рассматривает возможность его возвращения в Россию после 20 декабря.",
+      "read": 1,
+      "body": [
+        "По информации источника, Бердыев подтвердил, что получил предложение от московского клуба и рассматривает возможность возвращения в Россию. Тренер также сообщил, что представители «Локомотива» звонят ему почти каждый день и готовы согласиться на его требования. Бердыев высоко оценил вероятность своего ухода из «Турана». Окончательное решение он намерен принять после 20 декабря."
+      ],
+      "background": [
+        "Ранее сообщалось, что Бердыев настаивал на трёхлетнем контракте, полной самостоятельности в вопросах трансферов и увеличении бюджета на новых игроков. «Локомотив» первоначально предлагал специалисту двухлетнее соглашение с зарплатой 5 миллионов рублей в месяц. Бердыев возглавляет «Туран» с лета 2024 года. Его контракт с азербайджанским клубом рассчитан до 2028 года. Ранее тренер дважды выигрывал чемпионат России с «Рубином» (в 2008 и 2009 годах). «Локомотив» 17 ноября расторг контракт с Михаилом Галактионовым."
+      ],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Спорт-Экспресс",
+        "url": "https://www.sport-express.ru/football/rfpl/news/istochnik-lokomotiv-soglasilsya-na-usloviya-berdyeva-trener-mozhet-prinyat-reshenie-posle-20-dekabrya-2487051/"
+      },
+      "added": "2026-12-16T19:42:40.223Z",
+      "sourcePublished": "2026-12-16T19:14:00.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 60
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "Источник: «Локомотив» согласился на условия Бердыева, тренер может принять решение после 20 декабря",
+        "text": "Главный тренер «Турана» Курбан Бердыев сообщил руководству азербайджанского клуба, что «Локомотив» готов принять его условия, сообщает Sportinfo.az.",
+        "cats": [
+          "Футбол - РПЛ"
+        ]
+      },
+      "sourceProof": {
+        "kind": "article",
+        "url": "https://www.sport-express.ru/football/rfpl/news/istochnik-lokomotiv-soglasilsya-na-usloviya-berdyeva-trener-mozhet-prinyat-reshenie-posle-20-dekabrya-2487051/",
+        "checkedAt": "2026-12-16T19:42:34.779Z",
+        "hash": "bad7838af368be511dd41324a91edde2348a1d7b429b9b3731f738bb937884b7"
+      },
+      "editorialReviewId": "q3842c8dc159364a9a587"
+    }
+  },
+  {
     "id": "q41b66ef73346208a239c",
     "receivedAt": "2026-12-16T19:11:19.130Z",
     "kind": "news",

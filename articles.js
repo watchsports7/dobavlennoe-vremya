@@ -5,6 +5,55 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "aqidyf4-61v0",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Франция",
+    "league": "Франция",
+    "title": "Матвей Сафонов стал обладателем Межконтинентального кубка ФИФА",
+    "lede": "Вратарь «ПСЖ» Матвей Сафонов выиграл Межконтинентальный кубок ФИФА, победив в финале «Мамелоди Сандаунз» со счётом 2:0.",
+    "read": 1,
+    "body": [
+      "Первый гол на 44-й минуте забил Ферран Торрес, а Кантен Нджанту удвоил преимущество парижан в концовке матча. Сафонов сделал один сейв."
+    ],
+    "background": [
+      "Сафонов играет за «ПСЖ» с лета 2024 года и за это время дважды становился чемпионом Франции, победителем Лиги чемпионов, обладателем Суперкубка УЕФА и Межконтинентального кубка ФИФА. Также 27-летний голкипер становился обладателем Кубка и Суперкубка Франции."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743176-matvej-safonov-podnyal-nad-golovoj-kubok-fifa-pszh-vruchili-trofej-za-pobedu-v-turnire.html"
+    },
+    "added": "2026-12-16T19:42:33.523Z",
+    "sourcePublished": "2026-12-16T19:13:52.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Матвей Сафонов поднял над головой Кубок ФИФА, «ПСЖ» вручили трофей за победу в турнире",
+      "text": "Российский голкипер «ПСЖ» Матвей Сафонов поднял над головой Межконтинентальный кубок ФИФА.",
+      "cats": [
+        "Футбол",
+        "Франция",
+        "Фото",
+        "ФК ПСЖ",
+        "Матвей Сафонов",
+        "Мамелоди Сандаунз",
+        "news",
+        "breaking"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6743176-matvej-safonov-podnyal-nad-golovoj-kubok-fifa-pszh-vruchili-trofej-za-pobedu-v-turnire.html",
+      "checkedAt": "2026-12-16T19:42:15.973Z",
+      "hash": "a602545f19f0dc2e44701ae51bc39b571f748278a91611faa13590318392bed9"
+    }
+  },
+  {
     "id": "aqggolc-oqpr",
     "type": "injury",
     "cat": "Травма",
@@ -605,7 +654,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jMzZjamdxnXJNDP6wwuPYSozJvNRs7j5JHfUZfQbqKihZndzk0rSDqmJN7nUZ4iJ4R2g7wobfVkzq132jaxY97-c8UYpDiY9BSJ0d71P0l7mqTDWhEhLrFXSYUGFh_Owg-MQgJ-S8_xvIn-pzx1W-M2WgKvGZgPI9W9rZTw-Ct7aoBx0RweTaEq6axdthr1y6cHagPzBZVf_HHPSTU8pb9BknLcUtMIaiCIPnGNytvNIJhV326fAd33qC0lcShOVGDw4mOcDXD9zchcZhQJhuBvNuyh5SkP7dKjuiMQT-w1oDiKQ2toPLWUGWox64wqLmIhKYKE1L9jSM2NQPYg-Yg",
     "posterUpdated": "2026-12-16T13:11:13.622Z",
-    "videoCheckedAt": "2026-12-16T18:13:42.977Z",
+    "videoCheckedAt": "2026-12-16T19:42:45.297Z",
     "videoUnavailable": true,
     "videoIssue": "source-unavailable"
   },
