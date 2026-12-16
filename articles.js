@@ -24,7 +24,7 @@ window.ARTICLES = [
       "name": "Спорт-Экспресс",
       "url": "https://www.sport-express.ru/football/england/news/istochnik-manchester-yunayted-mozhet-rasstatsya-s-zirkze-i-hevenom-radi-usileniya-sostava-2486931/"
     },
-    "added": "2026-12-16T15:28:00.641Z",
+    "added": "2026-12-16T15:11:49.808Z",
     "sourcePublished": "2026-12-16T12:58:00.000Z",
     "origin": "manual",
     "editorialPriority": {
@@ -54,11 +54,7 @@ window.ARTICLES = [
       "editor": ""
     },
     "modified": "2026-12-16T15:28:04.300Z",
-    "featured": false,
-    "editorialReviewed": {
-      "queueId": "q109c7867a415588fc2f3",
-      "at": "2026-12-16T15:28:00.638Z"
-    }
+    "featured": false
   },
   {
     "id": "aq0gjuo-2hpg",
@@ -248,7 +244,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jMzZjamdxnXJNDP6wwuPYSozJvNRs7j5JHfUZfQbqKihZndzk0rSDqmJN7nUZ4iJ4R2g7wobfVkzq132jaxY97-c8UYpDiY9BSJ0d71P0l7mqTDWhEhLrFXSYUGFh_Owg-MQgJ-S8_xvIn-pzx1W-M2WgKvGZgPI9W9rZTw-Ct7aoBx0RweTaEq6axdthr1y6cHagPzBZVf_HHPSTU8pb9BknLcUtMIaiCIPnGNytvNIJhV326fAd33qC0lcShOVGDw4mOcDXD9zchcZhQJhuBvNuyh5SkP7dKjuiMQT-w1oDiKQ2toPLWUGWox64wqLmIhKYKE1L9jSM2NQPYg-Yg",
     "posterUpdated": "2026-12-16T13:11:13.622Z",
-    "videoCheckedAt": "2026-12-16T15:28:00.643Z",
+    "videoCheckedAt": "2026-12-16T15:28:33.100Z",
     "videoUnavailable": true,
     "videoIssue": "source-unavailable"
   },
