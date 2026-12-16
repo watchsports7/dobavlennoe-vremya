@@ -1,5 +1,50 @@
 [
   {
+    "id": "apwcbfk-x5n5",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Англия",
+    "league": "АПЛ",
+    "title": "Суперкомпьютер Opta: у «Арсенала» 78,03% шансов на чемпионство в АПЛ",
+    "lede": "Суперкомпьютер Opta оценил шансы команд на чемпионство в английской Премьер-лиге сезона-2026/2027 после 15-го тура. У «Арсенала» — 78,03%.",
+    "read": 1,
+    "body": [
+      "Суперкомпьютер Opta проанализировал шансы команд английской Премьер-лиги на чемпионство после 15-го тура сезона 2026/2027."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6742368-superkompyuter-opta-ocenivaet-shansy-arsenala-na-chempionstvo-v-apl-v-78-03.html"
+    },
+    "added": "2026-12-16T09:11:19.429Z",
+    "sourcePublished": "2026-12-16T08:56:44.000Z",
+    "origin": "auto",
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Суперкомпьютер Opta оценивает шансы «Арсенала» на чемпионство в АПЛ в 78,03%",
+      "text": "Суперкомпьютер Opta оценил шансы команд на чемпионство в английской Премьер-лиге сезона-2026/2027 после 15-го тура.",
+      "cats": [
+        "Футбол",
+        "Англия",
+        "ФК Челси",
+        "ФК Манчестер Сити",
+        "ФК Ливерпуль",
+        "ФК Арсенал Лондон",
+        "ФК Брайтон энд Хоув Альбион",
+        "ФК Брентфорд",
+        "news",
+        "breaking"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6742368-superkompyuter-opta-ocenivaet-shansy-arsenala-na-chempionstvo-v-apl-v-78-03.html",
+      "checkedAt": "2026-12-16T09:11:12.855Z",
+      "hash": "42e09b6be73525f8d0252eb4bbb6072f2d1b0ec3fd943ed8234a361e426f1019"
+    }
+  },
+  {
     "id": "apu7i00-x2dj",
     "type": "news",
     "cat": "Слух",

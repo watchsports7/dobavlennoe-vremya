@@ -1,15 +1,20 @@
 {
   "runId": null,
   "usage": {
-    "inputTokens": 0,
-    "outputTokens": 0
+    "inputTokens": 6727,
+    "outputTokens": 531
   },
   "photos": 0,
-  "started": "2026-12-16T08:42:03.899Z",
-  "lastSuccess": "2026-12-16T08:42:09.968Z",
+  "started": "2026-12-16T09:11:03.224Z",
+  "lastSuccess": "2026-12-16T09:11:19.979Z",
   "state": "success",
-  "published": 0,
-  "rejected": 0,
-  "events": [],
-  "finished": "2026-12-16T08:42:09.968Z"
+  "published": 1,
+  "rejected": 1,
+  "events": [
+    {
+      "kind": "skipped",
+      "text": "отклонено: «Рубин» объявил о выкупе Жахонгира Урозова → skip: проверка фактов: участники трансфера не подтверждены источником"
+    }
+  ],
+  "finished": "2026-12-16T09:11:19.979Z"
 }
