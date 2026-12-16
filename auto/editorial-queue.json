@@ -1,5 +1,45 @@
 [
   {
+    "id": "q38f31d4c89de95f60116",
+    "receivedAt": "2026-12-16T22:11:43.829Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6742854-liverpul-bornmut-rezultat-matcha-16-dekabrya-schet-4-2-kubok-anglijskoj-ligi-2026-2027.html",
+      "published": "2026-12-16T21:53:34.000Z"
+    },
+    "teaser": "Завершён матч 1/4 финала Кубка английской лиги сезона-2026/2027, в котором играли «Ливерпуль» и «Борнмут».",
+    "reason": "конфликт источников: Дополнительные источники не удалось согласовать",
+    "assessment": {
+      "action": "publish",
+      "event": "result",
+      "id": "n1",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Результат матча 1/4 финала Кубка английской лиги",
+      "usefulness": 2,
+      "score": 70,
+      "rank": 70
+    },
+    "draft": {
+      "id": "review-84njr2",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Англия",
+      "league": "Англия",
+      "title": "«Ливерпуль» победил «Борнмут» и вышел в полуфинал Кубка английской лиги",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6742854-liverpul-bornmut-rezultat-matcha-16-dekabrya-schet-4-2-kubok-anglijskoj-ligi-2026-2027.html"
+      },
+      "origin": "manual",
+      "editorialReviewId": "q38f31d4c89de95f60116"
+    }
+  },
+  {
     "id": "q0e8152da0cb589f496c1",
     "receivedAt": "2026-12-16T21:11:33.664Z",
     "kind": "news",
