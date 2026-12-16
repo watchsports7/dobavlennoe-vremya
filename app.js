@@ -7,6 +7,10 @@
   var feed = document.getElementById('feed');
   var chipsEl = document.getElementById('chips');
   var segs = document.getElementById('segs');
+  // Keep the indicator bounded even when hundreds of cards are in the feed.
+  segs.removeAttribute('aria-hidden');
+  if(!segs.querySelector('.segs__track'))segs.innerHTML='<div class="segs__track" role="progressbar" aria-label="Позиция в ленте" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span class="segs__fill"></span></div><span class="segs__count" aria-hidden="true"></span>';
+  var progressTrack=segs.querySelector('.segs__track'),progressFill=segs.querySelector('.segs__fill'),progressCount=segs.querySelector('.segs__count'),progressIndex='',progressTimer;
   var sheet = document.getElementById('sheet');
   var toastEl = document.getElementById('toast');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -158,7 +162,7 @@
       '<a class="credit-link" href="contacts.html">Контакты</a><a class="credit-link" href="storage.html">Cookies и настройки</a><a class="credit-link" href="about.html">О проекте</a><a class="credit-link" href="teams/">Клубы РПЛ</a><a class="credit-link" href="news/">Архив новостей</a><a class="credit-link" href="guides/">Справочник</a><a class="credit-link" href="digest/">Подборки «90 секунд»</a><a class="credit-link" href="insights/">РПЛ в цифрах</a><a class="credit-link" href="advertising.html">Рекламодателям</a></section>';
     feed.innerHTML = html;
     feed.scrollTop = 0;
-    segs.innerHTML = list.map(function () { return '<i></i>'; }).join('');
+    progressIndex='';
     buildLeft();
     watchVideos();
     update();
@@ -256,9 +260,19 @@
 
   function index() { return Math.round(feed.scrollTop / (feed.clientHeight || 1)); }
   function update() {
-    var i = Math.min(index(), list.length - 1);
-    var bars = segs.children;
-    for (var k = 0; k < bars.length; k++) bars[k].className = k < i ? 'is-done' : (k === i ? 'is-now' : '');
+    var at=Math.max(0,index()),i=Math.min(at,list.length-1),total=list.length,current=total?i+1:0;
+    segs.hidden=!total;
+    var key=at+':'+total;
+    if(key!==progressIndex){
+      progressIndex=key;
+      progressFill.style.width=(total?current/total*100:0)+'%';
+      progressTrack.setAttribute('aria-valuemax',String(total||1));
+      progressTrack.setAttribute('aria-valuenow',String(current));
+      progressTrack.setAttribute('aria-valuetext',at>=total?'Конец подборки':('Новость '+current+' из '+total));
+      progressCount.textContent=String(current).padStart(2,'0')+' / '+String(total).padStart(2,'0');
+      clearTimeout(progressTimer);segs.classList.add('is-visible');
+      progressTimer=setTimeout(function(){segs.classList.remove('is-visible');},2200);
+    }
     markLeft(i);
   }
   function go(d) {
