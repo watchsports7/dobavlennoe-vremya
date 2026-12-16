@@ -7,6 +7,14 @@
   if (window.F90Analytics) return;
 
   var started = false, choice = readChoice(), banner, lastPage='';
+  function excluded() {
+    if (typeof navigator !== 'undefined' && navigator.webdriver === true) return true;
+    if (new URL(location.href).searchParams.get('f90_test') === '1') return true;
+    try {
+      var editor = localStorage.getItem('f90-editor-tools');
+      return localStorage.getItem('f90-analytics-excluded') === '1' || editor === '1' || editor === 'off';
+    } catch (_) { return false; }
+  }
   function readChoice() {
     try {
       var record = JSON.parse(localStorage.getItem(KEY));
@@ -27,21 +35,21 @@
     } catch (_) { return ''; }
   }
   function sendPage(url, title) {
-    if (!started || choice !== 'granted') return;
+    if (!started || choice !== 'granted' || excluded()) return;
     if(lastPage===url)return;
     lastPage=url;
     window.ym(COUNTER_ID, 'hit', url, {title: title || document.title, referer: cleanUrl(document.referrer)});
   }
   var goals=['card_view','card_attention','article_open','bookmark_add','club_follow','video_play','video_complete','share_success','reader_mode','digest_open'];
   function event(name,params){
-    if(!started||choice!=='granted'||goals.indexOf(name)<0)return false;
+    if(!started||choice!=='granted'||excluded()||goals.indexOf(name)<0)return false;
     var safe={};
     ['article_id','club_id','mode','method'].forEach(function(k){if(typeof params?.[k]==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(params[k]))safe[k]=params[k];});
     if(Number.isFinite(params?.seconds))safe.seconds=Math.max(0,Math.min(600,Math.round(params.seconds)));
     window.ym(COUNTER_ID,'reachGoal',name,safe);return true;
   }
   function start() {
-    if (started || choice !== 'granted') return;
+    if (started || choice !== 'granted' || excluded()) return;
     started = true;
     window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
     window.ym.l = Date.now();
@@ -66,16 +74,18 @@
   }
   function updateStatus() {
     var status = document.getElementById('analytics-choice');
+    if (status && excluded()) { status.textContent = 'Посещения редактора и проверки в этом браузере не отправляются в статистику.'; return; }
     if (status) status.textContent = choice === 'granted' ? 'Статистика посещений включена.' : choice === 'denied' ? 'Статистика посещений отключена.' : 'Вы ещё не выбрали, разрешать ли статистику посещений.';
   }
   function openSettings() {
+    if (excluded()) { updateStatus(); return; }
     banner.hidden = false;
     reserveSpace();
     banner.querySelector('button').focus();
   }
   window.F90Analytics = {
     settings: openSettings,
-    allowed:function(){return started&&choice==='granted';},event:event,
+    allowed:function(){return started&&choice==='granted'&&!excluded();},event:event,
     article: function (id, title) {
       if (/^[a-zA-Z0-9_-]+$/.test(id)) sendPage(location.origin + '/news/' + id + '.html', title);
     },
@@ -86,7 +96,7 @@
   banner.className = 'analytics-notice';
   banner.setAttribute('aria-label', 'Настройки статистики посещений');
   banner.innerHTML = '<p>Разрешить Яндекс Метрике собирать статистику с cookies? <a href="/storage.html#analytics">Подробнее</a></p><div><button type="button" data-analytics-choice="granted">Разрешить</button><button type="button" data-analytics-choice="denied">Отказаться</button></div>';
-  banner.hidden = choice !== null;
+  banner.hidden = choice !== null || excluded();
   banner.addEventListener('click', function (event) {
     var button = event.target.closest('[data-analytics-choice]');
     if (button) setChoice(button.getAttribute('data-analytics-choice'));
@@ -99,10 +109,14 @@
     if (event.target.closest('[data-analytics-settings]')) openSettings();
   });
   window.addEventListener('storage', function (event) {
+    if (event.key === 'f90-analytics-excluded' || event.key === 'f90-editor-tools' || event.key === null) {
+      if (started && excluded()) { location.reload(); return; }
+      banner.hidden = choice !== null || excluded(); reserveSpace(); updateStatus();
+    }
     if (event.key === KEY || event.key === null) {
       choice = readChoice();
       if (started && choice !== 'granted') location.reload();
-      else { banner.hidden = choice !== null; reserveSpace();updateStatus(); if (choice === 'granted') start(); }
+      else { banner.hidden = choice !== null || excluded(); reserveSpace();updateStatus(); if (choice === 'granted') start(); }
     }
   });
   updateStatus();start();

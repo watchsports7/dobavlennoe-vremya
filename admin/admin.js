@@ -205,6 +205,7 @@
   $('editor-tools-toggle').addEventListener('click',function(){try{localStorage.setItem('f90-editor-tools',localStorage.getItem('f90-editor-tools')==='1'?'off':'1');toolsLabel();}catch(_){say('Браузер не разрешает сохранить настройку.',true);}});
   api('/api/data').then(function (d) {
     state.site = d.site; state.articles = d.articles; state.revision=d.revision;
+    try{localStorage.setItem('f90-analytics-excluded','1');$('editor-analytics-status').textContent='Ваши посещения в этом браузере не учитываются в Метрике.';}catch(_){$('editor-analytics-status').textContent='Для исключения ваших посещений разрешите хранение настроек сайта в браузере.';}
     try{if(localStorage.getItem('f90-editor-tools')!=='off')localStorage.setItem('f90-editor-tools','1');}catch(_){}
     toolsLabel();
     var editId=new URLSearchParams(location.search).get('edit');

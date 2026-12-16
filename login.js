@@ -24,6 +24,7 @@
    if(repeat)repeat.value='';
    if(recovery&&!response.ok){var issue=await response.json().catch(function(){return {};});throw Error(issue.error==='recovery invalid'?'Ссылка истекла или уже использована. Получите новую через SSH.':issue.error==='password requirements'?'Пароль должен содержать от 12 символов и занимать не более 128 байт, без переноса строки.':'Восстановление не завершено. Код HTTP: '+response.status+'.');}
    if(!response.ok){var detail=await response.json().catch(function(){return {};});throw Error(detail.error==='forbidden'?'Сервер отклонил проверку доступа (LOGIN_GUARD).':response.status===401||response.status===403?'Вход отклонён (LOGIN_CREDENTIALS). Проверка: '+(detail.incident||'нет кода; HTTP '+response.status)+'.':response.status===503&&detail.error==='password verification unavailable'?'Проверка пароля на сервере ещё не настроена (LOGIN_SETUP).':response.status===429||response.status===503?'Слишком много попыток. Подождите минуту.':'Сервер входа вернул ошибку '+response.status+'.');}
+   try{localStorage.setItem('f90-analytics-excluded','1');}catch(_){}
    var query=new URLSearchParams(location.search),next=new URL(query.get('next')||'/admin/',location.origin);
    if(next.origin!==location.origin||!next.pathname.startsWith('/admin/'))next=new URL('/admin/',location.origin);
    if(query.get('edit'))next.searchParams.set('edit',query.get('edit'));
