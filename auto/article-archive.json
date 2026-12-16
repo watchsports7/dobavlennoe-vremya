@@ -9,7 +9,7 @@
     "lede": "Основной центральный защитник мадридского «Реала» Дин Хёйсен получил повреждение, сообщила пресс-служба клуба.",
     "read": 1,
     "body": [
-      "Центральный защитник «Реала» Дин Хёйсен получил травму."
+      "На сайте мадридского клуба говорится, что у защитника диагностировано растяжение латеральной коллатеральной связки правого колена. Он выбыл до конца 2026 года."
     ],
     "background": [],
     "editorialVersion": 2,
@@ -43,7 +43,17 @@
       "url": "https://www.championat.com/football/news-6743100-real-soobschil-o-travme-centralnogo-zaschitnika-dina-hyojsena.html",
       "checkedAt": "2026-12-16T18:11:16.484Z",
       "hash": "b1a374a2650cd4e4176c9a359ef96057ec7088232ae007fe0fe50659c537ef80"
-    }
+    },
+    "author": "",
+    "rights": {
+      "author": "",
+      "basis": "unknown",
+      "url": "",
+      "checked": "",
+      "editor": ""
+    },
+    "modified": "2026-12-16T18:13:47.770Z",
+    "featured": false
   },
   {
     "id": "aqdltns-63hr",
@@ -504,7 +514,7 @@
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jMzZjamdxnXJNDP6wwuPYSozJvNRs7j5JHfUZfQbqKihZndzk0rSDqmJN7nUZ4iJ4R2g7wobfVkzq132jaxY97-c8UYpDiY9BSJ0d71P0l7mqTDWhEhLrFXSYUGFh_Owg-MQgJ-S8_xvIn-pzx1W-M2WgKvGZgPI9W9rZTw-Ct7aoBx0RweTaEq6axdthr1y6cHagPzBZVf_HHPSTU8pb9BknLcUtMIaiCIPnGNytvNIJhV326fAd33qC0lcShOVGDw4mOcDXD9zchcZhQJhuBvNuyh5SkP7dKjuiMQT-w1oDiKQ2toPLWUGWox64wqLmIhKYKE1L9jSM2NQPYg-Yg",
     "posterUpdated": "2026-12-16T13:11:13.622Z",
-    "videoCheckedAt": "2026-12-16T18:11:23.213Z",
+    "videoCheckedAt": "2026-12-16T18:13:42.977Z",
     "videoUnavailable": true,
     "videoIssue": "source-unavailable"
   },
