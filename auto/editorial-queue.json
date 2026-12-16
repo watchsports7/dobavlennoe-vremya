@@ -1,5 +1,111 @@
 [
   {
+    "id": "qd484cd7c21d53557e1b0",
+    "receivedAt": "2026-12-16T16:42:49.622Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6742904-zavoeval-serdca-bolelschikov-pszh-le-parisien-o-matvee-safonove.html",
+      "published": "2026-12-16T15:16:00.000Z"
+    },
+    "teaser": "Французское издание Le Parisien посвятило материал российскому вратарю «ПСЖ» Матвею Сафонову в преддверии финала Межконтинентального кубка ФИФА с клубом «Мамелоди Сандаунз».",
+    "reason": "конфликт источников: Дополнительные источники не удалось согласовать",
+    "assessment": {
+      "action": "review",
+      "event": "interview",
+      "id": "n6",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Французское издание посвятило материал российскому вратарю «ПСЖ» Матвею Сафонову",
+      "usefulness": 2,
+      "score": 70,
+      "rank": 70
+    },
+    "draft": {
+      "id": "review-d8tbft",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Франция",
+      "league": "Франция",
+      "title": "«Завоевал сердца болельщиков «ПСЖ». Le Parisien — о Матвее Сафонове",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6742904-zavoeval-serdca-bolelschikov-pszh-le-parisien-o-matvee-safonove.html"
+      },
+      "origin": "manual",
+      "editorialReviewId": "qd484cd7c21d53557e1b0"
+    }
+  },
+  {
+    "id": "q27e77b8d3cf88eb40261",
+    "receivedAt": "2026-12-16T16:42:36.728Z",
+    "kind": "news",
+    "source": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/england/news/istochnik-manchester-yunayted-sdelal-mateta-glavnoy-transfernoy-celyu-na-yanvar-2486977/",
+      "published": "2026-12-16T16:10:00.000Z"
+    },
+    "teaser": "«Манчестер Юнайтед» рассматривает нападающего «Кристал Пэлас» Жан-Филиппа Матета в качестве главной цели на зимнее трансферное окно, сообщает TEAMtalk.",
+    "reason": "«Манчестер Юнайтед» рассматривает Матета в качестве главной цели на трансфер",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n5",
+      "importance": 2,
+      "novelty": 2,
+      "reason": "«Манчестер Юнайтед» рассматривает Матета в качестве главной цели на трансфер",
+      "usefulness": 2,
+      "score": 80,
+      "rank": 80
+    },
+    "draft": {
+      "id": "aqbti2o-q2m3",
+      "type": "news",
+      "cat": "Слух",
+      "rubric": "Англия",
+      "league": "Англия",
+      "title": "Жан-Филипп Матета — главная трансферная цель «Манчестер Юнайтед» на январь",
+      "lede": "«Манчестер Юнайтед» рассматривает нападающего «Кристал Пэлас» Жан-Филиппа Матета в качестве главной цели на зимнее трансферное окно.",
+      "read": 1,
+      "body": [
+        "По информации источника, 29-летний француз хочет покинуть лондонский клуб и готов перейти в «МЮ». Переговоры о продлении контракта с «Кристал Пэлас» зашли в тупик. Соглашение форварда с «орлами» рассчитано до лета 2027 года. Отмечается, что лондонцы рассчитывают получить за Матета более 35 миллионов евро, несмотря на заканчивающийся контракт."
+      ],
+      "background": [
+        "Матета выступает за «Кристал Пэлас» с 2021 года. Ранее он играл за немецкий «Майнц», а также французские «Гавр» и «Лион». В сезоне-2026/27 форвард провёл 11 матчей во всех турнирах, забил 7 голов и сделал 1 результативную передачу. В последней игре чемпионата Англии 13 декабря он оформил дубль в ворота «Манчестер Юнайтед» и помог своей команде победить со счётом 2:1."
+      ],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Спорт-Экспресс",
+        "url": "https://www.sport-express.ru/football/england/news/istochnik-manchester-yunayted-sdelal-mateta-glavnoy-transfernoy-celyu-na-yanvar-2486977/"
+      },
+      "added": "2026-12-16T16:42:36.719Z",
+      "sourcePublished": "2026-12-16T16:10:00.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 80
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "Источник: «Манчестер Юнайтед» сделал Матета главной трансферной целью на январь",
+        "text": "«Манчестер Юнайтед» рассматривает нападающего «Кристал Пэлас» Жан-Филиппа Матета в качестве главной цели на зимнее трансферное окно, сообщает TEAMtalk.",
+        "cats": [
+          "Футбол - Англия"
+        ]
+      },
+      "sourceProof": {
+        "kind": "article",
+        "url": "https://www.sport-express.ru/football/england/news/istochnik-manchester-yunayted-sdelal-mateta-glavnoy-transfernoy-celyu-na-yanvar-2486977/",
+        "checkedAt": "2026-12-16T16:42:28.562Z",
+        "hash": "a0c0098ee7344c55e213d518189864847c5831849e61e936139eb8fbcc5df031"
+      },
+      "editorialReviewId": "q27e77b8d3cf88eb40261"
+    }
+  },
+  {
     "id": "qe216548ff56cf885bb66",
     "receivedAt": "2026-12-16T16:11:41.740Z",
     "kind": "news",

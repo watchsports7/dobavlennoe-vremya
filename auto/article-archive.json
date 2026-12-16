@@ -1,5 +1,52 @@
 [
   {
+    "id": "aqb3w08-xteg",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "Жан-Филипп Матета — главная цель «Манчестер Юнайтед» на позицию форварда",
+    "lede": "Нападающий «Кристал Пэлас» Жан-Филипп Матета стал главной целью «Манчестер Юнайтед» на позицию форварда в январе.",
+    "read": 1,
+    "body": [
+      "По информации TEAMtalk, «Манчестер Юнайтед» нацелился на форварда «Кристал Пэлас» Жан-Филиппа Матету в январе."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6742948-mateta-iz-kristal-pelas-glavnaya-cel-myu-na-poziciyu-forvarda-v-yanvare-teamtalk.html"
+    },
+    "added": "2026-12-16T16:42:40.365Z",
+    "sourcePublished": "2026-12-16T15:50:05.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Матета из «Кристал Пэлас» — главная цель «МЮ» на позицию форварда в январе — TEAMtalk",
+      "text": "Нападающий «Кристал Пэлас» Жан-Филипп Матета стал главной целью «Манчестер Юнайтед» на позицию форварда в январе.",
+      "cats": [
+        "Футбол",
+        "Англия",
+        "Трансферы",
+        "ФК Манчестер Юнайтед",
+        "ФК Кристал Пэлас",
+        "Жан-Филипп Матета",
+        "news",
+        "breaking"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6742948-mateta-iz-kristal-pelas-glavnaya-cel-myu-na-poziciyu-forvarda-v-yanvare-teamtalk.html",
+      "checkedAt": "2026-12-16T16:42:36.749Z",
+      "hash": "8b5ca24fc94825fe0e012c80e1e646878b002752fa739de4f4a0d701a737d596"
+    }
+  },
+  {
     "id": "aq6yls0-aob2",
     "type": "news",
     "cat": "Новости",
@@ -329,7 +376,7 @@
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jMzZjamdxnXJNDP6wwuPYSozJvNRs7j5JHfUZfQbqKihZndzk0rSDqmJN7nUZ4iJ4R2g7wobfVkzq132jaxY97-c8UYpDiY9BSJ0d71P0l7mqTDWhEhLrFXSYUGFh_Owg-MQgJ-S8_xvIn-pzx1W-M2WgKvGZgPI9W9rZTw-Ct7aoBx0RweTaEq6axdthr1y6cHagPzBZVf_HHPSTU8pb9BknLcUtMIaiCIPnGNytvNIJhV326fAd33qC0lcShOVGDw4mOcDXD9zchcZhQJhuBvNuyh5SkP7dKjuiMQT-w1oDiKQ2toPLWUGWox64wqLmIhKYKE1L9jSM2NQPYg-Yg",
     "posterUpdated": "2026-12-16T13:11:13.622Z",
-    "videoCheckedAt": "2026-12-16T15:28:33.100Z",
+    "videoCheckedAt": "2026-12-16T16:42:49.624Z",
     "videoUnavailable": true,
     "videoIssue": "source-unavailable"
   },
