@@ -5,6 +5,97 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "aqic0z4-f61w",
+    "type": "injury",
+    "cat": "Травма",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "Защитник «Реала» Дин Хёйсен получил травму колена",
+    "lede": "Испанский защитник мадридского «Реала» Дин Хёйсен пропустит оставшиеся встречи команды в 2026 году из-за повреждения колена.",
+    "read": 1,
+    "body": [
+      "Защитник мадридского «Реала» Дин Хёйсен получил растяжение боковой связки правого колена, сообщила пресс-служба клуба. Травму выявили после медицинского обследования 21-летнего футболиста."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743180-real-soobschil-o-travme-kolena-zaschitnika-dina-hyojsena.html"
+    },
+    "added": "2026-12-16T20:11:26.580Z",
+    "sourcePublished": "2026-12-16T19:12:22.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Защитник «Реала» Дин Хёйсен выбыл до конца 2026 года из-за травмы — AS",
+      "text": "Испанский защитник мадридского «Реала» Дин Хёйсен пропустит оставшиеся встречи команды в 2026 году из-за повреждения колена.",
+      "cats": [
+        "Футбол",
+        "Испания",
+        "ФК Реал Мадрид",
+        "Дин Хёйсен",
+        "news"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6743180-real-soobschil-o-travme-kolena-zaschitnika-dina-hyojsena.html",
+      "checkedAt": "2026-12-16T20:11:20.122Z",
+      "hash": "09970255b51c837e04de9ed70bcf0d11740379055f12af412baeefa271b95854"
+    }
+  },
+  {
+    "id": "aqjorls-3nb8",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Франция",
+    "league": "Франция",
+    "title": "Ферран Торрес быстрее всех с 2021 года забил 10 голов за «ПСЖ»",
+    "lede": "Нападающий «ПСЖ» Ферран Торрес стал первым с 2021 года, кто забил 10 голов за парижский клуб, отличившись в матче с «Мамелоди Сандаунз» (2:0).",
+    "read": 1,
+    "body": [
+      "Нападающий «ПСЖ» Ферран Торрес забил гол в матче против «Мамелоди Сандаунз», который завершился со счётом 2:0, за Межконтинентальный кубок ФИФА. Согласно Stats Foot, он стал первым игроком с 2021 года, кому удалось забить 10 голов за «ПСЖ»."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743208-ferran-torres-bystree-vseh-s-2021-goda-zabil-10-golov-za-pszh.html"
+    },
+    "added": "2026-12-16T20:11:36.531Z",
+    "sourcePublished": "2026-12-16T19:50:16.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Ферран Торрес быстрее всех с 2021 года забил 10 голов за «ПСЖ»",
+      "text": "Нападающий «ПСЖ» Ферран Торрес быстрее всех с 2021 года забил 10 голов за парижский клуб, сообщает Stats Foot в социальной сети Х. Форвард отличился в матче с «Мамелоди Сандаунз» (2:0) за Межконтинентальный кубок ФИФА.",
+      "cats": [
+        "Футбол",
+        "Франция",
+        "Прочие",
+        "ФК ПСЖ",
+        "Ферран Торрес",
+        "Мойзе Кин",
+        "Мамелоди Сандаунз",
+        "news"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6743208-ferran-torres-bystree-vseh-s-2021-goda-zabil-10-golov-za-pszh.html",
+      "checkedAt": "2026-12-16T20:11:29.214Z",
+      "hash": "3894443d6ad9f6b329ff499c1b98550da29e544f6941f2bfabd8f31afadb279e"
+    }
+  },
+  {
     "id": "aqidyf4-61v0",
     "type": "news",
     "cat": "Новости",

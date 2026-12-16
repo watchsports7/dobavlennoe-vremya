@@ -1,5 +1,76 @@
 [
   {
+    "id": "q93e665218021cacc1956",
+    "receivedAt": "2026-12-16T20:11:29.204Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743220-robert-levandovski-podtverdil-gotovnost-vernutsya-v-bavariyu.html",
+      "published": "2026-12-16T19:52:18.000Z"
+    },
+    "teaser": "Нападающий «Чикаго Файр» Роберт Левандовски выразил готовность помочь мюнхенской «Баварии», за которую он выступал ранее.",
+    "reason": "Готовность Левандовски вернуться в «Баварию»",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n3",
+      "importance": 2,
+      "novelty": 2,
+      "reason": "Готовность Левандовски вернуться в «Баварию»",
+      "usefulness": 2,
+      "score": 80,
+      "rank": 80
+    },
+    "draft": {
+      "id": "aqjrdqo-300z",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Германия",
+      "league": "Германия",
+      "title": "Роберт Левандовски готов вернуться в «Баварию»",
+      "lede": "Нападающий «Чикаго Файр» Роберт Левандовски выразил готовность помочь мюнхенской «Баварии».",
+      "read": 1,
+      "body": [
+        "Роберт Левандовски, ранее выступавший за «Баварию», заявил о своей готовности помочь клубу."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6743220-robert-levandovski-podtverdil-gotovnost-vernutsya-v-bavariyu.html"
+      },
+      "added": "2026-12-16T20:11:29.193Z",
+      "sourcePublished": "2026-12-16T19:52:18.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 80
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "Роберт Левандовски подтвердил готовность вернуться в «Баварию»",
+        "text": "Нападающий «Чикаго Файр» Роберт Левандовски выразил готовность помочь мюнхенской «Баварии», за которую он выступал ранее.",
+        "cats": [
+          "Футбол",
+          "Германия",
+          "MLS / МЛС",
+          "ФК Бавария",
+          "Роберт Левандовски",
+          "ФК Чикаго Файр",
+          "news",
+          "breaking"
+        ]
+      },
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6743220-robert-levandovski-podtverdil-gotovnost-vernutsya-v-bavariyu.html",
+        "checkedAt": "2026-12-16T20:11:26.604Z",
+        "hash": "8ac7fd9182eab4a4c0991582501e251f58527f5c2440e0bb125cdcc1fcf997ab"
+      },
+      "editorialReviewId": "q93e665218021cacc1956"
+    }
+  },
+  {
     "id": "qeec3f9aa276390f252ff",
     "receivedAt": "2026-12-16T19:42:45.295Z",
     "kind": "news",
