@@ -1,5 +1,45 @@
 [
   {
+    "id": "q41b66ef73346208a239c",
+    "receivedAt": "2026-12-16T19:11:19.130Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743150-kubarsi-vyskazalsya-o-vozmozhnom-perehode-holanda-v-barselonu.html",
+      "published": "2026-12-16T18:43:27.000Z"
+    },
+    "teaser": "Защитник каталонской «Барселоны» и сборной Испании Пау Кубарси поделился мнением о возможном переходе норвежского нападающего «Манчестер Сити» Эрлинга Холанда в стан сине-гранатовых.",
+    "reason": "Нужно проверить и дописать: skip: в прочитанных источниках нет конкретного ответа: В тексте нет конкретного высказывания Пау Кубарси о возможном переходе Холанда в «Барселону».",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n3",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Слухи о возможном переходе игрока в другой клуб",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 60
+    },
+    "draft": {
+      "id": "review-uo8iq5",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Англия",
+      "league": "Англия",
+      "title": "Кубарси высказался о возможном переходе Холанда в «Барселону»",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6743150-kubarsi-vyskazalsya-o-vozmozhnom-perehode-holanda-v-barselonu.html"
+      },
+      "origin": "manual",
+      "editorialReviewId": "q41b66ef73346208a239c"
+    }
+  },
+  {
     "id": "q10a31b9a0bb29d34c40b",
     "receivedAt": "2026-12-16T18:42:32.311Z",
     "kind": "news",
