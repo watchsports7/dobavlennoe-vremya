@@ -23,14 +23,26 @@ export function publicFiles(root){
 export function publishPublic(root=ROOT,target=TARGET){
  if(!fs.existsSync(target))return {skipped:true};
  if(fs.lstatSync(target).isSymbolicLink())throw Error('Публичная папка не должна быть символьной ссылкой');
+ const publicRoot=path.resolve(target),prepared=new Set();
+ function publicDirectory(dir){
+  const absolute=path.resolve(dir);
+  if(absolute!==publicRoot&&!absolute.startsWith(publicRoot+path.sep))throw Error('Каталог вне публичного выпуска');
+  if(prepared.has(absolute))return;
+  if(absolute!==publicRoot)publicDirectory(path.dirname(absolute));
+  if(fs.existsSync(absolute)){const info=fs.lstatSync(absolute);if(!info.isDirectory()||info.isSymbolicLink())throw Error('Недопустимый публичный каталог');}
+  else fs.mkdirSync(absolute,{mode:0o755});
+  // The editor service deliberately keeps umask 0077. Public directories still need
+  // explicit traversal permissions for nginx; do not relax the service's private defaults.
+  fs.chmodSync(absolute,0o755);prepared.add(absolute);
+ }
  const releases=path.join(target,'releases');
- fs.mkdirSync(releases,{recursive:true,mode:0o755});
+ publicDirectory(releases);
  if(fs.lstatSync(releases).isSymbolicLink())throw Error('Недопустимая папка выпусков');
  const name='release-'+Date.now()+'-'+Math.random().toString(16).slice(2,8),dir=path.join(releases,name);
- fs.mkdirSync(dir,{mode:0o755});
+ publicDirectory(dir);
  const files=publicFiles(root);
  if(!files.includes('index.html'))throw Error('Не найдена главная страница');
- for(const file of files){const out=path.join(dir,file);fs.mkdirSync(path.dirname(out),{recursive:true,mode:0o755});fs.copyFileSync(path.join(root,file),out);fs.chmodSync(out,0o644);}
+ for(const file of files){const out=path.join(dir,file);publicDirectory(path.dirname(out));fs.copyFileSync(path.join(root,file),out);fs.chmodSync(out,0o644);}
  const link=path.join(target,'.current-'+name);
  fs.symlinkSync(process.platform==='win32'?dir:path.join('releases',name),link,process.platform==='win32'?'junction':'dir');
  fs.renameSync(link,path.join(target,'current'));
