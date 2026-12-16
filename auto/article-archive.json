@@ -1,5 +1,46 @@
 [
   {
+    "id": "aq36sw0-wvyp",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Лига конференций",
+    "league": "Лига конференций",
+    "title": "УЕФА пожертвует € 350 тыс. пострадавшим после взрывов в районе Белграда",
+    "lede": "УЕФА окажет помощь пострадавшим в результате взрывов на оборонном заводе вблизи Белграда, сообщила Футбольная ассоциация Сербии.",
+    "read": 1,
+    "body": [
+      "УЕФА выделит € 350 тысяч на помощь пострадавшим."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6742612-uefa-pozhertvuet-eur-350-tys-dlya-pomoschi-postradavshim-posle-vzryvov-v-rajone-belgrada.html"
+    },
+    "added": "2026-12-16T12:11:11.132Z",
+    "sourcePublished": "2026-12-16T12:08:24.000Z",
+    "origin": "auto",
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "УЕФА пожертвует € 350 тыс. для помощи пострадавшим после взрывов в районе Белграда",
+      "text": "Футбольная ассоциация Сербии сообщила, что УЕФА окажет помощь пострадавшим в результате взрывов на оборонном заводе по производству взрывчатых веществ вблизи Белграда.",
+      "cats": [
+        "Футбол",
+        "Лига конференций",
+        "УЕФА",
+        "ФК Црвена Звезда",
+        "Трабзонспор",
+        "news"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6742612-uefa-pozhertvuet-eur-350-tys-dlya-pomoschi-postradavshim-posle-vzryvov-v-rajone-belgrada.html",
+      "checkedAt": "2026-12-16T12:11:09.104Z",
+      "hash": "3f38bee36ad73eb709923d8a902cf723894b42a3a84468fa6a36e20b1cb6f96f"
+    }
+  },
+  {
     "id": "aq0rafc-ufr8",
     "type": "news",
     "cat": "Новости",
