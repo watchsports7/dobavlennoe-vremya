@@ -5,6 +5,87 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "aq43c6o-jov8",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Россия",
+    "league": "Россия",
+    "title": "Вратарь «Спартака» Помазун о самой сложной ситуации для голкипера",
+    "lede": "Голкипер «Спартака» Илья Помазун в беседе со стендап-комиком Динарой Курбановой назвал самую сложную ситуацию для вратаря.",
+    "read": 1,
+    "body": [
+      "В рамках юмористической программы на YouTube-канале «Коммент.Шоу» Илья Помазун поделился своими мыслями о том, какая ситуация является наиболее сложной для вратаря."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6742692-vratar-spartaka-pomazun-nazval-samuyu-slozhnuyu-situaciyu-dlya-golkipera.html"
+    },
+    "added": "2026-12-16T12:42:20.902Z",
+    "sourcePublished": "2026-12-16T12:33:42.000Z",
+    "origin": "auto",
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Вратарь «Спартака» Помазун назвал самую сложную ситуацию для голкипера",
+      "text": "Голкипер «Спартака» Илья Помазун в беседе со стендап-комиком Динарой Курбановой в рамках юмористической программы на YouTube-канале «Коммент.Шоу» назвал самую сложную ситуацию для вратаря.",
+      "cats": [
+        "Футбол",
+        "РПЛ",
+        "ФК Спартак",
+        "Илья Помазун",
+        "news"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6742692-vratar-spartaka-pomazun-nazval-samuyu-slozhnuyu-situaciyu-dlya-golkipera.html",
+      "checkedAt": "2026-12-16T12:42:18.274Z",
+      "hash": "49300d5a2e2c22358d097981db9bbe808ee1fcde0bb73cff6aebc3f81d287b13"
+    }
+  },
+  {
+    "id": "aq3ydy0-rgkk",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "Андони Ираола высказался о положении «Ливерпуля»",
+    "lede": "Главный тренер «Ливерпуля» Андони Ираола дал оценку положению команды перед матчем 1/4 финала Кубка английской лиги с «Борнмутом».",
+    "read": 1,
+    "body": [
+      "Главный тренер «Ливерпуля» Андони Ираола прокомментировал положение команды в преддверии матча 1/4 финала Кубка английской лиги против «Борнмута»."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6742454-andoni-iraola-ocenil-polozhenie-liverpulya.html"
+    },
+    "added": "2026-12-16T12:42:25.370Z",
+    "sourcePublished": "2026-12-16T12:29:51.000Z",
+    "origin": "auto",
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Андони Ираола оценил положение «Ливерпуля»",
+      "text": "Главный тренер «Ливерпуля» Андони Ираола высказался о положении команды перед матчем 1/4 финала Кубка английской лиги с «Борнмутом».",
+      "cats": [
+        "Футбол",
+        "Англия",
+        "ФК Ливерпуль",
+        "ФК Борнмут",
+        "Андони Ираола",
+        "news"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6742454-andoni-iraola-ocenil-polozhenie-liverpulya.html",
+      "checkedAt": "2026-12-16T12:42:20.918Z",
+      "hash": "5caa0193f695d767aac5d4ed3e12511b7c5e6f4428cb31d49c814bdbffd18a0e"
+    }
+  },
+  {
     "id": "aq36sw0-wvyp",
     "type": "news",
     "cat": "Новости",
