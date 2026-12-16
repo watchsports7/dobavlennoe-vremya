@@ -1,36 +1,17 @@
 {
   "runId": null,
   "usage": {
-    "inputTokens": 6345,
-    "outputTokens": 362
+    "inputTokens": 0,
+    "outputTokens": 0
   },
   "photos": 0,
-  "started": "2026-12-16T23:11:03.694Z",
-  "lastSuccess": "2026-12-16T23:11:17.278Z",
+  "started": "2026-12-16T23:42:02.179Z",
+  "lastSuccess": "2026-12-16T23:42:11.751Z",
   "state": "success",
   "published": 0,
   "reviewQueued": 0,
-  "selection": [
-    {
-      "title": "«Атлетико» разгромил «Аросу» и вышел в 1/8 финала Кубка Испании",
-      "rubric": "Испания",
-      "action": "publish",
-      "event": "result",
-      "id": "n0",
-      "importance": 2,
-      "novelty": 1,
-      "reason": "Результат матча Кубка Испании, выход в следующий этап — полезное обновление",
-      "usefulness": 2,
-      "score": 70,
-      "rank": 70
-    }
-  ],
-  "rejected": 1,
-  "events": [
-    {
-      "kind": "skipped",
-      "text": "отклонено: «Атлетико» разгромил «Аросу» и вышел в 1/8 финала Кубка Испании → skip: проверка фактов: не заполнены команды и счёт матча"
-    }
-  ],
-  "finished": "2026-12-16T23:11:17.278Z"
+  "selection": [],
+  "rejected": 0,
+  "events": [],
+  "finished": "2026-12-16T23:42:11.751Z"
 }
