@@ -5,6 +5,50 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "appvsag-s5le",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Россия",
+    "league": "Россия",
+    "title": "Нижегородские спортсмены на упаковке йогурта",
+    "lede": "В Нижнем Новгороде выпустили серию йогуртов с портретами известных спортсменов местных команд.",
+    "read": 1,
+    "body": [
+      "На упаковках размещены портреты известных спортсменов нижегородских команд.",
+      "Об этом сообщает сайт Центра управления и развития спорта в Нижегородской области."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6742224-obzhorin-popal-na-upakovku-jogurta-tam-zhe-obnaruzhen-brat-anny-kalinskoj.html"
+    },
+    "added": "2026-12-16T06:11:11.502Z",
+    "sourcePublished": "2026-12-16T05:55:55.000Z",
+    "origin": "auto",
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Обжорин попал на упаковку йогурта. Там же обнаружен брат Анны Калинской",
+      "text": "В Нижнем Новгороде выпущена серия йогуртов с малиновым и персиковым вкусами, на упаковках которых размещены портреты известных спортсменов нижегородских команд, об этом сообщает сайт Центра управления и развития спорта в Нижегородской области.",
+      "cats": [
+        "Футбол",
+        "РПЛ",
+        "Фото",
+        "Анна Калинская",
+        "Николай Калинский",
+        "Егор Виноградов",
+        "Павел Железняков",
+        "news"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6742224-obzhorin-popal-na-upakovku-jogurta-tam-zhe-obnaruzhen-brat-anny-kalinskoj.html",
+      "checkedAt": "2026-12-16T06:11:08.702Z",
+      "hash": "2c282b5fa5faa3912549aed0771fc367451af685e08a9fe8f2391736523d4e83"
+    }
+  },
+  {
     "id": "apnw5l4-zeg6",
     "type": "news",
     "cat": "Новости",
