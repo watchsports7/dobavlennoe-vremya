@@ -5,6 +5,52 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "aqf8alk-dqv8",
+    "type": "injury",
+    "cat": "Травма",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "Дин Хёйсен получил повреждение в «Реале»",
+    "lede": "Основной центральный защитник мадридского «Реала» Дин Хёйсен получил повреждение, сообщила пресс-служба клуба.",
+    "read": 1,
+    "body": [
+      "Центральный защитник «Реала» Дин Хёйсен получил травму."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743100-real-soobschil-o-travme-centralnogo-zaschitnika-dina-hyojsena.html"
+    },
+    "added": "2026-12-16T18:11:18.549Z",
+    "sourcePublished": "2026-12-16T17:45:29.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Реал» сообщил о травме центрального защитника Дина Хёйсена",
+      "text": "Пресс-служба мадридского «Реала» сообщила, что основной центральный защитник команды Дин Хёйсен получил повреждение.",
+      "cats": [
+        "Футбол",
+        "Испания",
+        "ФК Реал Мадрид",
+        "Травмы — футбол",
+        "Дин Хёйсен",
+        "news",
+        "breaking"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6743100-real-soobschil-o-travme-centralnogo-zaschitnika-dina-hyojsena.html",
+      "checkedAt": "2026-12-16T18:11:16.484Z",
+      "hash": "b1a374a2650cd4e4176c9a359ef96057ec7088232ae007fe0fe50659c537ef80"
+    }
+  },
+  {
     "id": "aqds8dc-33ib",
     "type": "news",
     "cat": "Новости",
@@ -463,7 +509,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jMzZjamdxnXJNDP6wwuPYSozJvNRs7j5JHfUZfQbqKihZndzk0rSDqmJN7nUZ4iJ4R2g7wobfVkzq132jaxY97-c8UYpDiY9BSJ0d71P0l7mqTDWhEhLrFXSYUGFh_Owg-MQgJ-S8_xvIn-pzx1W-M2WgKvGZgPI9W9rZTw-Ct7aoBx0RweTaEq6axdthr1y6cHagPzBZVf_HHPSTU8pb9BknLcUtMIaiCIPnGNytvNIJhV326fAd33qC0lcShOVGDw4mOcDXD9zchcZhQJhuBvNuyh5SkP7dKjuiMQT-w1oDiKQ2toPLWUGWox64wqLmIhKYKE1L9jSM2NQPYg-Yg",
     "posterUpdated": "2026-12-16T13:11:13.622Z",
-    "videoCheckedAt": "2026-12-16T16:42:49.624Z",
+    "videoCheckedAt": "2026-12-16T18:11:23.213Z",
     "videoUnavailable": true,
     "videoIssue": "source-unavailable"
   },
