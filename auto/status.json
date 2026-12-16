@@ -1,15 +1,20 @@
 {
   "runId": null,
   "usage": {
-    "inputTokens": 1699,
-    "outputTokens": 98
+    "inputTokens": 1271,
+    "outputTokens": 49
   },
   "photos": 0,
-  "started": "2026-12-16T05:11:03.630Z",
-  "lastSuccess": "2026-12-16T05:11:11.749Z",
+  "started": "2026-12-16T05:42:07.490Z",
+  "lastSuccess": "2026-12-16T05:42:14.506Z",
   "state": "success",
-  "published": 1,
-  "rejected": 0,
-  "events": [],
-  "finished": "2026-12-16T05:11:11.749Z"
+  "published": 0,
+  "rejected": 1,
+  "events": [
+    {
+      "kind": "skipped",
+      "text": "отклонено: «Было очень страшно». Радимов — о работе телекомментатором → skip: Нет значимых фактов для новости"
+    }
+  ],
+  "finished": "2026-12-16T05:42:14.506Z"
 }
