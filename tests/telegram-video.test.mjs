@@ -38,7 +38,7 @@ test('A poster without a video never enters the feed or the video directory',()=
  try{
   fs.writeFileSync(path.join(root,'articles.js'),'window.ARTICLES='+JSON.stringify([missing,playable])+';');buildPages(root);
   const index=fs.readFileSync(path.join(root,'news/index.html'),'utf8');
-  assert.ok(!index.includes('news/missing.html'));assert.ok(index.includes('news/playable.html'));
+  assert.ok(!index.includes('news/missing.html'));assert.ok(index.includes('news/net-fayla-2.html'));
   assert.ok(fs.existsSync(path.join(root,'news/missing.html')));
   const original=articlePage(missing);assert.ok(original.includes('Видео доступно в Telegram:'));assert.ok(!original.includes('<video'));
   assert.ok(articlePage(playable).includes('<video controls'));

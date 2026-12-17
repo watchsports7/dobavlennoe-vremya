@@ -30,7 +30,7 @@ test('New and archived articles remain linked through section navigation and sit
   const article=load(fs.readFileSync(path.join(root,'news/old.html'),'utf8'));assert.equal(article('.breadcrumbs a').last().attr('href'),'sections/russia.html');
   fs.writeFileSync(path.join(root,'articles.js'),'window.ARTICLES='+JSON.stringify([item('new','Англия')])+';');buildPages(root);
   const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');assert.ok(sitemap.includes('https://90plus.ru/sections/england.html'));assert.ok(sitemap.includes('https://90plus.ru/sections/russia.html'));assert.ok(!sitemap.includes('https://90plus.ru/sections/conference-league.html'));
-  assert.ok(fs.readFileSync(path.join(root,'sections/russia.html'),'utf8').includes('news/old.html'));assert.ok(fs.readFileSync(path.join(root,'sections/england.html'),'utf8').includes('news/new.html'));
+  assert.ok(fs.readFileSync(path.join(root,'sections/russia.html'),'utf8').includes('news/'+JSON.parse(fs.readFileSync(path.join(root,'auto/article-urls.json'),'utf8')).old+'.html'));assert.ok(fs.readFileSync(path.join(root,'sections/england.html'),'utf8').includes('news/novost-new.html'));
   const archive=load(fs.readFileSync(path.join(root,'news/index.html'),'utf8'));assert.ok(archive('a[href="sections/russia.html"]').length);
   assert.ok(!articleBreadcrumb({rubric:'<unsafe>'}).includes('<unsafe>'));assert.throws(()=>buildSections(root,[],{pageSize:0}),/размер/);
  }finally{fs.rmSync(root,{recursive:true,force:true});}

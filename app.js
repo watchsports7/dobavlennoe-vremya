@@ -15,7 +15,7 @@
   var toastEl = document.getElementById('toast');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var feedTitle=document.title,canonical=document.querySelector('link[rel="canonical"]'),feedCanonical=canonical&&canonical.getAttribute('href'),sheetRouteActive=false;
-  function articleUrl(id){return new URL('/news/'+encodeURIComponent(id)+'.html',location.origin).href;}
+  function articleUrl(id){return new URL('/'+F90ArticleURL.path(id),location.origin).href;}
   function routeMeta(article){document.title=article?article.title+' — Футбол 90+':feedTitle;if(canonical)canonical.setAttribute('href',article?articleUrl(article.id):feedCanonical);}
   function pushArticle(article){
     var current=history.state&&history.state.f90News;
@@ -157,7 +157,7 @@
             (a.video ? '<span class="vlen">' + esc(a.video.len) + '</span>' : '') + esc(a.league || '') + '</p>' +
           '<div class="card-stamps">' + F90.time(a) + F90.mark(a) + '</div>' +
           feature(a) +
-          '<h2><a class="card-title-link" href="news/'+encodeURIComponent(a.id)+'.html" data-open="'+esc(a.id)+'">' + esc(a.title) + '</a></h2>' +
+          '<h2><a class="card-title-link" href="'+esc(F90ArticleURL.path(a))+'" data-open="'+esc(a.id)+'">' + esc(a.title) + '</a></h2>' +
           '<p class="card__lede">' + esc(a.lede) + '</p>' +
           '<button class="more" type="button" data-open="' + a.id + '">' + (a.type === 'telegram' ? 'Смотреть видео' : F90Reading.details(a).length ? 'Подробнее' : 'Коротко') + (a.type === 'telegram' ? '' : ' <small>' + F90Reading.time(a) + '</small>') + '</button>' +
         '</div>' +
@@ -310,12 +310,12 @@
     document.getElementById('sheet-body').innerHTML = F90Reading.details(a).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
       (a.type === 'telegram' && a.tg ? '<p class="sheet__src">Видео: <a href="https://t.me/' + esc(a.tg) + '" target="_blank" rel="noopener nofollow">Telegram-канал @' + esc(a.tg.split('/')[0]) + '</a></p>' : '') +
       (a.photo && a.photo.credit ? '<p class="sheet__src">Фото: ' + (/^https?:\/\//.test(a.photo.url || '') ? '<a href="' + esc(a.photo.url) + '" target="_blank" rel="noopener nofollow">' + esc(a.photo.credit) + '</a>' : esc(a.photo.credit)) + '</p>' : '') ;
-    var correction='mailto:jekator@mail.ru?subject='+encodeURIComponent('Ошибка в новости: '+String(a.title).replace(/[\r\n]/g,' '))+'&body='+encodeURIComponent('Ссылка на материал: https://90plus.ru/news/'+a.id+'.html\n\nЧто нужно исправить:\n');
+    var correction='mailto:jekator@mail.ru?subject='+encodeURIComponent('Ошибка в новости: '+String(a.title).replace(/[\r\n]/g,' '))+'&body='+encodeURIComponent('Ссылка на материал: '+articleUrl(a.id)+'\n\nЧто нужно исправить:\n');
     document.getElementById('sheet-body').insertAdjacentHTML('beforeend','<p class="sheet__src"><a href="'+esc(correction)+'">Сообщить об ошибке</a></p>');
     var clubLinks=F90.clubLinks(a);
     if(clubLinks)document.getElementById('sheet-body').insertAdjacentHTML('beforeend','<nav class="sheet-clubs" aria-label="Клубы в новости">'+clubLinks+'</nav>');
     var related=relatedTo(a);
-    if(related.length)document.getElementById('sheet-body').insertAdjacentHTML('beforeend','<nav class="sheet-related" aria-label="Другие новости"><h3>Ещё по теме</h3>'+related.map(function(item){return '<a href="news/'+esc(item.id)+'.html" data-related-open="'+esc(item.id)+'">'+esc(item.title)+'</a>';}).join('')+'</nav>');
+    if(related.length)document.getElementById('sheet-body').insertAdjacentHTML('beforeend','<nav class="sheet-related" aria-label="Другие новости"><h3>Ещё по теме</h3>'+related.map(function(item){return '<a href="'+esc(F90ArticleURL.path(item))+'" data-related-open="'+esc(item.id)+'">'+esc(item.title)+'</a>';}).join('')+'</nav>');
     sheet.querySelector('.sheet__inner').scrollTop = 0;
     if(!sheet.open)sheet.showModal();
     if(!fromHistory)pushArticle(a);

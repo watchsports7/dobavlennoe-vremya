@@ -1,3 +1,4 @@
+import '../article-url.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import '../video-media.js';
@@ -38,7 +39,7 @@ export function buildSections(root,articles,{pageSize=30}={}){
    const name=pageFile(section.id,n),url=BASE+'sections/'+name,title=section.title+(n>1?' — страница '+n:'');keep.add(name);if(items.length)urls.push(url);
    const list=items.slice((n-1)*pageSize,n*pageSize).map(a=>{
     const date=Number.isFinite(Date.parse(a.added))?` · <time datetime="${new Date(a.added).toISOString()}">${new Date(a.added).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})} МСК</time>`:'';
-    return `<article><p class="meta">${esc(a.cat||'Новости')}${date}</p><h2><a href="news/${esc(a.id)}.html">${esc(a.title)}</a></h2><p>${esc(a.lede)}</p></article>`;
+    return `<article><p class="meta">${esc(a.cat||'Новости')}${date}</p><h2><a href="${esc(globalThis.F90ArticleURL.path(a))}">${esc(a.title)}</a></h2><p>${esc(a.lede)}</p></article>`;
    }).join('');
    const pagination=pages>1?`<nav class="archive-pages" aria-label="Страницы рубрики">${n>1?`<a rel="prev" href="sections/${pageFile(section.id,n-1)}">← Новее</a>`:''}<span>Страница ${n} из ${pages}</span>${n<pages?`<a rel="next" href="sections/${pageFile(section.id,n+1)}">Ранее →</a>`:''}</nav>`:'';
    fs.writeFileSync(path.join(dir,name),page(title,section.description,url,`<nav class="breadcrumbs" aria-label="Путь к разделу"><a href="./">Главная</a> / <a href="sections/">Рубрики</a> / <span>${section.name}</span></nav><h1>${esc(section.title)}</h1><p class="section-intro">${esc(section.description)}</p>${sectionsNav(section.id)}${items.length?`<div class="news-list">${list}</div>${pagination}`:'<p class="section-empty">Пока нет опубликованных материалов в этой рубрике. <a href="news/">Посмотрите все новости.</a></p>'}`,{empty:!items.length}));

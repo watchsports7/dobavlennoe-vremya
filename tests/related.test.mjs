@@ -35,6 +35,6 @@ test('Archived HTML recommendations refresh when a related story arrives after t
   fs.writeFileSync(path.join(root,'articles.js'),'window.ARTICLES='+JSON.stringify([original])+';');buildPages(root);
   assert.equal(load(fs.readFileSync(path.join(root,'news/original.html'),'utf8'))('.related').length,0);
   fs.writeFileSync(path.join(root,'articles.js'),'window.ARTICLES='+JSON.stringify([news('new','Зенит начал тренировку'),news('unrelated','Спартак назначил тренера')])+';');buildPages(root);
-  const html=load(fs.readFileSync(path.join(root,'news/original.html'),'utf8'));assert.equal(html('.related a').length,1);assert.equal(html('.related a').attr('href'),'news/new.html');
+  const html=load(fs.readFileSync(path.join(root,'news/original.html'),'utf8'));assert.equal(html('.related a').length,1);assert.equal(html('.related a').attr('href'),'news/zenit-nachal-trenirovku.html');
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });

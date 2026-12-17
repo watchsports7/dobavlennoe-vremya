@@ -87,7 +87,7 @@
     settings: openSettings,
     allowed:function(){return started&&choice==='granted'&&!excluded();},event:event,
     article: function (id, title) {
-      if (/^[a-zA-Z0-9_-]+$/.test(id)) sendPage(location.origin + '/news/' + id + '.html', title);
+      if (/^[a-zA-Z0-9_-]+$/.test(id)) sendPage(location.origin + '/' + (window.F90ArticleURL?window.F90ArticleURL.path(id):'news/'+id+'.html'), title);
     },
     // Closing a dialog is not another visit to the home page.
     feed: function () {}

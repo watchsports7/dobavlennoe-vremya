@@ -27,11 +27,11 @@ test('Archive survives feed rotation; explicit editorial deletion removes the pa
  try{
   fs.writeFileSync(path.join(root,'articles.js'),'window.ARTICLES=[{id:"a1",title:"Новость",lede:"Факт",body:["Факт"]}];');
   assert.equal(buildPages(root),1);
-  assert.ok(fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').includes('/news/a1.html'));
+  assert.ok(fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').includes('/news/novost.html'));
   fs.writeFileSync(path.join(root,'news','manual.html'),'Preserve this file');
   fs.writeFileSync(path.join(root,'articles.js'),'window.ARTICLES=[];');buildPages(root);
   assert.equal(fs.existsSync(path.join(root,'news','a1.html')),true);
-  assert.ok(fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').includes('/news/a1.html'));
+  assert.ok(fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').includes('/news/novost.html'));
   updateArchive(root,[],{remove:['a1']});buildPages(root);
   assert.equal(fs.existsSync(path.join(root,'news','a1.html')),false);
   assert.equal(fs.readFileSync(path.join(root,'news','manual.html'),'utf8'),'Preserve this file');
