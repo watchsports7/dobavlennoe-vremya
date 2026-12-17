@@ -1,5 +1,116 @@
 [
   {
+    "id": "q782017fca3ed995d4bab",
+    "receivedAt": "2026-12-17T00:42:34.851Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743432-safonov-sravnyalsya-s-donnarummoj-po-kolichestvu-titulov-v-pszh.html",
+      "published": "2026-12-17T00:19:37.000Z"
+    },
+    "teaser": "Вратарь «Пари Сен-Жермен» Матвей Сафонов стал обладателем Межконтинентального кубка ФИФА.",
+    "reason": "Достижение российского игрока в иностранном клубе",
+    "assessment": {
+      "action": "review",
+      "event": "result",
+      "id": "n4",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Достижение российского игрока в иностранном клубе",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 60
+    },
+    "draft": {
+      "id": "aqtb5ig-p8vp",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Франция",
+      "league": "Франция",
+      "title": "Матвей Сафонов стал обладателем Межконтинентального кубка ФИФА",
+      "lede": "Вратарь «Пари Сен-Жермен» Матвей Сафонов выиграл Межконтинентальный кубок ФИФА, победив «Мамелоди Сандаунз» со счётом 2:0 16 декабря.",
+      "read": 1,
+      "body": [
+        "Сафонов выступает за «ПСЖ» с лета 2024 года и за это время завоевал уже десятый трофей с клубом. Он стал чемпионом Франции, победителем Лиги чемпионов, обладателем Суперкубка УЕФА и Межконтинентального кубка ФИФА, а также обладателем Кубка и Суперкубка Франции.",
+        "Голкипер провёл за «ПСЖ» 67 матчей, пропустил 63 гола и 27 игр отстоял на ноль."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6743432-safonov-sravnyalsya-s-donnarummoj-po-kolichestvu-titulov-v-pszh.html"
+      },
+      "added": "2026-12-17T00:42:34.832Z",
+      "sourcePublished": "2026-12-17T00:19:37.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 60
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "Сафонов сравнялся с Доннаруммой по количеству титулов в «ПСЖ»",
+        "text": "Вратарь «Пари Сен-Жермен» Матвей Сафонов стал обладателем Межконтинентального кубка ФИФА.",
+        "cats": [
+          "Футбол",
+          "Франция",
+          "ФК ПСЖ",
+          "Матвей Сафонов",
+          "Джанлуиджи Доннарумма",
+          "Мамелоди Сандаунз",
+          "news"
+        ]
+      },
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6743432-safonov-sravnyalsya-s-donnarummoj-po-kolichestvu-titulov-v-pszh.html",
+        "checkedAt": "2026-12-17T00:42:20.330Z",
+        "hash": "1a369c3e7758a31b046f74f909f0fa07df6b53d5e5e53a00acba0536be19ee49"
+      },
+      "editorialReviewId": "q782017fca3ed995d4bab"
+    }
+  },
+  {
+    "id": "q7aa588ecc73d90df189a",
+    "receivedAt": "2026-12-17T00:42:20.316Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743428-lish-odin-igrok-pszh-poluchil-ocenku-nizhe-safonova-ot-flashscore-za-final-kubka-fifa.html",
+      "published": "2026-12-17T00:27:17.000Z"
+    },
+    "teaser": "Российский голкипер «ПСЖ» Матвей Сафонов получил оценку 6,9 от портала Flashscore за финальный матч Межконтинентального кубка ФИФА, в котором его команда переиграла «Мамелоди Сандаунз» (2:0) из ЮАР.",
+    "reason": "конфликт источников: Дополнительные источники не удалось согласовать",
+    "assessment": {
+      "action": "review",
+      "event": "result",
+      "id": "n0",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Обновление оценки игрока в финале крупного турнира",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 60
+    },
+    "draft": {
+      "id": "review-kakwo9",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Франция",
+      "league": "Франция",
+      "title": "Лишь один игрок «ПСЖ» получил оценку ниже Сафонова от Flashscore за финал Кубка ",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6743428-lish-odin-igrok-pszh-poluchil-ocenku-nizhe-safonova-ot-flashscore-za-final-kubka-fifa.html"
+      },
+      "origin": "manual",
+      "editorialReviewId": "q7aa588ecc73d90df189a"
+    }
+  },
+  {
     "id": "q38f31d4c89de95f60116",
     "receivedAt": "2026-12-16T22:11:43.829Z",
     "kind": "news",
