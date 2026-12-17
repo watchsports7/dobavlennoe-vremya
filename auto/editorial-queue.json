@@ -1,5 +1,81 @@
 [
   {
+    "id": "q3a673bdeea99e324ccf0",
+    "receivedAt": "2026-12-17T18:41:47.144Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744568-chelsi-vozobnovil-interes-k-manu-kone-roma-trebuet-eur-60-mln-la-repubblica.html",
+      "published": "2026-12-17T18:38:12.000Z"
+    },
+    "teaser": "«Челси» начал переговоры с «Ромой» насчёт потенциального перехода полузащитника Ману Коне.",
+    "reason": "Переговоры «Челси» с «Ромой» о потенциальном переходе полузащитника Ману Коне.",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n3",
+      "importance": 2,
+      "novelty": 2,
+      "reason": "Переговоры «Челси» с «Ромой» о потенциальном переходе полузащитника Ману Коне.",
+      "usefulness": 1,
+      "score": 70,
+      "rank": 70
+    },
+    "draft": {
+      "id": "arwjxuo-f0l4",
+      "type": "news",
+      "cat": "Слух",
+      "rubric": "Англия",
+      "league": "Англия",
+      "title": "«Челси» интересуется полузащитником «Ромы» Ману Коне",
+      "lede": "Лондонский «Челси» возобновил переговоры с «Ромой» о потенциальном трансфере полузащитника Ману Коне. Итальянская команда требует за игрока не менее €60 млн.",
+      "read": 1,
+      "body": [
+        "По данным источника, «Челси» уже пытался подписать 25-летнего француза в последние дни летнего трансферного окна, предлагая сумму в 55-60 миллионов евро. Тогда сделка была заблокирована главным тренером «Ромы» Джаном Пьеро Гасперини.",
+        "Теперь ситуация может измениться: Коне по-прежнему привлекает перспектива игры в Премьер-лиге, а «Рома», испытывая финансовые трудности, готова рассмотреть продажу."
+      ],
+      "background": [
+        "Коне играет за «Рому» с августа 2024 года, его контракт рассчитан до 30 июня 2029 года. В сезоне-2026/27 в 14 матчах футболист забил 2 гола и отдал 1 результативную передачу. Transfermarkt оценивает трансферную стоимость игрока в 60 миллионов евро."
+      ],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6744568-chelsi-vozobnovil-interes-k-manu-kone-roma-trebuet-eur-60-mln-la-repubblica.html"
+      },
+      "added": "2026-12-17T18:41:47.113Z",
+      "sourcePublished": "2026-12-17T18:38:12.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 70
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "«Челси» возобновил интерес к Ману Коне, «Рома» требует € 60 млн — La Repubblica",
+        "text": "«Челси» начал переговоры с «Ромой» насчёт потенциального перехода полузащитника Ману Коне.",
+        "cats": [
+          "Футбол",
+          "Англия",
+          "Италия",
+          "Трансферы",
+          "ФК Челси",
+          "ФК Рома",
+          "Ману Коне",
+          "news"
+        ]
+      },
+      "competitionId": "epl",
+      "competitionBasis": "rubric",
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6744568-chelsi-vozobnovil-interes-k-manu-kone-roma-trebuet-eur-60-mln-la-repubblica.html",
+        "checkedAt": "2026-12-17T18:41:34.503Z",
+        "hash": "dbf9fe56eb0052ac70df1d5f4ca8cdb8bd05fe12be4d96cb45feb20dc1cbf6cb"
+      },
+      "editorialReviewId": "q3a673bdeea99e324ccf0"
+    }
+  },
+  {
     "id": "q4f02223fafcefb091675",
     "receivedAt": "2026-12-17T18:12:57.310Z",
     "kind": "news",
