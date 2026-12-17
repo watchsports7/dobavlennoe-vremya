@@ -1,5 +1,61 @@
 [
   {
+    "id": "aqv7w1s-u6ix",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Россия",
+    "league": "Россия",
+    "title": "Глушенков стал пятым самым дорогим российским футболистом",
+    "lede": "Портал Transfermarkt обновил рыночные стоимости футболистов РПЛ, и Максим Глушенков повторил свой пик стоимости.",
+    "read": 1,
+    "body": [
+      "Максим Глушенков вошёл в пятёрку самых дорогих российских футболистов по версии Transfermarkt."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743456-glushenkov-povtoril-svoj-pik-stoimosti-i-stal-pyatym-samym-dorogim-rossijskim-futbolistom.html"
+    },
+    "added": "2026-12-17T01:42:14.486Z",
+    "sourcePublished": "2026-12-17T01:13:04.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 70
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Глушенков повторил свой пик стоимости и стал пятым самым дорогим российским футболистом",
+      "text": "Авторитетный интернет-портал Transfermarkt провёл обновление рыночных стоимостей футболистов Альфа-Банк Российской Премьер-Лиги.",
+      "cats": [
+        "Футбол",
+        "РПЛ",
+        "Сборная России",
+        "ФК Зенит",
+        "ПФК ЦСКА",
+        "ФК Динамо Москва",
+        "Сборная России — Футбол",
+        "ФК ПСЖ",
+        "РПЛ",
+        "ФК Галатасарай",
+        "Матвей Сафонов",
+        "Алексей Батраков",
+        "Рейтинги",
+        "Максим Глушенков",
+        "Константин Тюкавин",
+        "Матвей Кисляк",
+        "news"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6743456-glushenkov-povtoril-svoj-pik-stoimosti-i-stal-pyatym-samym-dorogim-rossijskim-futbolistom.html",
+      "checkedAt": "2026-12-17T01:42:12.096Z",
+      "hash": "7144f15b26e58ca77f1d8b5563681695701396f8903a4a6bf1315c076a31cc8e"
+    }
+  },
+  {
     "id": "aqukw48-cc26",
     "type": "news",
     "cat": "Новости",
