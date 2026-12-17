@@ -1,5 +1,111 @@
 [
   {
+    "id": "q7ab9e305a51dffd915cd",
+    "receivedAt": "2026-12-17T06:42:49.523Z",
+    "kind": "news",
+    "source": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/transfers/news/hall-siti-hochet-podpisat-sane-2487141/",
+      "published": "2026-12-17T04:27:00.000Z"
+    },
+    "teaser": "«Халл Сити» близок к заключению сделки с «Галатасараем» по переходу Лероя Сане в январе, сообщает Fanatik.",
+    "reason": "Нужно проверить и дописать: skip: проверка фактов: пустой или слишком длинный заголовок/анонс",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n6",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Информация о возможном трансфере Лероя Сане в «Халл Сити»",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 60
+    },
+    "draft": {
+      "id": "review-9jf9wy",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Англия",
+      "league": "Англия",
+      "title": "«Халл Сити» хочет подписать Сане",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Спорт-Экспресс",
+        "url": "https://www.sport-express.ru/football/transfers/news/hall-siti-hochet-podpisat-sane-2487141/"
+      },
+      "origin": "manual",
+      "editorialReviewId": "q7ab9e305a51dffd915cd"
+    }
+  },
+  {
+    "id": "q20e9bfe494d473ba5065",
+    "receivedAt": "2026-12-17T06:42:40.732Z",
+    "kind": "news",
+    "source": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/transfers/news/istochnik-chelsi-snova-hochet-podpisat-manu-kone-iz-romy-2487161/",
+      "published": "2026-12-17T06:20:00.000Z"
+    },
+    "teaser": "«Челси» вновь проявляет интерес к подписанию полузащитника «Ромы» Ману Коне, сообщает La Repubblica.",
+    "reason": "Слухи о возможном трансфере игрока из «Ромы» в «Челси»",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n5",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Слухи о возможном трансфере игрока из «Ромы» в «Челси»",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 60
+    },
+    "draft": {
+      "id": "ar66lxc-mrsn",
+      "type": "news",
+      "cat": "Слух",
+      "rubric": "Англия",
+      "league": "Англия",
+      "title": "«Челси» интересуется полузащитником «Ромы» Ману Коне",
+      "lede": "По информации La Repubblica, «Челси» вновь рассматривает возможность подписания полузащитника «Ромы» Ману Коне.",
+      "read": 1,
+      "body": [
+        "Лондонский клуб уже пытался подписать 25-летнего француза в последние дни летнего трансферного окна, предлагая 55-60 миллионов евро. Тогда сделка была заблокирована главным тренером «Ромы» Джаном Пьеро Гасперини. Теперь ситуация может измениться, так как «Рома» испытывает финансовые трудности и готова рассмотреть продажу Коне за не менее 60 миллионов евро."
+      ],
+      "background": [
+        "Коне играет за «Рому» с августа 2024 года, его контракт рассчитан до 30 июня 2029 года. В сезоне-2026/27 в 14 матчах футболист забил 2 гола и отдал 1 результативную передачу. Transfermarkt оценивает трансферную стоимость игрока в 60 миллионов евро."
+      ],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Спорт-Экспресс",
+        "url": "https://www.sport-express.ru/football/transfers/news/istochnik-chelsi-snova-hochet-podpisat-manu-kone-iz-romy-2487161/"
+      },
+      "added": "2026-12-17T06:42:40.711Z",
+      "sourcePublished": "2026-12-17T06:20:00.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 60
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "Источник: «Челси» снова хочет подписать Ману Коне из «Ромы»",
+        "text": "«Челси» вновь проявляет интерес к подписанию полузащитника «Ромы» Ману Коне, сообщает La Repubblica.",
+        "cats": [
+          "Футбол - Трансферы"
+        ]
+      },
+      "sourceProof": {
+        "kind": "article",
+        "url": "https://www.sport-express.ru/football/transfers/news/istochnik-chelsi-snova-hochet-podpisat-manu-kone-iz-romy-2487161/",
+        "checkedAt": "2026-12-17T06:42:33.303Z",
+        "hash": "5abcf96851f487006101c519f6edff35af204e6480213da338f4ef4f98550993"
+      },
+      "editorialReviewId": "q20e9bfe494d473ba5065"
+    }
+  },
+  {
     "id": "qccf206cd94c7ed668375",
     "receivedAt": "2026-12-17T05:42:51.146Z",
     "kind": "news",
