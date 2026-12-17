@@ -1,5 +1,80 @@
 [
   {
+    "id": "q87020298b483af8ca339",
+    "receivedAt": "2026-12-17T03:42:13.494Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743526-raskryt-klub-rpl-predlagavshij-kontrakt-ikardi-i-poluchivshij-otkaz.html",
+      "published": "2026-12-17T03:40:16.000Z"
+    },
+    "teaser": "Московский «Локомотив» рассматривал вариант с подписанием аргентинского нападающего Мауро Икарди, ранее выступавшего за «Интер» и «ПСЖ».",
+    "reason": "Информация о несостоявшемся трансфере известного игрока в клуб РПЛ",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n0",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Информация о несостоявшемся трансфере известного игрока в клуб РПЛ",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 68
+    },
+    "draft": {
+      "id": "ar0h6v4-o0yy",
+      "type": "news",
+      "cat": "Слух",
+      "rubric": "Россия",
+      "league": "РПЛ",
+      "title": "Московский «Локомотив» интересовался Икарди",
+      "lede": "Московский «Локомотив» рассматривал возможность подписания контракта с аргентинским нападающим Мауро Икарди, но получил отказ.",
+      "read": 1,
+      "body": [
+        "Московский «Локомотив» рассматривал вариант с подписанием аргентинского нападающего Мауро Икарди, который ранее выступал за «Интер» и «ПСЖ»."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6743526-raskryt-klub-rpl-predlagavshij-kontrakt-ikardi-i-poluchivshij-otkaz.html"
+      },
+      "added": "2026-12-17T03:42:13.476Z",
+      "sourcePublished": "2026-12-17T03:40:16.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 60
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "Раскрыт клуб РПЛ, предлагавший контракт Икарди и получивший отказ",
+        "text": "Московский «Локомотив» рассматривал вариант с подписанием аргентинского нападающего Мауро Икарди, ранее выступавшего за «Интер» и «ПСЖ».",
+        "cats": [
+          "Футбол",
+          "РПЛ",
+          "Прочие",
+          "Турция",
+          "ФК Локомотив",
+          "ФК ПСЖ",
+          "ФК Интер",
+          "ФК Галатасарай",
+          "ФК Сампдория",
+          "Мауро Икарди",
+          "news",
+          "breaking"
+        ]
+      },
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6743526-raskryt-klub-rpl-predlagavshij-kontrakt-ikardi-i-poluchivshij-otkaz.html",
+        "checkedAt": "2026-12-17T03:42:09.635Z",
+        "hash": "837190dce202c2743ec06a4d6cc8e152976683fcd9bbe1b367891236d5ad71d4"
+      },
+      "editorialReviewId": "q87020298b483af8ca339"
+    }
+  },
+  {
     "id": "q613d46edf14d208dd570",
     "receivedAt": "2026-12-17T01:11:30.593Z",
     "kind": "news",
