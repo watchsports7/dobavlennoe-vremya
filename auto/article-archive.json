@@ -1,5 +1,52 @@
 [
   {
+    "id": "arujjdc-t6nc",
+    "type": "injury",
+    "cat": "Травма",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "Рауль Асенсио из «Реала» получил травму",
+    "lede": "Центральный защитник мадридского «Реала» Рауль Асенсио получил травму.",
+    "read": 1,
+    "body": [
+      "Мадридский «Реал» на официальном сайте проинформировал о состоянии здоровья центрального защитника Рауля Асенсио."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744514-real-sdelal-zayavlenie-o-travme-raulya-asensio.html"
+    },
+    "added": "2026-12-17T17:43:30.003Z",
+    "sourcePublished": "2026-12-17T17:41:54.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Реал» сделал заявление о травме Рауля Асенсио",
+      "text": "Мадридский «Реал» на официальном сайте проинформировал о состоянии здоровья центрального защитника Рауля Асенсио.",
+      "cats": [
+        "Футбол",
+        "Испания",
+        "ФК Реал Мадрид",
+        "Травмы — футбол",
+        "Рауль Асенсио",
+        "news"
+      ]
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6744514-real-sdelal-zayavlenie-o-travme-raulya-asensio.html",
+      "checkedAt": "2026-12-17T17:43:26.461Z",
+      "hash": "62b2eb5ff5d9f7ffd1381754a88c2de1f0b1ef4f4274c96edc8441b2e4c8a529"
+    }
+  },
+  {
     "id": "arsipgg-szik",
     "type": "news",
     "cat": "Новости",
