@@ -9,6 +9,7 @@ import {buildInsights} from './insights.mjs';
 import {buildGuides} from './guides.mjs';
 import {buildSections,sectionsNav,articleBreadcrumb} from './section-pages.mjs';
 import {updateArchive} from './article-archive.mjs';
+import {articleLastmod} from './article-dates.mjs';
 import {buildClubPages,readClubs,matchesClub} from './club-pages.mjs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -65,7 +66,8 @@ export function buildPages(root=ROOT){
  const insightUrls=buildInsights(root);
  const digestUrls=buildDigests(root,articles);
  const urls=[BASE,BASE+'contacts.html',BASE+'storage.html',BASE+'about.html',BASE+'advertising.html',BASE+'news/',...visible.map(a=>BASE+articlePath(a)),...Array.from({length:pages-1},(_,i)=>BASE+'news/page-'+(i+2)+'.html'),...clubUrls,...sectionUrls,...guideUrls,...insightUrls,...digestUrls];
- fs.writeFileSync(path.join(root,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>'<url><loc>'+esc(url)+'</loc></url>').join('')+'</urlset>\n');
+ const changed=new Map(visible.map(a=>[BASE+articlePath(a),articleLastmod(a)]));
+ fs.writeFileSync(path.join(root,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>'<url><loc>'+esc(url)+'</loc>'+(changed.get(url)?'<lastmod>'+changed.get(url)+'</lastmod>':'')+'</url>').join('')+'</urlset>\n');
  return articles.length;
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))console.log('Страниц новостей:',buildPages());

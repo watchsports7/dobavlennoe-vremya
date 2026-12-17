@@ -5,6 +5,7 @@ import http from 'node:http';
 import {reviewContent} from './auto/content-review.mjs';
 import {updateArchive,readArchive} from './auto/article-archive.mjs';
 import {reviewSummary} from './auto/editorial-review.mjs';
+import {stampArticleChanges} from './auto/article-dates.mjs';
 import {verifyEditorPassword} from './auto/editor-password.mjs';
 import {completeEditorRecovery} from './auto/editor-recovery.mjs';
 import {createSessions} from './auto/editor-session.mjs';
@@ -124,6 +125,7 @@ const server = http.createServer(async (req, res) => {
         }
         for(const a of d.articles){if(a.background!==undefined&&(!Array.isArray(a.background)||a.background.length>20||a.background.some(p=>typeof p!=='string'||p.length>7000)))return json(res,400,{error:'Неверный формат бэкграунда'});if(a.featured!==undefined&&typeof a.featured!=='boolean')return json(res,400,{error:'Неверная отметка «Главное»'});if(a.featured===true&&!Number.isFinite(Date.parse(a.featuredUntil)))return json(res,400,{error:'Укажите срок показа в «Главном»'});}
         const previous = new Map(readData().articles.map(a => [a.id,a]));
+        stampArticleChanges(d.articles,[...previous.values()]);
         for (const article of d.articles) { if (!article.added) { const old=previous.get(article.id); if (old?.added) article.added=old.added; else if (!old) article.added=new Date().toISOString(); } }
         for (const article of d.articles) {
           if (article.type !== 'telegram' || !article.tg) continue;
