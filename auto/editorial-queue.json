@@ -1,5 +1,71 @@
 [
   {
+    "id": "q0b1ff03a6fe7f72b5ffd",
+    "receivedAt": "2026-12-17T05:21:21.099Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743540-pobeditel-evro-i-lch-zhorzhino-diskvalificirovan-na-chetyre-mesyaca-za-doping-globo.html",
+      "published": "2026-12-17T04:30:08.000Z"
+    },
+    "teaser": "Дисциплинарный комитет Южноамериканской конфедерации футбола (КОНМЕБОЛ) отстранил полузащитника «Фламенго» Жоржиньо от футбола на четыре месяца за несоблюдение антидопинговых норм.",
+    "reason": "Снято на проверку: сохранён только RSS-анонс; полный текст и первичное решение об отстранении не подтверждены. Сверьте событие, срок, основание и точную формулировку перед повторной публикацией.",
+    "draft": {
+      "id": "ar29bi8-mxh6",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Лига чемпионов",
+      "league": "Лига чемпионов",
+      "title": "Жоржиньо дисквалифицирован на четыре месяца за допинг",
+      "lede": "Дисциплинарный комитет КОНМЕБОЛ отстранил полузащитника «Фламенго» Жоржиньо от футбола на четыре месяца за несоблюдение антидопинговых норм.",
+      "read": 1,
+      "body": [
+        "Полузащитник «Фламенго» Жоржиньо получил дисквалификацию на четыре месяца из-за нарушения антидопинговых правил."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6743540-pobeditel-evro-i-lch-zhorzhino-diskvalificirovan-na-chetyre-mesyaca-za-doping-globo.html"
+      },
+      "added": "2026-12-17T04:42:12.743Z",
+      "sourcePublished": "2026-12-17T04:30:08.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 3,
+        "score": 100
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "Победитель Евро и ЛЧ Жоржиньо дисквалифицирован на четыре месяца за допинг — Globo",
+        "text": "Дисциплинарный комитет Южноамериканской конфедерации футбола (КОНМЕБОЛ) отстранил полузащитника «Фламенго» Жоржиньо от футбола на четыре месяца за несоблюдение антидопинговых норм.",
+        "cats": [
+          "Футбол",
+          "Южная Америка",
+          "ФК Челси",
+          "ФК Арсенал Лондон",
+          "Допинг",
+          "ФК Наполи",
+          "Сборная Италии — Футбол",
+          "ФК Фламенго",
+          "ФК Верона",
+          "Жоржиньо",
+          "Кубок Либертадорес",
+          "Эстудиантес",
+          "news",
+          "breaking"
+        ]
+      },
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6743540-pobeditel-evro-i-lch-zhorzhino-diskvalificirovan-na-chetyre-mesyaca-za-doping-globo.html",
+        "checkedAt": "2026-12-17T04:42:10.184Z",
+        "hash": "dcb4f354fe1d16a9c1323fd9ebb99839bcfc21f28568c1cc4e74c978f22930ee"
+      },
+      "editorialReviewId": "q0b1ff03a6fe7f72b5ffd"
+    }
+  },
+  {
     "id": "q40e0c64da2d502f89d17",
     "receivedAt": "2026-12-17T07:11:44.018Z",
     "kind": "news",
