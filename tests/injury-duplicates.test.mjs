@@ -35,7 +35,7 @@ test('A real bot run holds an injury update found in the permanent archive inste
  const project=fileURLToPath(new URL('../',import.meta.url)),root=fs.mkdtempSync(path.join(os.tmpdir(),'f90-injury-run-'));
  try{
   fs.mkdirSync(path.join(root,'auto'));for(const name of fs.readdirSync(path.join(project,'auto')).filter(n=>n.endsWith('.mjs')))fs.copyFileSync(path.join(project,'auto',name),path.join(root,'auto',name));
-  for(const name of ['reading.js','video-media.js'])fs.copyFileSync(path.join(project,name),path.join(root,name));
+  for(const name of ['reading.js','video-media.js','league-badges.js'])fs.copyFileSync(path.join(project,name),path.join(root,name));
   fs.symlinkSync(path.join(project,'node_modules'),path.join(root,'node_modules'),'junction');
   const previous={...old,sourcePublished:new Date(Date.now()-3600000).toISOString(),body:[]};
   fs.writeFileSync(path.join(root,'articles.js'),'window.SITE={demo:false};window.ARTICLES=[];');

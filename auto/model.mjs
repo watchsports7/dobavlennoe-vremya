@@ -46,7 +46,7 @@ export function createEvidenceSelector(config,{fetchImpl=fetch,apiKey,onUsage=()
 export function createCardModel(config,system,{fetchImpl=fetch,apiKey,onUsage=()=>{}}={}){
  ({fetchImpl,apiKey}=modelProvider(config,{fetchImpl,apiKey}));
  return async function ask(item,recent){
-  const prompt='Источник: '+item.source+'\nРубрика: '+item.rubric+'\nЗаголовок: '+item.title+'\nТекст для проверки и пересказа: '+item.text+(item.supportingSources?.length?'\nСведения дополнены проверенными статьями: '+item.supportingSources.map(s=>s.source+' — '+s.title).join('; ')+'. Используй только приведённые фрагменты, сохрани их атрибуцию и статус; не утверждай, что срок неизвестен, если в дополнении он указан.':'')+(item.note?'\n'+item.note:'')+'\nУже опубликованные заголовки (повтор события нужно пропустить):\n'+recent.slice(0,40).map(t=>'- '+t).join('\n');
+  const prompt='Источник: '+item.source+'\nРубрика: '+item.rubric+'\nКатегории источника: '+(item.cats||[]).join(', ')+'\nЗаголовок: '+item.title+'\nТекст для проверки и пересказа: '+item.text+(item.supportingSources?.length?'\nСведения дополнены проверенными статьями: '+item.supportingSources.map(s=>s.source+' — '+s.title).join('; ')+'. Используй только приведённые фрагменты, сохрани их атрибуцию и статус; не утверждай, что срок неизвестен, если в дополнении он указан.':'')+(item.note?'\n'+item.note:'')+'\nУже опубликованные заголовки (повтор события нужно пропустить):\n'+recent.slice(0,40).map(t=>'- '+t).join('\n');
   let schema=true,lastError;
   for(let attempt=0;attempt<2;attempt++){
    const body={model:config.model,max_tokens:attempt?3600:1800,system,messages:[{role:'user',content:prompt}]};

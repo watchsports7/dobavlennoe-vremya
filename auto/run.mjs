@@ -1,3 +1,4 @@
+import {assignCompetition} from './competition.mjs';
 // Автоматический редактор: читает RSS и статьи, сверяет дополнения из других источников,
 // получает проверенный рерайт у выбранной модели и дописывает карточки в articles.js.
 //
@@ -68,6 +69,7 @@ function readArticles() {
   return { site: ctx.window.SITE || { demo: false }, articles: ctx.window.ARTICLES || [] };
 }
 function writeArticles(site, articles) {
+  articles.forEach(assignCompetition);
   const head = fs.readFileSync(ARTICLES_FILE, 'utf8').split('window.SITE')[0];
   fs.writeFileSync(ARTICLES_FILE, head + 'window.SITE = ' + JSON.stringify(site) + ';\nwindow.ARTICLES = ' + JSON.stringify(articles, null, 2) + ';\n');
 }
@@ -114,7 +116,7 @@ function toCard(out, item) {
   if (out.type === 'quote') card.quote = { text: out.quote.text, by: out.quote.by || '' };
   const photo = pickPhoto(item, id);
   if (photo) { card.photo = photo; card.alt = out.title.trim(); }
-  return card;
+  return assignCompetition(card);
 }
 
 // Фото берутся только из заранее подготовленных папок (assets/clubs/...), снимки с официальных

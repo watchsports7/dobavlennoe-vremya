@@ -1,3 +1,4 @@
+import {assignCompetition} from './auto/competition.mjs';
 // Локальный сервер сайта и редактора. Запуск: node server.mjs
 // Сайт: http://localhost:5180/   Редактор: http://localhost:5180/admin/
 // Слушает только этот компьютер (127.0.0.1). Редактор пишет только articles.js и фото в assets/img.
@@ -145,6 +146,7 @@ const server = http.createServer(async (req, res) => {
           Object.assign(article,media);
         }
         for (const article of d.articles) { const old=previous.get(article.id); if(old) for(const key of ['sourceSnapshot','sourcePublished','origin','isRumor'])if(!Object.hasOwn(article,key)&&old[key]!==undefined)article[key]=old[key]; }
+        d.articles.forEach(assignCompetition);
         const out = HEADER + 'window.SITE = ' + JSON.stringify({ demo: !!(d.site && d.site.demo) }) + ';\nwindow.ARTICLES = ' + JSON.stringify(d.articles, null, 2) + ';\n';
         updateArchive(ROOT,d.articles,{remove:[...previous.keys()].filter(id=>!d.articles.some(a=>a.id===id))});
         fs.copyFileSync(path.join(ROOT, 'articles.js'), path.join(ROOT, 'articles.backup.js'));

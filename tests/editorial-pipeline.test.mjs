@@ -1,5 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {fileURLToPath} from 'node:url';import {execFile} from 'node:child_process';import {promisify} from 'node:util';
+import vm from 'node:vm';
 import {publicFiles} from '../auto/publish-public.mjs';
 const exec=promisify(execFile),project=fileURLToPath(new URL('../',import.meta.url));
 test('A full bot run queues a sensitive story and video, skips filler and never publishes either draft',async()=>{
@@ -7,7 +8,7 @@ test('A full bot run queues a sensitive story and video, skips filler and never 
  try{
   fs.mkdirSync(path.join(root,'auto'));
   for(const name of fs.readdirSync(path.join(project,'auto')).filter(n=>n.endsWith('.mjs')))fs.copyFileSync(path.join(project,'auto',name),path.join(root,'auto',name));
-  for(const name of ['reading.js','video-media.js'])fs.copyFileSync(path.join(project,name),path.join(root,name));
+  for(const name of ['reading.js','video-media.js','league-badges.js'])fs.copyFileSync(path.join(project,name),path.join(root,name));
   fs.symlinkSync(path.join(project,'node_modules'),path.join(root,'node_modules'),'junction');
   const existing=[1,2].map(n=>({id:'existing-'+n,type:'news',title:'Ранее опубликованный материал '+n,lede:'Сведения.',body:[],origin:'auto',added:new Date().toISOString()}));
   Object.assign(existing[0],{title:'«Монако» продлил контракт с Бруннером',lede:'Парис Бруннер продлил контракт с «Монако».',rubric:'Франция'});
@@ -45,6 +46,7 @@ test('A full bot run queues a sensitive story and video, skips filler and never 
   const seen=JSON.parse(fs.readFileSync(path.join(root,'auto/seen.json')));assert.ok(!seen.includes('source-4'));assert.ok(!seen.includes('source-5'));
   const queue=JSON.parse(fs.readFileSync(path.join(root,'auto/editorial-queue.json')));assert.equal(queue.length,3);assert.ok(queue.some(q=>q.kind==='video'&&q.draft.clip));assert.ok(queue.some(q=>q.kind==='news'&&q.draft.lede===''));assert.ok(queue.some(q=>q.draft.title.includes('Бруннер')&&q.draft.lede.includes('2030')));
   const published=fs.readFileSync(path.join(root,'articles.js'),'utf8');assert.ok(!published.includes('Тренер Зенита рассказал'));assert.ok(!published.includes('test_channel/123'));assert.equal((published.match(/"origin": "auto"/g)||[]).length,3);assert.match(published,/продлил контракт/);assert.ok(!published.includes('2030'));
+  const context={window:{}};vm.runInNewContext(published,context);assert.ok(context.window.ARTICLES.every(a=>a.competitionId));assert.ok(context.window.ARTICLES.some(a=>a.competitionId==='rpl'));
   const queuedVideo=queue.find(q=>q.kind==='video').draft,clip=queuedVideo.clip;assert.equal(queuedVideo.mediaPending,true);assert.ok(fs.existsSync(path.join(root,'.editorial-media',clip)));assert.ok(!fs.existsSync(path.join(root,clip)));assert.ok(!publicFiles(root).includes(clip));
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });

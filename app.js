@@ -319,7 +319,7 @@
     sheet.querySelector('.sheet__inner').scrollTop = 0;
     if(!sheet.open)sheet.showModal();
     if(!fromHistory)pushArticle(a);
-    sheetRouteActive=true;routeMeta(a);
+    sheetRouteActive=true;routeMeta(a);markLeft(-1,id);
     F90Reader.mark(id);
     if(window.F90Analytics)window.F90Analytics.event("article_open",{article_id:id});
     media.querySelectorAll("video").forEach(function(v){v.dataset.articleId=id;});
@@ -434,18 +434,18 @@
     var hrs = Math.round(m / 60);
     return hrs < 24 ? hrs + ' ч назад' : Math.round(hrs / 24) + ' дн назад';
   }
+  var sideItems=ALL.slice().sort(function(a,b){return (Date.parse(b.added)||0)-(Date.parse(a.added)||0);});
   function buildLeft() {
-    var days=[['all','Сегодня'],['yesterday','Вчера'],['archive','Все дни']];
-    sideL.innerHTML = '<div class="side__head"><h2>Новости</h2><nav class="side__days" aria-label="Период новостей">'+days.map(function(d){return '<button type="button" data-side-day="'+d[0]+'" aria-pressed="'+(readerMode===d[0])+'">'+d[1]+'</button>';}).join('')+'</nav><a class="side__archive" href="news/">Полный архив →</a></div><ul class="side__list">' + list.map(function (x, i) {
+    sideL.innerHTML = '<div class="side__head"><h2>Новости</h2><a class="side__archive" href="news/">Все новости →</a></div><ul class="side__list">' + sideItems.map(function (x) {
       var t = ago(x),badge=F90LeagueBadge.resolve(x);
-      return '<li><button type="button" class="side__item" data-go="' + i + '">'+F90LeagueBadge.markup(badge)+
-        '<span class="side__t">' + esc(x.title) + '</span><span class="side__m">' + esc(badge.name) + (t ? ' · ' + t : '') + '</span></button></li>';
-    }).join('') + '</ul>'+(!list.length?'<p class="side__empty">За этот период в выбранном разделе нет новостей. Выберите «Все дни» или откройте полный архив.</p>':'');
+      return '<li><a class="side__item" data-side-open="'+esc(x.id)+'" href="'+esc(F90ArticleURL.path(x))+'">'+F90LeagueBadge.markup(badge)+
+        '<span class="side__t">' + esc(x.title) + '</span><span class="side__m">' + esc(badge.name) + (t ? ' · ' + t : '') + '</span></a></li>';
+    }).join('') + '</ul>'+(!sideItems.length?'<p class="side__empty">Пока нет опубликованных новостей.</p>':'');
     markLeft(Math.min(index(), list.length - 1));
   }
-  function markLeft(i) {
-    var items = sideL.querySelectorAll('.side__item');
-    for (var k = 0; k < items.length; k++) { items[k].classList.toggle('is-now', k === i);if(k===i)items[k].setAttribute('aria-current','true');else items[k].removeAttribute('aria-current'); }
+  function markLeft(i,openedId) {
+    var id=openedId||(list[i]&&list[i].id),items = sideL.querySelectorAll('.side__item');
+    for (var k = 0; k < items.length; k++) {var active=items[k].getAttribute('data-side-open')===id;items[k].classList.toggle('is-now',active);if(active)items[k].setAttribute('aria-current','true');else items[k].removeAttribute('aria-current');}
   }
   function buildRight() {
     var saved = ALL.filter(function (x) { return has('saved', x.id); }).slice(0, 8);
@@ -457,10 +457,9 @@
       '<p class="side__foot"><a href="contacts.html">Контакты</a> · <a href="storage.html">Cookies и настройки</a> · <a href="about.html">О проекте</a> · <a href="guides/">Справочник</a></p>';
   }
   sideL.addEventListener('click', function (e) {
-    var day=e.target.closest('[data-side-day]');
-    if(day){cat='Все';buildChips();document.getElementById('reader-mode').value=day.getAttribute('data-side-day');document.getElementById('reader-mode').dispatchEvent(new Event('change'));return;}
-    var b = e.target.closest('[data-go]');
-    if (b) feed.scrollTo({ top: +b.getAttribute('data-go') * feed.clientHeight, behavior: reduce ? 'auto' : 'smooth' });
+    var link=e.target.closest('[data-side-open]');
+    if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button>0)return;
+    e.preventDefault();openSheet(link.getAttribute('data-side-open'));
   });
   sideR.addEventListener('click', function (e) {
     var b = e.target.closest('[data-open]');
