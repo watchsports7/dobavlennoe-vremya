@@ -5,6 +5,111 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "arrnggg-nb71",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Россия",
+    "league": "РПЛ",
+    "title": "Палмейрас интересуется Луисом Энрике из Зенита",
+    "lede": "Палмейрас планирует обсудить с Зенитом переход нападающего Луиса Энрике, Зенит хочет около € 35 млн.",
+    "read": 1,
+    "body": [
+      "Палмейрас запланировал встречу с Зенитом для обсуждения условий потенциальной сделки по переходу нападающего Луиса Энрике."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744416-palmejrasu-interesen-luis-enrike-zenit-hochet-okolo-eur-35-mln-radar-do-mercado.html"
+    },
+    "added": "2026-12-17T18:12:52.273Z",
+    "sourcePublished": "2026-12-17T16:20:58.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 70
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Палмейрасу» интересен Луис Энрике, «Зенит» хочет около € 35 млн — Radar do Mercado",
+      "text": "У «Палмейраса» запланирована встреча с «Зенитом» для обсуждения условий потенциальной сделки по переходу нападающего Луиса Энрике.",
+      "cats": [
+        "Футбол",
+        "РПЛ",
+        "Южная Америка",
+        "ФК Зенит",
+        "Трансферы",
+        "Палмейрас",
+        "Луис Энрике да Силва",
+        "news",
+        "breaking"
+      ]
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6744416-palmejrasu-interesen-luis-enrike-zenit-hochet-okolo-eur-35-mln-radar-do-mercado.html",
+      "checkedAt": "2026-12-17T18:12:47.491Z",
+      "hash": "023b44403c88ddde4ece100e8fce108a029d9962d13bf28f89a6f24dee21066e"
+    }
+  },
+  {
+    "id": "arvepa8-tpc4",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "Рональд Араухо интересен европейским клубам",
+    "lede": "Журналист Экрем Конур сообщил, что «Интер», «ПСЖ» и «Бавария» следят за защитником «Ливерпуля» Рональдом Араухо.",
+    "read": 1,
+    "body": [
+      "По информации инсайдера Экрема Конура в соцсети X, европейские гранды проявляют интерес к Рональду Араухо."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744536-inter-pszh-i-bavariya-prismatrivayutsya-k-ronaldu-arauho-konur.html"
+    },
+    "added": "2026-12-17T18:12:55.230Z",
+    "sourcePublished": "2026-12-17T18:06:08.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 70
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Интер», «ПСЖ» и «Бавария» присматриваются к Рональду Араухо — Конур",
+      "text": "Европейские гранды следят за защитником «Ливерпуля» Рональдом Араухо, сообщает журналист и инсайдер Экрем Конур в соцсети X.",
+      "cats": [
+        "Футбол",
+        "Англия",
+        "Италия",
+        "Германия",
+        "Франция",
+        "Трансферы",
+        "ФК Барселона",
+        "ФК Бавария",
+        "ФК Ливерпуль",
+        "ФК ПСЖ",
+        "ФК Интер",
+        "Рональд Араухо",
+        "news",
+        "breaking"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6744536-inter-pszh-i-bavariya-prismatrivayutsya-k-ronaldu-arauho-konur.html",
+      "checkedAt": "2026-12-17T18:12:52.349Z",
+      "hash": "221e65895f1ffc06e90e7ef1976e475f8512bda627a2bce8b42b75c42131e2ca"
+    }
+  },
+  {
     "id": "arujjdc-t6nc",
     "type": "injury",
     "cat": "Травма",
@@ -1825,11 +1930,11 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-17T17:11:51.587Z",
-    "videoUnavailable": true,
-    "videoIssue": "source-unavailable",
+    "videoCheckedAt": "2026-12-17T18:12:57.314Z",
     "competitionId": "football",
-    "competitionBasis": "general"
+    "competitionBasis": "general",
+    "videoUnavailable": true,
+    "videoIssue": "source-unavailable"
   },
   {
     "id": "aq43c6o-jov8",

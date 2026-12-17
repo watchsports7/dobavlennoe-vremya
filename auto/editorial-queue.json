@@ -1,5 +1,45 @@
 [
   {
+    "id": "q4f02223fafcefb091675",
+    "receivedAt": "2026-12-17T18:12:57.310Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744524-romano-rasskazal-o-buduschem-aleksander-arnolda-na-fone-sluhov-o-bavarii.html",
+      "published": "2026-12-17T18:00:06.000Z"
+    },
+    "teaser": "Журналист Фабрицио Романо поделился информацией о будущем английского защитника мадридского «Реала» Трента Александер-Арнольда на фоне слухов о заинтересованности в его услугах со стороны мюнхенской «Баварии».",
+    "reason": "Нужно проверить и дописать: skip: в прочитанных источниках нет конкретного ответа: Нет конкретного ответа, что именно Романо сказал о будущем Александер-Арнольда.",
+    "assessment": {
+      "action": "review",
+      "event": "interview",
+      "id": "n4",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Информация о будущем игрока на фоне слухов",
+      "usefulness": 2,
+      "score": 70,
+      "rank": 70
+    },
+    "draft": {
+      "id": "review-bofj2u",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Испания",
+      "league": "Испания",
+      "title": "Романо рассказал о будущем Александер-Арнольда на фоне слухов о «Баварии»",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6744524-romano-rasskazal-o-buduschem-aleksander-arnolda-na-fone-sluhov-o-bavarii.html"
+      },
+      "origin": "manual",
+      "editorialReviewId": "q4f02223fafcefb091675"
+    }
+  },
+  {
     "id": "qa1729898f263f2163476",
     "receivedAt": "2026-12-17T17:11:51.583Z",
     "kind": "news",
