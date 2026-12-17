@@ -5,6 +5,95 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "arjs32g-vg2r",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Англия",
+    "league": "АПЛ",
+    "title": "Состав «Манчестер Юнайтед» потерял в цене больше остальных в АПЛ",
+    "lede": "По данным Transfermarkt, рыночная стоимость состава «Манчестер Юнайтед» снизилась сильнее, чем у других клубов английской Премьер-лиги.",
+    "read": 1,
+    "body": [
+      "После обновления рыночных стоимостей футболистов английской Премьер-лиги на сайте Transfermarkt состав «Манчестер Юнайтед» упал в цене больше остальных клубов лиги."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744128-sostav-manchester-yunajted-poterpel-naibolshee-snizhenie-stoimosti-v-apl-transfermarkt.html"
+    },
+    "added": "2026-12-17T12:43:09.441Z",
+    "sourcePublished": "2026-12-17T12:40:37.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Состав «Манчестер Юнайтед» потерпел наибольшее снижение стоимости в АПЛ — Transfermarkt",
+      "text": "После обновления рыночных стоимостей футболистов английской Премьер-лиги на сайте Transfermarkt состав «Манчестер Юнайтед» упал в цене больше остальных клубов лиги.",
+      "cats": [
+        "Футбол",
+        "Англия",
+        "ФК Манчестер Юнайтед",
+        "Маркус Рашфорд",
+        "Лисандро Мартинес",
+        "Беньямин Шешко",
+        "Матеус Кунья",
+        "Брайан Мбемо",
+        "news",
+        "breaking"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6744128-sostav-manchester-yunajted-poterpel-naibolshee-snizhenie-stoimosti-v-apl-transfermarkt.html",
+      "checkedAt": "2026-12-17T12:42:55.549Z",
+      "hash": "2d19b67fead43323562c56f943fb06cc22f60af58fd302b4c8488c8f5a021f47"
+    }
+  },
+  {
+    "id": "ar9r9vc-bsf7",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Лига конференций",
+    "league": "Лига конференций",
+    "title": "Все матчи 6-го тура Лиги конференций начнутся одновременно",
+    "lede": "Все 18 матчей заключительного, 6-го тура общего этапа Лиги конференций сезона-2026/27 пройдут 17 декабря и начнутся в 23:00 мск.",
+    "read": 1,
+    "body": [
+      "Прямую трансляцию матчей покажет платформа Okko по платной подписке. Кроме отдельных трансляций, в сервисе будет доступен мультикаст матчей тура."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/liga-konferencij/news/raspisanie-matchey-i-translyaciy-6-go-tura-ligi-konferenciy-sezona-2026-27-na-17-dekabrya-2026-2487179/"
+    },
+    "added": "2026-12-17T12:43:14.700Z",
+    "sourcePublished": "2026-12-17T08:00:03.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Расписание матчей и трансляций 6-го тура Лиги конференций",
+      "text": "Все 18 встреч заключительного тура общего этапа начнутся одновременно — в 23.00 мск.",
+      "cats": [
+        "Футбол - Лига конференций"
+      ]
+    },
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/liga-konferencij/news/raspisanie-matchey-i-translyaciy-6-go-tura-ligi-konferenciy-sezona-2026-27-na-17-dekabrya-2026-2487179/",
+      "checkedAt": "2026-12-17T12:43:10.187Z",
+      "hash": "607219f2048e4a92e687ae60a9b72eb2b35098f5b4b5943e3ee8c0280f7bfd43"
+    }
+  },
+  {
     "id": "ar7m5mw-ivug",
     "type": "news",
     "cat": "Новости",

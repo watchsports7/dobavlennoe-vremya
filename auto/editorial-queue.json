@@ -1,5 +1,141 @@
 [
   {
+    "id": "q4e841fef5abdd4bf8526",
+    "receivedAt": "2026-12-17T12:43:33.130Z",
+    "kind": "news",
+    "source": {
+      "name": "Soccer.ru",
+      "url": "https://www.soccer.ru/news/1445026/berdyev-kurban-lokomotiv",
+      "published": "2026-12-17T11:29:34.000Z"
+    },
+    "teaser": "По информации источника, азербайджанский «Туран» начал искать замену главному тренеру Курбану Бердыеву. Специалист может продолжить карьеру в «Локомотиве» и ранее сообщил руководству клуба о переговорах с москвичами. Сейчас «железнодорожников» возглавляет старший тренер Сергей Овчинников...",
+    "reason": "Слухи о возможном переходе Бердыева",
+    "assessment": {
+      "action": "review",
+      "event": "appointment",
+      "id": "n21",
+      "importance": 2,
+      "novelty": 2,
+      "reason": "Слухи о возможном переходе Бердыева",
+      "usefulness": 1,
+      "score": 70,
+      "rank": 78
+    },
+    "draft": {
+      "id": "arh8pps-ekxp",
+      "type": "news",
+      "cat": "Слух",
+      "rubric": "Россия",
+      "league": "Россия",
+      "title": "Бердыев может перейти в «Локомотив»",
+      "lede": "По информации источника, Курбан Бердыев ведёт переговоры с московским «Локомотивом» о возможном переходе из азербайджанского «Турана».",
+      "read": 1,
+      "body": [
+        "Специалист подтвердил, что получил предложение от «Локомотива» и рассматривает возможность возвращения в Россию. Ранее Бердыев настаивал на трёхлетнем контракте, полной самостоятельности в вопросах трансферов и увеличении бюджета на новых игроков. «Локомотив» первоначально предлагал специалисту двухлетнее соглашение с зарплатой 5 миллионов рублей в месяц.",
+        "Отмечается, что переговоры зашли в тупик на заключительном этапе, поскольку требования Бердыева не устроили руководство московского клуба."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Soccer.ru",
+        "url": "https://www.soccer.ru/news/1445026/berdyev-kurban-lokomotiv"
+      },
+      "added": "2026-12-17T12:43:33.108Z",
+      "sourcePublished": "2026-12-17T11:29:34.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 70
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "«Туран» ищет замену Бердыеву на фоне интереса «Локомотива»",
+        "text": "По информации источника, азербайджанский «Туран» начал искать замену главному тренеру Курбану Бердыеву. Специалист может продолжить карьеру в «Локомотиве» и ранее сообщил руководству клуба о переговорах с москвичами. Сейчас «железнодорожников» возглавляет старший тренер Сергей Овчинников...",
+        "cats": [
+          "Футбол"
+        ]
+      },
+      "sourceProof": {
+        "kind": "article",
+        "url": "https://www.soccer.ru/news/1445026/berdyev-kurban-lokomotiv",
+        "checkedAt": "2026-12-17T12:43:19.175Z",
+        "hash": "11923728a8d39394f29614a68622ebe44aad136bb258fd21847c7262760a6f6d"
+      },
+      "editorialReviewId": "q4e841fef5abdd4bf8526"
+    }
+  },
+  {
+    "id": "q2f9cf8ced440c3f30726",
+    "receivedAt": "2026-12-17T12:43:19.015Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744040-de-bryojne-okonchatelno-reshil-pokinut-napoli-i-vybral-novyj-klub-skira.html",
+      "published": "2026-12-17T11:40:00.000Z"
+    },
+    "teaser": "Полузащитник «Наполи» Кевин Де Брёйне принял окончательное решение о смене клуба.",
+    "reason": "Слухи о возможном переходе Де Брёйне",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n19",
+      "importance": 2,
+      "novelty": 2,
+      "reason": "Слухи о возможном переходе Де Брёйне",
+      "usefulness": 1,
+      "score": 70,
+      "rank": 78
+    },
+    "draft": {
+      "id": "arhm4qo-mrn0",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Россия",
+      "league": "Россия",
+      "title": "Кевин Де Брёйне решил покинуть «Наполи»",
+      "lede": "Полузащитник «Наполи» Кевин Де Брёйне принял окончательное решение о смене клуба.",
+      "read": 1,
+      "body": [
+        "Полузащитник «Наполи» Кевин Де Брёйне принял окончательное решение покинуть клуб и выбрать новую команду."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6744040-de-bryojne-okonchatelno-reshil-pokinut-napoli-i-vybral-novyj-klub-skira.html"
+      },
+      "added": "2026-12-17T12:43:18.997Z",
+      "sourcePublished": "2026-12-17T11:40:00.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 70
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "Де Брёйне окончательно решил покинуть «Наполи» и выбрал новый клуб — Скира",
+        "text": "Полузащитник «Наполи» Кевин Де Брёйне принял окончательное решение о смене клуба.",
+        "cats": [
+          "Футбол",
+          "РПЛ",
+          "Трансферы",
+          "ФК Наполи",
+          "ПСВ Эйндховен",
+          "Кевин Де Брёйне",
+          "news",
+          "breaking"
+        ]
+      },
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6744040-de-bryojne-okonchatelno-reshil-pokinut-napoli-i-vybral-novyj-klub-skira.html",
+        "checkedAt": "2026-12-17T12:43:14.966Z",
+        "hash": "8d188e989d7dde351c00786c9bacf4f1b83f2261ee495bcc90f15be2fff51957"
+      },
+      "editorialReviewId": "q2f9cf8ced440c3f30726"
+    }
+  },
+  {
     "id": "q0b1ff03a6fe7f72b5ffd",
     "receivedAt": "2026-12-17T05:21:21.099Z",
     "kind": "news",
