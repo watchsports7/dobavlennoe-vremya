@@ -1,5 +1,58 @@
 [
   {
+    "id": "ar29bi8-mxh6",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Лига чемпионов",
+    "league": "Лига чемпионов",
+    "title": "Жоржиньо дисквалифицирован на четыре месяца за допинг",
+    "lede": "Дисциплинарный комитет КОНМЕБОЛ отстранил полузащитника «Фламенго» Жоржиньо от футбола на четыре месяца за несоблюдение антидопинговых норм.",
+    "read": 1,
+    "body": [
+      "Полузащитник «Фламенго» Жоржиньо получил дисквалификацию на четыре месяца из-за нарушения антидопинговых правил."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743540-pobeditel-evro-i-lch-zhorzhino-diskvalificirovan-na-chetyre-mesyaca-za-doping-globo.html"
+    },
+    "added": "2026-12-17T04:42:12.743Z",
+    "sourcePublished": "2026-12-17T04:30:08.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Победитель Евро и ЛЧ Жоржиньо дисквалифицирован на четыре месяца за допинг — Globo",
+      "text": "Дисциплинарный комитет Южноамериканской конфедерации футбола (КОНМЕБОЛ) отстранил полузащитника «Фламенго» Жоржиньо от футбола на четыре месяца за несоблюдение антидопинговых норм.",
+      "cats": [
+        "Футбол",
+        "Южная Америка",
+        "ФК Челси",
+        "ФК Арсенал Лондон",
+        "Допинг",
+        "ФК Наполи",
+        "Сборная Италии — Футбол",
+        "ФК Фламенго",
+        "ФК Верона",
+        "Жоржиньо",
+        "Кубок Либертадорес",
+        "Эстудиантес",
+        "news",
+        "breaking"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6743540-pobeditel-evro-i-lch-zhorzhino-diskvalificirovan-na-chetyre-mesyaca-za-doping-globo.html",
+      "checkedAt": "2026-12-17T04:42:10.184Z",
+      "hash": "dcb4f354fe1d16a9c1323fd9ebb99839bcfc21f28568c1cc4e74c978f22930ee"
+    }
+  },
+  {
     "id": "aqv7w1s-u6ix",
     "type": "news",
     "cat": "Новости",
@@ -969,7 +1022,7 @@
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jMzZjamdxnXJNDP6wwuPYSozJvNRs7j5JHfUZfQbqKihZndzk0rSDqmJN7nUZ4iJ4R2g7wobfVkzq132jaxY97-c8UYpDiY9BSJ0d71P0l7mqTDWhEhLrFXSYUGFh_Owg-MQgJ-S8_xvIn-pzx1W-M2WgKvGZgPI9W9rZTw-Ct7aoBx0RweTaEq6axdthr1y6cHagPzBZVf_HHPSTU8pb9BknLcUtMIaiCIPnGNytvNIJhV326fAd33qC0lcShOVGDw4mOcDXD9zchcZhQJhuBvNuyh5SkP7dKjuiMQT-w1oDiKQ2toPLWUGWox64wqLmIhKYKE1L9jSM2NQPYg-Yg",
     "posterUpdated": "2026-12-16T13:11:13.622Z",
-    "videoCheckedAt": "2026-12-17T03:11:13.118Z",
+    "videoCheckedAt": "2026-12-17T04:42:12.759Z",
     "videoUnavailable": true,
     "videoIssue": "source-unavailable"
   },

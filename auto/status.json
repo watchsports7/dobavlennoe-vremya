@@ -1,17 +1,31 @@
 {
   "runId": null,
   "usage": {
-    "inputTokens": 0,
-    "outputTokens": 0
+    "inputTokens": 5454,
+    "outputTokens": 207
   },
   "photos": 0,
-  "started": "2026-12-17T04:11:03.117Z",
-  "lastSuccess": "2026-12-17T04:11:09.762Z",
+  "started": "2026-12-17T04:42:03.802Z",
+  "lastSuccess": "2026-12-17T04:42:13.555Z",
   "state": "success",
-  "published": 0,
+  "published": 1,
   "reviewQueued": 0,
-  "selection": [],
+  "selection": [
+    {
+      "title": "Победитель Евро и ЛЧ Жоржиньо дисквалифицирован на четыре месяца за допинг — Globo",
+      "rubric": "Лига чемпионов",
+      "action": "publish",
+      "event": "decision",
+      "id": "n0",
+      "importance": 3,
+      "novelty": 2,
+      "reason": "Крупное событие — дисквалификация известного игрока за допинг",
+      "usefulness": 2,
+      "score": 100,
+      "rank": 100
+    }
+  ],
   "rejected": 0,
   "events": [],
-  "finished": "2026-12-17T04:11:09.762Z"
+  "finished": "2026-12-17T04:42:13.555Z"
 }
