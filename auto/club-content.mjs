@@ -2,13 +2,14 @@ import '../article-url.js';
 import '../club-matching.js';
 import '../video-media.js';
 import {articleLastmod} from './article-dates.mjs';
+import {clubName,clubByTeam,clubPath} from './club-links.mjs';
+export {clubName} from './club-links.mjs';
 const BASE='https://90plus.ru/';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[«»"“”]/g,'').replace(/\s+/g,' ').trim();
 const parsed=s=>Number.isFinite(Date.parse(s))?Date.parse(s):null;
 const date=s=>parsed(s)!==null?new Date(s).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+' МСК':'';
 export function plural(n,one,few,many){const value=Math.abs(Number(n)),last=value%10,tail=value%100;return last===1&&tail!==11?one:last>=2&&last<=4&&(tail<12||tail>14)?few:many;}
-export function clubName(c){return ({'club-1':c.name==='Динамо'?'Динамо Москва':null,'club-4':c.name==='Спартак'?'Спартак Москва':null,'club-10':c.name==='Локомотив'?'Локомотив Москва':null})[c.id]||c.name;}
 export function clubPageData(c,articles,league={},now=Date.now()){
  const name=clubName(c),names=new Set([norm(c.name),norm(name)]),own=g=>names.has(norm(g.h))||names.has(norm(g.a));
  const relevant=articles.filter(a=>globalThis.F90Video.visible(a)&&globalThis.F90ClubMatching.matches(a,c)).slice().sort((a,b)=>(parsed(b.added||b.sourcePublished)||0)-(parsed(a.added||a.sourcePublished)||0));
@@ -22,7 +23,7 @@ function gamesSection(id,title,games,finished){
  if(!games.length)return '';
  return `<section id="${id}" class="club-section"><h2>${title}</h2>${!finished?'<p class="meta">Время московское. Расписание может измениться.</p>':''}<ul class="club-games">${games.map(g=>`<li>${g.round?`<span class="meta">${esc(g.round)}</span> · `:''}${parsed(g.t)!==null?`<time datetime="${esc(new Date(g.t).toISOString())}">${esc(date(g.t))}</time>`:''}<div><span>${esc(g.h)}</span><strong>${finished?esc(g.hs)+':'+esc(g.as):':'}</strong><span>${esc(g.a)}</span></div></li>`).join('')}</ul></section>`;
 }
-export function clubPage(c,articles,league={},now=Date.now()){
+export function clubPage(c,articles,league={},now=Date.now(),clubs=[]){
  const {name,news,videos,row,upcoming,results,hasContent}=clubPageData(c,articles,league,now),url=BASE+'teams/'+c.id+'.html',local='teams/'+c.id+'.html';
  const title=`ФК ${name} — новости, матчи и результаты РПЛ | Футбол 90+`;
  const description=`Футбольный клуб ${name}: новости команды${upcoming.length?', расписание ближайших матчей РПЛ':''}${results.length?', последние результаты':''}${row?' и положение в таблице':''}. Время матчей — московское.`;
@@ -37,7 +38,7 @@ export function clubPage(c,articles,league={},now=Date.now()){
  ];
  const quick=(id,label,value)=>`<a class="club-answer" href="${local}#${id}"><span>${label}</span><strong>${value}</strong><small>Подробнее →</small></a>`;
  const next=upcoming[0],last=results[0];
- const standing=row?`<section id="standing" class="club-section"><h2>Турнирная таблица РПЛ</h2><p class="meta">Выделена команда: ${esc(name)}.</p><table class="club-league-table"><caption>Положение команд в РПЛ</caption><thead><tr><th scope="col"><abbr title="Место">№</abbr></th><th scope="col">Команда</th><th scope="col"><abbr title="Сыгранные матчи">И</abbr></th><th scope="col"><abbr title="Разница мячей">РМ</abbr></th><th scope="col"><abbr title="Очки">О</abbr></th></tr></thead><tbody>${[...(league.table||[])].sort((a,b)=>Number(a.n)-Number(b.n)).map(r=>`<tr${r===row?' class="is-current" aria-current="true"':''}><td>${esc(r.n)}</td><th scope="row"><span class="club-table-team">${/^https:\/\/pictures\.cdn\.sports\.ru\//.test(r.logo||'')?`<img src="${esc(r.logo)}" alt="" width="24" height="24" loading="lazy" onerror="this.hidden=true">`:''}<span>${esc(r.team)}</span></span></th><td>${esc(r.p)}</td><td>${esc(r.gd)}</td><td class="club-table-points">${esc(r.pts)}</td></tr>`).join('')}</tbody></table></section>`:'';
+ const standing=row?`<section id="standing" class="club-section"><h2>Турнирная таблица РПЛ</h2><p class="meta">Выделена команда: ${esc(name)}.</p><table class="club-league-table"><caption>Положение команд в РПЛ</caption><thead><tr><th scope="col"><abbr title="Место">№</abbr></th><th scope="col">Команда</th><th scope="col"><abbr title="Сыгранные матчи">И</abbr></th><th scope="col"><abbr title="Разница мячей">РМ</abbr></th><th scope="col"><abbr title="Очки">О</abbr></th></tr></thead><tbody>${[...(league.table||[])].sort((a,b)=>Number(a.n)-Number(b.n)).map(r=>{const linked=clubByTeam(r.team,clubs);return `<tr${r===row?' class="is-current" aria-current="true"':''}><td>${esc(r.n)}</td><th scope="row"><span class="club-table-team">${/^https:\/\/pictures\.cdn\.sports\.ru\//.test(r.logo||'')?`<img src="${esc(r.logo)}" alt="" width="24" height="24" loading="lazy" onerror="this.hidden=true">`:''}<span>${linked&&r!==row?`<a href="${clubPath(linked)}">${esc(r.team)}</a>`:esc(r.team)}</span></span></th><td>${esc(r.p)}</td><td>${esc(r.gd)}</td><td class="club-table-points">${esc(r.pts)}</td></tr>`;}).join('')}</tbody></table></section>`:'';
  const answers=[next?quick('fixtures','Следующий матч в РПЛ',esc(next.h)+' — '+esc(next.a)+`<small>${esc(date(next.t))}</small>`):'',last&&parsed(last.t)!==null?quick('results','Последний результат РПЛ',esc(last.h)+' '+last.hs+':'+last.as+' '+esc(last.a)+`<small>${esc(date(last.t))}</small>`):''].filter(Boolean).join('');
  const cards=(items,id,heading)=>items.length?`<section id="${id}" class="club-section"><h2>${heading}</h2><div class="news-list">${items.map(a=>`<article><p class="meta">${esc(a.cat||'Новости')}${parsed(a.added)!==null?` · <time datetime="${esc(new Date(a.added).toISOString())}">${esc(date(a.added))}</time>`:''}</p><h3><a href="${esc(globalThis.F90ArticleURL.path(a))}">${esc(a.title)}</a></h3><p>${esc(a.lede)}</p></article>`).join('')}</div></section>`:'';
  // Focused sections link to the same stories without repeating the full cards.

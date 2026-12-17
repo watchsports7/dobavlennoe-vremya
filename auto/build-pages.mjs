@@ -10,6 +10,7 @@ import {buildGuides} from './guides.mjs';
 import {buildSections,sectionsNav,articleBreadcrumb} from './section-pages.mjs';
 import {updateArchive} from './article-archive.mjs';
 import {articleLastmod} from './article-dates.mjs';
+import {articleClubLinks} from './club-links.mjs';
 import {buildClubPages,readClubs,matchesClub} from './club-pages.mjs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -57,11 +58,11 @@ export function buildPages(root=ROOT){
  const pageFile=page===1?'index.html':'page-'+page+'.html';
  const pageUrl=BASE+'news/'+(page===1?'':'page-'+page+'.html');
  const pagination='<nav aria-label="Страницы архива">'+(page>1?'<a href="news/'+(page===2?'':'page-'+(page-1)+'.html')+'">← Новее</a> · ':'')+'Страница '+page+' из '+pages+(page<pages?' · <a href="news/page-'+(page+1)+'.html">Ранее →</a>':'')+'</nav>';
- const index=`<!-- f90-generated --><!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="../"><title>Все футбольные новости${page>1?` — страница ${page}`:''} — Футбол 90+</title><meta name="description" content="Свежие новости футбола: результаты, трансферы, травмы и видео."><link rel="canonical" href="${pageUrl}"><link rel="stylesheet" href="news.css"><script src="migration.js"></script><script src="editor-tools.js" defer></script><link rel="stylesheet" href="analytics.css?v=1"><script src="analytics.js?v=1" defer></script></head><body><header><a class="brand" href="./">Футбол <b>90+</b></a><a href="./">Вертикальная лента</a></header><main><h1>Все новости</h1>${sectionsNav('all')}<div class="news-list">${visible.slice((page-1)*pageSize,page*pageSize).map(a=>`<article><p class="meta">${esc(a.rubric||'Футбол')} · ${esc(a.cat)}</p><h2><a href="${esc(articlePath(a))}">${esc(a.title)}</a></h2><p>${esc(a.lede)}</p></article>`).join('')}</div>${pagination}</main></body></html>`;
+ const index=`<!-- f90-generated --><!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="../"><title>Все футбольные новости${page>1?` — страница ${page}`:''} — Футбол 90+</title><meta name="description" content="Свежие новости футбола: результаты, трансферы, травмы и видео."><link rel="canonical" href="${pageUrl}"><link rel="stylesheet" href="news.css"><script src="migration.js"></script><script src="editor-tools.js" defer></script><link rel="stylesheet" href="analytics.css?v=1"><script src="analytics.js?v=1" defer></script></head><body><header><a class="brand" href="./">Футбол <b>90+</b></a><a href="./">Вертикальная лента</a></header><main><h1>Все новости</h1>${sectionsNav('all')}<div class="news-list">${visible.slice((page-1)*pageSize,page*pageSize).map(a=>`<article><p class="meta">${esc(a.rubric||'Футбол')} · ${esc(a.cat)}</p><h2><a href="${esc(articlePath(a))}">${esc(a.title)}</a></h2><p>${esc(a.lede)}</p>${articleClubLinks(a,clubs)}</article>`).join('')}</div>${pagination}</main></body></html>`;
  fs.writeFileSync(path.join(dir,pageFile),index);
  }
  const clubUrls=buildClubPages(root,visible,clubs);
- const sectionUrls=buildSections(root,articles);
+ const sectionUrls=buildSections(root,articles,{clubs});
  const guideUrls=buildGuides(root);
  const insightUrls=buildInsights(root);
  const digestUrls=buildDigests(root,articles);
