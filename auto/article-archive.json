@@ -1,5 +1,53 @@
 [
   {
+    "id": "arogg0w-dh5s",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "«Манчестер Юнайтед» интересуется Мохамедом Симаканом из «Аль-Насра»",
+    "lede": "По данным The Guardian, «Манчестер Юнайтед» хочет подписать центрального защитника «Аль-Насра» Мохамеда Симакана.",
+    "read": 1,
+    "body": [
+      "The Guardian сообщает, что «Манчестер Юнайтед» нацелился на центрального защитника «Аль-Насра» Мохамеда Симакана. Сообщается также, что «Аль-Наср» готов продать игрока за £ 45 млн."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744306-myu-hochet-podpisat-simakana-al-nasr-prodast-zaschitnika-za-gbp-45-mln-the-guardian.html"
+    },
+    "added": "2026-12-17T16:11:25.708Z",
+    "sourcePublished": "2026-12-17T14:51:32.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«МЮ» хочет подписать Симакана, «Аль-Наср» продаст защитника за £ 45 млн — The Guardian",
+      "text": "«Манчестер Юнайтед» нацелился на центрального защитника «Аль-Насра» Мохамеда Симакана.",
+      "cats": [
+        "Футбол",
+        "Англия",
+        "Саудовская Аравия",
+        "Трансферы",
+        "ФК Манчестер Юнайтед",
+        "ФК Аль-Наср",
+        "Мохамед Симакан",
+        "news",
+        "breaking"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6744306-myu-hochet-podpisat-simakana-al-nasr-prodast-zaschitnika-za-gbp-45-mln-the-guardian.html",
+      "checkedAt": "2026-12-17T16:11:22.367Z",
+      "hash": "f336b3a6f6b0124e933fa60eb194fdd84a475bc6b0fd742d676abc08283ad7a0"
+    }
+  },
+  {
     "id": "arp81uo-bdqw",
     "type": "news",
     "cat": "Новости",
@@ -1618,7 +1666,7 @@
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-17T14:43:14.003Z",
+    "videoCheckedAt": "2026-12-17T16:11:30.966Z",
     "videoUnavailable": true,
     "videoIssue": "source-unavailable"
   },

@@ -1,5 +1,78 @@
 [
   {
+    "id": "q239109f776815b119e3d",
+    "receivedAt": "2026-12-17T16:11:30.963Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744376-marselyu-i-komo-interesen-zaschitnik-cska-kirill-danilov-scorakias-tv.html",
+      "published": "2026-12-17T15:45:25.000Z"
+    },
+    "teaser": "«Марсель» проявляет интерес к центральному защитнику ЦСКА Кириллу Данилову.",
+    "reason": "Интерес европейских клубов к российскому игроку — потенциальный трансфер",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n3",
+      "importance": 2,
+      "novelty": 2,
+      "reason": "Интерес европейских клубов к российскому игроку — потенциальный трансфер",
+      "usefulness": 2,
+      "score": 80,
+      "rank": 80
+    },
+    "draft": {
+      "id": "arqdqmg-3pl2",
+      "type": "news",
+      "cat": "Слух",
+      "rubric": "Франция",
+      "league": "Франция",
+      "title": "«Марсель» интересуется защитником ЦСКА Даниловым",
+      "lede": "Французский клуб «Марсель» проявляет интерес к центральному защитнику ЦСКА Кириллу Данилову.",
+      "read": 1,
+      "body": [
+        "По информации Scorakias TV, «Марсель» рассматривает возможность подписания контракта с Кириллом Даниловым."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6744376-marselyu-i-komo-interesen-zaschitnik-cska-kirill-danilov-scorakias-tv.html"
+      },
+      "added": "2026-12-17T16:11:30.945Z",
+      "sourcePublished": "2026-12-17T15:45:25.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 80
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "«Марселю» и «Комо» интересен защитник ЦСКА Кирилл Данилов — Scorakias TV",
+        "text": "«Марсель» проявляет интерес к центральному защитнику ЦСКА Кириллу Данилову.",
+        "cats": [
+          "Футбол",
+          "Италия",
+          "Франция",
+          "Трансферы",
+          "ПФК ЦСКА",
+          "ФК Марсель",
+          "ФК Комо",
+          "Кирилл Данилов",
+          "news",
+          "breaking"
+        ]
+      },
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6744376-marselyu-i-komo-interesen-zaschitnik-cska-kirill-danilov-scorakias-tv.html",
+        "checkedAt": "2026-12-17T16:11:25.736Z",
+        "hash": "38f091d49b1c55ac37cfa2bdffa6307a3fc97374c1be6f793723048eae72598f"
+      },
+      "editorialReviewId": "q239109f776815b119e3d"
+    }
+  },
+  {
     "id": "q7b6a1d248786bbe3f3ce",
     "receivedAt": "2026-12-17T15:43:05.291Z",
     "kind": "news",
