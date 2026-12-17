@@ -10,6 +10,7 @@
 //  - цитата принимается, только если она дословно есть в исходнике;
 //  - к каждой карточке сохраняется ссылка на источник; фото чужих сайтов не берутся.
 import fs from 'node:fs';
+import {createFeedReader,inferClubRubric} from './news-feeds.mjs';
 import {EDITORIAL_SYSTEM,createRewriter} from './rewrite.mjs';
 import {createSourceReader} from './source-text.mjs';
 import {createResearcher} from './research.mjs';
@@ -44,24 +45,9 @@ const decode = (s) => s
   .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const tag = (x, t) => { const m = x.match(new RegExp('<' + t + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + t + '>')); return m ? decode(m[1]) : ''; };
 
-async function readFeed(src) {
-  const res = await fetch(src.url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; DobavlennoeVremyaBot/1.0)' }, signal: AbortSignal.timeout(20000) });
-  if (!res.ok) throw new Error(src.name + ': HTTP ' + res.status);
-  const xml = await res.text();
-  return [...xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/g)].map((m) => {
-    const x = m[1];
-    const cats = [...x.matchAll(/<category(?:\s[^>]*)?>([\s\S]*?)<\/category>/g)].map((c) => decode(c[1]));
-    return {
-      source: src.name,
-      title: tag(x, 'title'),
-      text: tag(x, 'description'),
-      link: tag(x, 'link') || tag(x, 'guid'),
-      guid: tag(x, 'guid') || tag(x, 'link'),
-      date: new Date(tag(x, 'pubDate')),
-      cats
-    };
-  }).filter((i) => i.title && i.link);
-}
+const readFeed=createFeedReader();
+const clubContext={window:{}};
+if(fs.existsSync(path.join(ROOT,'clubs.js')))vm.runInNewContext(fs.readFileSync(path.join(ROOT,'clubs.js'),'utf8'),clubContext,{timeout:1000});
 
 const norm = (s) => s.toLowerCase().replace(/ё/g, 'е');
 // Рубрика определяется кодом по разделу ленты и словам, не моделью.
@@ -69,7 +55,7 @@ const norm = (s) => s.toLowerCase().replace(/ё/g, 'е');
 function relevant(i) {
   const hay = norm([i.title, i.text, i.cats.join(' ')].join(' '));
   const isFootball = i.cats.some((c) => /футбол/i.test(c)) && !/dota|cs ?2|киберспорт|кибер|хоккей|баскетбол|волейбол/i.test(hay);
-  i.rubric = rubricOf(i);
+  i.rubric = rubricOf(i)||inferClubRubric(i,clubContext.window.CLUBS||[]);
   const inc = !!i.rubric && (CONFIG.rubrics ? CONFIG.rubrics.enabled : ['Россия']).includes(i.rubric);
   const exc = !!excludedReason(i,CONFIG.exclude);
   return isFootball && inc && !exc;

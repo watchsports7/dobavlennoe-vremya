@@ -34,6 +34,14 @@
     {
       "name": "Спорт-Экспресс",
       "url": "https://www.sport-express.ru/services/materials/news/se/"
+    },
+    {
+      "name": "Sports.ru",
+      "url": "https://www.sports.ru/rss/all_news.xml"
+    },
+    {
+      "name": "Soccer.ru",
+      "url": "https://www.soccer.ru/rss.xml"
     }
   ],
   "include": [

@@ -1,14 +1,12 @@
 // Supplement an article only with dated, matching articles from the connected news sources.
-import {load} from 'cheerio';
+import {createFeedReader} from './news-feeds.mjs';
+import {feedDefinition,articleUrl} from './source-catalog.mjs';
 import {normalize,excludedReason} from './quality.mjs';
 import {requiredFacts} from './required-facts.mjs';
 import {sourceHash} from './source-text.mjs';
 
-const FEEDS=new Set(['https://www.championat.com/rss/news/football/','https://www.sport-express.ru/services/materials/news/se/']);
-const HOSTS=new Set(['championat.com','sport-express.ru','rfs.ru','fcdynamo.ru']);
-const UA='Football90Bot/1.0 (+https://90plus.ru/contacts.html)';
 const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
-function site(raw){try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&(!u.port||u.port==='443')&&HOSTS.has(u.hostname.replace(/^www\./,''))?u.hostname.replace(/^www\./,''):null;}catch{return null;}}
+function site(raw){return articleUrl(raw)?.hostname.replace(/^www\./,'')||null;}
 const generic=/^(продл|контракт|договор|соглаш|подпис|объяв|сообщ|стало|извест|новост|футбол|игрок|команд|клуб|напада|защит|полуза|вратар|сезон|матч|побед|проигр|выезд|гостев|домаш|встреч|чемпио|перв|втор|трет|трансф|стоим|оцен|милли|евро|доллар|рубл|новый|нового|новом|свой|своего|летний|долгос|тренер|назнач|возглав|травм|повреж|рекорд|агент|директор|президент|почему|сегодня|завтра|вчера|может|стали|будет|игра)/u;
 // Capitalized names/acronyms, not shared generic phrases such as "есть стабильный интерес".
 const subjects=s=>new Set((String(s||'').match(/(?<![\p{L}\p{N}])(?:[А-ЯЁA-Z][а-яёa-z]{3,}|[А-ЯЁA-Z]{2,5})(?![\p{L}\p{N}])/gu)||[]).map(normalize).filter(w=>!generic.test(w)).map(w=>w.slice(0,6)));
@@ -31,16 +29,10 @@ export function researchCandidates(item,items,config={},now=Date.now()){
 }
 
 export async function readResearchFeeds(config,{fetchImpl=fetch,log=()=>{}}={}){
- const items=[];
- for(const source of (config.sources||[]).filter(s=>FEEDS.has(s.url)).slice(0,2)){
-  try{
-   const response=await fetchImpl(source.url,{headers:{'user-agent':UA},redirect:'error',signal:AbortSignal.timeout(15000)});
-   if(!response.ok)throw Error('HTTP '+response.status);
-   const reader=response.body.getReader(),chunks=[];let bytes=0;
-   try{for(;;){const part=await reader.read();if(part.done)break;bytes+=part.value.length;if(bytes>2000000)throw Error('слишком большая лента');chunks.push(part.value);}}catch(e){await reader.cancel();throw e;}
-   const $=load(Buffer.concat(chunks).toString('utf8'),{xmlMode:true});
-   $('item').slice(0,1500).each((_,el)=>{const row=$(el),text=name=>clean(load(row.find(name).first().text()).text());const title=text('title'),link=text('link')||text('guid');if(title&&site(link))items.push({source:source.name,title,link,text:text('description'),date:new Date(text('pubDate')),cats:row.find('category').map((_,c)=>clean($(c).text())).get()});});
-  }catch(e){log('поиск дополнений:',source.name,'недоступен ('+e.message+')');}
+ const items=[],readFeed=createFeedReader({fetchImpl});
+ for(const source of (config.sources||[]).filter(feedDefinition)){
+  try{items.push(...await readFeed(source));}
+  catch(e){log('поиск дополнений:',source.name,'недоступен ('+e.message+')');}
  }
  return items;
 }

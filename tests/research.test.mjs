@@ -106,8 +106,8 @@ test('Evidence keeps secondary articles privately and detects changes to their p
 
 test('Research feed discovery does not fetch arbitrary URLs and returns dated article candidates',async()=>{
  const calls=[];
- const items=await readResearchFeeds({sources:[{name:'not allowed',url:'https://127.0.0.1/private'},{name:'Чемпионат',url:'https://www.championat.com/rss/news/football/'}]},{fetchImpl:async url=>{calls.push(url);return new Response('<rss><channel><item><title>'+candidate.title+'</title><link>'+candidate.link+'</link><description><![CDATA[<p>'+quote+'</p>]]></description><pubDate>'+candidate.date.toUTCString()+'</pubDate><category>Футбол</category></item></channel></rss>');}});
- assert.equal(calls.length,1);assert.equal(items.length,1);assert.equal(items[0].text,quote);assert.equal(+items[0].date,+candidate.date);
+ const items=await readResearchFeeds({sources:[{name:'not allowed',url:'https://127.0.0.1/private'},{name:'Чемпионат',url:'https://www.championat.com/rss/news/football/'}]},{fetchImpl:async url=>{calls.push(url);if(url.endsWith('/robots.txt'))return new Response('User-agent: *\nAllow: /');return new Response('<rss><channel><item><title>'+candidate.title+'</title><link>'+candidate.link+'</link><description><![CDATA[<p>'+quote+'</p>]]></description><pubDate>'+candidate.date.toUTCString()+'</pubDate><category>Футбол</category></item></channel></rss>');}});
+ assert.equal(calls.length,2);assert.equal(items.length,1);assert.equal(items[0].text,quote);assert.equal(+items[0].date,+candidate.date);
 });
 
 test('Preview and bot use supplemental evidence in both the draft and independent fact-check',async()=>{

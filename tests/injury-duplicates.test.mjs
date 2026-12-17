@@ -41,12 +41,12 @@ test('A real bot run holds an injury update found in the permanent archive inste
   fs.writeFileSync(path.join(root,'articles.js'),'window.SITE={demo:false};window.ARTICLES=[];');
   for(const name of ['seen','editorial-queue'])fs.writeFileSync(path.join(root,'auto',name+'.json'),'[]');
   fs.writeFileSync(path.join(root,'auto/article-archive.json'),JSON.stringify([previous]));
-  fs.writeFileSync(path.join(root,'auto/config.json'),JSON.stringify({enabled:true,model:'test',maxPerRun:2,maxPerHour:3,maxAgeHours:6,maxAttempts:2,keepCards:120,sources:[{name:'Спорт-Экспресс',url:'https://www.sport-express.ru/injury-test-feed/'}],exclude:[],photos:{enabled:false},rubrics:{enabled:['Испания']},research:{enabled:false},editorial:{enabled:true,minScore:60,reviewSensitive:true,maxDraftsPerRun:2},telegram:{enabled:false}}));
+  fs.writeFileSync(path.join(root,'auto/config.json'),JSON.stringify({enabled:true,model:'test',maxPerRun:2,maxPerHour:3,maxAgeHours:6,maxAttempts:2,keepCards:120,sources:[{name:'Спорт-Экспресс',url:'https://www.sport-express.ru/services/materials/news/se/'}],exclude:[],photos:{enabled:false},rubrics:{enabled:['Испания']},research:{enabled:false},editorial:{enabled:true,minScore:60,reviewSensitive:true,maxDraftsPerRun:2},telegram:{enabled:false}}));
   fs.writeFileSync(path.join(root,'mock.mjs'),`
    globalThis.fetch=async(raw,options={})=>{
     const url=String(raw);
-    if(url==='https://www.sport-express.ru/injury-test-feed/')return new Response('<rss><channel><item><title>Дин Хёйсен получил травму колена в «Реале»</title><description>Дин Хёйсен получил растяжение боковой связки правого колена в «Реале».</description><link>https://www.sport-express.ru/new-injury</link><guid>injury-update-test</guid><category>Футбол</category><category>Испания</category><pubDate>'+new Date().toUTCString()+'</pubDate></item></channel></rss>');
-    if(url.endsWith('robots.txt'))return new Response('User-agent: *\\nDisallow: /');
+    if(url==='https://www.sport-express.ru/services/materials/news/se/')return new Response('<rss><channel><item><title>Дин Хёйсен получил травму колена в «Реале»</title><description>Дин Хёйсен получил растяжение боковой связки правого колена в «Реале».</description><link>https://www.sport-express.ru/new-injury</link><guid>injury-update-test</guid><category>Футбол</category><category>Испания</category><pubDate>'+new Date().toUTCString()+'</pubDate></item></channel></rss>');
+    if(url.endsWith('robots.txt'))return new Response('User-agent: *\\nDisallow: /\\nAllow: /services/materials/news/se/');
     if(url.startsWith('https://www.sports.ru/'))return new Response('<html></html>');
     if(url==='https://api.anthropic.com/v1/messages'){
      const req=JSON.parse(options.body);let payload;try{payload=JSON.parse(req.messages[0].content);}catch{}
