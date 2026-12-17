@@ -5,6 +5,48 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "arxr6y8-9rk6",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Англия",
+    "league": "АПЛ",
+    "title": "Манчестер Юнайтед хочет арендовать Мохамеда Симакана с опцией выкупа",
+    "lede": "Защитник Аль-Насра Мохамед Симакан может перейти в Манчестер Юнайтед на правах аренды с опцией выкупа за 45 млн фунтов стерлингов.",
+    "read": 1,
+    "body": [
+      "Манчестер Юнайтед заинтересован в аренде защитника Аль-Насра Мохамеда Симакана. Клуб планирует оформить сделку в январе с возможностью последующего выкупа игрока за 45 млн фунтов стерлингов."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Soccer.ru",
+      "url": "https://www.soccer.ru/news/1445060/simakan-mohamed-manchester-yunayted"
+    },
+    "added": "2026-12-17T19:12:55.773Z",
+    "sourcePublished": "2026-12-17T19:11:50.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 70
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "\"Манчестер Юнайтед\" хочет арендовать защитника \"Аль-Насра\" с опцией выкупа",
+      "text": "Защитник \"Аль-Насра\" Мохамед Симакан может перебраться в АПЛ. В подписании француза заинтересован \"Манчестер Юнайтед\". МЮ хочет арендовать футболиста в январе. Отмечается, что в сделку может быть включена опция выкупа в размере 45 млн фунтов стерлингов...",
+      "cats": [
+        "Футбол"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.soccer.ru/news/1445060/simakan-mohamed-manchester-yunayted",
+      "checkedAt": "2026-12-17T19:12:50.548Z",
+      "hash": "74258d0d49a3424f6ab57215b5b0271bfbfab0ea2f9ed1566b6dc4b308d16af5"
+    }
+  },
+  {
     "id": "arrnggg-nb71",
     "type": "news",
     "cat": "Слух",
@@ -1930,7 +1972,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-17T18:12:57.314Z",
+    "videoCheckedAt": "2026-12-17T19:13:00.810Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,

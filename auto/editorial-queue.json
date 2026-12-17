@@ -1,5 +1,151 @@
 [
   {
+    "id": "qf346dc5bca9d1e75f7ec",
+    "receivedAt": "2026-12-17T19:13:00.806Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744454-bavariya-hochet-prodlit-kontrakt-s-olise-do-letnego-transfernogo-okna-romano.html",
+      "published": "2026-12-17T17:00:16.000Z"
+    },
+    "teaser": "Мюнхенская «Бавария» намерена заключить новое трудовое соглашение с французским крайним нападающим Майклом Олисе до открытия летнего трансферного окна 2027 года.",
+    "reason": "Информация о намерении «Баварии» продлить контракт с Майклом Олисе",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n4",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Информация о намерении «Баварии» продлить контракт с Майклом Олисе",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 60
+    },
+    "draft": {
+      "id": "art1zwg-z4qq",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Германия",
+      "league": "Германия",
+      "title": "Бавария планирует продлить контракт с Олисе до 2027 года",
+      "lede": "Мюнхенская «Бавария» намерена заключить новое трудовое соглашение с французским крайним нападающим Майклом Олисе до открытия летнего трансферного окна 2027 года.",
+      "read": 1,
+      "body": [
+        "По информации источника, руководство мюнхенского клуба ещё несколько месяцев назад предложило французу новое соглашение со значительным повышением зарплаты, которое позволит ему войти в число самых высокооплачиваемых футболистов мира.",
+        "Отмечается, что одним из ключевых факторов при принятии решения для Олисе станет возможность завоевывать крупные трофеи, прежде всего выигрывать Лигу чемпионов."
+      ],
+      "background": [
+        "Контракт француза с «Баварией» рассчитан до лета 2029 года."
+      ],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6744454-bavariya-hochet-prodlit-kontrakt-s-olise-do-letnego-transfernogo-okna-romano.html"
+      },
+      "added": "2026-12-17T19:13:00.784Z",
+      "sourcePublished": "2026-12-17T17:00:16.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 60
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "«Бавария» хочет продлить контракт с Олисе до летнего трансферного окна — Романо",
+        "text": "Мюнхенская «Бавария» намерена заключить новое трудовое соглашение с французским крайним нападающим Майклом Олисе до открытия летнего трансферного окна 2027 года.",
+        "cats": [
+          "Футбол",
+          "Германия",
+          "ФК Бавария",
+          "Майкл Олисе",
+          "news",
+          "breaking"
+        ]
+      },
+      "competitionId": "bundesliga",
+      "competitionBasis": "rubric",
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6744454-bavariya-hochet-prodlit-kontrakt-s-olise-do-letnego-transfernogo-okna-romano.html",
+        "checkedAt": "2026-12-17T19:12:55.813Z",
+        "hash": "cfdbfe589482245b24e6e74bfaccd2ff32f6b1f4ee84dc41919bf448504c1857"
+      },
+      "editorialReviewId": "qf346dc5bca9d1e75f7ec"
+    }
+  },
+  {
+    "id": "q552d3f1b7002a7233b24",
+    "receivedAt": "2026-12-17T19:12:50.438Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744552-asensio-obratilsya-k-bolelschikam-reala-v-svyazi-s-poluchennoj-travmoj.html",
+      "published": "2026-12-17T18:23:34.000Z"
+    },
+    "teaser": "Центральный защитник мадридского «Реала» Рауль Асенсио в своём аккаунте в социальной сети опубликовал обращение к болельщикам «сливочных» после того, как стало известно, что футболист получил перелом большеберцовой кости.",
+    "reason": "Травма центрального защитника мадридского «Реала» Рауля Асенсио",
+    "assessment": {
+      "action": "review",
+      "event": "injury",
+      "id": "n3",
+      "importance": 3,
+      "novelty": 2,
+      "reason": "Травма центрального защитника мадридского «Реала» Рауля Асенсио",
+      "usefulness": 1,
+      "score": 90,
+      "rank": 90
+    },
+    "draft": {
+      "id": "arw14ds-kch4",
+      "type": "injury",
+      "cat": "Травма",
+      "rubric": "Испания",
+      "league": "Испания",
+      "title": "Рауль Асенсио из «Реала» получил перелом большеберцовой кости",
+      "lede": "Центральный защитник мадридского «Реала» Рауль Асенсио получил перелом большеберцовой кости и был прооперирован.",
+      "read": 1,
+      "body": [
+        "Защитник «Реала» Рауль Асенсио опубликовал обращение к болельщикам после того, как стало известно о его травме. Футболист ещё не играл в этом сезоне."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6744552-asensio-obratilsya-k-bolelschikam-reala-v-svyazi-s-poluchennoj-travmoj.html"
+      },
+      "added": "2026-12-17T19:12:50.410Z",
+      "sourcePublished": "2026-12-17T18:23:34.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 3,
+        "score": 90
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "Асенсио обратился к болельщикам «Реала» в связи с полученной травмой",
+        "text": "Центральный защитник мадридского «Реала» Рауль Асенсио в своём аккаунте в социальной сети опубликовал обращение к болельщикам «сливочных» после того, как стало известно, что футболист получил перелом большеберцовой кости.",
+        "cats": [
+          "Футбол",
+          "Испания",
+          "ФК Реал Мадрид",
+          "Болельщики — Футбол",
+          "ФК Реал Сосьедад",
+          "Рауль Асенсио",
+          "news"
+        ]
+      },
+      "competitionId": "laliga",
+      "competitionBasis": "rubric",
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6744552-asensio-obratilsya-k-bolelschikam-reala-v-svyazi-s-poluchennoj-travmoj.html",
+        "checkedAt": "2026-12-17T19:12:46.545Z",
+        "hash": "0b65e753f84c168fb65bd832986b4f2347c5aff47ac457a436bc02e43c312445"
+      },
+      "editorialReviewId": "q552d3f1b7002a7233b24"
+    }
+  },
+  {
     "id": "q3a673bdeea99e324ccf0",
     "receivedAt": "2026-12-17T18:41:47.144Z",
     "kind": "news",
