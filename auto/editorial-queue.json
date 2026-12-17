@@ -1,5 +1,45 @@
 [
   {
+    "id": "q7b6a1d248786bbe3f3ce",
+    "receivedAt": "2026-12-17T15:43:05.291Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744340-prezident-pszh-nasser-al-helaifi-vyskazalsya-posle-pobedy-v-mezhkontinentalnom-kubke.html",
+      "published": "2026-12-17T15:30:06.000Z"
+    },
+    "teaser": "Президент «ПСЖ» Нассер Аль‑Хелаифи после победы над «Мамелоди Сандаунз» (2:0) в Межконтинентальном кубке — 2026 рассказал о целях клуба и его главных принципах.",
+    "reason": "Подобраны разные события: В primary говорится о победе в финале над «Мамелоди Сандаунз» 17 декабря 2026 года, а в candidate упоминается победа над «Фламенго» в 2025 году, что является другим событием.",
+    "assessment": {
+      "action": "review",
+      "event": "interview",
+      "id": "n5",
+      "importance": 2,
+      "novelty": 2,
+      "reason": "Заявление президента «ПСЖ» после победы в турнире",
+      "usefulness": 2,
+      "score": 80,
+      "rank": 80
+    },
+    "draft": {
+      "id": "review-5cnrcd",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Франция",
+      "league": "Франция",
+      "title": "Президент «ПСЖ» Нассер Аль-Хелаифи высказался после победы в Межконтинентальном ",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6744340-prezident-pszh-nasser-al-helaifi-vyskazalsya-posle-pobedy-v-mezhkontinentalnom-kubke.html"
+      },
+      "origin": "manual",
+      "editorialReviewId": "q7b6a1d248786bbe3f3ce"
+    }
+  },
+  {
     "id": "qb3bd7cf35c517dbbbc67",
     "receivedAt": "2026-12-17T15:11:36.513Z",
     "kind": "news",
