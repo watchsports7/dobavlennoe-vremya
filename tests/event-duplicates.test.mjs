@@ -1,6 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {duplicateOf,contractUpdateOf} from '../auto/quality.mjs';
+
+test('An explicit alternate first-name spelling and a leading role do not hide the same named contract event',()=>{
+ const old={id:'old',type:'news',cat:'Новости',title:'«Маяк» продлил контракт с Бруннером до 2030 года',lede:'Нападающий Парис Бруннер подписал новый контракт с клубом «Маяк».',sourcePublished:'2026-12-16T10:00:00Z'};
+ const incoming={...old,id:'new',title:'Париш Бруннер продлил контракт с клубом «Маяк» до 2030 года',lede:'Нападающий клуба «Маяк» Париш Бруннер продлил контракт.',sourcePublished:'2026-12-17T09:00:00Z'};
+ assert.equal(contractUpdateOf(incoming,[old]),old);
+ assert.equal(contractUpdateOf({...incoming,title:'Париш Иванов продлил контракт с «Маяком»',lede:'Париш Иванов продлил контракт с «Маяком».'},[old]),null);
+ assert.equal(contractUpdateOf({...incoming,title:'Париш Бруннер продлил контракт с «Севером»',lede:'Париш Бруннер продлил контракт с «Севером».'},[old]),null);
+ assert.equal(contractUpdateOf({...incoming,lede:incoming.lede+' За игроком также следит «Север».'},[old]),null);
+});
 import {reviewContractUpdate} from '../auto/news-selection.mjs';
 test('Different spellings of Alexander-Arnold do not create two cards',()=>{
  const old={type:'news',title:'Александер-Арнолд может покинуть «Реал»'};

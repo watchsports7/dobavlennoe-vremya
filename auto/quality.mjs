@@ -36,14 +36,16 @@ function renewalIdentity(card){
  const text=[card.sourceSnapshot?.title||card.title,card.lede||card.text||card.sourceSnapshot?.text||''].join('\n'),plain=normalize(text);
  if(!/продл[а-я]*[\s\S]*контракт|контракт[\s\S]*продл[а-я]*/u.test(plain)||/может|хочет|планир|намерен|готов[а-я]* продл|не продл|отказ|расторг|расторж/u.test(plain))return null;
  const clubs=[...new Set([...text.matchAll(/[«“"]([^»”"]+)[»”"]/gu)].map(m=>normalize(m[1])))];
- const people=[...text.replace(/[«“"][^»”"]+[»”"]/gu,' ').matchAll(/[А-ЯЁ][а-яё]{2,}(?:[- ][А-ЯЁ][а-яё]{2,})+/gu)].map(m=>m[0].split(/[- ]/u));
+ const roles=new Set(['нападающий','защитник','полузащитник','вратарь','форвард','тренер']);
+ const people=[...text.replace(/[«“"][^»”"]+[»”"]/gu,' ').matchAll(/[А-ЯЁ][а-яё]{2,}(?:[- ][А-ЯЁ][а-яё]{2,})+/gu)].map(m=>m[0].split(/[- ]/u)).map(parts=>roles.has(normalize(parts[0]))?parts.slice(1):parts).filter(parts=>parts.length>=2);
  // Be conservative: a named person and one named club are required. Background is never used.
  return clubs.length===1&&people.length?{club:clubs[0],people}:null;
 }
 export function contractUpdateOf(card,recent){
  const incoming=renewalIdentity(card);if(!incoming)return null;
  const date=Date.parse(card.sourcePublished||card.date||card.added);if(!Number.isFinite(date))return null;
- const samePerson=(a,b)=>normalize(a[0]).slice(0,5)===normalize(b[0]).slice(0,5)&&(entityPosition(a.join(' '),b.at(-1))>=0||entityPosition(b.join(' '),a.at(-1))>=0);
+ const firstKey=name=>{const key=normalize(name).slice(0,5);return key==='париш'?'парис':key;};
+ const samePerson=(a,b)=>firstKey(a[0])===firstKey(b[0])&&(entityPosition(a.join(' '),b.at(-1))>=0||entityPosition(b.join(' '),a.at(-1))>=0);
  for(const old of recent){
   if(old.id&&old.id===card.id||old.supersededBy)continue;
   const oldDate=Date.parse(old.sourcePublished||old.date||old.added);

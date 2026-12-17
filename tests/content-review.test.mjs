@@ -12,3 +12,9 @@ test('Superseded pages leave the active audit and suppressed restatements are re
  assert.equal(retired.supersededBy,'article');assert.deepEqual(retired.issues,[]);assert.deepEqual(retired.warnings,[]);
  assert.deepEqual(active.issues,[]);assert.ok(active.warnings.some(s=>s.includes('скрыт')));
 });
+
+test('Visible structure is audited even when the private evidence is unavailable; held pages stay outside active findings',()=>{
+ const misplaced={...article,title:'Клуб продлил контракт с Иваном Петровым до 2030 года',sourcePublished:'2026-12-17',body:['Иван Петров перешёл в клуб летом 2023 года.']};
+ const [row,held]=reviewContent([misplaced,{...misplaced,id:'held',publicationStatus:'review'}],{readEvidence:()=>null});
+ assert.ok(row.issues.some(s=>s.includes('историю прежнего перехода')));assert.equal(row.evidenceStatus,'unavailable');assert.deepEqual(held.issues,[]);
+});
