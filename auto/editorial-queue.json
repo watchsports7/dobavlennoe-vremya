@@ -1,5 +1,45 @@
 [
   {
+    "id": "q613d46edf14d208dd570",
+    "receivedAt": "2026-12-17T01:11:30.593Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743438-transfermarkt-nazval-samyh-podorozhavshih-igrokov-rpl-v-top-10-sem-rossiyan.html",
+      "published": "2026-12-17T00:46:28.000Z"
+    },
+    "teaser": "Авторитетный интернет-портал Transfermarkt произвёл обновление рыночных стоимостей футболистов команд Альфа-Банк РПЛ.",
+    "reason": "Нужно проверить и дописать: skip: проверка фактов: пустой или слишком длинный заголовок/анонс",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n1",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Обновление рыночных стоимостей футболистов команд РПЛ, акцент на российских игроков.",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 68
+    },
+    "draft": {
+      "id": "review-s6d7kg",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Россия",
+      "league": "Россия",
+      "title": "Transfermarkt назвал самых подорожавших игроков РПЛ. В топ-10 семь россиян",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6743438-transfermarkt-nazval-samyh-podorozhavshih-igrokov-rpl-v-top-10-sem-rossiyan.html"
+      },
+      "origin": "manual",
+      "editorialReviewId": "q613d46edf14d208dd570"
+    }
+  },
+  {
     "id": "q782017fca3ed995d4bab",
     "receivedAt": "2026-12-17T00:42:34.851Z",
     "kind": "news",

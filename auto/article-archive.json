@@ -1,5 +1,64 @@
 [
   {
+    "id": "aqukw48-cc26",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Россия",
+    "league": "РПЛ",
+    "title": "Transfermarkt обновил рыночные стоимости игроков РПЛ",
+    "lede": "Портал Transfermarkt показал рейтинг подешевевших игроков РПЛ. Матвей Кисляк остался самым дорогим игроком лиги, его стоимость выросла до 28 миллионов евро.",
+    "read": 1,
+    "body": [
+      "В топ-10 подешевевших игроков вошли пять футболистов «Зенита». Нападающий «Краснодара» Джон Кордоба потерял в стоимости 2 миллиона евро и теперь оценивается в 7 миллионов евро. «Зенит» сохранил лидерство в РПЛ по общей стоимости состава — 171 миллион евро, но показатель снизился на 3,5 процента."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743446-transfermarkt-pokazal-rejting-podeshevevshih-igrokov-rpl-v-top-10-pyat-igrokov-zenita.html"
+    },
+    "added": "2026-12-17T01:11:19.766Z",
+    "sourcePublished": "2026-12-17T00:55:11.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 60
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Transfermarkt показал рейтинг подешевевших игроков РПЛ. В топ-10 — пять игроков «Зенита»",
+      "text": "Авторитетный интернет-портал Transfermarkt произвёл обновление рыночных стоимостей футболистов команд Альфа-Банк РПЛ.",
+      "cats": [
+        "Футбол",
+        "РПЛ",
+        "ФК Зенит",
+        "ПФК ЦСКА",
+        "ФК Динамо Москва",
+        "ФК Краснодар",
+        "РПЛ",
+        "Рейтинги",
+        "Джон Кордоба",
+        "Вендел",
+        "Игорь Дивеев",
+        "Вильмар Барриос",
+        "Дмитрий Воробьёв — футбол",
+        "Лусиано Гонду",
+        "Нино",
+        "Луис Чавес",
+        "Джон Джон",
+        "Матеус Алвес",
+        "news",
+        "breaking"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6743446-transfermarkt-pokazal-rejting-podeshevevshih-igrokov-rpl-v-top-10-pyat-igrokov-zenita.html",
+      "checkedAt": "2026-12-17T01:11:11.126Z",
+      "hash": "006a13b3af7eeb980c46c3335a0e20109a9ffdb799ab33b604845501b827f2c1"
+    }
+  },
+  {
     "id": "aqnlh6w-mu4e",
     "type": "news",
     "cat": "Новости",
