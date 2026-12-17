@@ -1,5 +1,113 @@
 [
   {
+    "id": "qccf206cd94c7ed668375",
+    "receivedAt": "2026-12-17T05:42:51.146Z",
+    "kind": "news",
+    "source": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/england/news/the-telegraph-arsenal-poka-ne-nachal-peregovory-o-prodlenii-kontraktov-s-havercem-i-edegorom-2487150/",
+      "published": "2026-12-17T05:18:00.000Z"
+    },
+    "teaser": "«Арсенал» не приступал к переговорам по поводу продления контрактов с нападающим Каем Хаверцем и полузащитником Мартином Эдегором, сообщает The Telegraph.",
+    "reason": "Нужно проверить и дописать: skip: проверка фактов: пустой или слишком длинный заголовок/анонс",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n0",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Информация о переговорах по продлению контрактов с игроками высокого уровня",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 60
+    },
+    "draft": {
+      "id": "review-edhl47",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Англия",
+      "league": "Англия",
+      "title": "The Telegraph: «Арсенал» пока не начал переговоры о продлении контрактов с Хавер",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Спорт-Экспресс",
+        "url": "https://www.sport-express.ru/football/england/news/the-telegraph-arsenal-poka-ne-nachal-peregovory-o-prodlenii-kontraktov-s-havercem-i-edegorom-2487150/"
+      },
+      "origin": "manual",
+      "editorialReviewId": "qccf206cd94c7ed668375"
+    }
+  },
+  {
+    "id": "qbbe1c0d56d0ba5f4638a",
+    "receivedAt": "2026-12-17T05:42:40.195Z",
+    "kind": "news",
+    "source": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/transfers/news/istochnik-ikardi-otkazalsya-ot-perehoda-v-lokomotiv-2487130/",
+      "published": "2026-12-17T02:47:00.000Z"
+    },
+    "teaser": "Бывший нападающий «Галатасарая» Мауро Икарди отклонил предложение московского «Локомотива», сообщил в соцсети X аргентинский журналист Херман Гарсия Грова.",
+    "reason": "Отказ известного игрока от перехода в российский клуб",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n5",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Отказ известного игрока от перехода в российский клуб",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 68
+    },
+    "draft": {
+      "id": "aqykotc-wwhk",
+      "type": "news",
+      "cat": "Слух",
+      "rubric": "Россия",
+      "league": "Россия",
+      "title": "Икарди отказался от перехода в «Локомотив»",
+      "lede": "Бывший нападающий «Галатасарая» Мауро Икарди отклонил предложение московского «Локомотива», сообщил аргентинский журналист Херман Гарсия Грова в соцсети X.",
+      "read": 1,
+      "body": [
+        "По информации источника, российский клуб предложил аргентинцу контракт на два сезона с возможностью продления ещё на год. Однако футболист решил отказаться от предложения и продолжить оценивать варианты дальнейшего развития карьеры.",
+        "Портал Transfermarkt оценивает рыночную стоимость 33-летнего аргентинца в 3 миллиона евро."
+      ],
+      "background": [
+        "За турецкую команду аргентинец провёл 134 матча, в которых забил 77 голов и отдал 25 голевых передач.",
+        "Ранее Икарди также играл за «ПСЖ», «Интер» и «Сампдорию»."
+      ],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Спорт-Экспресс",
+        "url": "https://www.sport-express.ru/football/transfers/news/istochnik-ikardi-otkazalsya-ot-perehoda-v-lokomotiv-2487130/"
+      },
+      "added": "2026-12-17T05:42:40.174Z",
+      "sourcePublished": "2026-12-17T02:47:00.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 60
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "Источник: Икарди отказался от перехода в «Локомотив»",
+        "text": "Бывший нападающий «Галатасарая» Мауро Икарди отклонил предложение московского «Локомотива», сообщил в соцсети X аргентинский журналист Херман Гарсия Грова.",
+        "cats": [
+          "Футбол - Трансферы"
+        ]
+      },
+      "sourceProof": {
+        "kind": "article",
+        "url": "https://www.sport-express.ru/football/transfers/news/istochnik-ikardi-otkazalsya-ot-perehoda-v-lokomotiv-2487130/",
+        "checkedAt": "2026-12-17T05:42:32.820Z",
+        "hash": "7b00d87d8378eda4bbfb70a2e52442bedbc29c6d4a026005f3c99459a7ab4c8b"
+      },
+      "editorialReviewId": "qbbe1c0d56d0ba5f4638a"
+    }
+  },
+  {
     "id": "q5581c87a96281b629a0c",
     "receivedAt": "2026-12-17T05:11:51.663Z",
     "kind": "news",

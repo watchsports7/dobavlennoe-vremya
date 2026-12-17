@@ -1,5 +1,45 @@
 [
   {
+    "id": "ar4iehk-2c5c",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Лига Европы",
+    "league": "Лига Европы",
+    "title": "Александр Головин может сыграть за «Монако» впервые за шесть недель",
+    "lede": "Полузащитник «Монако» Александр Головин завершил восстановление после травмы и готов сыграть в Кубке Франции 20 декабря.",
+    "read": 1,
+    "body": [
+      "Полузащитник «Монако» Александр Головин завершил восстановление после травмы, полученной 8 ноября в матче с «Ле-Маном». Агент футболиста Александр Клюев рассказал о сроках возвращения россиянина на поле. Александр начал тренировки в общей группе и будет готов сыграть в Кубке Франции 20 декабря, когда монегаски на выезде встретятся с «Ривьерой» в рамках 1/32 финала турнира."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Soccer.ru",
+      "url": "https://www.soccer.ru/news/1445006/golovin-aleksandr-monako"
+    },
+    "added": "2026-12-17T05:42:32.683Z",
+    "sourcePublished": "2026-12-17T05:33:11.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Головин может сыграть за «Монако» впервые за шесть недель",
+      "text": "Полузащитник «Монако» Александр Головин завершил восстановление после травмы, полученной 8 ноября в матче с «Ле-Маном». Агент футболиста Александр Клюев рассказал о сроках возвращения россиянина на поле. Александр начал тренировки в общей группе. Он будет готов сыграть в Кубке Франции 20 декабря. В ",
+      "cats": [
+        "Футбол"
+      ]
+    },
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.soccer.ru/news/1445006/golovin-aleksandr-monako",
+      "checkedAt": "2026-12-17T05:42:25.711Z",
+      "hash": "97b674222a7bdc6485176551e61cc2753053f9f10c62c5a88a68cf222e97b66f"
+    }
+  },
+  {
     "id": "aqt8aw0-8g9f",
     "type": "news",
     "cat": "Новости",
@@ -1063,7 +1103,7 @@
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jMzZjamdxnXJNDP6wwuPYSozJvNRs7j5JHfUZfQbqKihZndzk0rSDqmJN7nUZ4iJ4R2g7wobfVkzq132jaxY97-c8UYpDiY9BSJ0d71P0l7mqTDWhEhLrFXSYUGFh_Owg-MQgJ-S8_xvIn-pzx1W-M2WgKvGZgPI9W9rZTw-Ct7aoBx0RweTaEq6axdthr1y6cHagPzBZVf_HHPSTU8pb9BknLcUtMIaiCIPnGNytvNIJhV326fAd33qC0lcShOVGDw4mOcDXD9zchcZhQJhuBvNuyh5SkP7dKjuiMQT-w1oDiKQ2toPLWUGWox64wqLmIhKYKE1L9jSM2NQPYg-Yg",
     "posterUpdated": "2026-12-16T13:11:13.622Z",
-    "videoCheckedAt": "2026-12-17T04:42:12.759Z",
+    "videoCheckedAt": "2026-12-17T05:42:51.149Z",
     "videoUnavailable": true,
     "videoIssue": "source-unavailable"
   },
