@@ -1,5 +1,74 @@
 [
   {
+    "id": "q086064b31e2dfcb69f34",
+    "receivedAt": "2026-12-17T13:43:00.354Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744188-aleksej-batrakov-ozvuchil-svoyu-cel-na-2027-god.html",
+      "published": "2026-12-17T13:22:11.000Z"
+    },
+    "teaser": "Полузащитник «Галатасарая» Алексей Батраков в беседе с главным тренером сборной России Валерием Карпиным заявил, что его цель на следующий год — выиграть чемпионат Турции в составе стамбульской команды.",
+    "reason": "Цель игрока на следующий год, может быть интересна болельщикам",
+    "assessment": {
+      "action": "review",
+      "event": "interview",
+      "id": "n11",
+      "importance": 2,
+      "novelty": 2,
+      "reason": "Цель игрока на следующий год, может быть интересна болельщикам",
+      "usefulness": 2,
+      "score": 80,
+      "rank": 88
+    },
+    "draft": {
+      "id": "arl9jg8-ep19",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Россия",
+      "league": "Турция",
+      "title": "Алексей Батраков назвал цель на 2027 год",
+      "lede": "Полузащитник «Галатасарая» Алексей Батраков заявил, что его цель на следующий год — выиграть чемпионат Турции.",
+      "read": 1,
+      "body": [
+        "Полузащитник «Галатасарая» Алексей Батраков в беседе с главным тренером сборной России Валерием Карпиным заявил, что планирует выиграть чемпионат Турции в составе стамбульской команды."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6744188-aleksej-batrakov-ozvuchil-svoyu-cel-na-2027-god.html"
+      },
+      "added": "2026-12-17T13:43:00.330Z",
+      "sourcePublished": "2026-12-17T13:22:11.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 80
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "Алексей Батраков озвучил свою цель на 2027 год",
+        "text": "Полузащитник «Галатасарая» Алексей Батраков в беседе с главным тренером сборной России Валерием Карпиным заявил, что его цель на следующий год — выиграть чемпионат Турции в составе стамбульской команды.",
+        "cats": [
+          "Футбол",
+          "Турция",
+          "ФК Галатасарай",
+          "Алексей Батраков",
+          "news",
+          "breaking"
+        ]
+      },
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6744188-aleksej-batrakov-ozvuchil-svoyu-cel-na-2027-god.html",
+        "checkedAt": "2026-12-17T13:42:52.597Z",
+        "hash": "6bd24e6d513e4bef97461a62e829a7067df5fdea1a784183b9da4558117907d5"
+      },
+      "editorialReviewId": "q086064b31e2dfcb69f34"
+    }
+  },
+  {
     "id": "qc9a6b291560eb1a13839",
     "receivedAt": "2026-12-17T13:12:31.339Z",
     "kind": "news",
