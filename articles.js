@@ -5,6 +5,94 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "aryydqg-9lq0",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Франция",
+    "league": "Франция",
+    "title": "С «Марселя» сняли одно очко в Лиге 1 за финансовые нарушения",
+    "lede": "Национальная дирекция контроля и управления лишила «Марсель» одного очка в французской Лиге 1 из-за финансовых нарушений.",
+    "read": 1,
+    "body": [
+      "При этом клуб сохранил право на проведение трансферов в зимнее окно."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744638-s-marselya-snyali-odno-ochko-v-lige-1-klub-vystupil-s-zayavleniem.html"
+    },
+    "added": "2026-12-17T22:41:36.493Z",
+    "sourcePublished": "2026-12-17T19:45:25.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "С «Марселя» сняли одно очко в Лиге 1, клуб выступил с заявлением",
+      "text": "Национальная дирекция контроля и управления приняла решение снять с «Марселя» одно очко во французской Лиге 1 из-за финансовых нарушений, однако разрешить клубу проводить трансферы в зимнее окно.",
+      "cats": [
+        "Футбол",
+        "Франция",
+        "ФК Марсель",
+        "news",
+        "breaking"
+      ]
+    },
+    "competitionId": "ligue1",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6744638-s-marselya-snyali-odno-ochko-v-lige-1-klub-vystupil-s-zayavleniem.html",
+      "checkedAt": "2026-12-17T22:41:33.371Z",
+      "hash": "cf2d5db1cc7ea16b3a3e5b725eab5708399750d1b8e8aeccd8ae1683d78a0e63"
+    }
+  },
+  {
+    "id": "as4aqw0-foda",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Лига конференций",
+    "league": "Лига конференций",
+    "title": "Определились участники плей-офф Лиги конференций",
+    "lede": "17 декабря были сыграны матчи 6-го тура общего этапа Лиги конференций, по итогам которых стали известны все команды, которые сыграют в плей-офф.",
+    "read": 1,
+    "body": [
+      "В 1/8 финала вышли клубы, занявшие с 1 по 8 места: «Монако», «Фрайбург», «Аталанта», «Лугано», «Сент-Труйден», «Брайтон», «Трабзонспор» и «Твенте». Команды, занявшие места с 9-го по 24-е, сыграют в стыковых матчах, победители которых тоже попадут в 1/8 финала: «Норшелланн», «Копенгаген», «Црвена Звезда», «Гент», «Панатинаикос», «Брага», «Университятя», «Бранн», «Аякс», «Орхус», «Мидтьюлланн», «Яблонец», «Эгнатия», ЦСКА (София), «Хетафе» и «Хартс». Жеребьевка стыковых матчей состоится 15 января 2027 года."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/liga-konferencij/news/opredelilis-vse-uchastniki-pley-off-ligi-konferenciy-2487491/"
+    },
+    "added": "2026-12-17T22:41:42.625Z",
+    "sourcePublished": "2026-12-17T22:15:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 70
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Определились все участники плей-офф Лиги конференций",
+      "text": "В четверг, 17 декабря, были сыграны матчи 6-го тура общего этапа Лиги конференций.",
+      "cats": [
+        "Футбол - Лига конференций"
+      ]
+    },
+    "competitionId": "uecl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/liga-konferencij/news/opredelilis-vse-uchastniki-pley-off-ligi-konferenciy-2487491/",
+      "checkedAt": "2026-12-17T22:41:36.976Z",
+      "hash": "2b78602fa4e7158c2256b335a3f8cba2cffae3e1be1c388c4f523815b76628b7"
+    }
+  },
+  {
     "id": "arww3co-qxuw",
     "type": "news",
     "cat": "Слух",
