@@ -1,5 +1,48 @@
 [
   {
+    "id": "arz0f1c-hqyb",
+    "type": "injury",
+    "cat": "Травма",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "Защитник «Реала» Асенсио перенёс операцию на большеберцовой кости",
+    "lede": "Защитник «Реала» Рауль Асенсио перенёс операцию на большеберцовой кости правой ноги. Это вторая операция футболиста с начала сезона.",
+    "read": 1,
+    "body": [
+      "1 октября защитник был прооперирован из-за стрессового перелома большеберцовой кости. Повторное хирургическое вмешательство потребовалось после рецидива травмы на тренировке в общей группе 16 декабря.",
+      "Асенсио является воспитанником «Реала» и выступает за основную команду с 2024 года. В прошлом сезоне защитник провёл 34 матча во всех турнирах, забил 2 гола и отдал 1 результативную передачу. В сезоне-2026/27 футболист ещё ни разу не выходил на поле."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/spain/news/zaschitnik-reala-asensio-perenes-vtoruyu-operaciyu-s-nachala-sezona-2487447/"
+    },
+    "added": "2026-12-17T20:41:39.887Z",
+    "sourcePublished": "2026-12-17T19:47:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Защитник «Реала» Асенсио перенес вторую операцию с начала сезона",
+      "text": "Защитник «Реала» Рауль Асенсио перенес операцию на большеберцовой кости правой ноги, сообщает пресс-служба клуба.",
+      "cats": [
+        "Футбол - Испания"
+      ]
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/spain/news/zaschitnik-reala-asensio-perenes-vtoruyu-operaciyu-s-nachala-sezona-2487447/",
+      "checkedAt": "2026-12-17T20:41:34.163Z",
+      "hash": "5da2eeb437f0fef89f3c2114a0d4ccb7a002a7d24119b5db9b6e869a27fd426a"
+    }
+  },
+  {
     "id": "arxmr88-8qer",
     "type": "news",
     "cat": "Новости",
@@ -2113,7 +2156,7 @@
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-17T19:13:00.810Z",
+    "videoCheckedAt": "2026-12-17T20:41:46.460Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,

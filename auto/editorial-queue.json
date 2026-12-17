@@ -1,5 +1,118 @@
 [
   {
+    "id": "q02ef0a197917553dffe5",
+    "receivedAt": "2026-12-17T20:41:46.455Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744602-krasnodar-vedyot-peregovory-s-panatinaikosom-o-prodazhe-chernikova-zhurnalist-butos.html",
+      "published": "2026-12-17T19:05:42.000Z"
+    },
+    "teaser": "«Краснодар» ведёт переговоры с «Панатинаикосом» о продаже полузащитника Александра Черникова.",
+    "reason": "Информация о переговорах по трансферу игрока интересна для фанатов",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n13",
+      "importance": 2,
+      "novelty": 2,
+      "reason": "Информация о переговорах по трансферу игрока интересна для фанатов",
+      "usefulness": 1,
+      "score": 70,
+      "rank": 78
+    },
+    "draft": {
+      "id": "arxjb00-f6eq",
+      "type": "news",
+      "cat": "Слух",
+      "rubric": "Россия",
+      "league": "РПЛ",
+      "title": "«Краснодар» ведёт переговоры с «Панатинаикосом» о продаже Черникова",
+      "lede": "По информации журналиста Бутоса, «Краснодар» ведёт переговоры с «Панатинаикосом» о продаже полузащитника Александра Черникова.",
+      "read": 1,
+      "body": [
+        "По данным журналиста, между клубами идут переговоры о трансфере игрока."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6744602-krasnodar-vedyot-peregovory-s-panatinaikosom-o-prodazhe-chernikova-zhurnalist-butos.html"
+      },
+      "added": "2026-12-17T20:41:46.429Z",
+      "sourcePublished": "2026-12-17T19:05:42.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 70
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "«Краснодар» ведёт переговоры с «Панатинаикосом» о продаже Черникова — журналист Бутос",
+        "text": "«Краснодар» ведёт переговоры с «Панатинаикосом» о продаже полузащитника Александра Черникова.",
+        "cats": [
+          "Футбол",
+          "РПЛ",
+          "Трансферы",
+          "ФК Краснодар",
+          "ФК Панатинаикос",
+          "Александр Черников — Футбол",
+          "news",
+          "breaking"
+        ]
+      },
+      "competitionId": "rpl",
+      "competitionBasis": "explicit",
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6744602-krasnodar-vedyot-peregovory-s-panatinaikosom-o-prodazhe-chernikova-zhurnalist-butos.html",
+        "checkedAt": "2026-12-17T20:41:43.608Z",
+        "hash": "a1b932a270c1b9a8e9f02a147288a9ead195a01f7035d83e2649c1faf48da5d3"
+      },
+      "editorialReviewId": "q02ef0a197917553dffe5"
+    }
+  },
+  {
+    "id": "qa7761bb54b4f5aacc0ac",
+    "receivedAt": "2026-12-17T20:41:43.592Z",
+    "kind": "news",
+    "source": {
+      "name": "Soccer.ru",
+      "url": "https://www.soccer.ru/news/1445067/chalhanoglu-hakan-inter",
+      "published": "2026-12-17T20:40:01.000Z"
+    },
+    "teaser": "\"Интер\" ведёт переговоры о продлении контракта с полузащитником Хаканом Чалханоглу. Футболист согласился на новую предложенную миланским клубом структуру соглашения: меньше фиксированной зарплаты, но возможность заработать больше на бонусах. Цель заключается в том, чтобы достигнуть заключения сделки в ближайшие недели...",
+    "reason": "Нужно проверить и дописать: skip: проверка фактов: пустой или слишком длинный заголовок/анонс",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n0",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Продление контракта с Чалханоглу — значимое событие для «Интера», но не глобальное для всего футбола",
+      "usefulness": 2,
+      "score": 70,
+      "rank": 78
+    },
+    "draft": {
+      "id": "review-ucvhh9",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Россия",
+      "league": "Россия",
+      "title": "Чалханоглу пошёл на уступки \"Интеру\" в плане продления контракта",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Soccer.ru",
+        "url": "https://www.soccer.ru/news/1445067/chalhanoglu-hakan-inter"
+      },
+      "origin": "manual",
+      "editorialReviewId": "qa7761bb54b4f5aacc0ac"
+    }
+  },
+  {
     "id": "qb861b2c872cb633ee926",
     "receivedAt": "2026-12-17T20:12:39.019Z",
     "kind": "news",
