@@ -1261,11 +1261,11 @@ window.ARTICLES = [
       "cats": []
     },
     "tg": "championat/90231",
-    "poster": "https://cdn4.telesco.pe/file/jMzZjamdxnXJNDP6wwuPYSozJvNRs7j5JHfUZfQbqKihZndzk0rSDqmJN7nUZ4iJ4R2g7wobfVkzq132jaxY97-c8UYpDiY9BSJ0d71P0l7mqTDWhEhLrFXSYUGFh_Owg-MQgJ-S8_xvIn-pzx1W-M2WgKvGZgPI9W9rZTw-Ct7aoBx0RweTaEq6axdthr1y6cHagPzBZVf_HHPSTU8pb9BknLcUtMIaiCIPnGNytvNIJhV326fAd33qC0lcShOVGDw4mOcDXD9zchcZhQJhuBvNuyh5SkP7dKjuiMQT-w1oDiKQ2toPLWUGWox64wqLmIhKYKE1L9jSM2NQPYg-Yg",
-    "posterUpdated": "2026-12-16T13:11:13.622Z",
-    "videoCheckedAt": "2026-12-17T07:11:44.020Z",
+    "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
+    "posterUpdated": "2026-12-17T08:42:13.507Z",
+    "videoCheckedAt": "2026-12-17T08:42:13.507Z",
     "videoUnavailable": true,
-    "videoIssue": "source-unavailable"
+    "videoIssue": "telegram-web-limit"
   },
   {
     "id": "aq43c6o-jov8",
@@ -3284,7 +3284,7 @@ window.ARTICLES = [
     },
     "tg": "championat/90184",
     "poster": "https://cdn4.telesco.pe/file/aUwKgPaSy8f_6A_OITvkUsHjcmem2WxLWMyr9a0bgGByAeJOKhqGRhJlrO4oLcDyfqi88zohfGnUVgXAL4rDhoY6NG1RQGDiKD_ZCWAM6614ZzHd2rClOtPegc5wqDJOg6qI8TF8SzcM-SBlmkUEioE0JukB7tJeIsNvXiUsyUzH_rP3mezyLudZmK7DOVkPjCMB5wICpMvNbkF4lJ0SIlSISbf_5ieBD6glIxHhEVV1x2ooTx3IDoGGrvlcOjJtmXJAkQuPDlW7OOGSgS6cDTqcyKTtmSBvMMA2JX1QxyCsC_zRyVdNLt2XNNrEpCquCLNtJrsQz7h9HekZQr4-xA",
-    "posterUpdated": "2026-12-17T00:11:10.505Z",
+    "posterUpdated": "2026-12-17T08:42:13.782Z",
     "clip": "assets/video/telegram-championat-90184.mp4"
   },
   {
@@ -3375,8 +3375,8 @@ window.ARTICLES = [
     "read": 1,
     "tg": "baza_sport/5807",
     "added": "2026-12-14T18:23:31.590Z",
-    "poster": "https://cdn4.telesco.pe/file/Y2zrFuBmEnTwZRTvsbzUd4N9YA_Ui6BuqkJiXMHBNe8iibKkJw1OOEoO1A4gvLbnq6w5XLPJzv9ynSC3kFP-YhnaFJkKnXyHpohMKFPcuE2-flbl5hd4PK67eATd9lrpGv1-tHLVqcBLuRxUELhh88qqX5OjJVRCehdBK0JE1Ag052xFhwLUK499QqeccZuhc3ASqH3TwHdUqAoFFYHqrW_vrOimOFRfY5k_MZzikwimkCkgvYZvZs7mrT1gf5WX7VrMWrl9-WQXxM1p9VBtg1N7A0Km4x3MIJjdOfp1wTFIFLQ1E9nCm2NP5gX8ObvN6iU2GOQ6_ZdsP7XytpgtCg",
-    "posterUpdated": "2026-12-17T00:11:10.595Z",
+    "poster": "https://cdn4.telesco.pe/file/kDrRlDFLbb9RDdhIlaP-rQxKdEXros7ECGiKe3kGPNs5Twyq4gGPONjQeW6GG2OouuH5nPtf0SZYk2cECvtGjMIRfeoNslksf9O15IxGDhmP627Yh5-hysbxAPvcgI9zipmchgybIu5yyhakVkfCeHMY4bcxHQnGQmqwdonUkfQrq4GDQUJ-C17GHCuqVF5KCMkHW-P6hgbMaJfOPj_Z5AfzlzcPRvkRORP0g0O-R1jXqHJmWkDBKGJvM3QVcTq0WbqtCEQwiPdNEGdvkzGEEHWsvaE9ojbkhHcPJljahQxjqri2kF0jL8vC3SWRXyHsK5l1tC9ucjp99i5mcBx18A",
+    "posterUpdated": "2026-12-17T08:42:13.882Z",
     "clip": "assets/video/telegram-baza_sport-5807.mp4"
   },
   {
