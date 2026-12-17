@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import vm from 'node:vm';
+import {fileURLToPath} from 'node:url';
 import {load} from 'cheerio';
-import {clubPage,buildClubPages} from '../auto/club-pages.mjs';
+import {clubPage,buildClubPages,readRussianClubs} from '../auto/club-pages.mjs';
 import {clubPageData} from '../auto/club-content.mjs';
 const club={id:'club-5',name:'ЦСКА',aliases:['цска'],rubric:'Россия'};
 const now=Date.parse('2026-12-17T10:00:00Z');
@@ -23,7 +25,7 @@ test('Club search answers use the nearest future RPL fixture and latest complete
  const $=load(clubPage(club,[],league,now));
  const answers=$('.club-answers').text();
  assert.match(answers,/Ростов — ЦСКА/);assert.match(answers,/15:15/);
- assert.match(answers,/Балтика 2:3 ЦСКА/);assert.match(answers,/5-е место/);
+ assert.match(answers,/Балтика 2:3 ЦСКА/);assert.equal($('#standing .is-current td').first().text(),'5');
  assert.match($('main').text(),/относятся к РПЛ/);
  for(const absent of ['Старый соперник','Без даты','Будущий результат','Нет счёта'])assert.ok(!$('main').text().includes(absent));
  assert.match($('title').text(),/ФК ЦСКА.*РПЛ/);
@@ -68,4 +70,21 @@ test('Truly empty club pages are excluded from the sitemap list and keep their u
   assert.equal($('.club-answers,.club-section-nav').length,0);
   assert.ok(fs.readFileSync(path.join(root,'teams/index.html'),'utf8').includes('teams/club-5.html'));
  }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+test('Every RPL club sees all league rows with only its own team highlighted',()=>{
+ const root=fileURLToPath(new URL('../',import.meta.url)),ctx={window:{}};
+ vm.runInNewContext(fs.readFileSync(path.join(root,'tables.js'),'utf8'),ctx);
+ const league=ctx.window.TABLES['Россия'],clubs=readRussianClubs(root);
+ assert.equal(clubs.length,16);
+ for(const c of clubs){
+  const $=load(clubPage(c,[],league,now));
+  const rows=$('#standing tbody tr'),selected=rows.filter('.is-current');
+  assert.equal(rows.length,16,c.name);assert.equal(selected.length,1,c.name);
+  assert.equal(selected.attr('aria-current'),'true');
+  const own=clubPageData(c,[],league,now).row;
+  assert.equal(selected.find('th[scope=row]').text(),own.team,c.name);
+  assert.equal(selected.find('.club-table-points').text(),String(own.pts));
+  assert.equal($('.club-answers [href$="#standing"]').length,0);
+  assert.equal($('#standing thead th').length,5);
+ }
 });
