@@ -11,8 +11,22 @@ function matchesTitle(a,b){const left=tokens(a),right=tokens(b),common=[...left]
 const safeUrl=articleUrl;
 export const sourceHash=item=>createHash('sha256').update(String(item.title)+'\n'+String(item.text)).digest('hex');
 export function articlePublished($,source={}){
- const field=source.date?$(source.date).first():$('time[datetime]').first();
+ const field=source.date?$(source.date).first():source.structured?$('[itemprop="datePublished"]').first():$('time[datetime]').first();
  let value=$('meta[property="article:published_time"]').attr('content')||$('[itemprop="datePublished"]').first().attr('content')||field.attr('datetime')||field.attr('content')||field.text();
+ value=clean(value);
+ if(!clean(value)){
+  const heading=clean($('h1').first().text());
+  $('script[type="application/ld+json"]').each((_,el)=>{
+   try{
+    function scan(v,depth=0){
+     if(!v||depth>5||value)return;if(Array.isArray(v))return v.forEach(x=>scan(x,depth+1));if(typeof v!=='object')return;
+     if([].concat(v['@type']||[]).some(t=>/^(NewsArticle|Article|ReportageNewsArticle)$/.test(t))&&matchesTitle(heading,v.headline)&&typeof v.datePublished==='string'&&Number.isFinite(Date.parse(v.datePublished)))value=v.datePublished;
+     if(v['@graph'])scan(v['@graph'],depth+1);
+    }
+    scan(JSON.parse($(el).text()));
+   }catch{}
+  });
+ }
  value=clean(value);
  // These are Russian publishers; a timestamp without a zone is Moscow time, not server time.
  if(/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(?::\d{2})?$/.test(value))return value.replace(' ','T')+(value.length===16?':00':'')+'+03:00';

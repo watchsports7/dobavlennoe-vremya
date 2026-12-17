@@ -7,6 +7,7 @@ export const NEWS_FEEDS=[
 ];
 export const OFFICIAL_NEWS_SOURCES=[
  {name:'РФС',url:'https://www.rfs.ru/news/index',body:'.imperavi-content p',date:'.article-cont-inner-date'},
+ {name:'РПЛ',url:'https://premierliga.ru/news/rfpl/',body:'[itemprop="articleBody"]',articlePath:/^\/news\/rfpl\/[^/]+\/?$/,contentSelector:'[itemprop="articleBody"]',structured:true},
  {name:'Динамо Москва — официальный сайт',url:'https://fcdynamo.ru/news/',body:'article p'},
  {name:'Зенит — официальный сайт',url:'https://fc-zenit.ru/news/',body:'.article__content',date:'.article__date',articlePath:/^\/news\/\d{4}-\d{2}-\d{2}-[^/]+\.htm$/,contentSelector:'.article__content'},
  {name:'Локомотив — официальный сайт',url:'https://www.fclm.ru/news/',body:'.news-detail-text',links:'a.news-item[href]',articlePath:/^\/news\/n\/[^/]+\/?$/,contentSelector:'.news-detail-text'},
