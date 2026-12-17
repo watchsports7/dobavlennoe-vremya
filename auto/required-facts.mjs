@@ -28,10 +28,10 @@ export function requiredFacts(item){
   for(const value of values)if(!facts.some(f=>f.key===value.key&&f.currency===value.currency))facts.push({type:'money',label:'сумма оценки: '+value.raw,...value});
  }else if(/продл[а-я]*[\s\S]*контракт|контракт[\s\S]*продл[а-я]*|переподпис/u.test(title)){
   kind='contract';
-  const until=source.match(/до\s+(?:(\d{1,2})\s+([а-я]+)\s+)?(20\d{2})(?:\s*\/\s*(\d{2,4}))?/u);
+  const until=source.match(/до\s+(?:(?:(\d{1,2})\s+)?([а-я]+)\s+)?(20\d{2})(?:\s*\/\s*(\d{2,4}))?/u);
   if(until)facts.push({type:'deadline',label:'срок контракта: '+until[0],year:until[3],day:until[1],month:until[2]?.slice(0,3),endYear:until[4]});
   const duration=source.match(/на\s+(\d+|один|одна|два|две|три|четыре|пять|шесть|семь|восемь|девять|десять)\s+(год[а-я]*|лет|сезон[а-я]*|месяц[а-я]*)/u);
-  if(duration)facts.push({type:'duration',label:'длительность: '+duration[0],number:numberWords[duration[1]]||duration[1],unit:/год|лет/.test(duration[2])?'year':/сезон/.test(duration[2])?'season':'month'});
+  if(duration)facts.push({type:'duration',label:'длительность продления: '+duration[0],meaning:'extension',number:numberWords[duration[1]]||duration[1],unit:/год|лет/.test(duration[2])?'year':/сезон/.test(duration[2])?'season':'month'});
  }else if(/обыгра|разгром|сыгра[а-я]*[\s\S]*вничью/u.test(title)||(/победил|победила|проигра|уступ/u.test(title)&&/матч|встреч|счет|тайм|туре|тура|пенальти/u.test(source))){
   kind='result';const score=source.match(/\b(\d{1,2})\s*[:–-]\s*(\d{1,2})\b/u);
   if(score)facts.push({type:'score',label:'счёт: '+score[1]+':'+score[2],home:score[1],away:score[2]});
@@ -58,6 +58,11 @@ export function missingRequiredFact(card,item){
    const expanded=text.replace(/\b[a-z]+\b/g,'').replace(/[а-я]+/gu,w=>numberWords[w]||w);
    const unit=f.unit==='year'?'(?:год[а-я]*|лет)':f.unit==='season'?'сезон[а-я]*':'месяц[а-я]*';
    if(!new RegExp('(^|[^0-9])'+f.number+'\\s+'+unit,'u').test(expanded))return 'пропущен обязательный факт — '+f.label;
+   if(f.meaning==='extension'){
+    // The increment of an existing contract is not its entire remaining term.
+    const ambiguous=new RegExp('(?:то есть|иначе говоря|общая длительность|полный срок|срок (?:договора|контракта) составляет|контракт рассчитан)[^.!?]{0,50}'+f.number+'\\s+'+unit,'u');
+    if(ambiguous.test(expanded)&&!new RegExp('(?:то есть|иначе говоря)[^.!?]{0,40}(?:еще|дополнительно)[^.!?]{0,20}'+f.number+'\\s+'+unit,'u').test(expanded))return 'срок продления ошибочно представлен как полный срок контракта; сохрани смысл «ещё на», не вычисляй длительность по дате';
+   }
   }
   if(f.type==='score'&&!new RegExp('(^|[^0-9])'+f.home+'\\s*[:–-]\\s*'+f.away+'(?=$|[^0-9])','u').test(text))return 'пропущен обязательный факт — '+f.label;
  }
@@ -65,6 +70,6 @@ export function missingRequiredFact(card,item){
 }
 export function factChecklist(item){
  const r=requiredFacts(item);
- const descriptions={valuation:'Назови игрока, денежную сумму, единицу и предмет оценки. Рыночная оценка не является ценой состоявшейся сделки.',contract:'Назови игрока и клуб; сохрани срок продления, если он указан.',result:'Назови обе команды и счёт, сохрани порядок команд и результат.',appointment:'Назови назначенного человека, должность и клуб или организацию.',injury:'Назови игрока и подтверждённое состояние. Не добавляй диагноз, срок восстановления или дату возвращения без источника.'};
+ const descriptions={valuation:'Назови игрока, денежную сумму, единицу и предмет оценки. Рыночная оценка не является ценой состоявшейся сделки.',contract:'Назови игрока и клуб; сохрани срок продления, если он указан. Продление «ещё на два сезона» не равно общей оставшейся длительности договора. Не связывай дату окончания с прибавкой словами «то есть» без сохранения «ещё». Не вычисляй длительность договора по календарю.',result:'Назови обе команды и счёт, сохрани порядок команд и результат.',appointment:'Назови назначенного человека, должность и клуб или организацию.',injury:'Назови игрока и подтверждённое состояние. Не добавляй диагноз, срок восстановления или дату возвращения без источника.'};
  return (descriptions[r.kind]||'Сохрани главный конкретный факт.')+rankingChecklist(item)+(needsAnswer(item)?'\nВысказывание: назови конкретно, что человек сказал, объяснил или назвал. Сообщение «он высказался» без ответа не является новостью.':'')+(item.answerBrief?'\nГлавный вопрос: '+item.answerBrief.question+'\nОбязательный ответ в первом экране: '+item.answerBrief.answer:'')+'\n'+r.facts.map(f=>'- '+f.label).join('\n');
 }

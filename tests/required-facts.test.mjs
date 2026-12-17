@@ -28,6 +28,15 @@ test('Final score cannot disappear when the model chooses news rather than match
  assert.match(requiredFacts({title:item.title,text:'Матч завершён.'}).sourceIssue,/нет счёта/);
  assert.equal(requiredFacts({title:'Объявлен победитель премии лучшему тренеру',text:'Победителем стал Иванов.'}).sourceIssue,'');
 });
+
+test('Contract extension increments retain their meaning and the confirmed month without calculating a total term',()=>{
+ const item={title:'Клуб продлил контракт с Иваном Петровым',text:'Иван Петров продлил договор ещё на два сезона — до июня 2031 года.'};
+ assert.equal(missingRequiredFact(card('Иван Петров продлил договор ещё на два сезона — до июня 2031 года.'),item),'');
+ assert.match(missingRequiredFact(card('Иван Петров продлил договор до июня 2031 года, то есть на два сезона.'),item),/полный срок/);
+ assert.match(missingRequiredFact(card('Контракт рассчитан на два сезона и действует до июня 2031 года.'),item),/полный срок/);
+ assert.match(missingRequiredFact(card('Иван Петров продлил договор ещё на два сезона — до 2031 года.'),item),/срок контракта/);
+ assert.equal(missingRequiredFact(card('Иван Петров продлил договор до июня 2031 года, то есть ещё на два сезона.'),item),'');
+});
 test('Appointment and injury checklists require identity and state without inventing recovery dates',()=>{
  assert.equal(requiredFacts({title:'Иванов назначен главным тренером клуба',text:''}).kind,'appointment');
  assert.equal(requiredFacts({title:'Петров получил травму',text:''}).kind,'injury');

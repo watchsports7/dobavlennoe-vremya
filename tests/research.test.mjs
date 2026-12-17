@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {researchCandidates,createResearcher,readResearchFeeds} from '../auto/research.mjs';
+import {researchCandidates,createResearcher,readResearchFeeds,differentValuationTopic} from '../auto/research.mjs';
 import {createRewriter} from '../auto/rewrite.mjs';
 import {validateCard} from '../auto/quality.mjs';
 import {saveSourceEvidence,readSourceEvidence,publicSourceSnapshot} from '../auto/source-evidence.mjs';
@@ -36,6 +36,22 @@ test('Research reads at most four full articles including the primary and compar
  const result=await researcher({config:{...config,maxCandidates:4,maxArticles:4},readSource:async item=>{reads++;return {...loaded,link:item.link,sourceProof:{kind:'article',url:item.link}};},select:async()=>{comparisons++;return decision;}})(primary,candidates);
  assert.equal(reads,3);assert.equal(result.research.articlesRead,4);assert.equal(result.research.used,3);assert.equal(comparisons,6);
  assert.equal(result.supportingSources.length,3);
+});
+
+test('Valuation research selects the same population and metric before spending its four-article budget',()=>{
+ const item={...primary,title:'Transfermarkt показал топ-10 подешевевших игроков РПЛ',text:'Декабрьское обновление стоимости игроков РПЛ.',rubric:'Россия'};
+ const titles=['Transfermarkt: Кисляк сохранил первое место в рейтинге самых дорогих игроков РПЛ','Вендел и Джон Джон возглавили список самых подешевевших игроков РПЛ по версии Transfermarkt','Кисляк и Агкацев возглавили список самых подорожавших игроков РПЛ по версии Transfermarkt','Transfermarkt: Зенит сохранил лидерство в РПЛ по стоимости состава'];
+ const candidates=titles.map((title,i)=>({...candidate,title,rubric:'Россия',link:'https://www.sport-express.ru/football/rfpl/news/valuation-test-'+i+'/'}));
+ assert.deepEqual(researchCandidates(item,candidates,config,now).map(a=>a.title),[titles[1]]);
+ assert.equal(differentValuationTopic({title:'Топ-5 самых дорогих российских футболистов'},{title:'Топ-5 самых дорогих игроков РПЛ'}),true);
+});
+
+test('Pairwise verification receives each actual source headline and date, while factual disagreements remain blocked',async()=>{
+ const other={...candidate,title:'Арсенал подписал с Юрриеном Тимбером новый контракт до 2030 года',link:'https://www.championat.com/football/news-second-contract.html'};
+ const requests=[];
+ const result=await researcher({readSource:async item=>({...loaded,title:item.title,link:item.link,sourceProof:{kind:'article',url:item.link}}),select:async(a,b)=>{requests.push([a,b]);return requests.length===3?{...decision,conflict:true,issues:['Источники указывают разные суммы']}:decision;}})(primary,[candidate,other]);
+ assert.equal(requests[2][0].title,candidate.title);assert.equal(requests[2][1].title,other.title);assert.ok(requests[2][0].date);assert.equal(requests[2][0].link,candidate.link);
+ assert.equal(result.research.status,'conflict');assert.match(result.researchConflict,/разные суммы/);assert.equal(result.supportingSources,undefined);
 });
 
 test('A teaser does not count as a read article; four supplementary reads are the hard ceiling',async()=>{

@@ -8,6 +8,20 @@ import {sourceHash} from './source-text.mjs';
 
 const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
 function site(raw){return articleUrl(raw)?.hostname.replace(/^www\./,'')||null;}
+// An update of the same portal is not necessarily the same ranking.
+export function valuationTopic(item){
+ const title=normalize(item.title||'');
+ if(!/transfermarkt|стоимост|дорог|подешев|подорож|рыночн[а-я]* оцен/u.test(title))return null;
+ return {
+  metric:/подешев|снижен[а-я]* стоимост|потер[а-я]* в стоимост/u.test(title)?'decrease':/подорож|прирост|вырос[а-я]* в стоимост/u.test(title)?'increase':'value',
+  entity:/стоимост[а-я]* (?:состав|клуб)|дорог[а-я]* (?:состав|клуб)|(?:состав|клуб)[\s\S]{0,55}стоимост/u.test(title)?'squads':'players',
+  population:/российск[а-я]* (?:футболист|игрок)/u.test(title)?'russian-players':/рпл|российск[а-я]* премьер/u.test(title)?'rpl':null
+ };
+}
+export function differentValuationTopic(left,right){
+ const a=valuationTopic(left),b=valuationTopic(right);
+ return !!(a&&b&&(a.metric!==b.metric||a.entity!==b.entity||a.population&&b.population&&a.population!==b.population));
+}
 const generic=/^(продл|контракт|договор|соглаш|подпис|объяв|сообщ|стало|извест|новост|футбол|игрок|команд|клуб|напада|защит|полуза|вратар|сезон|матч|побед|проигр|выезд|гостев|домаш|встреч|чемпио|перв|втор|трет|трансф|стоим|оцен|милли|евро|доллар|рубл|новый|нового|новом|свой|своего|летний|долгос|тренер|назнач|возглав|травм|повреж|рекорд|агент|директор|президент|почему|сегодня|завтра|вчера|может|стали|будет|игра)/u;
 // Capitalized names/acronyms, not shared generic phrases such as "есть стабильный интерес".
 const subjects=s=>new Set((String(s||'').match(/(?<![\p{L}\p{N}])(?:[А-ЯЁA-Z][а-яёa-z]{3,}|[А-ЯЁA-Z]{2,5})(?![\p{L}\p{N}])/gu)||[]).map(normalize).filter(w=>!generic.test(w)).map(w=>w.slice(0,6)));
@@ -20,6 +34,7 @@ export function researchCandidates(item,items,config={},now=Date.now()){
   if(!host||candidate.link===item.link||seen.has(candidate.link)||!Number.isFinite(time)||time>now+60000||Math.abs(time-date)>Math.min(config.maxAgeHours??72,168)*3600000||excludedReason(candidate,config.exclude||[]))return [];
   seen.add(candidate.link);
   if(item.rubric&&candidate.rubric&&candidate.rubric!==item.rubric)return [];
+  if(differentValuationTopic(item,candidate))return [];
   const otherKind=requiredFacts(candidate).kind;
   if(kind!=='news'&&otherKind!=='news'&&kind!==otherKind)return [];
   const right=subjects(candidate.title),common=[...left].filter(w=>right.has(w)).length;
@@ -50,6 +65,7 @@ export function createResearcher({readSource,select,config={},log=()=>{},now=()=
    try{article=await readSource(candidate);}catch(e){log('дополнительная статья недоступна:',candidate.source,e.message);continue;}
    // A search/RSS snippet is a discovery hint, never evidence for a new fact.
    if(article.sourceProof?.kind!=='article')continue;
+   if(differentValuationTopic(item,article))continue;
    const readUrl=article.sourceProof.url||article.link;if(readUrls.has(readUrl))continue;readUrls.add(readUrl);
    checked++;
    let decision;
@@ -72,8 +88,9 @@ export function createResearcher({readSource,select,config={},log=()=>{},now=()=
   // Also compare supplementary articles to each other; do not silently combine conflicting terms.
   for(let i=0;i<supporting.length;i++)for(let j=i+1;j<supporting.length;j++){
    try{
-    const result=await select({title:item.title,text:supporting[i].quotes.join('\n')},{title:item.title,text:supporting[j].quotes.join('\n')});
-    if(result.sameEvent!==true||result.conflict!==false)return {...item,researchConflict:'Дополнительные источники не удалось согласовать',research:{checked,articlesRead:primaryRead+checked,used:0,status:'conflict'}};
+    const a=supporting[i],b=supporting[j];
+    const result=await select({title:a.title,text:a.quotes.join('\n'),date:a.date,link:a.url},{title:b.title,text:b.quotes.join('\n'),date:b.date,link:b.url});
+    if(result.sameEvent!==true||result.conflict!==false)return {...item,researchConflict:(result.sameEvent!==true?'Подобраны разные события':'Дополнительные источники расходятся')+(result.issues?.length?': '+result.issues.join('; '):''),research:{checked,articlesRead:primaryRead+checked,used:0,status:'conflict'}};
    }catch(e){throw researchCheckError(e,primaryRead+checked,item.sourceProof?.kind||'feed');}
   }
   const result={...item,primaryText:item.text,supportingSources:supporting,research,text:item.text+supporting.map(s=>'\nДополнительные сведения ('+s.source+'):\n'+s.quotes.join('\n')).join('')};
