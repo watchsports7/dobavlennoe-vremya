@@ -8,6 +8,7 @@ import {createRewriter} from '../auto/rewrite.mjs';
 import {validateCard} from '../auto/quality.mjs';
 import {saveSourceEvidence,readSourceEvidence,publicSourceSnapshot} from '../auto/source-evidence.mjs';
 import {previewRewrite} from '../auto/preview-rewrite.mjs';
+import {modelApiError} from '../auto/api-errors.mjs';
 
 // Fictional contracts and dates: these fixtures never become news.
 const now=Date.parse('2026-12-16T12:00:00Z');
@@ -74,10 +75,22 @@ test('A different event, invented quote, snippet-only claim and unavailable page
   {select:async()=>({...decision,quotes:['Юрриен Тимбер продлил контракт с Арсеналом до 2099 года.']})},
   {readSource:async()=>({...loaded,sourceProof:{kind:'feed'}})},
   {readSource:async()=>({...loaded,feedText:quote,text:quote+'\nВ статье нет указанного в анонсе срока соглашения. Здесь приводится только описание встречи игрока с представителями команды.'})},
-  {readSource:async()=>{throw Error('unavailable');}},
-  {select:async()=>{throw Error('API 503');}}
+  {readSource:async()=>{throw Error('unavailable');}}
  ]){
   const result=await researcher(overrides)(primary,[candidate]);assert.equal(result.text,primary.text);assert.equal(result.supportingSources,undefined);assert.equal(result.research.used,0);
+ }
+});
+
+test('A model access failure during source research is an error, never a factual conflict or missing facts',async()=>{
+ const other={...candidate,link:'https://www.championat.com/football/news-second-contract.html'};
+ const fail=()=>modelApiError(new Response('',{status:403,headers:{'x-f90-api-category':'permissions'}}),'API сверки источников');
+ for(const failAt of [1,3]){
+  let calls=0;
+  const run=researcher({readSource:async item=>({...loaded,link:item.link,sourceProof:{kind:'article',url:item.link}}),select:async()=>{if(++calls===failAt)throw fail();return decision;}});
+  await assert.rejects(()=>run(primary,[candidate,other]),e=>{
+   assert.equal(e.name,'ResearchCheckError');assert.equal(e.http,403);assert.equal(e.apiCategory,'permissions');assert.equal(e.articlesRead,failAt===1?2:3);assert.ok(!e.message.includes('конфликт'));return true;
+  });
+  assert.equal(calls,failAt);
  }
 });
 

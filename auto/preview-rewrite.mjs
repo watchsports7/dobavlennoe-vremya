@@ -18,7 +18,8 @@ export async function previewRewrite(article,config,options={}){
  }
  const attempts=[];
  const rewrite=createRewriter({ask:createCardModel(config,EDITORIAL_SYSTEM,options),verify:createFactVerifier(config,options),planAnswer:createAnswerPlanner(config,options),planRanking:createRankingPlanner(config,options),onAttempt:attempt=>attempts.push(attempt)});
- return {card:await rewrite(source,[]),sourceKind:source.sourceProof?.kind||'feed',attempts,research:source.research,sources:(source.supportingSources||[]).map(s=>({name:s.source,url:s.url,quotes:s.quotes}))};
+ try {return {card:await rewrite(source,[]),sourceKind:source.sourceProof?.kind||'feed',attempts,research:source.research,sources:(source.supportingSources||[]).map(s=>({name:s.source,url:s.url,quotes:s.quotes}))};}
+ catch(e){e.articlesRead=source.research?.articlesRead??(source.sourceProof?.kind==='article'?1:0);e.sourceKind=source.sourceProof?.kind||'feed';throw e;}
 }
 
 function printDraft(card){

@@ -1,12 +1,34 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {accessFailure,checkModelAccess} from '../auto/model-access.mjs';
+import {createCardModel} from '../auto/model.mjs';
 
 test('Access diagnostics classify failures without exposing service bodies, credentials or echoed text',()=>{
  for(const [status,message,category] of [[403,'Billing account is inactive','billing'],[403,'API key expired','credentials'],[403,'Insufficient scope','scope'],[403,'Permission denied','permissions'],[403,'Request not allowed','access-denied'],[429,'Too many requests','rate-limit'],[503,'Unavailable','service']]){
   const result=accessFailure(status,JSON.stringify({error:{message:message+' private-secret private-article'}}));
   assert.equal(result.category,category);assert.ok(!JSON.stringify(result).includes('private-'));
  }
+});
+
+test('A successful preflight does not hide a later 403; real requests retain safe diagnostics and a support ID',async()=>{
+ const names=['AI_PROVIDER','YANDEX_API_KEY','YANDEX_FOLDER_ID'],saved=names.map(k=>process.env[k]);
+ try{
+  Object.assign(process.env,{AI_PROVIDER:'yandex',YANDEX_API_KEY:'secret-not-to-print',YANDEX_FOLDER_ID:'b1gtest'});
+  let calls=0,lastRequestId;
+  const fetchImpl=async(_url,options)=>{
+   lastRequestId=options.headers['x-client-request-id'];
+   if(++calls===1)return Response.json({result:{alternatives:[{status:'ALTERNATIVE_STATUS_FINAL',message:{text:'{"ok":true}'}}],usage:{}}});
+   return Response.json({error:{message:'scope denied secret-not-to-print private-article'}},{status:403});
+  };
+  assert.equal((await checkModelAccess({}, {fetchImpl})).ok,true);
+  const ask=createCardModel({},'Test',{fetchImpl});
+  await assert.rejects(()=>ask({title:'A synthetic event',text:'Fictional facts'},[]),e=>{
+   assert.equal(e.http,403);assert.equal(e.apiCategory,'scope');assert.equal(e.clientRequestId,lastRequestId);assert.match(e.message,/API 403/);
+   assert.ok(!JSON.stringify(e).includes('secret-not-to-print'));assert.ok(!e.message.includes('private-article'));return true;
+  });
+  assert.equal(calls,2);
+  assert.equal(accessFailure(403,'<!DOCTYPE html><html>Forbidden secret-not-to-print</html>').category,'gateway');
+ }finally{names.forEach((k,i)=>{if(saved[i]===undefined)delete process.env[k];else process.env[k]=saved[i];});}
 });
 
 test('Access check uses the effective Yandex provider and one tiny request; denial is not a passed rewrite',async()=>{

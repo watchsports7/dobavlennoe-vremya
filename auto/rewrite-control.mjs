@@ -24,7 +24,7 @@ export async function runRewriteControl(root=ROOT,options={}){
    const out=await preview(article,config,{...options,researchCandidates:candidates,readSource});
    const review=sensitiveReason(source(article))||needsAnswer(source(article))&&!article.primarySource||out.card.cat==='Слух';
    results.push({id:article.id,title:article.title,group,status:out.card.skip?'blocked':review?'review':'draft-ready',reason:out.card.skip?out.card.reason:typeof review==='string'?review:review?'Требуется решение редактора':'Черновик прошёл проверки, публикация не выполнялась',sourceKind:out.sourceKind,articlesRead:out.research?.articlesRead??(out.sourceKind==='article'?1:0),sources:out.sources?.map(s=>({name:s.name,url:s.url}))||[],attempts:out.attempts?.map(a=>({attempt:a.attempt,issue:a.issue}))||[],...(!out.card.skip?{draft:{title:out.card.title,lede:out.card.lede,body:out.card.body,background:out.card.background}}:{})});
-  }catch(e){results.push({id:article.id,title:article.title,group,status:'error',reason:e.message});}
+  }catch(e){results.push({id:article.id,title:article.title,group,status:'error',reason:e.message,articlesRead:e.articlesRead,sourceKind:e.sourceKind,...(e.http?{http:e.http}:{}),...(e.apiCategory?{apiCategory:e.apiCategory}:{}),...(e.clientRequestId?{clientRequestId:e.clientRequestId}:{})});}
  }
  if(fingerprint(root)!==before)throw Error('Во время контроля изменились файлы публикации; результат нельзя считать проверкой без изменений');
  return {checkedAt:new Date().toISOString(),mode:'preview-only',publicationUnchanged:true,results};

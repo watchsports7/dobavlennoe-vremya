@@ -410,12 +410,12 @@ async function main() {
     if(!review&&newsAdded>=Math.min(CONFIG.maxPerRun,newsAvailable))continue;
     attempts++;
     if (have.has(item.link)) { seen.add(item.guid); continue; }
-    item=await readSourceText(item);
-    if(!process.env.AUTO_MOCK)item=await supplement(item,items);
-    if(item.researchConflict){hold(item,blankDraft(item),item.researchConflict,row.assessment);continue;}
-    const incomplete=sourceQualityIssue(item);
-    if(incomplete){if(CONFIG.editorial?.reviewSensitive)hold(item,blankDraft(item),incomplete,row.assessment);else seen.add(item.guid);log('отклонено:',item.title,'→ '+incomplete);continue;}
     try {
+      item=await readSourceText(item);
+      if(!process.env.AUTO_MOCK)item=await supplement(item,items);
+      if(item.researchConflict){hold(item,blankDraft(item),item.researchConflict,row.assessment);continue;}
+      const incomplete=sourceQualityIssue(item);
+      if(incomplete){if(CONFIG.editorial?.reviewSensitive)hold(item,blankDraft(item),incomplete,row.assessment);else seen.add(item.guid);log('отклонено:',item.title,'→ '+incomplete);continue;}
       const out = await askClaude(item, added.concat(articles).slice(0, 25).map((a) => a.title));
       const why = check(out, item);
       if (why) { if(review||/рейтинг:/u.test(why)&&CONFIG.editorial?.reviewSensitive)hold(item,blankDraft(item),'Нужно проверить и дописать: '+why,row.assessment);else seen.add(item.guid);log('отклонено:', item.title, '→', why); continue; }

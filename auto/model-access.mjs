@@ -3,19 +3,8 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {modelProvider} from './yandex.mjs';
 
-// Return fixed diagnostic labels only. API errors can echo credentials or requests.
-export function accessFailure(status,raw=''){
- let value;try{value=JSON.parse(raw);}catch{}
- const message=String(value?.error?.message??value?.message??raw).toLowerCase();
- if(status===402||/billing|payment|insufficient (?:funds|balance|credit)|balance.*(?:low|zero|insufficient)|плат[её]ж|недостаточно средств/.test(message))return {category:'billing',hint:'Ответ API указывает на оплату: проверьте активность платёжного аккаунта и доступные средства.'};
- if(/expired|revoked|invalid.*(?:api.?key|token)|api.?key.*invalid|ист[её]к|отозван/.test(message)||status===401)return {category:'credentials',hint:'Проверьте срок действия ключа и его актуальность. Ключ вводится только на сервере.'};
- if(/scope/.test(message))return {category:'scope',hint:'Проверьте область действия API-ключа: для генерации Яндекса нужна yc.ai.foundationModels.execute.'};
- if(/permission|access denied|not authorized|role|forbidden/.test(message)&&status===403)return {category:'permissions',hint:'Ответ API указывает на отказ в правах. Для Яндекса проверьте роль ai.languageModels.user сервисного аккаунта в каталоге модели.'};
- if(status===403)return {category:'access-denied',hint:'API запретил запрос, но точную причину установить не удалось. Нужна проверка доступа в кабинете провайдера.'};
- if(status===429)return {category:'rate-limit',hint:'API ограничил частоту запросов или квоту.'};
- if(status>=500)return {category:'service',hint:'Ошибка сервиса провайдера. Повторите проверку позже.'};
- return {category:'request',hint:'API отклонил запрос. Нужно проверить настройки модели и доступ к ней.'};
-}
+import {accessFailure} from './api-errors.mjs';
+export {accessFailure} from './api-errors.mjs';
 
 export async function checkModelAccess(config,{fetchImpl=fetch}={}){
  const provider=process.env.AI_PROVIDER||config.provider||'anthropic';

@@ -1,3 +1,5 @@
+import {randomUUID} from 'node:crypto';
+import {accessFailure} from './api-errors.mjs';
 // Adapt Yandex's native completion API to the model response used by the editor.
 export function modelProvider(config, {fetchImpl=fetch, apiKey}={}) {
  const provider=process.env.AI_PROVIDER||config.provider||'anthropic';
@@ -13,11 +15,15 @@ export function modelProvider(config, {fetchImpl=fetch, apiKey}={}) {
   const body={modelUri:`gpt://${folder}/${model}`,completionOptions:{stream:false,temperature:0.1,maxTokens:String(input.max_tokens)},messages:[{role:'system',text:input.system},...input.messages.map(m=>({role:m.role,text:m.content}))]};
   if(input.output_config)body.jsonSchema={schema:input.output_config.format.schema};
   else body.jsonObject=true;
-  const response=await fetchImpl('https://ai.api.cloud.yandex.net/foundationModels/v1/completion',{method:'POST',headers:{'content-type':'application/json',authorization:'Api-Key '+key,'x-folder-id':folder},body:JSON.stringify(body),signal:options.signal});
+  const requestId=randomUUID();
+  const response=await fetchImpl('https://ai.api.cloud.yandex.net/foundationModels/v1/completion',{method:'POST',headers:{'content-type':'application/json',authorization:'Api-Key '+key,'x-folder-id':folder,'x-client-request-id':requestId},body:JSON.stringify(body),signal:options.signal});
   if(!response.ok){
-   // Do not log server error bodies: they may contain request details.
-   if(response.status===400){const text=await response.text();if(/jsonSchema|schema|unsupported/i.test(text))return new Response('unsupported schema',{status:400});}
-   return new Response('Yandex API error',{status:response.status});
+   // Read locally to classify, but never expose the raw error body.
+   let text='';try{text=(await response.text()).slice(0,32768);}catch{}
+   const diagnostic=accessFailure(response.status,text);
+   const headers={'x-f90-api-category':diagnostic.category,'x-f90-client-request-id':requestId};
+   if(response.status===400&&/jsonSchema|schema|unsupported/i.test(text))return new Response('unsupported schema',{status:400,headers});
+   return new Response('Yandex API error',{status:response.status,headers});
   }
   const data=await response.json(),result=data.result,alternative=result?.alternatives?.[0];
   if(!alternative)throw Error('Яндекс вернул пустой ответ');

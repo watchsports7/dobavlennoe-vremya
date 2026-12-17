@@ -1,4 +1,5 @@
 // Supplement an article only with dated, matching articles from the connected news sources.
+import {researchCheckError} from './api-errors.mjs';
 import {createFeedReader} from './news-feeds.mjs';
 import {feedDefinition,articleUrl} from './source-catalog.mjs';
 import {normalize,excludedReason} from './quality.mjs';
@@ -52,7 +53,7 @@ export function createResearcher({readSource,select,config={},log=()=>{},now=()=
    const readUrl=article.sourceProof.url||article.link;if(readUrls.has(readUrl))continue;readUrls.add(readUrl);
    checked++;
    let decision;
-   try{decision=await select(item,article);}catch(e){log('дополнение не проверено:',candidate.source,e.message);continue;}
+   try{decision=await select(item,article);}catch(e){throw researchCheckError(e,primaryRead+checked,item.sourceProof?.kind||'feed');}
    if(decision.sameEvent!==true)continue;
    if(decision.conflict===true){
     const reason='Источники расходятся: '+(decision.issues?.join('; ')||'противоречащие сведения о событии');
@@ -73,7 +74,7 @@ export function createResearcher({readSource,select,config={},log=()=>{},now=()=
    try{
     const result=await select({title:item.title,text:supporting[i].quotes.join('\n')},{title:item.title,text:supporting[j].quotes.join('\n')});
     if(result.sameEvent!==true||result.conflict!==false)return {...item,researchConflict:'Дополнительные источники не удалось согласовать',research:{checked,articlesRead:primaryRead+checked,used:0,status:'conflict'}};
-   }catch{return {...item,researchConflict:'Проверка согласованности дополнительных источников недоступна',research:{checked,articlesRead:primaryRead+checked,used:0,status:'conflict'}};}
+   }catch(e){throw researchCheckError(e,primaryRead+checked,item.sourceProof?.kind||'feed');}
   }
   const result={...item,primaryText:item.text,supportingSources:supporting,research,text:item.text+supporting.map(s=>'\nДополнительные сведения ('+s.source+'):\n'+s.quotes.join('\n')).join('')};
   result.sourceProof={...item.sourceProof,hash:sourceHash(result)};
