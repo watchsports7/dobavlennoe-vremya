@@ -11,12 +11,17 @@ window.ARTICLES = [
     "rubric": "Россия",
     "league": "Россия",
     "title": "Глушенков стал пятым самым дорогим российским футболистом",
-    "lede": "Портал Transfermarkt обновил рыночные стоимости футболистов РПЛ, и Максим Глушенков повторил свой пик стоимости.",
+    "lede": "Transfermarkt оценил Максима Глушенкова в 16 млн евро. Вингер «Зенита» занимает пятое место среди действующих российских футболистов.",
     "read": 1,
     "body": [
-      "Максим Глушенков вошёл в пятёрку самых дорогих российских футболистов по версии Transfermarkt."
+      "Матвей Сафонов («ПСЖ») — 35 млн евро.",
+      "Алексей Батраков («Галатасарай») и Матвей Кисляк (ЦСКА) — по 28 млн евро.",
+      "Константин Тюкавин («Динамо» Москва) — 18 млн евро.",
+      "Стоимость Глушенкова выросла на 1 млн евро и сравнялась с его максимальной рыночной оценкой."
     ],
-    "background": [],
+    "background": [
+      "Ранее Глушенков оценивался в 16 млн евро после обновления Transfermarkt в сентябре 2024 года."
+    ],
     "editorialVersion": 2,
     "src": {
       "name": "Чемпионат",
@@ -54,10 +59,16 @@ window.ARTICLES = [
       ]
     },
     "sourceProof": {
-      "kind": "feed",
-      "url": "https://www.championat.com/football/news-6743456-glushenkov-povtoril-svoj-pik-stoimosti-i-stal-pyatym-samym-dorogim-rossijskim-futbolistom.html",
-      "checkedAt": "2026-12-17T01:42:12.096Z",
-      "hash": "7144f15b26e58ca77f1d8b5563681695701396f8903a4a6bf1315c076a31cc8e"
+      "kind": "editorial-check",
+      "url": "https://www.championat.ru/football/news-6743456-glushenkov-povtoril-svoj-pik-stoimosti-i-stal-pyatym-samym-dorogim-rossijskim-futbolistom.html",
+      "checkedAt": "2026-12-17T04:35:08.157Z",
+      "hash": "b3559934b044c6e4b12634ba3237509711afca608bc1b500ed299e6ba55f3cd1"
+    },
+    "modified": "2026-12-17T04:35:08.158Z",
+    "editorialCorrection": {
+      "reason": "Дополнен полный состав пятёрки и оценки участников по редакционной сверке.",
+      "url": "https://www.championat.ru/football/news-6743456-glushenkov-povtoril-svoj-pik-stoimosti-i-stal-pyatym-samym-dorogim-rossijskim-futbolistom.html",
+      "checkedAt": "2026-12-17T04:35:08.158Z"
     }
   },
   {
