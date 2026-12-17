@@ -1,5 +1,100 @@
 [
   {
+    "id": "as01r68-x93e",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Россия",
+    "league": "РПЛ",
+    "title": "ЦСКА интересуется форвардом «Бешикташа» Семихом Кылычсоем",
+    "lede": "Московский ЦСКА проявляет интерес к 21-летнему нападающему «Бешикташа» Семиху Кылычсою.",
+    "read": 1,
+    "body": [
+      "По информации журналиста Озбудака, московский ЦСКА рассматривает возможность подписания контракта с форвардом «Бешикташа» Семихом Кылычсоем."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744656-cska-proyavlyaet-interes-k-21-letnemu-forvardu-beshiktasha-zhurnalist-ozbudak.html"
+    },
+    "added": "2026-12-17T21:12:46.965Z",
+    "sourcePublished": "2026-12-17T20:16:02.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 60
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "ЦСКА проявляет интерес к 21-летнему форварду «Бешикташа» — журналист Озбудак",
+      "text": "Нападающий «Бешикташа» Семих Кылычсой заинтересовал московский ЦСКА.",
+      "cats": [
+        "Футбол",
+        "РПЛ",
+        "Турция",
+        "Трансферы",
+        "ПФК ЦСКА",
+        "ФК Бешикташ",
+        "Семих Кылычсой",
+        "news",
+        "breaking"
+      ]
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6744656-cska-proyavlyaet-interes-k-21-letnemu-forvardu-beshiktasha-zhurnalist-ozbudak.html",
+      "checkedAt": "2026-12-17T21:12:44.212Z",
+      "hash": "002d22ba0ddd3638e3aaff52bb58d028e8c2530e372886822cedbc1b826665fc"
+    }
+  },
+  {
+    "id": "as1mfao-jipk",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Россия",
+    "league": "РПЛ",
+    "title": "Матвей Сафонов — лучший футболист России 2026 года",
+    "lede": "Вратарь «ПСЖ» и сборной России Матвей Сафонов признан лучшим футболистом России 2026 года по версии «СЭ» с результатом 230 баллов.",
+    "read": 1,
+    "body": [
+      "В пятёрку лучших также вошли: Алексей Батраков («Галатасарай», 229 баллов), Максим Глушенков («Зенит», 140 баллов), Константин Тюкавин («Динамо», 66 баллов) и Матвей Кисляк (ЦСКА, 50 баллов).",
+      "Сафонов о признании лучшим игроком года в России: «Вратари такие призы получают нечасто, поэтому для меня это особенно ценно»."
+    ],
+    "background": [
+      "В голосовании приняли участие 16 тренеров РПЛ, 16 топ-менеджеров, 16 журналистов «СЭ» и болельщики на сайте."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/rfpl/news/safonov-luchshiy-futbolist-2026-goda-po-versii-se-2487461/"
+    },
+    "added": "2026-12-17T21:12:43.790Z",
+    "sourcePublished": "2026-12-17T21:00:06.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 60
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Сафонов — лучший футболист 2026 года по версии «СЭ»",
+      "text": "«СЭ» определил лучшего футболиста 2026 года в России.",
+      "cats": [
+        "Футбол - РПЛ"
+      ]
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/rfpl/news/safonov-luchshiy-futbolist-2026-goda-po-versii-se-2487461/",
+      "checkedAt": "2026-12-17T21:12:40.135Z",
+      "hash": "88d1401c2092ee6ca7ab445522e0d91d896787d0882007c436c9ae4d405e2d4e"
+    }
+  },
+  {
     "id": "arz0f1c-hqyb",
     "type": "injury",
     "cat": "Травма",

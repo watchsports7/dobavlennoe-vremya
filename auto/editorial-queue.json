@@ -1,5 +1,45 @@
 [
   {
+    "id": "q94ac2b0c60b7fc9699ff",
+    "receivedAt": "2026-12-17T21:12:50.061Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744660-vladelec-milana-vyskazalsya-o-vozmozhnom-transfere-endrika-iz-reala.html",
+      "published": "2026-12-17T20:12:46.000Z"
+    },
+    "teaser": "Владелец итальянского «Милана» Джерри Кардинале высказался о возможном переходе бразильского нападающего мадридского «Реала» Эндрика на фоне заявлений главного тренера испанского клуба Жозе Моуринью.",
+    "reason": "Нужно проверить и дописать: skip: в прочитанных источниках нет конкретного ответа: В тексте не содержится конкретного высказывания Джерри Кардинале о трансфере Эндрика.",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n16",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Информация о возможном трансфере игрока — значимое событие",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 60
+    },
+    "draft": {
+      "id": "review-yypd5m",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Испания",
+      "league": "Испания",
+      "title": "Владелец «Милана» высказался о возможном трансфере Эндрика из «Реала»",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6744660-vladelec-milana-vyskazalsya-o-vozmozhnom-transfere-endrika-iz-reala.html"
+      },
+      "origin": "manual",
+      "editorialReviewId": "q94ac2b0c60b7fc9699ff"
+    }
+  },
+  {
     "id": "q02ef0a197917553dffe5",
     "receivedAt": "2026-12-17T20:41:46.455Z",
     "kind": "news",
