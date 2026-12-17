@@ -1,5 +1,72 @@
 [
   {
+    "id": "qc2e4ca48b12a91a6144e",
+    "receivedAt": "2026-12-17T16:42:37.703Z",
+    "kind": "news",
+    "source": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/germany/news/istochnik-bavariya-gotova-sdelat-olise-odnim-iz-samyh-vysokooplachivaemyh-futbolistov-mira-2487364/",
+      "published": "2026-12-17T16:33:00.000Z"
+    },
+    "teaser": "«Бавария» намерена продлить контракт с полузащитником Майклом Олисе, сообщает Bayern & Germany.",
+    "reason": "Информация о намерении продлить контракт с игроком",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n5",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Информация о намерении продлить контракт с игроком",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 60
+    },
+    "draft": {
+      "id": "ars2xk0-a562",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Германия",
+      "league": "Германия",
+      "title": "«Бавария» хочет продлить контракт с Олисе",
+      "lede": "«Бавария» предложила полузащитнику Майклу Олисе новое соглашение со значительным повышением зарплаты, по информации Bayern & Germany.",
+      "read": 1,
+      "body": [
+        "По данным источника, руководство мюнхенского клуба ещё несколько месяцев назад предложило французу новое соглашение, которое позволит ему войти в число самых высокооплачиваемых футболистов мира. «Бавария» рассчитывает получить ответ игрока до лета 2027 года. Интерес к полузащитнику также проявляют «ПСЖ» и «Реал».",
+        "Портал Transfermarkt оценивает стоимость игрока в 200 миллионов евро."
+      ],
+      "background": [
+        "Контракт Олисе с «Баварией» рассчитан до лета 2029 года. В сезоне-2026/27 Олисе провёл 19 матчей во всех турнирах, забил 15 голов и отдал 8 результативных передач."
+      ],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Спорт-Экспресс",
+        "url": "https://www.sport-express.ru/football/germany/news/istochnik-bavariya-gotova-sdelat-olise-odnim-iz-samyh-vysokooplachivaemyh-futbolistov-mira-2487364/"
+      },
+      "added": "2026-12-17T16:42:37.682Z",
+      "sourcePublished": "2026-12-17T16:33:00.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 60
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "Источник: «Бавария» готова сделать Олисе одним из самых высокооплачиваемых футболистов мира",
+        "text": "«Бавария» намерена продлить контракт с полузащитником Майклом Олисе, сообщает Bayern & Germany.",
+        "cats": [
+          "Футбол - Германия"
+        ]
+      },
+      "sourceProof": {
+        "kind": "article",
+        "url": "https://www.sport-express.ru/football/germany/news/istochnik-bavariya-gotova-sdelat-olise-odnim-iz-samyh-vysokooplachivaemyh-futbolistov-mira-2487364/",
+        "checkedAt": "2026-12-17T16:42:31.713Z",
+        "hash": "9183913c1bd3f06647e4a5ed0517ec7787f0aeaafa556c0f329fa3ca009765cf"
+      },
+      "editorialReviewId": "qc2e4ca48b12a91a6144e"
+    }
+  },
+  {
     "id": "q239109f776815b119e3d",
     "receivedAt": "2026-12-17T16:11:30.963Z",
     "kind": "news",
