@@ -1,5 +1,46 @@
 [
   {
+    "id": "arknfxc-qghk",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Россия",
+    "league": "Россия",
+    "title": "Иван Бодылевский покинул пост директора по коммуникациям «Локомотива»",
+    "lede": "ФК «Локомотив» и директор по коммуникациям клуба Иван Бодылевский завершили сотрудничество по обоюдному согласию сторон.",
+    "read": 1,
+    "body": [
+      "Специалист был назначен на должность в январе 2026 года и провёл продуктивный год, курируя все медийные проекты клуба."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Локомотив — официальный сайт",
+      "url": "https://www.fclm.ru/news/n/ivan-bodylevskiy-leaves-lokomotiv/"
+    },
+    "added": "2026-12-17T13:11:58.708Z",
+    "sourcePublished": "2026-12-17T13:05:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 60
+    },
+    "primarySource": true,
+    "sourceSnapshot": {
+      "title": "Иван Бодылевский покинул «Локомотив»",
+      "text": "ФК «Локомотив» и директор по коммуникациям клуба Иван Бодылевский завершили сотрудничество по обоюдному согласию сторон. Специалист был назначен на должность в январе 2026-го. Бодылевский провёл продуктивный год, лично курировал все медийные проекты «Локомотива» и помог клубному контенту выйти на но",
+      "cats": [
+        "Футбол",
+        "Россия"
+      ]
+    },
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.fclm.ru/news/n/ivan-bodylevskiy-leaves-lokomotiv/",
+      "checkedAt": "2026-12-17T13:11:54.649Z",
+      "hash": "e58f2022d842afd8e64fcbd071ecb63d6eaf1976ccb2dfbb3c3738beada69643"
+    }
+  },
+  {
     "id": "ar9r9vc-bsf7",
     "type": "news",
     "cat": "Новости",
@@ -1361,7 +1402,7 @@
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-17T12:11:13.188Z",
+    "videoCheckedAt": "2026-12-17T13:12:31.343Z",
     "videoUnavailable": true,
     "videoIssue": "source-unavailable"
   },

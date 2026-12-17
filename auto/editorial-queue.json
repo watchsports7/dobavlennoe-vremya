@@ -1,5 +1,85 @@
 [
   {
+    "id": "qc9a6b291560eb1a13839",
+    "receivedAt": "2026-12-17T13:12:31.339Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744088-nazvan-naibolee-veroyatnyj-kandidat-na-zamenu-diego-simeone-v-atletiko-el-chiringuito.html",
+      "published": "2026-12-17T12:22:05.000Z"
+    },
+    "teaser": "Мадридский «Атлетико» выбрал наиболее вероятного кандидата на замену Диего Симеоне в случае его ухода с поста главного тренера.",
+    "reason": "Нужно проверить и дописать: skip: проверка фактов: главный ответ должен быть в заголовке или лиде: Наиболее вероятным кандидатом на замену Диего Симеоне в «Атлетико» называют главного тренера ПСЖ Луиса Энрике.",
+    "assessment": {
+      "action": "review",
+      "event": "appointment",
+      "id": "n5",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Слухи о возможном преемнике тренера «Атлетико» — значимая информация, но требует подтверждения",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 60
+    },
+    "draft": {
+      "id": "review-tr4jyr",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Испания",
+      "league": "Испания",
+      "title": "Назван наиболее вероятный кандидат на замену Диего Симеоне в «Атлетико» — El Chi",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6744088-nazvan-naibolee-veroyatnyj-kandidat-na-zamenu-diego-simeone-v-atletiko-el-chiringuito.html"
+      },
+      "origin": "manual",
+      "editorialReviewId": "qc9a6b291560eb1a13839"
+    }
+  },
+  {
+    "id": "q248e02bb3ca73e5a2873",
+    "receivedAt": "2026-12-17T13:12:08.377Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743954-turan-nachal-peregovory-s-kandidatami-na-zamenu-kurbanu-berdyevu.html",
+      "published": "2026-12-17T10:35:34.000Z"
+    },
+    "teaser": "Азербайджанский «Туран» начал переговоры с кандидатами на пост главного тренера на замену Курбану Бердыеву.",
+    "reason": "Нужно проверить и дописать: skip: проверка фактов: пустой или слишком длинный заголовок/анонс",
+    "assessment": {
+      "action": "review",
+      "event": "appointment",
+      "id": "n20",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Переговоры о новом тренере в азербайджанском клубе — полезное обновление",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 68
+    },
+    "draft": {
+      "id": "review-p597uv",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Россия",
+      "league": "Россия",
+      "title": "«Туран» начал переговоры с кандидатами на замену Курбану Бердыеву",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6743954-turan-nachal-peregovory-s-kandidatami-na-zamenu-kurbanu-berdyevu.html"
+      },
+      "origin": "manual",
+      "editorialReviewId": "q248e02bb3ca73e5a2873"
+    }
+  },
+  {
     "id": "q4e841fef5abdd4bf8526",
     "receivedAt": "2026-12-17T12:43:33.130Z",
     "kind": "news",
