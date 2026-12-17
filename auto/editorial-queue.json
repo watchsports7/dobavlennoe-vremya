@@ -1,5 +1,144 @@
 [
   {
+    "id": "qa1729898f263f2163476",
+    "receivedAt": "2026-12-17T17:11:51.583Z",
+    "kind": "news",
+    "source": {
+      "name": "Soccer.ru",
+      "url": "https://www.soccer.ru/news/1445043/fernandesh-brunu-bavariya",
+      "published": "2026-12-17T16:22:35.000Z"
+    },
+    "teaser": "Полузащитник \"Манчестер Юнайтед\" Бруну Фернандеш может продолжить карьеру в Германии. В подписании португальца заинтересована \"Бавария\". Мюнхенский клуб будет готов оформить переход хавбека, если он захочет уйти из МЮ...",
+    "reason": "Слухи о возможном трансфере игрока",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n9",
+      "importance": 2,
+      "novelty": 2,
+      "reason": "Слухи о возможном трансфере игрока",
+      "usefulness": 2,
+      "score": 80,
+      "rank": 80
+    },
+    "draft": {
+      "id": "arrpjaw-231n",
+      "type": "news",
+      "cat": "Слух",
+      "rubric": "Германия",
+      "league": "Германия",
+      "title": "Бавария изучает возможность трансфера Бруну Фернандеша",
+      "lede": "Полузащитник Манчестер Юнайтед Бруну Фернандеш может перейти в Баварию, если захочет покинуть английский клуб.",
+      "read": 1,
+      "body": [
+        "Бавария заинтересована в подписании португальского хавбека Бруну Фернандеша. Мюнхенский клуб готов рассмотреть переход игрока, если он выразит желание уйти из Манчестер Юнайтед."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Soccer.ru",
+        "url": "https://www.soccer.ru/news/1445043/fernandesh-brunu-bavariya"
+      },
+      "added": "2026-12-17T17:11:51.565Z",
+      "sourcePublished": "2026-12-17T16:22:35.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 80
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "\"Бавария\" изучает возможность трансфера Бруну Фернандеша",
+        "text": "Полузащитник \"Манчестер Юнайтед\" Бруну Фернандеш может продолжить карьеру в Германии. В подписании португальца заинтересована \"Бавария\". Мюнхенский клуб будет готов оформить переход хавбека, если он захочет уйти из МЮ...",
+        "cats": [
+          "Футбол"
+        ]
+      },
+      "competitionId": "bundesliga",
+      "competitionBasis": "rubric",
+      "sourceProof": {
+        "kind": "article",
+        "url": "https://www.soccer.ru/news/1445043/fernandesh-brunu-bavariya",
+        "checkedAt": "2026-12-17T17:11:48.828Z",
+        "hash": "ba8b32d810de61e384cf5802b124e9d75fa79680180a0a1692bc7933bc8e1f55"
+      },
+      "editorialReviewId": "qa1729898f263f2163476"
+    }
+  },
+  {
+    "id": "qd3da46d0e1ed616b81ec",
+    "receivedAt": "2026-12-17T17:11:48.688Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744466-florentino-peres-oderzhim-ideej-priobreteniya-majkla-olise-romano.html",
+      "published": "2026-12-17T17:10:05.000Z"
+    },
+    "teaser": "Президент мадридского «Реала» Флорентино Перес крайне заинтересован в приобретении французского крайнего нападающего мюнхенской «Баварии» Майкла Олисе.",
+    "reason": "Слухи о возможном трансфере игрока",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n4",
+      "importance": 2,
+      "novelty": 2,
+      "reason": "Слухи о возможном трансфере игрока",
+      "usefulness": 2,
+      "score": 80,
+      "rank": 80
+    },
+    "draft": {
+      "id": "artemdk-5y79",
+      "type": "news",
+      "cat": "Слух",
+      "rubric": "Испания",
+      "league": "Испания",
+      "title": "Флорентино Перес заинтересован в Майкле Олисе",
+      "lede": "Президент мадридского «Реала» Флорентино Перес крайне заинтересован в приобретении французского крайнего нападающего мюнхенской «Баварии» Майкла Олисе.",
+      "read": 1,
+      "body": [
+        "Президент «Реала» хочет подписать игрока «Баварии» Майкла Олисе."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6744466-florentino-peres-oderzhim-ideej-priobreteniya-majkla-olise-romano.html"
+      },
+      "added": "2026-12-17T17:11:48.670Z",
+      "sourcePublished": "2026-12-17T17:10:05.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 80
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "Флорентино Перес одержим идеей приобретения Майкла Олисе – Романо",
+        "text": "Президент мадридского «Реала» Флорентино Перес крайне заинтересован в приобретении французского крайнего нападающего мюнхенской «Баварии» Майкла Олисе.",
+        "cats": [
+          "Футбол",
+          "Испания",
+          "Германия",
+          "ФК Реал Мадрид",
+          "Флорентино Перес",
+          "Майкл Олисе",
+          "news",
+          "breaking"
+        ]
+      },
+      "competitionId": "laliga",
+      "competitionBasis": "rubric",
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6744466-florentino-peres-oderzhim-ideej-priobreteniya-majkla-olise-romano.html",
+        "checkedAt": "2026-12-17T17:11:45.357Z",
+        "hash": "06e8dd9af3b83fdb4c80c4865afdb3676d3347949e65253bdf44c35b972f45b0"
+      },
+      "editorialReviewId": "qd3da46d0e1ed616b81ec"
+    }
+  },
+  {
     "id": "qc2e4ca48b12a91a6144e",
     "receivedAt": "2026-12-17T16:42:37.703Z",
     "kind": "news",

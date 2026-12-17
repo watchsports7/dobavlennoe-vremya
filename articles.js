@@ -5,6 +5,103 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "arsla1s-f2si",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Россия",
+    "league": "РПЛ",
+    "title": "«Спартак» интересуется нападающим колумбийского клуба",
+    "lede": "Московский «Спартак» заинтересован в нападающем колумбийского «Атлетико Букараманга» Энмерсоне Баталье.",
+    "read": 1,
+    "body": [
+      "Московский «Спартак» наряду с мексиканским клубом «Пуэбла» заинтересован в нападающем колумбийского «Атлетико Букараманга» Энмерсоне Баталье."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744438-spartak-zainteresovan-v-napadayuschem-iz-chempionata-kolumbii-zhurnalist-ruis.html"
+    },
+    "added": "2026-12-17T17:11:42.511Z",
+    "sourcePublished": "2026-12-17T16:47:16.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Спартак» заинтересован в нападающем из чемпионата Колумбии — журналист Руис",
+      "text": "Московский «Спартак» наряду с мексиканским клубом «Пуэбла» заинтересован в нападающем колумбийского «Атлетико Букараманга» Энмерсоне Баталье.",
+      "cats": [
+        "Футбол",
+        "РПЛ",
+        "Южная Америка",
+        "ФК Спартак",
+        "Трансферы",
+        "news",
+        "breaking"
+      ]
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6744438-spartak-zainteresovan-v-napadayuschem-iz-chempionata-kolumbii-zhurnalist-ruis.html",
+      "checkedAt": "2026-12-17T17:11:38.943Z",
+      "hash": "9c258ea967e9b11303baff8c93745f223e87f53d3a818012eeafaa4063616c76"
+    }
+  },
+  {
+    "id": "arsipgg-szik",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Россия",
+    "league": "РПЛ",
+    "title": "Васко да Гама не готов заплатить 15 млн евро за Нино",
+    "lede": "По сообщению Globo, «Васко да Гама» не готов предложить запрашиваемые 15 миллионов евро за защитника «Зенита» Нино.",
+    "read": 1,
+    "body": [
+      "Васко да Гама не может удовлетворить требования Зенита по сумме трансфера защитника Нино, как сообщает бразильское издание Globo."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744446-vasko-da-gama-ne-gotov-predlozhit-zenitu-eur-15-mln-za-nino-globo.html"
+    },
+    "added": "2026-12-17T17:11:45.309Z",
+    "sourcePublished": "2026-12-17T16:45:16.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Васко да Гама» не готов предложить «Зениту» € 15 млн за Нино — Globo",
+      "text": "«Васко да Гама» не готов предложить запрашиваемые € 15 млн за защитника «Зенита» Нино, сообщает Globo.",
+      "cats": [
+        "Футбол",
+        "РПЛ",
+        "Южная Америка",
+        "ФК Зенит",
+        "Трансферы",
+        "Васко да Гама",
+        "Нино",
+        "news"
+      ]
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6744446-vasko-da-gama-ne-gotov-predlozhit-zenitu-eur-15-mln-za-nino-globo.html",
+      "checkedAt": "2026-12-17T17:11:42.535Z",
+      "hash": "d47954d74668f9050bd3aad9fc92a1f71999095d3fcc2e0a2c919d9093d332bb"
+    }
+  },
+  {
     "id": "arogg0w-dh5s",
     "type": "news",
     "cat": "Слух",
@@ -50,7 +147,9 @@ window.ARTICLES = [
       "url": "https://www.championat.com/football/news-6744306-myu-hochet-podpisat-simakana-al-nasr-prodast-zaschitnika-za-gbp-45-mln-the-guardian.html",
       "checkedAt": "2026-12-17T16:11:22.367Z",
       "hash": "f336b3a6f6b0124e933fa60eb194fdd84a475bc6b0fd742d676abc08283ad7a0"
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "arpso4w-g640",
@@ -94,7 +193,9 @@ window.ARTICLES = [
       "url": "https://www.championat.com/football/news-6744362-zaschitnik-reala-raul-asensio-vnov-poluchil-travmu-i-vybyl-do-fevralya-cope.html",
       "checkedAt": "2026-12-17T15:42:31.338Z",
       "hash": "07d70f02ff760015af08bc54fdb10915d9b772434243768f4d21b68b8a0e5879"
-    }
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric"
   },
   {
     "id": "arp81uo-bdqw",
@@ -136,7 +237,9 @@ window.ARTICLES = [
       "url": "https://www.sports.ru/football/1117474745-alonso-pered-matchem-s-aston-villoj-zhoao-pedro-trenirovalsya-trizhdy-.html",
       "checkedAt": "2026-12-17T15:43:05.574Z",
       "hash": "afd0a57c5f2920b8d348d1b72a8ea9892cd3c770c337574ae7b8dfc7eca482dd"
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "arnibmo-1mga",
@@ -177,7 +280,9 @@ window.ARTICLES = [
       "url": "https://www.sports.ru/football/1117474684-bavariya-rassmatrivala-podpisanie-levandovskogo-zimoj-no-v-itoge-otkaz.html",
       "checkedAt": "2026-12-17T14:42:52.274Z",
       "hash": "4c4dcb9e6247d93cc7417169f62ed991d293d9094e381e3db31b7c272577630d"
-    }
+    },
+    "competitionId": "ucl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "arlwgao-ou6r",
@@ -217,7 +322,9 @@ window.ARTICLES = [
       "url": "https://www.sport-express.ru/football/rfpl/news/glava-tatarstana-minnihanov-vstretilsya-s-novym-glavnym-trenerom-rubina-kuzminym-2487314/",
       "checkedAt": "2026-12-17T14:11:59.074Z",
       "hash": "6f8a84ea6fcd3932ae7219860a468e44c215ccf9928246852ee07a472075de9f"
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "source"
   },
   {
     "id": "arfj7zc-j35h",
@@ -257,7 +364,9 @@ window.ARTICLES = [
       "url": "https://www.soccer.ru/news/1445024/roke-vitor-cska",
       "checkedAt": "2026-12-17T14:12:06.553Z",
       "hash": "16cb607ab7d2a28c06ee85693b142c900b6c123ffd7ec8e77ec026d1b51afd9c"
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "arknfxc-qghk",
@@ -298,7 +407,9 @@ window.ARTICLES = [
       "url": "https://www.fclm.ru/news/n/ivan-bodylevskiy-leaves-lokomotiv/",
       "checkedAt": "2026-12-17T13:11:54.649Z",
       "hash": "e58f2022d842afd8e64fcbd071ecb63d6eaf1976ccb2dfbb3c3738beada69643"
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "arjs32g-vg2r",
@@ -347,7 +458,9 @@ window.ARTICLES = [
       "url": "https://www.championat.com/football/news-6744128-sostav-manchester-yunajted-poterpel-naibolshee-snizhenie-stoimosti-v-apl-transfermarkt.html",
       "checkedAt": "2026-12-17T12:42:55.549Z",
       "hash": "2d19b67fead43323562c56f943fb06cc22f60af58fd302b4c8488c8f5a021f47"
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "ar9r9vc-bsf7",
@@ -387,7 +500,9 @@ window.ARTICLES = [
       "url": "https://www.sport-express.ru/football/liga-konferencij/news/raspisanie-matchey-i-translyaciy-6-go-tura-ligi-konferenciy-sezona-2026-27-na-17-dekabrya-2026-2487179/",
       "checkedAt": "2026-12-17T12:43:10.187Z",
       "hash": "607219f2048e4a92e687ae60a9b72eb2b35098f5b4b5943e3ee8c0280f7bfd43"
-    }
+    },
+    "competitionId": "uecl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "ar7m5mw-ivug",
@@ -460,7 +575,9 @@ window.ARTICLES = [
       "url": "https://www.championat.com/football/news-6743594-raspisanie-matchej-ligi-konferencij-2026-2027-po-futbolu-na-17-dekabrya.html",
       "checkedAt": "2026-12-17T07:11:22.251Z",
       "hash": "fa69b8ea5b6f93980326f4246081e6e089b0daf2a2c210a0f5bbb6d69af90539"
-    }
+    },
+    "competitionId": "uecl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "ar6boso-z0dw",
@@ -507,7 +624,9 @@ window.ARTICLES = [
     "editorialCorrection": {
       "reason": "Событие и предыстория разделены без добавления фактов.",
       "checkedAt": "2026-12-17T15:13:31.011Z"
-    }
+    },
+    "competitionId": "youth",
+    "competitionBasis": "explicit"
   },
   {
     "id": "ar4y3aw-w001",
@@ -549,7 +668,9 @@ window.ARTICLES = [
       "url": "https://www.soccer.ru/news/1445007/zhorzhino-flamengo",
       "checkedAt": "2026-12-17T06:11:26.066Z",
       "hash": "853a41f387846550b1bd39c91a273b6e99296e3932b6a2a11e7bb2c000e9da39"
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "ar4iehk-2c5c",
@@ -589,7 +710,9 @@ window.ARTICLES = [
       "url": "https://www.soccer.ru/news/1445006/golovin-aleksandr-monako",
       "checkedAt": "2026-12-17T05:42:25.711Z",
       "hash": "97b674222a7bdc6485176551e61cc2753053f9f10c62c5a88a68cf222e97b66f"
-    }
+    },
+    "competitionId": "uel",
+    "competitionBasis": "explicit"
   },
   {
     "id": "aqt8aw0-8g9f",
@@ -630,7 +753,9 @@ window.ARTICLES = [
       "url": "https://www.soccer.ru/news/1444996/iraola-andoni-liverpul",
       "checkedAt": "2026-12-17T05:11:58.883Z",
       "hash": "77140a8064007af740d45f621270aa7f5be5a7014325432020eb0d4711f31d16"
-    }
+    },
+    "competitionId": "ucl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "aqv7w1s-u6ix",
@@ -697,7 +822,9 @@ window.ARTICLES = [
       "reason": "Дополнен полный состав пятёрки и оценки участников по редакционной сверке.",
       "url": "https://www.championat.ru/football/news-6743456-glushenkov-povtoril-svoj-pik-stoimosti-i-stal-pyatym-samym-dorogim-rossijskim-futbolistom.html",
       "checkedAt": "2026-12-17T04:35:08.158Z"
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "source"
   },
   {
     "id": "aqukw48-cc26",
@@ -765,7 +892,9 @@ window.ARTICLES = [
       "reason": "Восстановлен топ-10 и изменения цен; оценка Кордобы исправлена с 7 на 12 млн евро, посторонние сведения убраны.",
       "url": "https://www.championat.ru/football/news-6743446-transfermarkt-pokazal-rejting-podeshevevshih-igrokov-rpl-v-top-10-pyat-igrokov-zenita.html",
       "checkedAt": "2026-12-17T05:21:21.087Z"
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "aqnlh6w-mu4e",
@@ -814,7 +943,9 @@ window.ARTICLES = [
       "url": "https://www.championat.com/football/news-6743338-due-i-hvicha-poluchili-medali-za-pobedu-v-kubke-fifa-pervyj-na-kostylyah-vtoroj-hromaya.html",
       "checkedAt": "2026-12-16T21:42:16.910Z",
       "hash": "ce07dc5a0be2305cb64e5c68381f684ecbd0044221fd8127f159f9dd8b31feb1"
-    }
+    },
+    "competitionId": "ligue1",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aqkr5js-7wtc",
@@ -859,7 +990,9 @@ window.ARTICLES = [
       "url": "https://www.championat.com/football/news-6743276-napadayuschij-arsenala-viktor-dyokeresh-priznan-luchshim-futbolistom-shvecii-v-2026-godu.html",
       "checkedAt": "2026-12-16T21:11:33.672Z",
       "hash": "73a892333e60a9c933110b245d0a0c6f0a57ceeb4815bd1ad5883cf04673a511"
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aqic0z4-f61w",
@@ -905,7 +1038,9 @@ window.ARTICLES = [
       "hash": "09970255b51c837e04de9ed70bcf0d11740379055f12af412baeefa271b95854"
     },
     "supersededBy": "aqggolc-oqpr",
-    "modified": "2026-12-16T20:54:19.353Z"
+    "modified": "2026-12-16T20:54:19.353Z",
+    "competitionId": "laliga",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aqjorls-3nb8",
@@ -952,7 +1087,9 @@ window.ARTICLES = [
       "url": "https://www.championat.com/football/news-6743208-ferran-torres-bystree-vseh-s-2021-goda-zabil-10-golov-za-pszh.html",
       "checkedAt": "2026-12-16T20:11:29.214Z",
       "hash": "3894443d6ad9f6b329ff499c1b98550da29e544f6941f2bfabd8f31afadb279e"
-    }
+    },
+    "competitionId": "ligue1",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aqidyf4-61v0",
@@ -1001,7 +1138,9 @@ window.ARTICLES = [
       "url": "https://www.championat.com/football/news-6743176-matvej-safonov-podnyal-nad-golovoj-kubok-fifa-pszh-vruchili-trofej-za-pobedu-v-turnire.html",
       "checkedAt": "2026-12-16T19:42:15.973Z",
       "hash": "a602545f19f0dc2e44701ae51bc39b571f748278a91611faa13590318392bed9"
-    }
+    },
+    "competitionId": "intercontinental",
+    "competitionBasis": "explicit"
   },
   {
     "id": "aqggolc-oqpr",
@@ -1049,7 +1188,9 @@ window.ARTICLES = [
     "editorialMergedFrom": [
       "aqic0z4-f61w",
       "aqf8alk-dqv8"
-    ]
+    ],
+    "competitionId": "laliga",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aq83r9c-4n96",
@@ -1093,7 +1234,9 @@ window.ARTICLES = [
       "url": "https://www.sport-express.ru/football/spain/news/mourinyu-o-kubkovom-matche-s-aviloy-mbappe-valverde-i-konate-ne-sygrayut-2486953/",
       "checkedAt": "2026-12-16T18:42:46.610Z",
       "hash": "3fae0a9c42c94a8171bca4fe69d65e28fed56e8f991aa329843e226894576f59"
-    }
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aqf8alk-dqv8",
@@ -1150,7 +1293,9 @@ window.ARTICLES = [
     },
     "modified": "2026-12-16T20:54:19.353Z",
     "featured": false,
-    "supersededBy": "aqggolc-oqpr"
+    "supersededBy": "aqggolc-oqpr",
+    "competitionId": "laliga",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aqds8dc-33ib",
@@ -1192,7 +1337,9 @@ window.ARTICLES = [
       "url": "https://www.sport-express.ru/football/rfpl/news/lopes-otkazalsya-ot-perehoda-v-cska-iz-za-vozmozhnyh-problem-so-sbornoy-argentiny-2486988/",
       "checkedAt": "2026-12-16T17:11:17.402Z",
       "hash": "2665429c58aba505aad6d0f6af616ffa8f920160d9be977a9a24ea3494b7132c"
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "source"
   },
   {
     "id": "aqdltns-63hr",
@@ -1232,7 +1379,9 @@ window.ARTICLES = [
       "url": "https://www.sport-express.ru/football/england/news/liverpul-bornmut-vo-skolko-nachalo-matcha-kubka-angliyskoy-ligi-gde-smotret-translyaciyu-16-dekabrya-2026-2486740/",
       "checkedAt": "2026-12-16T17:11:31.222Z",
       "hash": "bd9a9ba8d0f1a9b1cef5bb31a95cdc95e2afad30a67b44e5bf00086f2f3f5257"
-    }
+    },
+    "competitionId": "cup-efl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "aqb3w08-xteg",
@@ -1279,7 +1428,9 @@ window.ARTICLES = [
       "url": "https://www.championat.com/football/news-6742948-mateta-iz-kristal-pelas-glavnaya-cel-myu-na-poziciyu-forvarda-v-yanvare-teamtalk.html",
       "checkedAt": "2026-12-16T16:42:36.749Z",
       "hash": "8b5ca24fc94825fe0e012c80e1e646878b002752fa739de4f4a0d701a737d596"
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aq0pkp4-ka19",
@@ -1324,7 +1475,9 @@ window.ARTICLES = [
     },
     "modified": "2026-12-17T15:13:31.011Z",
     "supersededBy": "ar6boso-z0dw",
-    "supersededReason": "Повтор продления контракта: сохранена полная версия со сроком до июня 2030 года."
+    "supersededReason": "Повтор продления контракта: сохранена полная версия со сроком до июня 2030 года.",
+    "competitionId": "ligue1",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aq6yls0-aob2",
@@ -1371,7 +1524,9 @@ window.ARTICLES = [
       "credit": "официальный сайт ФК «Динамо»",
       "url": "https://fcdynamo.ru/news/nacinaetsia-prodaza-abonementov-na-vtoroi-krug-sezona-202627/"
     },
-    "alt": "Динамо Москва открывает продажу абонементов на второй круг сезона-2026/27"
+    "alt": "Динамо Москва открывает продажу абонементов на второй круг сезона-2026/27",
+    "competitionId": "rpl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aq4yl6o-gcqz",
@@ -1423,7 +1578,9 @@ window.ARTICLES = [
       "editor": ""
     },
     "modified": "2026-12-16T15:28:04.300Z",
-    "featured": false
+    "featured": false,
+    "competitionId": "epl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aq0gjuo-2hpg",
@@ -1466,7 +1623,9 @@ window.ARTICLES = [
       "url": "https://www.sport-express.ru/football/rus_d2/news/laktionov-naznachen-glavnym-trenerom-volgarya-2486873/",
       "checkedAt": "2026-12-16T15:11:40.381Z",
       "hash": "3776a85a40463b6fa18349038a161f91594068e6dceff5f9403ea6f58c50e224"
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aq7cr1c-gkt3",
@@ -1504,7 +1663,9 @@ window.ARTICLES = [
       "url": "https://www.sport-express.ru/football/rfpl/news/sobolev-priznan-luchshim-igrokom-zenita-v-noyabre-dekabre-2486948/",
       "checkedAt": "2026-12-16T14:11:12.912Z",
       "hash": "76a2f67bcdc3163fa3ad10c3e6ee1be50503934b5de38a7afabaa60f8888a5bf"
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "source"
   },
   {
     "id": "aq6qw00-5274",
@@ -1542,7 +1703,9 @@ window.ARTICLES = [
       "url": "https://www.sport-express.ru/football/liga-konferencij/news/uefa-vydelit-350-tysyach-evro-postradavshim-ot-vzryvov-na-zavode-v-serbii-2486944/",
       "checkedAt": "2026-12-16T14:11:19.733Z",
       "hash": "6ddbd07745a1b7ea572312cdb487ac42d9d15a0ca6c057f3a5dd65f89dcb2761"
-    }
+    },
+    "competitionId": "uecl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "aq6gops-qoxh",
@@ -1586,7 +1749,9 @@ window.ARTICLES = [
       "url": "https://www.championat.com/football/news-6742728-radchenko-o-vozmozhnom-perehode-denisova-v-zenit-rebyata-iz-akademii-budut-ne-huzhe.html",
       "checkedAt": "2026-12-16T13:42:10.641Z",
       "hash": "4b0c7d9234ad7f5bdccc4b1f2bf9ce4264b8bacaad6baf75ce2800981d7e288f"
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "source"
   },
   {
     "id": "aptjpio-yeun",
@@ -1613,9 +1778,11 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-17T16:11:30.966Z",
+    "videoCheckedAt": "2026-12-17T17:11:51.587Z",
     "videoUnavailable": true,
-    "videoIssue": "source-unavailable"
+    "videoIssue": "source-unavailable",
+    "competitionId": "football",
+    "competitionBasis": "general"
   },
   {
     "id": "aq43c6o-jov8",
@@ -1656,7 +1823,9 @@ window.ARTICLES = [
       "checkedAt": "2026-12-16T13:55:12.689Z",
       "url": "https://www.championat.com/football/news-6742692-vratar-spartaka-pomazun-nazval-samuyu-slozhnuyu-situaciyu-dlya-golkipera.html",
       "method": "source-comparison"
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "source"
   },
   {
     "id": "aq3ydy0-rgkk",
@@ -1697,7 +1866,9 @@ window.ARTICLES = [
       "url": "https://www.championat.com/football/news-6742454-andoni-iraola-ocenil-polozhenie-liverpulya.html",
       "checkedAt": "2026-12-16T12:42:20.918Z",
       "hash": "5caa0193f695d767aac5d4ed3e12511b7c5e6f4428cb31d49c814bdbffd18a0e"
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aq36sw0-wvyp",
@@ -1738,7 +1909,9 @@ window.ARTICLES = [
       "url": "https://www.championat.com/football/news-6742612-uefa-pozhertvuet-eur-350-tys-dlya-pomoschi-postradavshim-posle-vzryvov-v-rajone-belgrada.html",
       "checkedAt": "2026-12-16T12:11:09.104Z",
       "hash": "3f38bee36ad73eb709923d8a902cf723894b42a3a84468fa6a36e20b1cb6f96f"
-    }
+    },
+    "competitionId": "uecl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "aq0qu80-sq30",
@@ -1778,7 +1951,9 @@ window.ARTICLES = [
       "url": "https://www.rfs.ru/news/225766",
       "checkedAt": "2026-12-16T11:11:10.451Z",
       "hash": "f74a846cce2df75cb5acf426d7c42e61b7df32f7c94b271da6b3a4e7e004155b"
-    }
+    },
+    "competitionId": "youth",
+    "competitionBasis": "explicit"
   },
   {
     "id": "aq0rafc-ufr8",
@@ -1823,7 +1998,9 @@ window.ARTICLES = [
     },
     "supersededBy": "ar6boso-z0dw",
     "supersededReason": "Повтор продления контракта: сохранена полная версия со сроком до июня 2030 года.",
-    "modified": "2026-12-17T15:13:31.011Z"
+    "modified": "2026-12-17T15:13:31.011Z",
+    "competitionId": "ligue1",
+    "competitionBasis": "rubric"
   },
   {
     "id": "apzteio-tq1r",
@@ -1868,7 +2045,9 @@ window.ARTICLES = [
     "editorialCorrection": {
       "reason": "История перехода отделена от продления и текущей статистики; факты сохранены.",
       "checkedAt": "2026-12-17T15:13:31.011Z"
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "apwo8g0-sq30",
@@ -1914,7 +2093,9 @@ window.ARTICLES = [
       "credit": "официальный сайт РФС",
       "url": "https://www.rfs.ru/news/225765"
     },
-    "alt": "Полпред Президента России наградил лучших игроков ЮФЛ"
+    "alt": "Полпред Президента России наградил лучших игроков ЮФЛ",
+    "competitionId": "rpl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "apwbdhc-sdze",
@@ -1952,7 +2133,9 @@ window.ARTICLES = [
       "url": "https://www.sport-express.ru/football/germany/news/sport-bild-bavariya-gotova-rassmotret-prodazhu-karla-letom-za-summu-okolo-60-millionov-evro-2486845/",
       "checkedAt": "2026-12-16T09:42:20.169Z",
       "hash": "c8bb94b493e5310786e41d21770e8830ba71252f4a0cd449004566b6a937e396"
-    }
+    },
+    "competitionId": "bundesliga",
+    "competitionBasis": "rubric"
   },
   {
     "id": "apwcbfk-x5n5",
@@ -1997,7 +2180,9 @@ window.ARTICLES = [
       "url": "https://www.championat.com/football/news-6742368-superkompyuter-opta-ocenivaet-shansy-arsenala-na-chempionstvo-v-apl-v-78-03.html",
       "checkedAt": "2026-12-16T09:11:12.855Z",
       "hash": "42e09b6be73525f8d0252eb4bbb6072f2d1b0ec3fd943ed8234a361e426f1019"
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "apuirv4-tqta",
@@ -2038,7 +2223,9 @@ window.ARTICLES = [
       "url": "https://www.championat.com/football/news-6742358-forvard-rodiny-onugha-priznan-luchshim-igrokom-rpl-v-noyabre-dekabre-2026-goda.html",
       "checkedAt": "2026-12-16T08:11:09.317Z",
       "hash": "ffe72e66eed6811b48ba911a72bc2dd94bd2d26f08dc21868d301168382c407e"
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "apu7i00-x2dj",
@@ -2075,7 +2262,9 @@ window.ARTICLES = [
       "url": "https://www.sport-express.ru/football/spain/news/laporta-zayavil-chto-barselona-hochet-prodlit-kontrakt-s-flikom-2486831/",
       "checkedAt": "2026-12-16T08:11:13.800Z",
       "hash": "06e5971f548077e09c11430af86e319df8ddbee29ee1728a16bf5e29735f1526"
-    }
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aps6740-oomy",
@@ -2120,7 +2309,9 @@ window.ARTICLES = [
       "credit": "официальный сайт ФК «Динамо»",
       "url": "https://fcdynamo.ru/news/tretii-posle-iakusina-i-cercesova-eshhe-odno-dostizenie-svarca/"
     },
-    "alt": "Сандро Шварц — третий тренер «Динамо» с 11 победами в первых 17 матчах"
+    "alt": "Сандро Шварц — третий тренер «Динамо» с 11 победами в первых 17 матчах",
+    "competitionId": "rpl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "apra0xk-f7lf",
@@ -2161,7 +2352,9 @@ window.ARTICLES = [
       "url": "https://www.championat.com/football/news-6742244-igrok-manchester-siti-lyuis-ocenil-pobedu-v-matche-kubka-ligi-s-bredford-siti.html",
       "checkedAt": "2026-12-16T06:42:08.227Z",
       "hash": "898a84177c903b62b031112edc7535240b2d0537740e60b99c19130c4b60d6c2"
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "apr2bxc-od25",
@@ -2201,7 +2394,9 @@ window.ARTICLES = [
       "url": "https://www.sport-express.ru/football/spain/news/saragosa-izvinilas-pered-barselonoy-za-napadenie-bolelschikov-na-avtobus-komandy-2486805/",
       "checkedAt": "2026-12-16T06:42:13.867Z",
       "hash": "b2635799dc823225ca84e5faff5f53d6e13bbf6015faffb25c5c9178b97f91fd"
-    }
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric"
   },
   {
     "id": "appvsag-s5le",
@@ -2245,7 +2440,9 @@ window.ARTICLES = [
       "url": "https://www.championat.com/football/news-6742224-obzhorin-popal-na-upakovku-jogurta-tam-zhe-obnaruzhen-brat-anny-kalinskoj.html",
       "checkedAt": "2026-12-16T06:11:08.702Z",
       "hash": "2c282b5fa5faa3912549aed0771fc367451af685e08a9fe8f2391736523d4e83"
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "source"
   },
   {
     "id": "apnw5l4-zeg6",
@@ -2276,7 +2473,9 @@ window.ARTICLES = [
         "Лига чемпионов — Футбол",
         "news"
       ]
-    }
+    },
+    "competitionId": "ucl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "ap79vs0-lecb",
@@ -2304,7 +2503,9 @@ window.ARTICLES = [
       "cats": [
         "Футбол - Англия"
       ]
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "aph7vw8-j2b2",
@@ -2339,7 +2540,9 @@ window.ARTICLES = [
         "news",
         "breaking"
       ]
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "ap7eu0o-gemj",
@@ -2379,7 +2582,9 @@ window.ARTICLES = [
         "news",
         "breaking"
       ]
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "apc5rkg-q70r",
@@ -2410,7 +2615,9 @@ window.ARTICLES = [
         "Жоау Канселу",
         "news"
       ]
-    }
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric"
   },
   {
     "id": "ap713f4-ikhu",
@@ -2448,7 +2655,9 @@ window.ARTICLES = [
         "news",
         "breaking"
       ]
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "source"
   },
   {
     "id": "ap37a00-azy4",
@@ -2475,7 +2684,9 @@ window.ARTICLES = [
       "cats": [
         "Футбол - РПЛ"
       ]
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "apdi9pk-tg3x",
@@ -2509,7 +2720,9 @@ window.ARTICLES = [
         "Джарелл Куанса",
         "news"
       ]
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "apbi8cg-enp3",
@@ -2542,7 +2755,9 @@ window.ARTICLES = [
         "Брэдфорд",
         "news"
       ]
-    }
+    },
+    "competitionId": "cup-efl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "apcbyk8-wxrn",
@@ -2577,7 +2792,9 @@ window.ARTICLES = [
         "news",
         "breaking"
       ]
-    }
+    },
+    "competitionId": "cup-spain",
+    "competitionBasis": "explicit"
   },
   {
     "id": "ap8k6g0-3bwr",
@@ -2613,7 +2830,9 @@ window.ARTICLES = [
       "min": "1/4 финала",
       "hc": "hsl(262 70% 55%)",
       "ac": "hsl(85 70% 55%)"
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "ap8pbmo-bdw0",
@@ -2648,7 +2867,9 @@ window.ARTICLES = [
         "Жорж Микаутадзе",
         "news"
       ]
-    }
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric"
   },
   {
     "id": "ap7ghfk-q4qe",
@@ -2683,7 +2904,9 @@ window.ARTICLES = [
         "news",
         "breaking"
       ]
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "ap83lzs-eudr",
@@ -2728,7 +2951,9 @@ window.ARTICLES = [
         "news",
         "breaking"
       ]
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "ap5oz60-vht8",
@@ -2762,7 +2987,9 @@ window.ARTICLES = [
         "news",
         "breaking"
       ]
-    }
+    },
+    "competitionId": "cup-spain",
+    "competitionBasis": "explicit"
   },
   {
     "id": "ap5etfc-5fk4",
@@ -2797,7 +3024,9 @@ window.ARTICLES = [
         "news",
         "breaking"
       ]
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "ap3byzc-erai",
@@ -2835,7 +3064,9 @@ window.ARTICLES = [
         "Росарио Сентраль",
         "news"
       ]
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "source"
   },
   {
     "id": "ap2m3nk-rma1",
@@ -2880,7 +3111,9 @@ window.ARTICLES = [
         "news",
         "breaking"
       ]
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "ap0dek8-f86s",
@@ -2914,7 +3147,9 @@ window.ARTICLES = [
         "news",
         "breaking"
       ]
-    }
+    },
+    "competitionId": "ligue1",
+    "competitionBasis": "explicit"
   },
   {
     "id": "ap1ltbs-9ihj",
@@ -2944,7 +3179,9 @@ window.ARTICLES = [
         "ФК Реал Мадрид",
         "news"
       ]
-    }
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aozgp3c-rpbu",
@@ -2977,7 +3214,9 @@ window.ARTICLES = [
         "news",
         "breaking"
       ]
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aoy5yzs-6vr7",
@@ -3004,7 +3243,9 @@ window.ARTICLES = [
       "cats": [
         "Футбол - Англия"
       ]
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aoy5zrk-jwiu",
@@ -3031,7 +3272,9 @@ window.ARTICLES = [
       "cats": [
         "Футбол - Испания"
       ]
-    }
+    },
+    "competitionId": "cup-spain",
+    "competitionBasis": "explicit"
   },
   {
     "id": "aow7y5s-zgyi",
@@ -3064,7 +3307,9 @@ window.ARTICLES = [
         "Танги Ндомбеле",
         "news"
       ]
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "source"
   },
   {
     "id": "aovgasg-wumx",
@@ -3100,7 +3345,9 @@ window.ARTICLES = [
         "news",
         "breaking"
       ]
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aov7jz4-xz1e",
@@ -3137,7 +3384,9 @@ window.ARTICLES = [
         "Антонио Нуса",
         "news"
       ]
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aosy6yo-4d23",
@@ -3164,7 +3413,9 @@ window.ARTICLES = [
       "cats": [
         "Футбол - РПЛ"
       ]
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "source"
   },
   {
     "id": "aosnqf4-soto",
@@ -3201,7 +3452,9 @@ window.ARTICLES = [
       "from": "Ньюкасл Юнайтед",
       "to": "Ньюкасл Юнайтед",
       "fee": "сумма не названа"
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aorwx54-sq0e",
@@ -3228,7 +3481,9 @@ window.ARTICLES = [
       "cats": [
         "Футбол - Испания"
       ]
-    }
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aoplfqo-s16o",
@@ -3264,7 +3519,9 @@ window.ARTICLES = [
         "news",
         "breaking"
       ]
-    }
+    },
+    "competitionId": "bundesliga",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aopevmo-5lis",
@@ -3291,7 +3548,9 @@ window.ARTICLES = [
       "cats": [
         "Футбол - Испания"
       ]
-    }
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aoofu20-ggsz",
@@ -3324,7 +3583,9 @@ window.ARTICLES = [
         "breaking"
       ]
     },
-    "supersededBy": "aopevmo-5lis"
+    "supersededBy": "aopevmo-5lis",
+    "competitionId": "laliga",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aoly4w0-rpmp",
@@ -3352,7 +3613,9 @@ window.ARTICLES = [
       "cats": [
         "Футбол - Турция"
       ]
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aok74dc-v03u",
@@ -3385,7 +3648,9 @@ window.ARTICLES = [
       "credit": "официальный сайт РФС",
       "url": "https://www.rfs.ru/news/225761"
     },
-    "alt": "Инал Танашев возглавил рейтинг арбитров"
+    "alt": "Инал Танашев возглавил рейтинг арбитров",
+    "competitionId": "rpl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "aoh0ruw-td2p",
@@ -3418,7 +3683,9 @@ window.ARTICLES = [
         "news"
       ]
     },
-    "isRumor": true
+    "isRumor": true,
+    "competitionId": "laliga",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aojaoxk-8ylc",
@@ -3450,7 +3717,9 @@ window.ARTICLES = [
         "news",
         "breaking"
       ]
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "aoht1ls-36dw",
@@ -3485,7 +3754,9 @@ window.ARTICLES = [
         "Виктор Осимхен",
         "news"
       ]
-    }
+    },
+    "competitionId": "epl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "aoe5vds-la9d",
@@ -3521,7 +3792,9 @@ window.ARTICLES = [
         "news",
         "breaking"
       ]
-    }
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric"
   },
   {
     "id": "aocovz4-xgle",
@@ -3555,7 +3828,9 @@ window.ARTICLES = [
         "Алексей Батраков",
         "news"
       ]
-    }
+    },
+    "competitionId": "ligue1",
+    "competitionBasis": "rubric"
   },
   {
     "id": "ao7pvj4-sjmn",
@@ -3587,7 +3862,9 @@ window.ARTICLES = [
         "news",
         "breaking"
       ]
-    }
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric"
   },
   {
     "id": "ao3f968-5mz8",
@@ -3620,7 +3897,9 @@ window.ARTICLES = [
         "Давиде Анчелотти",
         "news"
       ]
-    }
+    },
+    "competitionId": "ligue1",
+    "competitionBasis": "rubric"
   },
   {
     "id": "an51wf4-yeum",
@@ -3644,7 +3923,9 @@ window.ARTICLES = [
     "tg": "championat/90184",
     "poster": "https://cdn4.telesco.pe/file/aUwKgPaSy8f_6A_OITvkUsHjcmem2WxLWMyr9a0bgGByAeJOKhqGRhJlrO4oLcDyfqi88zohfGnUVgXAL4rDhoY6NG1RQGDiKD_ZCWAM6614ZzHd2rClOtPegc5wqDJOg6qI8TF8SzcM-SBlmkUEioE0JukB7tJeIsNvXiUsyUzH_rP3mezyLudZmK7DOVkPjCMB5wICpMvNbkF4lJ0SIlSISbf_5ieBD6glIxHhEVV1x2ooTx3IDoGGrvlcOjJtmXJAkQuPDlW7OOGSgS6cDTqcyKTtmSBvMMA2JX1QxyCsC_zRyVdNLt2XNNrEpCquCLNtJrsQz7h9HekZQr4-xA",
     "posterUpdated": "2026-12-17T08:42:13.782Z",
-    "clip": "assets/video/telegram-championat-90184.mp4"
+    "clip": "assets/video/telegram-championat-90184.mp4",
+    "competitionId": "football",
+    "competitionBasis": "general"
   },
   {
     "id": "ann7aso-tdvp",
@@ -3679,7 +3960,9 @@ window.ARTICLES = [
         "news",
         "breaking"
       ]
-    }
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "ann6xog-1s17",
@@ -3717,7 +4000,9 @@ window.ARTICLES = [
         "news",
         "breaking"
       ]
-    }
+    },
+    "competitionId": "intercontinental",
+    "competitionBasis": "explicit"
   },
   {
     "id": "video-spartak-u17-chile-5807",
@@ -3736,7 +4021,9 @@ window.ARTICLES = [
     "added": "2026-12-14T18:23:31.590Z",
     "poster": "https://cdn4.telesco.pe/file/kDrRlDFLbb9RDdhIlaP-rQxKdEXros7ECGiKe3kGPNs5Twyq4gGPONjQeW6GG2OouuH5nPtf0SZYk2cECvtGjMIRfeoNslksf9O15IxGDhmP627Yh5-hysbxAPvcgI9zipmchgybIu5yyhakVkfCeHMY4bcxHQnGQmqwdonUkfQrq4GDQUJ-C17GHCuqVF5KCMkHW-P6hgbMaJfOPj_Z5AfzlzcPRvkRORP0g0O-R1jXqHJmWkDBKGJvM3QVcTq0WbqtCEQwiPdNEGdvkzGEEHWsvaE9ojbkhHcPJljahQxjqri2kF0jL8vC3SWRXyHsK5l1tC9ucjp99i5mcBx18A",
     "posterUpdated": "2026-12-17T08:42:13.882Z",
-    "clip": "assets/video/telegram-baza_sport-5807.mp4"
+    "clip": "assets/video/telegram-baza_sport-5807.mp4",
+    "competitionId": "youth",
+    "competitionBasis": "explicit"
   },
   {
     "id": "an8oqao-jsrd",
@@ -3770,7 +4057,9 @@ window.ARTICLES = [
       ]
     },
     "sourcePublished": "2026-12-14T12:19:00.000Z",
-    "origin": "auto"
+    "origin": "auto",
+    "competitionId": "ligue1",
+    "competitionBasis": "explicit"
   },
   {
     "id": "aneh2ao-wsin",
@@ -3807,7 +4096,9 @@ window.ARTICLES = [
       ]
     },
     "sourcePublished": "2026-12-14T15:01:00.000Z",
-    "origin": "auto"
+    "origin": "auto",
+    "competitionId": "bundesliga",
+    "competitionBasis": "explicit"
   },
   {
     "id": "andjnd4-voni",
@@ -3835,7 +4126,9 @@ window.ARTICLES = [
       ]
     },
     "sourcePublished": "2026-12-14T14:35:01.000Z",
-    "origin": "auto"
+    "origin": "auto",
+    "competitionId": "rpl",
+    "competitionBasis": "explicit"
   },
   {
     "id": "an2yyw0-rx2p",
@@ -3869,7 +4162,9 @@ window.ARTICLES = [
       ]
     },
     "sourcePublished": "2026-12-14T09:39:00.000Z",
-    "origin": "auto"
+    "origin": "auto",
+    "competitionId": "cup-russia",
+    "competitionBasis": "explicit"
   },
   {
     "id": "sportivno-kancelyarskaya-drama-7sy0",
@@ -3884,6 +4179,8 @@ window.ARTICLES = [
       "Обошлось без кровопролития: участников перепалки разняли сотрудники полиции и службы безопасности."
     ],
     "img": "photo-umxn76cgy",
-    "alt": "Спортивно-канцелярская драма — в Уганде арбитр отбивался от возмущённых футболистов шариковой ручкой"
+    "alt": "Спортивно-канцелярская драма — в Уганде арбитр отбивался от возмущённых футболистов шариковой ручкой",
+    "competitionId": "football",
+    "competitionBasis": "general"
   }
 ];
