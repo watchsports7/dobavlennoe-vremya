@@ -1,5 +1,155 @@
 [
   {
+    "id": "qb861b2c872cb633ee926",
+    "receivedAt": "2026-12-17T20:12:39.019Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744630-flamengo-budet-vesti-peregovory-s-klubami-iz-rossii-tolko-na-svoih-usloviyah-istochnik.html",
+      "published": "2026-12-17T19:47:43.000Z"
+    },
+    "teaser": "ЦСКА ведёт переговоры о переходе нападающего «Фламенго» Педро Абреу с агентами футболиста.",
+    "reason": "Фламенго будет вести переговоры с клубами из России только на своих условиях",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n11",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Фламенго будет вести переговоры с клубами из России только на своих условиях",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 68
+    },
+    "draft": {
+      "id": "arz1c7s-i1or",
+      "type": "news",
+      "cat": "Слух",
+      "rubric": "Россия",
+      "league": "РПЛ",
+      "title": "ЦСКА интересуется нападающим «Фламенго» Педро Абреу",
+      "lede": "По данным источника, ЦСКА ведёт переговоры о переходе нападающего «Фламенго» Педро Абреу с агентами футболиста.",
+      "read": 1,
+      "body": [
+        "ЦСКА ведёт переговоры о переходе нападающего «Фламенго» Педро Абреу."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6744630-flamengo-budet-vesti-peregovory-s-klubami-iz-rossii-tolko-na-svoih-usloviyah-istochnik.html"
+      },
+      "added": "2026-12-17T20:12:38.999Z",
+      "sourcePublished": "2026-12-17T19:47:43.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 60
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "«Фламенго» будет вести переговоры с клубами из России только на своих условиях — источник",
+        "text": "ЦСКА ведёт переговоры о переходе нападающего «Фламенго» Педро Абреу с агентами футболиста.",
+        "cats": [
+          "Футбол",
+          "РПЛ",
+          "Южная Америка",
+          "Трансферы",
+          "ПФК ЦСКА",
+          "ФК Фламенго",
+          "Педро Абреу",
+          "news",
+          "breaking"
+        ]
+      },
+      "competitionId": "rpl",
+      "competitionBasis": "explicit",
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6744630-flamengo-budet-vesti-peregovory-s-klubami-iz-rossii-tolko-na-svoih-usloviyah-istochnik.html",
+        "checkedAt": "2026-12-17T20:12:36.996Z",
+        "hash": "3867b948a6ede164200c65d4cd9c3836cb7ff978133e25e3c19e075222d120ed"
+      },
+      "editorialReviewId": "qb861b2c872cb633ee926"
+    }
+  },
+  {
+    "id": "qfbbad5762cf88a6e30d4",
+    "receivedAt": "2026-12-17T20:12:36.988Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744642-dinamo-i-beshiktash-poboryutsya-za-igroka-botafogo-stoimostyu-v-eur-23-25-mln-espn.html",
+      "published": "2026-12-17T20:01:40.000Z"
+    },
+    "teaser": "Московское «Динамо» и «Бешикташ» проявили интерес к полузащитнику «Ботафого» Данило.",
+    "reason": "Интерес Динамо и Бешикташа к игроку Ботафого",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n3",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Интерес Динамо и Бешикташа к игроку Ботафого",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 68
+    },
+    "draft": {
+      "id": "arzja1s-iz5o",
+      "type": "news",
+      "cat": "Слух",
+      "rubric": "Россия",
+      "league": "РПЛ",
+      "title": "Московское «Динамо» и «Бешикташ» интересуются Данило из «Ботафого»",
+      "lede": "Московское «Динамо» и «Бешикташ» проявили интерес к полузащитнику «Ботафого» Данило дос Сантосу де Оливейре, чья стоимость оценивается в € 23-25 млн.",
+      "read": 1,
+      "body": [
+        "Московское «Динамо» и турецкий «Бешикташ» заинтересованы в трансфере полузащитника «Ботафого» Данило."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6744642-dinamo-i-beshiktash-poboryutsya-za-igroka-botafogo-stoimostyu-v-eur-23-25-mln-espn.html"
+      },
+      "added": "2026-12-17T20:12:36.970Z",
+      "sourcePublished": "2026-12-17T20:01:40.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 60
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "«Динамо» и «Бешикташ» поборются за игрока «Ботафого» стоимостью в € 23-25 млн — ESPN",
+        "text": "Московское «Динамо» и «Бешикташ» проявили интерес к полузащитнику «Ботафого» Данило.",
+        "cats": [
+          "Футбол",
+          "РПЛ",
+          "Южная Америка",
+          "Турция",
+          "Трансферы",
+          "ФК Динамо Москва",
+          "ФК Бешикташ",
+          "Ботафого",
+          "Данило дос Сантос де Оливейра",
+          "news",
+          "breaking"
+        ]
+      },
+      "competitionId": "rpl",
+      "competitionBasis": "explicit",
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6744642-dinamo-i-beshiktash-poboryutsya-za-igroka-botafogo-stoimostyu-v-eur-23-25-mln-espn.html",
+        "checkedAt": "2026-12-17T20:12:34.385Z",
+        "hash": "104029331371fb0f00f49f269b8873c64a3b2184950e14a266a5b08e645e369c"
+      },
+      "editorialReviewId": "qfbbad5762cf88a6e30d4"
+    }
+  },
+  {
     "id": "q8db1526692b55776314b",
     "receivedAt": "2026-12-17T19:42:39.347Z",
     "kind": "news",
