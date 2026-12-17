@@ -20,7 +20,7 @@ import {shortlistNews,editorialSelection,limitValuationCoverage,reviewContractUp
 import {createEditorialAssessor} from './editorial-model.mjs';
 import {readEditorialQueue,saveEditorialQueue,queueEntry,expireQueue} from './editorial-queue.mjs';
 import {rubricOf,excludedReason,validateCard,duplicateOf,injuryUpdateOf,remainingNewsBudget,remainingVideoBudget,sourceQualityIssue} from './quality.mjs';
-import {createCardModel,createFactVerifier,createEvidenceSelector,createAnswerPlanner} from './model.mjs';
+import {createCardModel,createFactVerifier,createEvidenceSelector,createAnswerPlanner,createRankingPlanner} from './model.mjs';
 import {createPhotoFinder} from './photos.mjs';
 import {thumbnail,videoSource,prepareTelegramVideo,cleanupTelegramVideos} from './telegram-preview.mjs';
 import path from 'node:path';
@@ -94,7 +94,7 @@ const readSourceText=createSourceReader({log});
 const modelAsk=createCardModel(CONFIG,SYSTEM,{onUsage:u=>log('модель:',JSON.stringify(u))});
 const factVerifier=createFactVerifier(CONFIG,{onUsage:u=>log('модель:',JSON.stringify(u))});
 const supplement=createResearcher({readSource:readSourceText,select:createEvidenceSelector(CONFIG,{onUsage:u=>log('модель:',JSON.stringify(u))}),config:{...CONFIG.research,exclude:CONFIG.exclude},log});
-const rewrite=createRewriter({ask:modelAsk,verify:factVerifier,planAnswer:createAnswerPlanner(CONFIG,{onUsage:u=>log('модель:',JSON.stringify(u))})});
+const rewrite=createRewriter({ask:modelAsk,verify:factVerifier,planAnswer:createAnswerPlanner(CONFIG,{onUsage:u=>log('модель:',JSON.stringify(u))}),planRanking:createRankingPlanner(CONFIG,{onUsage:u=>log('модель:',JSON.stringify(u))})});
 const assessEditorial=createEditorialAssessor(CONFIG,{onUsage:u=>log('модель:',JSON.stringify(u))});
 async function askClaude(item,recent){
  if(process.env.AUTO_MOCK)return {skip:false,type:'news',cat:'Новости',league:item.rubric,title:item.title.slice(0,80),lede:item.text.slice(0,170),body:[],background:[]};
@@ -426,16 +426,17 @@ async function main() {
     if (have.has(item.link)) { seen.add(item.guid); continue; }
     item=await readSourceText(item);
     if(!process.env.AUTO_MOCK)item=await supplement(item,items);
+    if(item.researchConflict){hold(item,blankDraft(item),item.researchConflict,row.assessment);continue;}
     const incomplete=sourceQualityIssue(item);
     if(incomplete){if(CONFIG.editorial?.reviewSensitive)hold(item,blankDraft(item),incomplete,row.assessment);else seen.add(item.guid);log('отклонено:',item.title,'→ '+incomplete);continue;}
     try {
       const out = await askClaude(item, added.concat(articles).slice(0, 25).map((a) => a.title));
       const why = check(out, item);
-      if (why) { if(review)hold(item,blankDraft(item),'Нужно проверить и дописать: '+why,row.assessment);else seen.add(item.guid);log('отклонено:', item.title, '→', why); continue; }
+      if (why) { if(review||/рейтинг:/u.test(why)&&CONFIG.editorial?.reviewSensitive)hold(item,blankDraft(item),'Нужно проверить и дописать: '+why,row.assessment);else seen.add(item.guid);log('отклонено:', item.title, '→', why); continue; }
       const card = toCard(out, item);
       const dup=duplicateOf(card,added.concat(articles,publishedHistory));
       if(dup){seen.add(item.guid);log('отклонено:',item.title,'→ дубль: '+dup.title);continue;}
-      card.sourceProof=saveSourceEvidence(card.id,{...item,...(out.answerBrief?{answerBrief:out.answerBrief}:{})});
+      card.sourceProof=saveSourceEvidence(card.id,{...item,...(out.answerBrief?{answerBrief:out.answerBrief}:{}),...(out.rankingBrief?{rankingBrief:out.rankingBrief}:{})});
       const injuryUpdate=injuryUpdateOf(card,added.concat(articles,publishedHistory));
       if(injuryUpdate){hold(item,card,'Уточнение уже опубликованной травмы: '+injuryUpdate.title+'. Сверьте диагноз и сроки и дополните существующую новость вместо повторной публикации.',row.assessment);continue;}
       if(review){hold(item,card,row.assessment.reason,row.assessment);continue;}

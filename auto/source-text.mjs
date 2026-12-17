@@ -34,7 +34,7 @@ export function extractSourceText(html,item){
   for(const selector of SELECTORS){
    const root=$(selector).first().clone();if(!root.length)continue;
    root.find('script,style,nav,aside,form,button,.related,.recommendations,.comments,.advertisement').remove();
-   const paragraphs=root.find('p').map((_,el)=>clean($(el).text())).get().filter(p=>p.length>=20);
+   const paragraphs=root.find('p,li,tr').filter((_,el)=>!$(el).parents('li,tr').length).map((_,el)=>clean($(el).text())).get().filter(p=>p.length>=5);
    const text=paragraphs.length?paragraphs.join('\n'):clean(root.text());
    if(text.length>=120){blocks.push(text);break;}
   }

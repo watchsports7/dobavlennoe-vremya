@@ -4,7 +4,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
 import {createSourceReader} from './source-text.mjs';
-import {createCardModel,createFactVerifier,createEvidenceSelector,createAnswerPlanner} from './model.mjs';
+import {createCardModel,createFactVerifier,createEvidenceSelector,createAnswerPlanner,createRankingPlanner} from './model.mjs';
 import {createResearcher,readResearchFeeds} from './research.mjs';
 import {EDITORIAL_SYSTEM,createRewriter} from './rewrite.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -17,7 +17,7 @@ export async function previewRewrite(article,config,options={}){
   source=await createResearcher({readSource,select:createEvidenceSelector(config,options),config:{...config.research,exclude:config.exclude},log:options.log})(source,candidates);
  }
  const attempts=[];
- const rewrite=createRewriter({ask:createCardModel(config,EDITORIAL_SYSTEM,options),verify:createFactVerifier(config,options),planAnswer:createAnswerPlanner(config,options),onAttempt:attempt=>attempts.push(attempt)});
+ const rewrite=createRewriter({ask:createCardModel(config,EDITORIAL_SYSTEM,options),verify:createFactVerifier(config,options),planAnswer:createAnswerPlanner(config,options),planRanking:createRankingPlanner(config,options),onAttempt:attempt=>attempts.push(attempt)});
  return {card:await rewrite(source,[]),sourceKind:source.sourceProof?.kind||'feed',attempts,research:source.research,sources:(source.supportingSources||[]).map(s=>({name:s.source,url:s.url,quotes:s.quotes}))};
 }
 

@@ -21,7 +21,8 @@
   },
   "research": {
     "enabled": true,
-    "maxCandidates": 2,
+    "maxCandidates": 4,
+    "maxArticles": 4,
     "maxAgeHours": 72
   },
   "model": "claude-haiku-5-5",

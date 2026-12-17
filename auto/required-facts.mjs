@@ -1,3 +1,4 @@
+import {rankingSpec,missingRankingFact,rankingChecklist} from './ranking.mjs';
 const norm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();
 const textOf=a=>norm([a.title,a.lede,...(a.body||[]),...(a.background||[])].join(' '));
 const numberWords={один:'1',одна:'1',два:'2',две:'2',три:'3',четыре:'4',пять:'5',шесть:'6',семь:'7',восемь:'8',девять:'9',десять:'10'};
@@ -19,7 +20,8 @@ export function answerBriefIssue(brief,item){
 export function requiredFacts(item){
  const title=norm(item.title),source=norm(item.title+' '+item.text),facts=[];
  let kind='news',sourceIssue='';
- if(/рекорд/u.test(title)&&/стоимост|оценк|transfermarkt/u.test(source)){
+ if(rankingSpec(item))kind='ranking';
+ else if(/рекорд/u.test(title)&&/стоимост|оценк|transfermarkt/u.test(source)){
   // The record amount belongs in the summary; historical prices belong in background.
   kind='valuation';const headlineValues=money(title),values=headlineValues.length?headlineValues:money(source).slice(0,1);
   if(!values.length)sourceIssue='рекорд стоимости: в источнике нет суммы с единицей измерения';
@@ -40,6 +42,7 @@ export function requiredFacts(item){
 }
 export function missingRequiredFact(card,item){
  const required=requiredFacts(item);if(required.sourceIssue)return required.sourceIssue;
+ const rankingIssue=missingRankingFact(card,item);if(rankingIssue)return rankingIssue;
  const brief=item.answerBrief||card.answerBrief;
  if(brief){
   const issue=answerBriefIssue(brief,item);if(issue)return issue;
@@ -63,5 +66,5 @@ export function missingRequiredFact(card,item){
 export function factChecklist(item){
  const r=requiredFacts(item);
  const descriptions={valuation:'Назови игрока, денежную сумму, единицу и предмет оценки. Рыночная оценка не является ценой состоявшейся сделки.',contract:'Назови игрока и клуб; сохрани срок продления, если он указан.',result:'Назови обе команды и счёт, сохрани порядок команд и результат.',appointment:'Назови назначенного человека, должность и клуб или организацию.',injury:'Назови игрока и подтверждённое состояние. Не добавляй диагноз, срок восстановления или дату возвращения без источника.'};
- return (descriptions[r.kind]||'Сохрани главный конкретный факт.')+(needsAnswer(item)?'\nВысказывание: назови конкретно, что человек сказал, объяснил или назвал. Сообщение «он высказался» без ответа не является новостью.':'')+(item.answerBrief?'\nГлавный вопрос: '+item.answerBrief.question+'\nОбязательный ответ в первом экране: '+item.answerBrief.answer:'')+'\n'+r.facts.map(f=>'- '+f.label).join('\n');
+ return (descriptions[r.kind]||'Сохрани главный конкретный факт.')+rankingChecklist(item)+(needsAnswer(item)?'\nВысказывание: назови конкретно, что человек сказал, объяснил или назвал. Сообщение «он высказался» без ответа не является новостью.':'')+(item.answerBrief?'\nГлавный вопрос: '+item.answerBrief.question+'\nОбязательный ответ в первом экране: '+item.answerBrief.answer:'')+'\n'+r.facts.map(f=>'- '+f.label).join('\n');
 }

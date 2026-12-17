@@ -20,13 +20,41 @@ const decision={sameEvent:true,conflict:false,issues:[],quotes:[quote]};
 const card={skip:false,type:'news',cat:'Новости',title:'Юрриен Тимбер продлил контракт с Арсеналом до 2030 года',lede:quote,body:[],background:[]};
 const researcher=overrides=>createResearcher({readSource:async()=>structuredClone(loaded),select:async()=>structuredClone(decision),config,now:()=>now,...overrides});
 
-test('Research candidates require another allowed site, matching subjects and a dated event window',()=>{
+test('Research candidates require an allowed article URL, matching subjects and a dated event window',()=>{
  const bad=[{...candidate,link:primary.link},{...candidate,date:new Date(now-100*86400000)},{...candidate,date:undefined},{...candidate,date:new Date(now+86400000)},{...candidate,link:'http://www.championat.com/test'},{...candidate,link:'https://www.championat.com.evil.test/test'},{...candidate,title:'Арсенал продлил контракт с Иваном Петровым'},{...candidate,rubric:'Россия'}];
  assert.deepEqual(researchCandidates(primary,bad,config,now),[]);
  assert.deepEqual(researchCandidates(primary,[candidate,candidate],config,now),[candidate]);
  assert.deepEqual(researchCandidates({...primary,date:undefined},[candidate],config,now),[]);
  const genericPrimary={...primary,title:'Роман Шишкин: у Спартака есть всё для борьбы за чемпионство, но не хватает стабильности'};
  assert.deepEqual(researchCandidates(genericPrimary,[{...candidate,title:'Агент Головина: есть стабильный интерес из России'}],config,now),[]);
+});
+
+test('Research reads at most four full articles including the primary and compares every supplementary pair',async()=>{
+ const candidates=Array.from({length:5},(_,i)=>({...candidate,link:'https://www.championat.com/football/news-contract-'+i+'.html'}));
+ let reads=0,comparisons=0;
+ const result=await researcher({config:{...config,maxCandidates:4,maxArticles:4},readSource:async item=>{reads++;return {...loaded,link:item.link,sourceProof:{kind:'article',url:item.link}};},select:async()=>{comparisons++;return decision;}})(primary,candidates);
+ assert.equal(reads,3);assert.equal(result.research.articlesRead,4);assert.equal(result.research.used,3);assert.equal(comparisons,6);
+ assert.equal(result.supportingSources.length,3);
+});
+
+test('A teaser does not count as a read article; four supplementary reads are the hard ceiling',async()=>{
+ const candidates=Array.from({length:5},(_,i)=>({...candidate,link:'https://www.championat.com/football/news-contract-'+i+'.html'}));let reads=0;
+ const result=await researcher({config:{...config,maxCandidates:20,maxArticles:20},readSource:async item=>{reads++;return {...loaded,link:item.link,sourceProof:{kind:'article',url:item.link}};}})({...primary,sourceProof:{kind:'feed'}},candidates);
+ assert.equal(reads,4);assert.equal(result.research.articlesRead,4);
+ const sameSite={...candidate,link:'https://www.sport-express.ru/football/news/contract-2/'};
+ assert.deepEqual(researchCandidates(primary,[sameSite],config,now),[sameSite]);
+});
+
+test('A conflict between the second and third supplementary articles cannot be missed',async()=>{
+ const candidates=Array.from({length:3},(_,i)=>({...candidate,link:'https://www.championat.com/football/news-contract-'+i+'.html'}));let calls=0;
+ const result=await researcher({config:{...config,maxCandidates:4,maxArticles:4},readSource:async item=>({...loaded,link:item.link,sourceProof:{kind:'article',url:item.link}}),select:async()=>++calls===6?{...decision,conflict:true}:decision})(primary,candidates);
+ assert.equal(calls,6);assert.equal(result.research.status,'conflict');assert.equal(result.supportingSources,undefined);
+});
+
+test('A single named ranking subject can be researched without mixing other players or old rankings',()=>{
+ const item={...primary,title:'Иванов стал пятым самым дорогим российским футболистом',text:'Портал обновил рыночные стоимости.'};
+ const good={...candidate,title:'Иванов вошёл в топ-5 самых дорогих российских футболистов'};
+ assert.deepEqual(researchCandidates(item,[good,{...good,title:'Петров вошёл в топ-5 самых дорогих российских футболистов'},{...good,link:good.link+'-old',date:new Date(+item.date-30*3600000)}],config,now),[good]);
 });
 
 test('A term from a matching secondary article reaches mandatory-fact and final rewrite checks',async()=>{
