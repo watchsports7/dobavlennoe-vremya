@@ -1,5 +1,115 @@
 [
   {
+    "id": "q13c534ebee0421a83e93",
+    "receivedAt": "2026-12-17T14:12:06.473Z",
+    "kind": "news",
+    "source": {
+      "name": "Soccer.ru",
+      "url": "https://www.soccer.ru/news/1445025/ikardi-mauro-lokomotiv",
+      "published": "2026-12-17T10:54:02.000Z"
+    },
+    "teaser": "Леттерио Пино, агент нападающего Мауро Икарди, в комментарии Sport24 опроверг информацию о том, что его клиент отказался от перехода в «Локомотив». Мы не получали никаких предложений от «Локомотива» и других российских клубов. Но Мауро открыт к возможности продолжить карьеру в России. 33-летний аргентинец остаётся без клуба. Его контракт с «Галатасараем» истёк летом 2026 года...",
+    "reason": "Источники расходятся: В основной статье агент Икарди опровергает слухи об отказе от перехода в «Локомотив», а в дополнительной статье утверждается, что Икарди отклонил предложение «Локомотива»",
+    "assessment": {
+      "action": "publish",
+      "event": "transfer",
+      "id": "n12",
+      "importance": 2,
+      "novelty": 2,
+      "reason": "Опровержение слухов о трансфере известного игрока",
+      "usefulness": 2,
+      "score": 80,
+      "rank": 88
+    },
+    "draft": {
+      "id": "review-drpybg",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Россия",
+      "league": "Россия",
+      "title": "Агент Икарди опроверг слухи об отказе от перехода в «Локомотив»",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Soccer.ru",
+        "url": "https://www.soccer.ru/news/1445025/ikardi-mauro-lokomotiv"
+      },
+      "origin": "manual",
+      "editorialReviewId": "q13c534ebee0421a83e93"
+    }
+  },
+  {
+    "id": "q4ee26d8e05c9f5f076ea",
+    "receivedAt": "2026-12-17T14:11:58.731Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744250-kuchuk-podelilsya-podrobnostyami-interesa-galatasaraya-k-felipe-augusto-iz-zenita.html",
+      "published": "2026-12-17T14:07:52.000Z"
+    },
+    "teaser": "Турецкий журналист Али Кучук поделился подробностями интереса «Галатасарая» к нападающему «Зенита» Фелипе Аугусто.",
+    "reason": "Подробности интереса к трансферу игрока, возможное движение на рынке",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n4",
+      "importance": 2,
+      "novelty": 2,
+      "reason": "Подробности интереса к трансферу игрока, возможное движение на рынке",
+      "usefulness": 2,
+      "score": 80,
+      "rank": 88
+    },
+    "draft": {
+      "id": "armwaf4-2ov5",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Россия",
+      "league": "Россия",
+      "title": "Кучук о интересе «Галатасарая» к Фелипе Аугусто из «Зенита»",
+      "lede": "Турецкий журналист Али Кучук поделился подробностями интереса «Галатасарая» к нападающему «Зенита» Фелипе Аугусто.",
+      "read": 1,
+      "body": [],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6744250-kuchuk-podelilsya-podrobnostyami-interesa-galatasaraya-k-felipe-augusto-iz-zenita.html"
+      },
+      "added": "2026-12-17T14:11:58.672Z",
+      "sourcePublished": "2026-12-17T14:07:52.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 80
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "Кучук поделился подробностями интереса «Галатасарая» к Фелипе Аугусто из «Зенита»",
+        "text": "Турецкий журналист Али Кучук поделился подробностями интереса «Галатасарая» к нападающему «Зенита» Фелипе Аугусто.",
+        "cats": [
+          "Футбол",
+          "РПЛ",
+          "Турция",
+          "ФК Зенит",
+          "Трансферы",
+          "ФК Галатасарай",
+          "Фелипе Аугусто",
+          "news",
+          "breaking"
+        ]
+      },
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6744250-kuchuk-podelilsya-podrobnostyami-interesa-galatasaraya-k-felipe-augusto-iz-zenita.html",
+        "checkedAt": "2026-12-17T14:11:49.528Z",
+        "hash": "3a6daeab394fd3bf7cd69655d95a7bb17c410f04ebb7d33f7534a52c063c77ba"
+      },
+      "editorialReviewId": "q4ee26d8e05c9f5f076ea"
+    }
+  },
+  {
     "id": "q086064b31e2dfcb69f34",
     "receivedAt": "2026-12-17T13:43:00.354Z",
     "kind": "news",
