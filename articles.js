@@ -2868,8 +2868,8 @@ window.ARTICLES = [
       "cats": []
     },
     "tg": "championat/90184",
-    "poster": "https://cdn4.telesco.pe/file/ZaREepUT7Al6uxMFQldoxQoij_LPXg4DPOFFCbYMGNrzOigAJBTCNk7UjbfDJmnwXNPjBb5z6ma-dXEiUTvlXdxkcdgTee1fIRW-3cNxUu2HZrkz7uabIZYPTml_tTigbkL9YZUGR5CIMMx6If6MtBgs99O0_I4ZY0zGtZHOjAW3dk6J8Iw1GrgdQ2TP0DVq1yaQ1Cni6z5MngqQZk9AUYLWhYwxfF04SKbl1wy5vHfM_W8ljeWAQs7gJFQXi4gFW5TwjDmnbTVVrOZxGZK9EbeMylIIHbwLi6lfXIq2GcUC6CCId3Uz-IREOB-76HFWFUkNpmlf0T3SxKhsoroztw",
-    "posterUpdated": "2026-12-15T18:11:10.559Z",
+    "poster": "https://cdn4.telesco.pe/file/aUwKgPaSy8f_6A_OITvkUsHjcmem2WxLWMyr9a0bgGByAeJOKhqGRhJlrO4oLcDyfqi88zohfGnUVgXAL4rDhoY6NG1RQGDiKD_ZCWAM6614ZzHd2rClOtPegc5wqDJOg6qI8TF8SzcM-SBlmkUEioE0JukB7tJeIsNvXiUsyUzH_rP3mezyLudZmK7DOVkPjCMB5wICpMvNbkF4lJ0SIlSISbf_5ieBD6glIxHhEVV1x2ooTx3IDoGGrvlcOjJtmXJAkQuPDlW7OOGSgS6cDTqcyKTtmSBvMMA2JX1QxyCsC_zRyVdNLt2XNNrEpCquCLNtJrsQz7h9HekZQr4-xA",
+    "posterUpdated": "2026-12-17T00:11:10.505Z",
     "clip": "assets/video/telegram-championat-90184.mp4"
   },
   {
@@ -2960,8 +2960,8 @@ window.ARTICLES = [
     "read": 1,
     "tg": "baza_sport/5807",
     "added": "2026-12-14T18:23:31.590Z",
-    "poster": "https://cdn4.telesco.pe/file/pNP91sL4zRTiUWNKDYZU1_2JUbG3eIM_9PCfEQdQW9fj3vYTGoETkoFwwpqxgHcj86SktXwq9c2t-Hey6pw9teexRmVrd_vFrkXym-AV2yTnwjsu2Gk58SV4GK_9M8-v33p5MdPDCHWXhyzjci1MAL-sGtrutfzoIETQy2HfYB8K57f5O3-F60UVOFg06QUwV7EOo92iZ99AIxo1-AGjp1OptKkIrpOz3oSYCsI2xmCWOkH02ynmcWpafIJ9ADL2oNRk-rNJ1qRwrP4LFYgf0S5dfA7h-7x6xBLAkyBjaEkofu4nzQjN-rysQBYgavifn5OTO9Ka6T1PkOEgcMlkKA",
-    "posterUpdated": "2026-12-15T17:42:21.550Z",
+    "poster": "https://cdn4.telesco.pe/file/Y2zrFuBmEnTwZRTvsbzUd4N9YA_Ui6BuqkJiXMHBNe8iibKkJw1OOEoO1A4gvLbnq6w5XLPJzv9ynSC3kFP-YhnaFJkKnXyHpohMKFPcuE2-flbl5hd4PK67eATd9lrpGv1-tHLVqcBLuRxUELhh88qqX5OjJVRCehdBK0JE1Ag052xFhwLUK499QqeccZuhc3ASqH3TwHdUqAoFFYHqrW_vrOimOFRfY5k_MZzikwimkCkgvYZvZs7mrT1gf5WX7VrMWrl9-WQXxM1p9VBtg1N7A0Km4x3MIJjdOfp1wTFIFLQ1E9nCm2NP5gX8ObvN6iU2GOQ6_ZdsP7XytpgtCg",
+    "posterUpdated": "2026-12-17T00:11:10.595Z",
     "clip": "assets/video/telegram-baza_sport-5807.mp4"
   },
   {

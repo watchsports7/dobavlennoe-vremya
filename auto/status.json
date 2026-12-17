@@ -1,17 +1,36 @@
 {
   "runId": null,
   "usage": {
-    "inputTokens": 0,
-    "outputTokens": 0
+    "inputTokens": 2688,
+    "outputTokens": 61
   },
   "photos": 0,
-  "started": "2026-12-16T23:42:02.179Z",
-  "lastSuccess": "2026-12-16T23:42:11.751Z",
+  "started": "2026-12-17T00:11:03.164Z",
+  "lastSuccess": "2026-12-17T00:11:10.740Z",
   "state": "success",
   "published": 0,
   "reviewQueued": 0,
-  "selection": [],
-  "rejected": 0,
-  "events": [],
-  "finished": "2026-12-16T23:42:11.751Z"
+  "selection": [
+    {
+      "title": "Ираола: «При 4:0 «Ливерпуль» уже начал думать о следующих матчах»",
+      "rubric": "Англия",
+      "action": "skip",
+      "event": "interview",
+      "id": "n0",
+      "importance": 1,
+      "novelty": 1,
+      "reason": "Комментарий тренера после матча, без новых фактов или важных заявлений",
+      "usefulness": 1,
+      "score": 40,
+      "rank": 40
+    }
+  ],
+  "rejected": 1,
+  "events": [
+    {
+      "kind": "skipped",
+      "text": "отклонено: Ираола: «При 4:0 «Ливерпуль» уже начал думать о следующих матчах» → редакционный отбор: Комментарий тренера после матча, без новых фактов или важных заявлений"
+    }
+  ],
+  "finished": "2026-12-17T00:11:10.740Z"
 }
