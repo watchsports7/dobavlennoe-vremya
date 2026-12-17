@@ -1,5 +1,118 @@
 [
   {
+    "id": "q8db1526692b55776314b",
+    "receivedAt": "2026-12-17T19:42:39.347Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744614-cska-mozhet-kupit-napadayuschego-flamengo-posle-sryva-perehoda-viverosa-kasagrande.html",
+      "published": "2026-12-17T19:23:39.000Z"
+    },
+    "teaser": "ЦСКА связался с агентами нападающего «Фламенго» Педро Абреу после после срыва перехода форварда Кевина Вивероса из «Атлетико Паранаэнсе».",
+    "reason": "ЦСКА связался с агентами нападающего Фламенго Педро Абреу",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n6",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "ЦСКА связался с агентами нападающего Фламенго Педро Абреу",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 68
+    },
+    "draft": {
+      "id": "ary6e0o-toyl",
+      "type": "news",
+      "cat": "Слух",
+      "rubric": "Россия",
+      "league": "РПЛ",
+      "title": "ЦСКА интересуется нападающим «Фламенго» Педро Абреу",
+      "lede": "ПФК ЦСКА связался с агентами нападающего «Фламенго» Педро Абреу после срыва перехода форварда Кевина Вивероса из «Атлетико Паранаэнсе».",
+      "read": 1,
+      "body": [
+        "ЦСКА рассматривает возможность приобретения нападающего «Фламенго» Педро Абреу после неудачных переговоров по переходу Кевина Вивероса."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6744614-cska-mozhet-kupit-napadayuschego-flamengo-posle-sryva-perehoda-viverosa-kasagrande.html"
+      },
+      "added": "2026-12-17T19:42:39.311Z",
+      "sourcePublished": "2026-12-17T19:23:39.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 60
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "ЦСКА может купить нападающего «Фламенго» после срыва перехода Вивероса — Касагранде",
+        "text": "ЦСКА связался с агентами нападающего «Фламенго» Педро Абреу после после срыва перехода форварда Кевина Вивероса из «Атлетико Паранаэнсе».",
+        "cats": [
+          "Футбол",
+          "РПЛ",
+          "Южная Америка",
+          "ПФК ЦСКА",
+          "ФК Фламенго",
+          "Педро Абреу",
+          "news",
+          "breaking"
+        ]
+      },
+      "competitionId": "rpl",
+      "competitionBasis": "explicit",
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6744614-cska-mozhet-kupit-napadayuschego-flamengo-posle-sryva-perehoda-viverosa-kasagrande.html",
+        "checkedAt": "2026-12-17T19:42:35.599Z",
+        "hash": "a6cf6b7028cdbb1195798bd8bcf19171a581820064b1705a806bd622198b28cf"
+      },
+      "editorialReviewId": "q8db1526692b55776314b"
+    }
+  },
+  {
+    "id": "qd4ca533288ab6f62ef30",
+    "receivedAt": "2026-12-17T19:42:35.578Z",
+    "kind": "news",
+    "source": {
+      "name": "Soccer.ru",
+      "url": "https://www.soccer.ru/news/1445062/donnarumma-dzhanluidzhi-inter",
+      "published": "2026-12-17T19:38:28.000Z"
+    },
+    "teaser": "Вратарь \"Манчестер Сити\" Джанлуиджи Доннарумма может вернуться в Италию. Серьёзный интерес к подписанию голкипера проявляет \"Интер\". При этом миланский клуб хотел заполучить игрока ещё летом 2025 года, но тогда он выбрал \"горожан\". Отмечается, что \"Интер\" не сможет платить Доннарумме такую зарплату, которую он получает в \"Манчестер Сити\", поэтому ему придётся пойти на финансовые уступки в случае трансфера...",
+    "reason": "Нужно проверить и дописать: skip: проверка фактов: пустой или слишком длинный заголовок/анонс",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n5",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Интерес миланского Интера к подписанию вратаря Манчестер Сити Джанлуиджи Доннаруммы",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 68
+    },
+    "draft": {
+      "id": "review-h51zmr",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Россия",
+      "league": "Россия",
+      "title": "\"Интер\" хочет подписать Доннарумму",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Soccer.ru",
+        "url": "https://www.soccer.ru/news/1445062/donnarumma-dzhanluidzhi-inter"
+      },
+      "origin": "manual",
+      "editorialReviewId": "qd4ca533288ab6f62ef30"
+    }
+  },
+  {
     "id": "qf346dc5bca9d1e75f7ec",
     "receivedAt": "2026-12-17T19:13:00.806Z",
     "kind": "news",
