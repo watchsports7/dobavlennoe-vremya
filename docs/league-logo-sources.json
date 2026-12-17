@@ -1,0 +1,45 @@
+{
+  "purpose": "Идентификация турниров в списке новостей; принадлежность товарных знаков сохраняется за их владельцами.",
+  "sources": [
+    {
+      "id": "rpl",
+      "file": "assets/leagues/rpl.png",
+      "url": "https://www.artlebedev.com/rpl/identity/rpl-logo.png"
+    },
+    {
+      "id": "epl",
+      "file": "assets/leagues/epl.png",
+      "url": "https://www.premierleague.com/resources/v1.60.4/i/favicon/favicon-96x96.png"
+    },
+    {
+      "id": "laliga",
+      "file": "assets/leagues/laliga.ico",
+      "url": "https://assets.laliga.com/assets/public/logos/favicon.ico"
+    },
+    {
+      "id": "bundesliga",
+      "file": "assets/leagues/bundesliga.png",
+      "url": "https://www.bundesliga.com/assets/favicons/favicon-32x32.png"
+    },
+    {
+      "id": "ligue1",
+      "file": "assets/leagues/ligue1.webp",
+      "url": "https://ligue1.com/images/Logo_Ligue1.webp"
+    },
+    {
+      "id": "ucl",
+      "file": "assets/leagues/ucl.ico",
+      "url": "https://img.uefa.com/imgml/favicon/comp/ucl.ico"
+    },
+    {
+      "id": "uel",
+      "file": "assets/leagues/uel.ico",
+      "url": "https://img.uefa.com/imgml/favicon/comp/uel.ico"
+    },
+    {
+      "id": "uecl",
+      "file": "assets/leagues/uecl.ico",
+      "url": "https://img.uefa.com/imgml/favicon/comp/uecl.ico"
+    }
+  ]
+}

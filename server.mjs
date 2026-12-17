@@ -26,7 +26,7 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const REMOTE=process.env.SELECTEL_EDITOR==='1';
 const revision=()=>createHash('sha256').update(fs.readFileSync(path.join(ROOT,'articles.js'))).digest('hex');
 const PORT = Number(process.env.PORT) || 5180;
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.txt':'text/plain; charset=utf-8', '.xml':'application/xml; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.txt':'text/plain; charset=utf-8', '.xml':'application/xml; charset=utf-8', '.json': 'application/json', '.ico': 'image/x-icon', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm' };
 
 const HEADER = `// ВСЕ МАТЕРИАЛЫ САЙТА. Этот файл пишет редактор (http://localhost:5180/admin/).
 // Править вручную тоже можно. Поля карточек:
@@ -172,7 +172,7 @@ const server = http.createServer(async (req, res) => {
     // static files
     let rel = decodeURIComponent(url.pathname);
     if (rel.endsWith('/')) rel += 'index.html';
-    if(!/^(?:\/(?:index\.html|analytics\.js|analytics\.css|styles\.css|app\.js|features\.js|reading\.js|video-media\.js|reader\.js|engagement\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html|about\.html|advertising\.html|contacts\.html|storage\.html|storage\.js|sheet-swipe\.js|news\.css|club-follow\.js|club-matching\.js|highlights\.js|page-route\.js|article-url\.js|article-links\.js|editor-tools\.js|site-counter\.js|login\.html|login\.js|sitemap\.xml|migration\.js|robots\.txt)|\/(?:news|teams|guides|insights|digest)\/[a-zA-Z0-9_-]+\.html|\/admin\/(?:index\.html|admin\.js|bot\.js|stats\.js|review\.js|editorial\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
+    if(!/^(?:\/(?:index\.html|analytics\.js|analytics\.css|styles\.css|app\.js|league-badges\.js|features\.js|reading\.js|video-media\.js|reader\.js|engagement\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html|about\.html|advertising\.html|contacts\.html|storage\.html|storage\.js|sheet-swipe\.js|news\.css|club-follow\.js|club-matching\.js|highlights\.js|page-route\.js|article-url\.js|article-links\.js|editor-tools\.js|site-counter\.js|login\.html|login\.js|sitemap\.xml|migration\.js|robots\.txt)|\/(?:news|teams|guides|insights|digest)\/[a-zA-Z0-9_-]+\.html|\/admin\/(?:index\.html|admin\.js|bot\.js|stats\.js|review\.js|editorial\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
     const file = path.normalize(path.join(ROOT, rel));
     if (!file.startsWith(ROOT + path.sep) || /(^|[\\/])server\.mjs$/.test(file) || /[\\/]\./.test(file.slice(ROOT.length))) {
       res.writeHead(404); return res.end('Not found');

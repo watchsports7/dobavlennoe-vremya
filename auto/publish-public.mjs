@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const TARGET='/var/www/football90';
-const ROOT_FILES=new Set(['analytics.js','analytics.css','login.html','login.js','page-route.js','article-url.js','article-links.js','editor-tools.js','site-counter.js','highlights.js','club-matching.js','contacts.html','storage.html','storage.js','sheet-swipe.js','robots.txt','migration.js','index.html','styles.css','news.css','app.js','features.js','reading.js','related.js','video-media.js','reader.js','engagement.js','clubs.js','club-follow.js','articles.js','tables.js','sw.js','manifest.webmanifest','favicon.svg','credits.html','about.html','advertising.html','sitemap.xml']);
+const ROOT_FILES=new Set(['analytics.js','analytics.css','login.html','login.js','page-route.js','article-url.js','article-links.js','editor-tools.js','site-counter.js','highlights.js','club-matching.js','contacts.html','storage.html','storage.js','sheet-swipe.js','robots.txt','migration.js','index.html','styles.css','news.css','app.js','league-badges.js','features.js','reading.js','related.js','video-media.js','reader.js','engagement.js','clubs.js','club-follow.js','articles.js','tables.js','sw.js','manifest.webmanifest','favicon.svg','credits.html','about.html','advertising.html','sitemap.xml']);
 export function publicFiles(root){
  const files=[];
  const queueFile=path.join(root,'auto/editorial-queue.json');
@@ -15,7 +15,7 @@ export function publicFiles(root){
    if(e.name.startsWith('.')||e.isSymbolicLink())continue;
    if(e.isDirectory()){
     if(name==='news'||name==='sections'||name==='teams'||name==='guides'||name==='insights'||name==='digest'||name==='assets'||name.startsWith('assets/'))walk(path.join(dir,e.name),name);
-   }else if(e.isFile()&&(ROOT_FILES.has(name)||/^(news|sections|teams|guides|insights|digest)\/[a-zA-Z0-9_-]+\.html$/.test(name)||/^assets\/[a-zA-Z0-9_./-]+\.(webp|png|jpg|jpeg|svg|woff2|mp4|webm|css)$/.test(name)||name==='assets/img/credits.json'))files.push(name);
+   }else if(e.isFile()&&(ROOT_FILES.has(name)||/^(news|sections|teams|guides|insights|digest)\/[a-zA-Z0-9_-]+\.html$/.test(name)||/^assets\/[a-zA-Z0-9_./-]+\.(webp|png|jpg|jpeg|svg|ico|woff2|mp4|webm|css)$/.test(name)||name==='assets/img/credits.json'))files.push(name);
   }
  }
  walk(root);return files;

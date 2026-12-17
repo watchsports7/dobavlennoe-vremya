@@ -182,8 +182,17 @@ a { color: inherit; }
   .side--r .side__item { grid-template-columns: 1fr; }
   .side__item:hover { background: rgba(255, 255, 255, .07); }
   .side__item.is-now { background: rgba(212, 255, 63, .09); border-left-color: var(--lime); }
-  .side__n { grid-row: 1 / 3; font: 700 20px/1.1 var(--head); color: rgba(255, 255, 255, .35); }
-  .side__item.is-now .side__n { color: var(--lime); }
+  .side__league { grid-row:1 / 3; display:grid; place-items:center; width:28px; height:28px; align-self:start; margin-top:2px; border-radius:6px; background:#f4f5ef; color:#273024; overflow:hidden; }
+  .side__league img { display:block; width:24px; height:24px; object-fit:contain; }
+  .side__league--dark { background:#092364; }
+  .side__league>span { font:700 8px/1 var(--body); letter-spacing:0; }
+  .side__head { position:sticky; top:-22px; z-index:2; padding:16px 8px 12px; margin-bottom:6px; background:#0b100df5; border-bottom:1px solid var(--line); }
+  .side__days { display:flex; gap:5px; margin-bottom:10px; }
+  .side__days button { flex:1; white-space:nowrap; padding:7px 5px; font-size:11px; border:1px solid var(--line); border-radius:5px; background:transparent; }
+  .side__days button[aria-pressed=true] { background:var(--lime); color:#0b110d; border-color:var(--lime); }
+  .side__archive { display:inline-block; font-size:12px; color:var(--lime); text-underline-offset:3px; }
+  .side--l .side__empty { padding:12px; }
+  .side--l .side__m { grid-column:2; font-size:10px; letter-spacing:.02em; text-transform:none; }
   .side__t { font: 600 15px/1.3 var(--body); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .side__m { margin-top: 4px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
   .side--r .side__m { grid-column: 1; }

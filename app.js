@@ -435,16 +435,17 @@
     return hrs < 24 ? hrs + ' ч назад' : Math.round(hrs / 24) + ' дн назад';
   }
   function buildLeft() {
-    sideL.innerHTML = '<h2>Сейчас в ленте</h2><ol class="side__list">' + list.slice(0, 20).map(function (x, i) {
-      var t = ago(x);
-      return '<li><button type="button" class="side__item" data-go="' + i + '"><span class="side__n">' + (i + 1) + '</span>' +
-        '<span class="side__t">' + esc(x.title) + '</span><span class="side__m">' + esc(x.cat) + (t ? ' · ' + t : '') + '</span></button></li>';
-    }).join('') + '</ol>';
+    var days=[['all','Сегодня'],['yesterday','Вчера'],['archive','Все дни']];
+    sideL.innerHTML = '<div class="side__head"><h2>Новости</h2><nav class="side__days" aria-label="Период новостей">'+days.map(function(d){return '<button type="button" data-side-day="'+d[0]+'" aria-pressed="'+(readerMode===d[0])+'">'+d[1]+'</button>';}).join('')+'</nav><a class="side__archive" href="news/">Полный архив →</a></div><ul class="side__list">' + list.map(function (x, i) {
+      var t = ago(x),badge=F90LeagueBadge.resolve(x);
+      return '<li><button type="button" class="side__item" data-go="' + i + '">'+F90LeagueBadge.markup(badge)+
+        '<span class="side__t">' + esc(x.title) + '</span><span class="side__m">' + esc(badge.name) + (t ? ' · ' + t : '') + '</span></button></li>';
+    }).join('') + '</ul>'+(!list.length?'<p class="side__empty">За этот период в выбранном разделе нет новостей. Выберите «Все дни» или откройте полный архив.</p>':'');
     markLeft(Math.min(index(), list.length - 1));
   }
   function markLeft(i) {
     var items = sideL.querySelectorAll('.side__item');
-    for (var k = 0; k < items.length; k++) items[k].classList.toggle('is-now', k === i);
+    for (var k = 0; k < items.length; k++) { items[k].classList.toggle('is-now', k === i);if(k===i)items[k].setAttribute('aria-current','true');else items[k].removeAttribute('aria-current'); }
   }
   function buildRight() {
     var saved = ALL.filter(function (x) { return has('saved', x.id); }).slice(0, 8);
@@ -456,6 +457,8 @@
       '<p class="side__foot"><a href="contacts.html">Контакты</a> · <a href="storage.html">Cookies и настройки</a> · <a href="about.html">О проекте</a> · <a href="guides/">Справочник</a></p>';
   }
   sideL.addEventListener('click', function (e) {
+    var day=e.target.closest('[data-side-day]');
+    if(day){cat='Все';buildChips();document.getElementById('reader-mode').value=day.getAttribute('data-side-day');document.getElementById('reader-mode').dispatchEvent(new Event('change'));return;}
     var b = e.target.closest('[data-go]');
     if (b) feed.scrollTo({ top: +b.getAttribute('data-go') * feed.clientHeight, behavior: reduce ? 'auto' : 'smooth' });
   });
