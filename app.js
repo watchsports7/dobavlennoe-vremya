@@ -17,8 +17,11 @@
 
   // Фото без версии 1280px (см. assets/img)
   var NO_FULL = { 'photo-f158515625': true };
-  var cat = !location.hash&&ALL.some(function(a){return F90Highlights.active(a);})?'Главное':'Все';
-  var readerMode="all";
+  var cat = !location.hash&&F90Reader.dayItems(ALL,'today').some(function(a){return F90Highlights.active(a);})?'Главное':'Все';
+  var linked=ALL.find(function(a){return a.id===location.hash.slice(1);});
+  var readerMode=linked&&!F90Reader.dayItems([linked],'today').length?'archive':'all';
+  document.getElementById('reader-mode').value=readerMode;
+  var calendarDay=F90Reader.day(Date.now()),dayTimer;
   var tournament='Все';
   var tournamentEl=document.getElementById('tournament-filter');
   var list = ALL;
@@ -129,9 +132,10 @@
 
   function render() {
     list = ALL.filter(function(a) { return (cat === 'Все' || (cat==='Главное'?F90Highlights.active(a):cat === 'Видео' ? F90.isVideo(a) : cat === 'Мои клубы' ? F90.selected(a) : false)) && (tournament==='Все'||a.rubric===tournament) && F90.matches(a); });
+    list=F90Reader.dayItems(list,readerMode==='all'?'today':readerMode==='yesterday'?'yesterday':'archive');
     list=F90Reader.filter(list,readerMode);
     var readerStatus=document.getElementById('reader-status');
-    readerStatus.textContent=readerMode==='catchup'?(F90Reader.previous?'Новых материалов: '+list.length:'Откройте сайт позже — здесь появятся новые материалы.'):readerMode==='digest'?'Свежие новости за сутки · ≈90 сек':readerMode==='unread'?'Осталось: '+list.length:'';
+    readerStatus.textContent=readerMode==='catchup'?(F90Reader.previous?'Новых материалов: '+list.length:'Откройте сайт позже — здесь появятся новые материалы.'):readerMode==='digest'?'Свежие новости за сутки · ≈90 сек':readerMode==='unread'?'Осталось: '+list.length:readerMode==='all'||readerMode==='yesterday'?'День по Москве':'';
     document.getElementById('search-count').textContent = F90.hasQuery() ? 'Найдено: ' + list.length : '';
     var html = list.map(function (a, i) {
       var hideTitle = a.type === 'quote';
@@ -156,8 +160,8 @@
         (i === 0 && list.length > 1 ? '<p class="hint" aria-hidden="true">Свайп вверх</p>' : '') +
       '</article>';
     }).join('');
-    html += '<section class="card end" aria-label="Конец ленты"><h2>' + (list.length ? 'Это всё на сегодня' : (F90.hasQuery() ? 'Ничего не найдено' : cat === 'Мои клубы' && !F90.hasClubs() ? 'Выберите свои клубы' : 'Здесь пока пусто')) + '</h2>' +
-      '<p>' + (DEMO ? 'Клубы, игроки и счета в этой ленте вымышлены. Это демо-версия сайта.' : (list.length ? 'Новые материалы появятся здесь.' : (F90.hasQuery()?'Попробуйте другое имя или название клуба.':cat==='Мои клубы'&&!F90.hasClubs()?'Выберите команды, чтобы собрать свою ленту.':cat==='Главное'?'В этой подборке пока нет материалов. Откройте все новости.':tournament!=='Все'?'Свежих новостей пока нет. Таблица, календарь и результаты доступны в меню турнира выше.':'Подходящих материалов пока нет. Посмотрите другие новости.'))) + '</p>' +
+    html += '<section class="card end" aria-label="Конец ленты"><h2>' + (list.length ? (readerMode==='all'?'Это всё на сегодня':readerMode==='yesterday'?'Все новости за вчера':'Конец подборки') : (F90.hasQuery() ? 'Ничего не найдено' : cat==='Все'&&readerMode==='all'&&tournament==='Все'?'Сегодня пока нет новостей':cat === 'Мои клубы' && !F90.hasClubs() ? 'Выберите свои клубы' : 'Здесь пока пусто')) + '</h2>' +
+      '<p>' + (DEMO ? 'Клубы, игроки и счета в этой ленте вымышлены. Это демо-версия сайта.' : (list.length ? 'Новые материалы появятся здесь.' : (F90.hasQuery()?'Попробуйте другое имя или название клуба.':cat==='Мои клубы'&&!F90.hasClubs()?'Выберите команды, чтобы собрать свою ленту.':cat==='Главное'?'В этой подборке пока нет материалов. Откройте все новости.':tournament!=='Все'?'Свежих новостей пока нет. Таблица, календарь и результаты доступны в меню турнира выше.':readerMode==='all'?'Новые публикации появятся здесь. В меню режима чтения можно выбрать «Вчера» или «Все дни».':'Подходящих материалов пока нет. Посмотрите другие новости.'))) + '</p>' +
       (cat === 'Мои клубы' ? '<button class="more" type="button" data-clubs>Выбрать клубы</button>' : (list.length?'<button class="more" type="button" data-top>Наверх</button>':'<button class="more" type="button" data-reset-feed>Все новости</button>')) +
       '<a class="credit-link" href="contacts.html">Контакты</a><a class="credit-link" href="storage.html">Cookies и настройки</a><a class="credit-link" href="about.html">О проекте</a><a class="credit-link" href="teams/">Клубы РПЛ</a><a class="credit-link" href="news/">Архив новостей</a><a class="credit-link" href="guides/">Справочник</a><a class="credit-link" href="digest/">Подборки «90 секунд»</a><a class="credit-link" href="insights/">РПЛ в цифрах</a><a class="credit-link" href="advertising.html">Рекламодателям</a></section>';
     feed.innerHTML = html;
@@ -452,6 +456,10 @@
     if (at > -1) feed.scrollTop = at * feed.clientHeight;
     update();
   }
+  function checkDay(){var day=F90Reader.day(Date.now());if(day!==calendarDay){calendarDay=day;if(readerMode==='all'||readerMode==='yesterday'){if(cat==='Главное'&&!F90Reader.dayItems(ALL,readerMode==='all'?'today':'yesterday').some(function(a){return F90Highlights.active(a);})){cat='Все';buildChips();}render();}}}
+  function scheduleDay(){clearTimeout(dayTimer);dayTimer=setTimeout(function(){checkDay();scheduleDay();},Math.max(100,F90Reader.nextDay()-Date.now()+50));}
+  scheduleDay();
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){checkDay();scheduleDay();}});
   setInterval(function(){if(cat==='Главное'&&list.some(function(a){return !F90Highlights.active(a);})){if(!ALL.some(function(a){return F90Highlights.active(a);}))cat='Все';buildChips();render();}feed.querySelectorAll('.card-time').forEach(function(el){el.textContent=ago({added:el.dateTime});});},60000);
   feed.focus({ preventScroll: true });
 })();
