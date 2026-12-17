@@ -3,7 +3,8 @@
 // Слушает только этот компьютер (127.0.0.1). Редактор пишет только articles.js и фото в assets/img.
 import http from 'node:http';
 import {reviewContent} from './auto/content-review.mjs';
-import {updateArchive} from './auto/article-archive.mjs';
+import {updateArchive,readArchive} from './auto/article-archive.mjs';
+import {reviewSummary} from './auto/editorial-review.mjs';
 import {verifyEditorPassword} from './auto/editor-password.mjs';
 import {completeEditorRecovery} from './auto/editor-recovery.mjs';
 import {createSessions} from './auto/editor-session.mjs';
@@ -86,7 +87,7 @@ const server = http.createServer(async (req, res) => {
       if(url.pathname==='/api/login'&&req.method==='POST'){let credentials;try{credentials=JSON.parse(await body(req,4096));}catch{return json(res,400,{error:'invalid request'});}let valid;try{valid=await verifyEditorPassword(credentials?.username,credentials?.password);}catch{return json(res,503,{error:'password verification unavailable'});}if(!valid){const incident=randomUUID();console.warn('[editor-login]',JSON.stringify({incident,client:credentials?.client==='web-form-v3'?'web-form-v3':'other',usernameValid:credentials?.username==='admin',passwordPresent:typeof credentials?.password==='string'&&credentials.password.length>0,passwordFormatValid:typeof credentials?.password==='string'&&Buffer.byteLength(credentials.password)<=512&&!/[\r\n\0]/.test(credentials.password)}));return json(res,401,{error:'invalid credentials',incident});}res.setHeader('Set-Cookie',editorSessions.issue());return json(res,200,{ok:true});}
       if(url.pathname==='/api/logout'&&req.method==='POST'){res.setHeader('Set-Cookie',editorSessions.revoke(req.headers.cookie));return json(res,200,{ok:true});}
       if(REMOTE&&req.method==='POST')release=await editorLock();
-      if(url.pathname==='/api/editorial'&&req.method==='GET'){const items=readEditorialQueue(ROOT);return json(res,200,{items,revision:queueRevision(items)});}
+      if(url.pathname==='/api/editorial'&&req.method==='GET'){const items=readEditorialQueue(ROOT),active=readData().articles,published=new Map(readArchive(ROOT).map(a=>[a.id,a]));for(const a of active)published.set(a.id,a);return json(res,200,{items:items.map(item=>({...item,review:reviewSummary(item,[...published.values()],new Set(active.map(a=>a.id)))})),revision:queueRevision(items)});}
       if(url.pathname==='/api/editorial-media'&&req.method==='GET'){
         const entry=readEditorialQueue(ROOT).find(q=>q.id===url.searchParams.get('id'));
         if(!entry||!/^assets\/video\/telegram-[A-Za-z0-9_-]+-\d+\.mp4$/.test(entry.draft.clip||''))return json(res,404,{error:'Видеофайл не найден'});

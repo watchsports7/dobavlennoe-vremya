@@ -12,7 +12,7 @@ import {publicFiles} from '../auto/publish-public.mjs';
 test('Editor: stale drafts cannot overwrite news; private files and foreign hosts are blocked',async()=>{
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'f90-editor-test-'));
  const free=net.createServer();free.listen(0,'127.0.0.1');await once(free,'listening');const port=free.address().port;await new Promise(r=>free.close(r));
- for(const file of ['auto/metrika-stats.mjs','auto/source-evidence.mjs','reading.js','video-media.js','auto/quality.mjs','auto/required-facts.mjs','auto/ranking.mjs','auto/content-review.mjs','auto/article-archive.mjs','auto/editorial-queue.mjs','server.mjs','auto/editor-publish.mjs','auto/editor-session.mjs','auto/editor-password.mjs','auto/editor-recovery.mjs','auto/dashboard.mjs','auto/telegram-preview.mjs']){
+ for(const file of ['auto/metrika-stats.mjs','auto/source-evidence.mjs','reading.js','video-media.js','auto/quality.mjs','auto/required-facts.mjs','auto/ranking.mjs','auto/content-review.mjs','auto/article-archive.mjs','auto/editorial-queue.mjs','auto/editorial-review.mjs','auto/news-selection.mjs','server.mjs','auto/editor-publish.mjs','auto/editor-session.mjs','auto/editor-password.mjs','auto/editor-recovery.mjs','auto/dashboard.mjs','auto/telegram-preview.mjs']){
   await fs.mkdir(path.dirname(path.join(root,file)),{recursive:true});await fs.copyFile(new URL('../'+file,import.meta.url),path.join(root,file));
  }
  await fs.symlink(fileURLToPath(new URL('../node_modules',import.meta.url)),path.join(root,'node_modules'),'junction');
@@ -44,7 +44,7 @@ test('Editor: stale drafts cannot overwrite news; private files and foreign host
   const pendingFile=path.join(root,'auto/editorial-queue.json');await fs.writeFile(pendingFile,JSON.stringify([draft]));
   assert.equal((await fetch(url+'/api/editorial')).status,403);
   assert.equal((await fetch(url+'/auto/editorial-queue.json')).status,404);
-  const pending=await(await fetch(url+'/api/editorial',{headers})).json();assert.equal(pending.items.length,1);
+  const pending=await(await fetch(url+'/api/editorial',{headers})).json();assert.equal(pending.items.length,1);assert.equal(pending.items[0].review.category,'other');assert.equal(await fs.readFile(pendingFile,'utf8'),JSON.stringify([draft]));
   assert.ok(!(await fs.readFile(path.join(root,'articles.js'),'utf8')).includes('editorial-news'));
   assert.equal((await fetch(url+'/api/editorial',{method:'POST',headers,body:JSON.stringify({action:'dismiss',id:draft.id,revision:'stale'})})).status,409);
   let current=await(await fetch(url+'/api/data',{headers})).json();

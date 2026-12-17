@@ -4,6 +4,10 @@
   var statusEl = $('status');
 
   var formStatus = $('form-status');
+  function reviewContext(title,reason,action){
+    var panel=$('editorial-context');panel.replaceChildren();
+    [title,reason,action].filter(Boolean).forEach(function(text,i){var el=document.createElement(i===0?'strong':'p');el.textContent=text;panel.append(el);});panel.hidden=false;
+  }
   function say(msg, err) {
     statusEl.textContent = msg; statusEl.className = 'status' + (err ? ' err' : '');
     formStatus.textContent = msg; formStatus.className = 'status' + (err ? ' err' : '');
@@ -43,6 +47,7 @@
   }
 
   function fill(a) {
+    $('editorial-context').hidden=true;
     a = a || { type: 'news', cat: '', league: '', title: '', lede: '', body: [], read: 1 };
     $('type').value = a.type; showType();
     $('cat').value = a.cat || ''; $('league').value = a.league || ''; $('rubric').value = a.rubric || '';
@@ -76,7 +81,7 @@
     var body = $('body').value.split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean);
     var background=$('background').value.split(/\n\s*\n/).map(function(p){return p.trim();}).filter(Boolean);
     var words = (body.concat(background).join(' ') + ' ' + $('lede').value).split(/\s+/).length;
-    var cur = state.articles[state.cur] || state.reviewDraft || {};
+    var cur = state.reviewDraft || state.articles[state.cur] || {};
     var a = Object.assign({},cur,{
       id: cur.id || slug($('title').value) + '-' + Date.now().toString(36).slice(-4),
       type: type, cat: $('cat').value.trim(), league: $('league').value.trim(), rubric: $('rubric').value,
@@ -168,10 +173,19 @@
   document.addEventListener('editorial-draft',function(e){
     if(!state.revision){say('Подождите загрузки ленты и снова откройте черновик.',true);return;}
     if(formHasText()&&!confirm('Открыть черновик? Несохранённые изменения формы будут заменены.'))return;
-    var existing=state.articles.findIndex(function(a){return a.id===e.detail.id;});
-    if(existing>=0){state.cur=existing;state.reviewDraft=null;fill(state.articles[existing]);}
-    else{state.cur=-1;state.reviewDraft=Object.assign({},e.detail,{origin:'manual'});fill(state.reviewDraft);}
+    var incoming=e.detail.draft||e.detail,existing=state.articles.findIndex(function(a){return a.id===incoming.id;});
+    state.cur=existing;state.reviewDraft=Object.assign({},existing>=0?state.articles[existing]:{},incoming,{origin:'manual'});fill(state.reviewDraft);
+    reviewContext('Черновик из очереди — ещё не опубликован',e.detail.reason,e.detail.review?.action||'Проверьте источник и главный ответ перед сохранением.');
     renderList();$('form').scrollIntoView({block:'start',behavior:'smooth'});say('Черновик открыт. Проверьте источник, главный ответ и медиа. Публикация — только по кнопке «Сохранить на сайт».');
+  });
+  document.addEventListener('editorial-existing',function(e){
+    if(!state.revision){say('Подождите загрузки ленты.',true);return;}
+    var existing=state.articles.findIndex(function(a){return a.id===e.detail.id;});
+    if(existing<0){say('Эта статья уже вышла из текущей ленты. Обновите очередь и откройте ссылку для сравнения.',true);return;}
+    if(formHasText()&&!confirm('Открыть опубликованную статью? Несохранённые изменения формы будут заменены.'))return;
+    state.cur=existing;state.reviewDraft=null;fill(state.articles[existing]);renderList();
+    reviewContext('Редактируется существующая публикация',e.detail.title,'Сверьте новые сведения и дополните статью. После успешного сохранения отдельно уберите повтор из очереди.');
+    $('form').scrollIntoView({block:'start',behavior:'smooth'});say('Открыта существующая статья. Её адрес сохранится после редактирования.');
   });
   $('delete').addEventListener('click', function () {
     if (state.cur < 0) return;
@@ -196,7 +210,7 @@
     if (!state.articles.length && !confirm('В ленте нет ни одной карточки. Сохранить пустую ленту?')) return;
     $('save').disabled=true;
     api('/api/save', { site: state.site, articles: state.articles, revision:state.revision })
-      .then(function (r) { state.revision=r.revision;(r.resolvedReviews||[]).forEach(function(id){state.articles.forEach(function(a){if(a.editorialReviewId===id)delete a.editorialReviewId;});});document.dispatchEvent(new Event('editorial-published'));say('Сохранено: ' + r.count + ' карточек. '+(r.published?'Отправлено на сайт.':'Обновите локальную страницу сайта.')); })
+      .then(function (r) { state.revision=r.revision;$('editorial-context').hidden=true;(r.resolvedReviews||[]).forEach(function(id){state.articles.forEach(function(a){if(a.editorialReviewId===id)delete a.editorialReviewId;});});document.dispatchEvent(new Event('editorial-published'));say('Сохранено: ' + r.count + ' карточек. '+(r.published?'Отправлено на сайт.':'Обновите локальную страницу сайта.')); })
       .catch(function (e) { say(e.message, true); }).finally(function(){$('save').disabled=false;});
   });
 
