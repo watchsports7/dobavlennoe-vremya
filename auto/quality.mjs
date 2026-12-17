@@ -172,6 +172,27 @@ export function editorialIssue(out){
  if(/подтвержденных [а-я ]+ в тексте нет/u.test(text))return 'служебный текст вместо новости';
  return '';
 }
+export function editorialPlacementIssue(out,item){
+ const kind=requiredFacts(item).kind;
+ if(kind==='contract'){
+  const date=Date.parse(item.date||item.sourcePublished||''),eventYear=Number.isFinite(date)?new Date(date).getUTCFullYear():null;
+  for(const paragraph of out.body||[]){
+   const text=normalize(paragraph);
+   if(!/перешел|перешла|перебрал[а-я]*|присоединил[а-я]*/u.test(text))continue;
+   const years=[...text.matchAll(/(?:^|[^0-9])(20\d{2})(?=$|[^0-9])/gu)].map(m=>Number(m[1]));
+   if(/ранее|прежде|до этого/u.test(text)||eventYear&&years.some(year=>year<eventYear))return 'структура: историю прежнего перехода перенеси из body в background; если абзац смешанный, отдели текущие подробности';
+  }
+ }
+ if(kind==='injury'){
+  for(const paragraph of [...(out.body||[]),...(out.background||[])]){
+   const text=normalize(paragraph);
+   const table=/турнирн[а-я]* таблиц|(?:занимает|идет|располагается)[^.!?]{0,60}(?:перв|втор|трет|четверт|пят|шест|седьм|восьм|девят|десят|\d+)[а-я]* мест|отста[а-я]*[^.!?]{0,60}на \d+ очк/u.test(text);
+   const relation=/из-за (?:травм|поврежд|отсутств)|без (?:него|футболиста|игрока)|восстановлен|возвращени|пропуст/u.test(text);
+   if(table&&!relation)return 'структура: убери текущую турнирную таблицу без связи с травмой; не заполняй ею background, допустим пустой массив';
+  }
+ }
+ return '';
+}
 export function validateCard(out,item){
  if(!out||out.skip)return 'skip: '+(out?.reason||'не подходит');
  if(!types.includes(out.type)||!cats.includes(out.cat))return 'неверный type/cat';
@@ -179,7 +200,7 @@ export function validateCard(out,item){
  if(!Array.isArray(out.body)||out.body.length>4||out.body.some(s=>typeof s!=='string'||!s.trim()||s.length>700))return 'неверный текст';
  if(out.background!==undefined&&(!Array.isArray(out.background)||out.background.length>2||out.background.some(s=>typeof s!=='string'||!s.trim()||s.length>700)))return 'неверный бэкграунд';
  if(/^(?:стало известно|стал известен|стала известна|вот кто|шок|сенсация|названо имя)(?:\s|:|!|$)/iu.test(out.title.trim()))return 'заголовок скрывает событие';
- const editorial=sourceQualityIssue(item)||editorialIssue(out);if(editorial)return editorial;
+ const editorial=sourceQualityIssue(item)||editorialIssue(out)||editorialPlacementIssue(out,item);if(editorial)return editorial;
  const missing=missingRequiredFact(out,item);if(missing)return missing;
  const src=normalize(item.title+' '+item.text);
  const match=out.type==='match'&&out.match?{home:out.match.home,away:out.match.away,hs:out.match.hs,as:out.match.as,min:out.match.min}:null;

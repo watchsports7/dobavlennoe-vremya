@@ -11,6 +11,33 @@ import {articlePage} from '../auto/build-pages.mjs';
 import {previewRewrite} from '../auto/preview-rewrite.mjs';
 import '../reading.js';
 
+test('A historical transfer in contract body must be separated before an approving fact-check can accept the draft',async()=>{
+ const history='Иван Петров перешёл в клуб из «Севера» летом 2023 года.';
+ const current='В этом сезоне Петров провёл 12 матчей.';
+ const source={title:'Клуб продлил контракт с Иваном Петровым до 2030 года',date:'2026-12-17',text:'Клуб продлил контракт с Иваном Петровым до 2030 года. '+history+' '+current};
+ const base={skip:false,type:'news',cat:'Новости',title:source.title,lede:'Клуб продлил контракт с Иваном Петровым до 2030 года.',body:[history,current],background:[]};
+ assert.match(validateCard(base,source),/историю прежнего перехода/);
+ let calls=0,checks=0;const notes=[];
+ const rewrite=createRewriter({ask:async input=>{notes.push(input.note);return ++calls===1?structuredClone(base):{...base,body:[current],background:[history]};},verify:async()=>{checks++;return {supported:true,complete:true};}});
+ const out=await rewrite(source);assert.equal(out.skip,false);assert.deepEqual(out.body,[current]);assert.deepEqual(out.background,[history]);assert.equal(calls,2);assert.equal(checks,1);assert.match(notes[1],/перенеси из body в background/);
+ // A transfer in the actual event year is not automatically a historical one.
+ assert.ok(!validateCard({...base,body:[history.replace('2023','2026')]},{...source,text:source.text+' 2026.'}).includes('историю прежнего перехода'));
+});
+
+test('An unrelated live league table in an injury draft cannot pass solely on model approval',async()=>{
+ const table='Клуб занимает второе место в турнирной таблице с 40 очками.';
+ const source={title:'Иван Петров получил травму колена',text:'Иван Петров получил растяжение связки колена. Обследование подтвердило травму. '+table};
+ const base={skip:false,type:'injury',cat:'Травма',title:source.title,lede:'Иван Петров получил растяжение связки колена.',body:['Обследование подтвердило травму.'],background:[table]};
+ assert.match(validateCard(base,source),/турнирную таблицу/);
+ assert.match(validateCard({...base,body:[table],background:[]},source),/турнирную таблицу/);
+ let checks=0;
+ const rewrite=createRewriter({ask:async()=>structuredClone(base),verify:async()=>{checks++;return {supported:true,complete:true};}});
+ const result=await rewrite(source);assert.equal(result.skip,true);assert.equal(checks,0);assert.match(result.reason,/турнирную таблицу/);
+ const history='Ранее Петров восстанавливался после повреждения колена.';
+ assert.equal(validateCard({...base,background:[history]},{...source,text:source.text+' '+history}),'');
+ assert.equal(validateCard({...base,background:[]},source),'');
+});
+
 const item={title:'Зенит продлил контракт с Иваном Петровым до 2029 года',text:'Зенит продлил контракт с Иваном Петровым до 2029 года. Прежний договор истекал в 2027 году. Петров выступает за Зенит с 2024 года.',source:'Тест',link:'https://www.sport-express.ru/football/news/test-contract-12345/'};
 const draft={skip:false,type:'news',cat:'Новости',league:'РПЛ',title:item.title,lede:'Иван Петров подписал новый контракт с Зенитом до 2029 года.',body:['Прежний договор истекал в 2027 году.'],background:['Петров выступает за Зенит с 2024 года.']};
 
