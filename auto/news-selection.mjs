@@ -1,6 +1,7 @@
 // Editorial value is assessed before rewriting; a high score is not fact verification.
 import {requiredFacts,needsAnswer} from './required-facts.mjs';
 import {normalize,duplicateOf,contractUpdateOf,injuryEventOf} from './quality.mjs';
+export function sensitiveReason(item){return /допинг|антидопинг|положительн[а-я]*\s+проб|обвин[а-я]*\s+(?:в\s+)?(?:насили|изнасил|мошеннич)|(?:^|[^а-яa-z])арест[а-я]*(?=$|[^а-яa-z])|уголовн[а-я]*\s+дел/u.test(normalize(item.title+' '+item.text))?'Чувствительное сообщение: нужны проверка первичного решения, точная формулировка и согласование редактора':'';}
 export function reviewContractUpdate(row,recent=[]){
  if(row.assessment.action!=='publish')return row.assessment;
  const previous=contractUpdateOf(row.item,recent);
@@ -56,9 +57,9 @@ export function editorialSelection(items,ratings,config={}){
   const item=known.get(rating.id),score=rating.importance*20+rating.novelty*10+rating.usefulness*10;
   let action=rating.action;
   if(score<(config.minScore??60)||rating.importance<2||rating.novelty===0||rating.usefulness===0)action='skip';
-  else if(action==='publish'&&(rating.event==='interview'||needsAnswer(item)&&!item.primary||rumor(item.title+' '+item.text)))action=config.reviewSensitive===false?'publish':'review';
+  else if(action==='publish'&&(sensitiveReason(item)||rating.event==='interview'||needsAnswer(item)&&!item.primary||rumor(item.title+' '+item.text)))action=config.reviewSensitive===false?'publish':'review';
   const bonus=(item.rubric===(config.focusRubric||'Россия')?(config.focusBonus??8):0)+(item.primary?3:0);
-  rows.push({item,assessment:{...rating,score,rank:score+bonus,action}});
+  rows.push({item,assessment:{...rating,score,rank:score+bonus,action,...(action==='review'&&sensitiveReason(item)?{reason:sensitiveReason(item)}:{})}});
  }
  for(const [id,item] of known)if(!seen.has(id))rows.push({item,assessment:{id,importance:0,novelty:0,usefulness:0,score:0,rank:0,event:'other',action:'skip',reason:'Модель не вернула оценку; автоматическая публикация запрещена'}});
  return rows.sort((a,b)=>b.assessment.importance-a.assessment.importance||b.assessment.rank-a.assessment.rank||Date.parse(b.item.date)-Date.parse(a.item.date));

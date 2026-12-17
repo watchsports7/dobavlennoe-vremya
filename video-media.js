@@ -7,6 +7,6 @@
   if(article.videoUnavailable)return '';
   return /^assets\/video\/telegram-[A-Za-z0-9_-]+-\d+\.mp4$/.test(article.clip||'')?article.clip:mediaUrl(article.stream)||'';
  }
- function visible(article){return !article.supersededBy&&(article.type!=='telegram'||!!telegramSource(article));}
+ function visible(article){return article.publicationStatus!=='review'&&!article.supersededBy&&(article.type!=='telegram'||!!telegramSource(article));}
  root.F90Video={mediaUrl:mediaUrl,telegramSource:telegramSource,visible:visible};
 })(typeof window!=='undefined'?window:globalThis);

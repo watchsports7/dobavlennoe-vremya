@@ -21,6 +21,7 @@ const https=s=>{try{return new URL(s).protocol==='https:';}catch{return false;}}
 export function articlePage(a,related=[],clubs=[],canonicalArticle){
  if(!/^[a-zA-Z0-9_-]+$/.test(a.id))throw Error('Недопустимый ID статьи');
  const url=BASE+articlePath(canonicalArticle||(/^[a-zA-Z0-9_-]+$/.test(a.supersededBy||'')?{id:a.supersededBy}:a));
+ if(a.publicationStatus==='review')return `<!-- f90-generated --><!doctype html><html lang="ru"><head><meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, follow"><title>Материал на проверке — Футбол 90+</title><link rel="canonical" href="${url}"><link rel="stylesheet" href="news.css"></head><body><header><a class="brand" href="./">Футбол <b>90+</b></a></header><main><h1>Материал на редакционной проверке</h1><p>Публикация временно снята для проверки сведений.</p><p><a href="news/">Перейти к другим новостям</a></p></main></body></html>`;
  const correction='mailto:jekator@mail.ru?subject='+encodeURIComponent('Ошибка в новости: '+String(a.title).replace(/[\r\n]/g,' '))+'&body='+encodeURIComponent('Ссылка на материал: '+url+'\n\nЧто нужно исправить:\n\nПодтверждающий источник (если есть):');
  const image=a.photo?.src||(a.img?'assets/img/'+a.img+'-960.webp':a.poster);
  const imageUrl=image&&(https(image)?image:/^assets\/[a-zA-Z0-9_./-]+$/.test(image)?new URL(image,BASE).href:null);

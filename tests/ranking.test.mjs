@@ -41,3 +41,13 @@ test('The ranking planner uses the existing Yandex provider with a structured li
  const failed=createRankingPlanner(config,{apiKey:'synthetic-only',fetchImpl:async()=>Response.json({result:{alternatives:[{status:'ALTERNATIVE_STATUS_TRUNCATED_FINAL',message:{text:'{}'}}],usage:{}}})});
  await assert.rejects(()=>failed(source),/не завершена/);
 });
+
+test('Confirmed football mononyms are valid; rankings of price changes require both new value and movement',()=>{
+ const source={title:'Transfermarkt назвал топ-3 самых подешевевших игроков',text:'Вендел и Нино потеряли по 3 млн евро, новая оценка обоих — 12 млн евро. Иван Петров подешевел на 2 млн евро и теперь стоит 10 млн евро.'};
+ const evidence=source.text;
+ const brief={available:true,rows:[{name:'Вендел',value:'12 млн евро',change:'3 млн евро',evidence},{name:'Нино',value:'12 млн евро',change:'3 млн евро',evidence},{name:'Иван Петров',value:'10 млн евро',change:'2 млн евро',evidence}]};
+ assert.equal(rankingBriefIssue(brief,source),'');assert.equal(rankingSpec(source).metric,'decrease');
+ const card={title:source.title,lede:'Вендел и Нино возглавили список.',body:['Вендел и Нино — по 12 млн евро, снижение на 3 млн евро у каждого.','Иван Петров — 10 млн евро, снижение на 2 млн евро.']};
+ assert.equal(missingRankingFact(card,{...source,rankingBrief:brief}),'');assert.match(missingRankingFact({...card,body:['Вендел и Нино — по 12 млн евро.','Иван Петров — 10 млн евро.']},{...source,rankingBrief:brief}),/изменение стоимости/);
+ assert.match(rankingBriefIssue({...brief,rows:brief.rows.map(({change,...r})=>r)},source),/изменение стоимости/);
+});

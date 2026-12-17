@@ -10,7 +10,7 @@ import {EDITORIAL_SYSTEM,createRewriter} from './rewrite.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 
 export async function previewRewrite(article,config,options={}){
- const readSource=createSourceReader(options);
+ const readSource=options.readSource||createSourceReader(options);
  let source=await readSource({title:article.sourceSnapshot?.title||article.title,text:article.sourceSnapshot?.text||article.lede,source:article.src.name,link:article.src.url,rubric:article.rubric,date:article.sourcePublished||article.added,primary:article.primarySource===true,cats:article.sourceSnapshot?.cats||[]});
  if(config.research?.enabled){
   const candidates=options.researchCandidates||await readResearchFeeds(config,options);
