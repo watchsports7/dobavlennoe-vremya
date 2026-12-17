@@ -1,5 +1,145 @@
 [
   {
+    "id": "qd0ba7b4aa070c33c4992",
+    "receivedAt": "2026-12-17T14:43:13.996Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744282-vasko-da-gama-proyavlyaet-interes-k-zaschitniku-krasnodara-murito.html",
+      "published": "2026-12-17T14:35:32.000Z"
+    },
+    "teaser": "«Васко да Гама» следит за центральным защитником «Краснодара» Витором Торменой.",
+    "reason": "Интерес к игроку, потенциальный трансфер",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n5",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Интерес к игроку, потенциальный трансфер",
+      "usefulness": 2,
+      "score": 70,
+      "rank": 78
+    },
+    "draft": {
+      "id": "arnvva8-f0yz",
+      "type": "news",
+      "cat": "Слух",
+      "rubric": "Россия",
+      "league": "Россия",
+      "title": "«Васко да Гама» интересуется защитником «Краснодара» Витором Торменой",
+      "lede": "Бразильский клуб «Васко да Гама» следит за центральным защитником «Краснодара» Витором Торменой.",
+      "read": 1,
+      "body": [
+        "По информации источника, «Васко да Гама» проявляет интерес к игроку «Краснодара»."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6744282-vasko-da-gama-proyavlyaet-interes-k-zaschitniku-krasnodara-murito.html"
+      },
+      "added": "2026-12-17T14:43:13.978Z",
+      "sourcePublished": "2026-12-17T14:35:32.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 70
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "«Васко да Гама» проявляет интерес к защитнику «Краснодара» — Мурито",
+        "text": "«Васко да Гама» следит за центральным защитником «Краснодара» Витором Торменой.",
+        "cats": [
+          "Футбол",
+          "РПЛ",
+          "Южная Америка",
+          "ФК Краснодар",
+          "Васко да Гама",
+          "Витор Тормена",
+          "news",
+          "breaking"
+        ]
+      },
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6744282-vasko-da-gama-proyavlyaet-interes-k-zaschitniku-krasnodara-murito.html",
+        "checkedAt": "2026-12-17T14:43:11.327Z",
+        "hash": "d1fa3746856e8f14964114dfdd9fd51680fd785333709d640f9739eaef7a19f8"
+      },
+      "editorialReviewId": "qd0ba7b4aa070c33c4992"
+    }
+  },
+  {
+    "id": "qe7453d5689ee32355e53",
+    "receivedAt": "2026-12-17T14:43:11.308Z",
+    "kind": "news",
+    "source": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744216-v-ispanii-ograbili-dom-zaschitnika-barselony-footmercato.html",
+      "published": "2026-12-17T13:47:22.000Z"
+    },
+    "teaser": "Дом французского защитника каталонской «Барселоны» Жюля Кунде был ограблен, сообщает Footmercato в социальной сети X. По данным источника, несмотря на систему видеонаблюдения и круглосуточную охрану, нескольким людям удалось проникнуть в жильё футболиста и похитить несколько предметов.",
+    "reason": "Ограбление дома футболиста",
+    "assessment": {
+      "action": "review",
+      "event": "other",
+      "id": "n17",
+      "importance": 2,
+      "novelty": 2,
+      "reason": "Ограбление дома футболиста",
+      "usefulness": 2,
+      "score": 80,
+      "rank": 80
+    },
+    "draft": {
+      "id": "arm5xcg-ozwq",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Испания",
+      "league": "Испания",
+      "title": "Дом защитника «Барселоны» Жюля Кунде ограблен",
+      "lede": "Дом французского защитника каталонской «Барселоны» Жюля Кунде был ограблен, несмотря на систему видеонаблюдения и круглосуточную охрану.",
+      "read": 1,
+      "body": [
+        "По данным Footmercato, нескольким людям удалось проникнуть в жильё футболиста и похитить несколько предметов."
+      ],
+      "background": [],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Чемпионат",
+        "url": "https://www.championat.com/football/news-6744216-v-ispanii-ograbili-dom-zaschitnika-barselony-footmercato.html"
+      },
+      "added": "2026-12-17T14:43:11.283Z",
+      "sourcePublished": "2026-12-17T13:47:22.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 80
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "В Испании ограбили дом защитника «Барселоны» — Footmercato",
+        "text": "Дом французского защитника каталонской «Барселоны» Жюля Кунде был ограблен, сообщает Footmercato в социальной сети X. По данным источника, несмотря на систему видеонаблюдения и круглосуточную охрану, нескольким людям удалось проникнуть в жильё футболиста и похитить несколько предметов.",
+        "cats": [
+          "Футбол",
+          "Испания",
+          "ФК Барселона",
+          "Жюль Кунде",
+          "news",
+          "breaking"
+        ]
+      },
+      "sourceProof": {
+        "kind": "feed",
+        "url": "https://www.championat.com/football/news-6744216-v-ispanii-ograbili-dom-zaschitnika-barselony-footmercato.html",
+        "checkedAt": "2026-12-17T14:43:01.566Z",
+        "hash": "0400e0180abf954fc28a9e1add395d9318be4356c4f462001450fabc1e3d8b74"
+      },
+      "editorialReviewId": "qe7453d5689ee32355e53"
+    }
+  },
+  {
     "id": "q13c534ebee0421a83e93",
     "receivedAt": "2026-12-17T14:12:06.473Z",
     "kind": "news",

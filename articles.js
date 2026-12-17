@@ -5,6 +5,47 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "arnibmo-1mga",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Лига чемпионов",
+    "league": "Лига чемпионов",
+    "title": "«Бавария» отказалась от подписания Роберта Левандовского",
+    "lede": "Руководство «Баварии» рассматривало возможность подписания Роберта Левандовского в январе, но в итоге отказалось от этой идеи.",
+    "read": 1,
+    "body": [
+      "Роберт Левандовский, бывший нападающий «Баварии», сейчас выступающий за «Чикаго Файр» в МЛС, выражал готовность вернуться в мюнхенский клуб на фоне большого количества травм.",
+      "В данный момент «Бавария» занимает четвёртое место в Бундеслиге и восемнадцатое в общей таблице Лиги чемпионов."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Sports.ru",
+      "url": "https://www.sports.ru/football/1117474684-bavariya-rassmatrivala-podpisanie-levandovskogo-zimoj-no-v-itoge-otkaz.html"
+    },
+    "added": "2026-12-17T14:43:01.518Z",
+    "sourcePublished": "2026-12-17T14:25:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Бавария» рассматривала подписание Левандовского зимой, но в итоге отказалась от форварда. Поляк заявлял, что готов вернуться в клуб (Bild)",
+      "text": "«Бавария» не подпишет Роберта Левандовского в январе. Ранее бывший нападающий мюнхенского клуба, выступающий за « Чикаго Файр » в МЛС , выразил готовность вернуться в «Баварию» на фоне большого количества травм. По информации Bild, руководство «Баварии» обсуждало возможность подписания Левандовского",
+      "cats": [
+        "Футбол"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.sports.ru/football/1117474684-bavariya-rassmatrivala-podpisanie-levandovskogo-zimoj-no-v-itoge-otkaz.html",
+      "checkedAt": "2026-12-17T14:42:52.274Z",
+      "hash": "4c4dcb9e6247d93cc7417169f62ed991d293d9094e381e3db31b7c272577630d"
+    }
+  },
+  {
     "id": "arlwgao-ou6r",
     "type": "news",
     "cat": "Новости",
@@ -1429,7 +1470,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-17T13:12:31.343Z",
+    "videoCheckedAt": "2026-12-17T14:43:14.003Z",
     "videoUnavailable": true,
     "videoIssue": "source-unavailable"
   },
