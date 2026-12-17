@@ -1,5 +1,111 @@
 [
   {
+    "id": "q40e0c64da2d502f89d17",
+    "receivedAt": "2026-12-17T07:11:44.018Z",
+    "kind": "news",
+    "source": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/transfers/news/the-independent-manchester-yunayted-hochet-podpisat-zaschitnika-borussii-shlotterbeka-2487139/",
+      "published": "2026-12-17T04:02:00.000Z"
+    },
+    "teaser": "«Манчестер Юнайтед» рассматривает приобретение спортивных прав на защитника дортмундской «Боруссии» Нико Шлоттербека в качестве приоритетной цели на январское трансферное окно, сообщает The Independent.",
+    "reason": "Новости о возможном трансфере Шлоттербека",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n8",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Новости о возможном трансфере Шлоттербека",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 60
+    },
+    "draft": {
+      "id": "ar1951c-dl29",
+      "type": "news",
+      "cat": "Слух",
+      "rubric": "Англия",
+      "league": "Англия",
+      "title": "«Манчестер Юнайтед» интересуется защитником «Боруссии» Шлоттербеком",
+      "lede": "По сообщению The Independent, «Манчестер Юнайтед» рассматривает возможность приобретения защитника дортмундской «Боруссии» Нико Шлоттербека за 72 миллиона евро.",
+      "read": 1,
+      "body": [
+        "«Манчестер Юнайтед» рассматривает приобретение спортивных прав на защитника дортмундской «Боруссии» Нико Шлоттербека в качестве приоритетной цели на январское трансферное окно. Сам Шлоттербек заинтересован в переходе на «Олд Траффорд». В случае неудачи с ним «Юнайтед» может вернуться к кандидатуре Нейтана Коллинза из «Брентфорда», однако лондонский клуб не намерен продавать игрока в середине сезона."
+      ],
+      "background": [
+        "Шлоттербек играет за «Боруссию» с июля 2022 года, его контракт рассчитан до 30 июня 2031 года. В сезоне-2026/27 в 17 матчах защитник забил 1 гол. Transfermarkt оценивает трансферную стоимость игрока в 55 миллионов евро."
+      ],
+      "editorialVersion": 2,
+      "src": {
+        "name": "Спорт-Экспресс",
+        "url": "https://www.sport-express.ru/football/transfers/news/the-independent-manchester-yunayted-hochet-podpisat-zaschitnika-borussii-shlotterbeka-2487139/"
+      },
+      "added": "2026-12-17T07:11:43.993Z",
+      "sourcePublished": "2026-12-17T04:02:00.000Z",
+      "origin": "auto",
+      "editorialPriority": {
+        "importance": 2,
+        "score": 60
+      },
+      "primarySource": false,
+      "sourceSnapshot": {
+        "title": "The Independent: «Манчестер Юнайтед» хочет подписать защитника «Боруссии» Шлоттербека",
+        "text": "«Манчестер Юнайтед» рассматривает приобретение спортивных прав на защитника дортмундской «Боруссии» Нико Шлоттербека в качестве приоритетной цели на январское трансферное окно, сообщает The Independent.",
+        "cats": [
+          "Футбол - Трансферы"
+        ]
+      },
+      "sourceProof": {
+        "kind": "article",
+        "url": "https://www.sport-express.ru/football/transfers/news/the-independent-manchester-yunayted-hochet-podpisat-zaschitnika-borussii-shlotterbeka-2487139/",
+        "checkedAt": "2026-12-17T07:11:34.616Z",
+        "hash": "bc263282eb830dd057397132ac3dfda8b645c95713b7a1d441e651c536768a0c"
+      },
+      "editorialReviewId": "q40e0c64da2d502f89d17"
+    }
+  },
+  {
+    "id": "q56b2896d966ba5ae4697",
+    "receivedAt": "2026-12-17T07:11:34.138Z",
+    "kind": "news",
+    "source": {
+      "name": "Soccer.ru",
+      "url": "https://www.soccer.ru/news/1445012/shlotterbek-niko-manchester-yunayted",
+      "published": "2026-12-17T06:53:08.000Z"
+    },
+    "teaser": "\nЗащитник дортмундской «Боруссии» Нико Шлоттербек заинтересован в продолжении карьеры в «Манчестер Юнайтед», несмотря на то что манкунианцы занимают 19-е место в турнирной таблице АПЛ. По информации источника, на фоне кадровых проблем команды усиление центра обороны стало одной из приоритетных задач английского клуба в зимнее трансферное окно. Дортмундцы рассчитывают получить за 27-летнего футболиста около 60 млн фунтов стерлингов. При этом в кон",
+    "reason": "Нужно проверить и дописать: skip: проверка фактов: пустой или слишком длинный заголовок/анонс",
+    "assessment": {
+      "action": "review",
+      "event": "transfer",
+      "id": "n5",
+      "importance": 2,
+      "novelty": 1,
+      "reason": "Слухи о возможном переходе Шлоттербека в МЮ",
+      "usefulness": 1,
+      "score": 60,
+      "rank": 60
+    },
+    "draft": {
+      "id": "review-7swqe0",
+      "type": "news",
+      "cat": "Новости",
+      "rubric": "Англия",
+      "league": "Англия",
+      "title": "Шлоттербек готов рассмотреть переход в МЮ, несмотря на угрозу вылета из АПЛ",
+      "lede": "",
+      "body": [],
+      "background": [],
+      "src": {
+        "name": "Soccer.ru",
+        "url": "https://www.soccer.ru/news/1445012/shlotterbek-niko-manchester-yunayted"
+      },
+      "origin": "manual",
+      "editorialReviewId": "q56b2896d966ba5ae4697"
+    }
+  },
+  {
     "id": "q7ab9e305a51dffd915cd",
     "receivedAt": "2026-12-17T06:42:49.523Z",
     "kind": "news",

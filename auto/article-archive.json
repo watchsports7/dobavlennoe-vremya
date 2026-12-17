@@ -1,5 +1,78 @@
 [
   {
+    "id": "ar7m5mw-ivug",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Лига конференций",
+    "league": "Лига конференций",
+    "title": "Матчи шестого тура Лиги конференций УЕФА — 2026/2027 пройдут 17 декабря",
+    "lede": "Сегодня, 17 декабря, запланированы игры шестого тура общего этапа Лиги конференций УЕФА сезона 2026/2027.",
+    "read": 1,
+    "body": [
+      "Сегодня состоятся матчи шестого тура общего этапа Лиги конференций УЕФА."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6743594-raspisanie-matchej-ligi-konferencij-2026-2027-po-futbolu-na-17-dekabrya.html"
+    },
+    "added": "2026-12-17T07:11:25.111Z",
+    "sourcePublished": "2026-12-17T07:00:05.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Расписание матчей Лиги конференций — 2026/2027 по футболу на 17 декабря",
+      "text": "Сегодня, 17 декабря, пройдут матчи 6-го тура общего этапа Лиги конференций УЕФА сезона-2026/2027.",
+      "cats": [
+        "Футбол",
+        "Лига конференций",
+        "ФК Монако",
+        "ФК Аталанта",
+        "ФК Аякс",
+        "ФК Брайтон энд Хоув Альбион",
+        "ФК Хетафе",
+        "ФК Црвена Звезда",
+        "ФК Кайрат",
+        "Фрайбург",
+        "ФК Брага",
+        "ФК Копенгаген",
+        "Трабзонспор",
+        "ФК Твенте",
+        "ФК Панатинаикос",
+        "Гент",
+        "Хайдук",
+        "Мидтьюлланн",
+        "Норшелланн",
+        "ФК ЦСКА София",
+        "Тун",
+        "ФК Пафос",
+        "Хартс",
+        "Бранн",
+        "Рига",
+        "ФК КуПС",
+        "ФК Лугано",
+        "ФК Линкольн",
+        "Эгнатия",
+        "ФК Мьельбю",
+        "Борац Баня-Лука",
+        "Сент-Трюйден",
+        "ФК Иберия 1999",
+        "news"
+      ]
+    },
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6743594-raspisanie-matchej-ligi-konferencij-2026-2027-po-futbolu-na-17-dekabrya.html",
+      "checkedAt": "2026-12-17T07:11:22.251Z",
+      "hash": "fa69b8ea5b6f93980326f4246081e6e089b0daf2a2c210a0f5bbb6d69af90539"
+    }
+  },
+  {
     "id": "ar6boso-z0dw",
     "type": "news",
     "cat": "Новости",
@@ -1185,7 +1258,7 @@
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jMzZjamdxnXJNDP6wwuPYSozJvNRs7j5JHfUZfQbqKihZndzk0rSDqmJN7nUZ4iJ4R2g7wobfVkzq132jaxY97-c8UYpDiY9BSJ0d71P0l7mqTDWhEhLrFXSYUGFh_Owg-MQgJ-S8_xvIn-pzx1W-M2WgKvGZgPI9W9rZTw-Ct7aoBx0RweTaEq6axdthr1y6cHagPzBZVf_HHPSTU8pb9BknLcUtMIaiCIPnGNytvNIJhV326fAd33qC0lcShOVGDw4mOcDXD9zchcZhQJhuBvNuyh5SkP7dKjuiMQT-w1oDiKQ2toPLWUGWox64wqLmIhKYKE1L9jSM2NQPYg-Yg",
     "posterUpdated": "2026-12-16T13:11:13.622Z",
-    "videoCheckedAt": "2026-12-17T05:42:51.149Z",
+    "videoCheckedAt": "2026-12-17T07:11:44.020Z",
     "videoUnavailable": true,
     "videoIssue": "source-unavailable"
   },
