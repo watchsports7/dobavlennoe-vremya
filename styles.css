@@ -381,7 +381,7 @@ a { color: inherit; }
 .article-guide{margin:24px 0;padding:16px;border:1px solid #7e8f634d;border-radius:9px;background:#82954d0d}.article-guide>span{display:block;margin-bottom:7px;font-size:11px;letter-spacing:.06em;color:inherit;opacity:.72}.article-guide a{display:block;color:inherit;font-size:15px;line-height:1.5;text-underline-offset:3px;overflow-wrap:anywhere}
 
 /* Empty selections remain below the toolbar, including short desktop windows. */
-.end{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:var(--feed-top,210px) 24px 24px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.end{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:var(--feed-top,210px) 24px 24px;overflow-y:auto;overscroll-behavior-y:auto;scrollbar-width:thin}
 .end__content{flex:none;margin:auto 0;padding:24px 0;overflow-wrap:anywhere}
 .end__eyebrow{display:block;margin-bottom:12px;color:var(--lime);font:600 11px/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase}
 .end h2{font:600 clamp(27px,4vw,36px)/1.15 var(--head);text-transform:none;margin:0 0 16px;overflow-wrap:anywhere}
@@ -390,7 +390,7 @@ a { color: inherit; }
 .end__archive{font-size:13px;color:var(--lime);text-underline-offset:4px}
 .end__links{display:flex;flex:none;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
 .end__links .credit-link{padding:0;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
-.card__text{max-height:max(96px,calc(100dvh - var(--analytics-space,0px) - var(--feed-top,210px) - 48px));min-height:0;overflow-y:auto;overflow-wrap:anywhere;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#647156 transparent}
+.card__text{max-height:max(96px,calc(100dvh - var(--analytics-space,0px) - var(--feed-top,210px) - 48px));min-height:0;overflow-y:auto;overflow-wrap:anywhere;overscroll-behavior-y:auto;scrollbar-width:thin;scrollbar-color:#647156 transparent}
 .card--data .card__text{justify-content:flex-start}.card--data .card__text>*{flex-shrink:0}
 .score,.move,.game{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.team,.move>div,.game__t,.lgc__h,.lgc__a{min-width:0;overflow-wrap:anywhere}
 .side__item{min-width:0}.side__t,.side__m{min-width:0;overflow-wrap:anywhere}
