@@ -1,5 +1,54 @@
 [
   {
+    "id": "atk3vy8-9evh",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "Эндрик останется в «Реале»",
+    "lede": "Мадридский «Реал» не намерен продавать нападающего Эндрика в «Милан» за € 80 млн",
+    "read": 1,
+    "body": [
+      "По информации Marca, «Реал» отклонил предложение «Милана» о трансфере Эндрика за € 80 млн."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6746218-mourinyu-ne-hochet-izmenenij-v-sostave-reala-zimoj-endrik-ostanetsya.html"
+    },
+    "added": "2026-12-18T23:41:59.943Z",
+    "sourcePublished": "2026-12-18T22:25:20.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 70
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Моуринью не хочет изменений в составе «Реала» зимой, Эндрик останется",
+      "text": "Мадридский «Реал» не намерен принимать предложение «Милана» о трансфере нападающего Эндрика за € 80 млн, сообщает Marca.",
+      "cats": [
+        "Футбол",
+        "Испания",
+        "ФК Реал Мадрид",
+        "ФК Милан",
+        "Жозе Моуринью",
+        "Эндрик",
+        "news",
+        "breaking"
+      ]
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6746218-mourinyu-ne-hochet-izmenenij-v-sostave-reala-zimoj-endrik-ostanetsya.html",
+      "checkedAt": "2026-12-18T23:41:49.222Z",
+      "hash": "c99012c221acc5c752c2d878166b72ba6b3b573ddda1405d1d580516d9bfbeaa"
+    }
+  },
+  {
     "id": "atlmh88-3a17",
     "type": "news",
     "cat": "Новости",

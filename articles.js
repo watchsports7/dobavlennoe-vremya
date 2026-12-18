@@ -5,6 +5,55 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "atk3vy8-9evh",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "Эндрик останется в «Реале»",
+    "lede": "Мадридский «Реал» не намерен продавать нападающего Эндрика в «Милан» за € 80 млн",
+    "read": 1,
+    "body": [
+      "По информации Marca, «Реал» отклонил предложение «Милана» о трансфере Эндрика за € 80 млн."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6746218-mourinyu-ne-hochet-izmenenij-v-sostave-reala-zimoj-endrik-ostanetsya.html"
+    },
+    "added": "2026-12-18T23:41:59.943Z",
+    "sourcePublished": "2026-12-18T22:25:20.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 70
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Моуринью не хочет изменений в составе «Реала» зимой, Эндрик останется",
+      "text": "Мадридский «Реал» не намерен принимать предложение «Милана» о трансфере нападающего Эндрика за € 80 млн, сообщает Marca.",
+      "cats": [
+        "Футбол",
+        "Испания",
+        "ФК Реал Мадрид",
+        "ФК Милан",
+        "Жозе Моуринью",
+        "Эндрик",
+        "news",
+        "breaking"
+      ]
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6746218-mourinyu-ne-hochet-izmenenij-v-sostave-reala-zimoj-endrik-ostanetsya.html",
+      "checkedAt": "2026-12-18T23:41:49.222Z",
+      "hash": "c99012c221acc5c752c2d878166b72ba6b3b573ddda1405d1d580516d9bfbeaa"
+    }
+  },
+  {
     "id": "atlmh88-3a17",
     "type": "news",
     "cat": "Новости",
@@ -5351,52 +5400,5 @@ window.ARTICLES = [
     },
     "competitionId": "rpl",
     "competitionBasis": "source"
-  },
-  {
-    "id": "ap2m3nk-rma1",
-    "type": "news",
-    "cat": "Трансфер",
-    "rubric": "Англия",
-    "league": "Англия",
-    "title": "«Манчестер Юнайтед» интересуется форвардом «Крузейро»",
-    "lede": "«Манчестер Юнайтед» продолжает присматриваться к 24-летнему бразильскому нападающему Кайо Жорже.",
-    "read": 1,
-    "body": [
-      "Бразилец выступает за клуб «Крузейро»."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6741790-manchester-yunajted-nacelilsya-na-odnogo-iz-luchshih-bombardirov-chempionata-brazilii-konur.html"
-    },
-    "added": "2026-12-15T19:11:10.960Z",
-    "sourcePublished": "2026-12-15T19:04:32.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "«Манчестер Юнайтед» нацелился на одного из лучших бомбардиров чемпионата Бразилии — Конур",
-      "text": "«Манчестер Юнайтед» продолжает присматриваться к 24-летнему бразильскому нападающему «Крузейро» Кайо Жорже.",
-      "cats": [
-        "Футбол",
-        "Англия",
-        "Германия",
-        "Южная Америка",
-        "Трансферы",
-        "ФК Манчестер Юнайтед",
-        "ФК Бавария",
-        "ФК Тоттенхэм Хотспур",
-        "ФК Боруссия Дортмунд",
-        "ФК Эвертон",
-        "ФК Ньюкасл Юнайтед",
-        "ФК Астон Вилла",
-        "Сандерленд",
-        "ФК Лидс Юнайтед",
-        "ФК Крузейро",
-        "Серу Гирасси",
-        "Кайо Жорже",
-        "news",
-        "breaking"
-      ]
-    },
-    "competitionId": "epl",
-    "competitionBasis": "rubric"
   }
 ];
