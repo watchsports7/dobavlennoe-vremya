@@ -5,6 +5,48 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "atlmh88-3a17",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "Жоау Канселу дисквалифицирован на два матча",
+    "lede": "Защитник «Барселоны» Жоау Канселу получил красную карточку и дисквалифицирован на два матча Кубка Испании за жест в адрес судьи в игре с «Сарагосой».",
+    "read": 1,
+    "body": [
+      "В матче с «Сарагосой» (3:0) в 1/16 финала Кубка Испании Жоау Канселу продемонстрировал жест «надень очки» в адрес судьи, за что получил красную карточку и был дисквалифицирован."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Soccer.ru",
+      "url": "https://www.soccer.ru/news/1445146/kanselu-zhoau-barselona"
+    },
+    "added": "2026-12-18T23:12:24.355Z",
+    "sourcePublished": "2026-12-18T23:07:47.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Канселу получил двухматчевую дисквалификацию",
+      "text": "Защитник \"Барселоны\" Жоау Канселу сыграет в Кубке Испании не ранее полуфинала. Футболист получил красную карточку в конце игры с «Сарагосой» (3:0) в 1/16 финала. Игрок продемонстрировал жест «надень очки» в адрес судьи. В итоге португальца дисквалифицировали на два матча...",
+      "cats": [
+        "Футбол"
+      ]
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.soccer.ru/news/1445146/kanselu-zhoau-barselona",
+      "checkedAt": "2026-12-18T23:12:21.252Z",
+      "hash": "a0b6d650c2471319fc8f591d694adc86c78ea46a9019134227c803ca45017804"
+    }
+  },
+  {
     "id": "atix0qo-z8w3",
     "type": "match",
     "cat": "Матч",
@@ -4020,7 +4062,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-18T21:41:30.764Z",
+    "videoCheckedAt": "2026-12-18T23:12:24.386Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,
@@ -5356,41 +5398,5 @@ window.ARTICLES = [
     },
     "competitionId": "epl",
     "competitionBasis": "rubric"
-  },
-  {
-    "id": "ap0dek8-f86s",
-    "type": "news",
-    "cat": "Новости",
-    "rubric": "Франция",
-    "league": "Лига 1",
-    "title": "Пресс-служба Лиги 1 отметила игру Сафонова",
-    "lede": "Пресс-служба Лиги 1 вспомнила об игре Матвея Сафонова с «Фламенго» в финале Межконтинентального кубка — 2025",
-    "read": 1,
-    "body": [
-      "Российский вратарь «ПСЖ» Матвей Сафонов отличился в матче с «Фламенго»."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6741730-geroj-kotorogo-malo-kto-zhdal-liga-1-napominala-ob-igre-safonova-v-matche-s-flamengo.html"
-    },
-    "added": "2026-12-15T19:11:18.514Z",
-    "sourcePublished": "2026-12-15T18:01:47.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "«Герой, которого мало кто ждал!» Лига 1 напомнила об игре Сафонова в матче с «Фламенго»",
-      "text": "Пресс-служба Лиги 1 на странице в социальной сети X вспомнила об игре российского вратаря «ПСЖ» Матвея Сафонова с «Фламенго» в финале Межконтинентального кубка — 2025, который состоялся 17 декабря минувшего года.",
-      "cats": [
-        "Футбол",
-        "Франция",
-        "Фото",
-        "ФК ПСЖ",
-        "Матвей Сафонов",
-        "ФК Фламенго",
-        "news",
-        "breaking"
-      ]
-    },
-    "competitionId": "ligue1",
-    "competitionBasis": "explicit"
   }
 ];
