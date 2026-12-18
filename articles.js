@@ -5,6 +5,92 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "asnmh6o-me0u",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Франция",
+    "league": "Франция",
+    "title": "«Милан» ищет замену Эступиньяну: интерес к Нагиду из «Ренна»",
+    "lede": "«Милан» планирует расстаться с Первисом Эступиньяном и рассматривает Махамаду Нагида из «Ренна» в качестве замены. «Ренн» оценивает игрока в почти 20 млн евро.",
+    "read": 1,
+    "body": [
+      "«Милан» намерен подписать левого защитника в январе. Главным кандидатом на замену Эступиньяну является Махамаду Нагида. Французский клуб требует за 21-летнего камерунца чуть менее 20 млн евро, тогда как «Милан» готов предложить 10 млн. В шорт-лист «Милана» также входят Дестини Удоджи из «Тоттенхэма» и Раян Аит-Нури из «Манчестер Сити»."
+    ],
+    "background": [
+      "«Ренн» недавно продлил контракт с Махамаду Нагидой до 2029 года. В последние месяцы за ним следил «Ювентус», а летом интерес к нему проявляли «Манчестер Юнайтед», «Порту» и «Бешикташ»."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Sports.ru",
+      "url": "https://www.sports.ru/football/1117476208-milan-rasstanetsya-s-estupinyanom-zimoj-i-rassmatrivaet-zashhitnika-re.html"
+    },
+    "added": "2026-12-18T07:41:39.899Z",
+    "sourcePublished": "2026-12-18T07:16:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 70
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Милан» расстанется с Эступиньяном зимой и рассматривает защитника «Ренна» Нагида. В шорт-листе также Удоджи и Аит-Нури",
+      "text": "«Милан» намерен подписать левого защитника в январе. «Россонери» планируют расстаться с Первисом Эступиньяном , и главным кандидатом на замену рассматривается Махамаду Нагида из « Ренна ». Французский клуб требует за 21-летнего камерунца чуть менее 20 млн евро, тогда как « Милан » готов предложить 1",
+      "cats": [
+        "Футбол"
+      ]
+    },
+    "competitionId": "ligue1",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.sports.ru/football/1117476208-milan-rasstanetsya-s-estupinyanom-zimoj-i-rassmatrivaet-zashhitnika-re.html",
+      "checkedAt": "2026-12-18T07:41:28.811Z",
+      "hash": "c036465678f64c8bb9ec996cab8f35c084f3d07132de546143796f2f05c365c4"
+    }
+  },
+  {
+    "id": "asnl6w0-ndm1",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "Расписание матчей 17-го тура чемпионата Испании",
+    "lede": "Матчи 17-го тура чемпионата Испании по футболу пройдут с 19 по 21 декабря 2026 года.",
+    "read": 1,
+    "body": [
+      "Центральными встречами станут игры «Барселоны» с «Реал Сосьедад» и «Депортиво» с мадридским «Реалом»."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/spain/news/la-liga-2026-27-raspisanie-matchey-i-translyaciy-17-go-tura-chempionata-ispanii-19-21-dekabrya-2026-goda-2487345/"
+    },
+    "added": "2026-12-18T07:41:43.278Z",
+    "sourcePublished": "2026-12-18T07:15:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 70
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Расписание матчей 17-го тура чемпионата Испании",
+      "text": "«Реал» сыграет с «Депортиво», «Барселона» примет «Реал Сосьедад».",
+      "cats": [
+        "Футбол - Испания"
+      ]
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/spain/news/la-liga-2026-27-raspisanie-matchey-i-translyaciy-17-go-tura-chempionata-ispanii-19-21-dekabrya-2026-goda-2487345/",
+      "checkedAt": "2026-12-18T07:41:40.823Z",
+      "hash": "138d923bc7c96fa46c02e38f8541c4c72fb9866f9b3f59355fd5e83ceb00f7ed"
+    }
+  },
+  {
     "id": "asn9m80-port",
     "type": "news",
     "cat": "Новости",
@@ -4962,72 +5048,6 @@ window.ARTICLES = [
     "sourcePublished": "2026-12-14T15:01:00.000Z",
     "origin": "auto",
     "competitionId": "bundesliga",
-    "competitionBasis": "explicit"
-  },
-  {
-    "id": "andjnd4-voni",
-    "type": "news",
-    "cat": "Судейство",
-    "league": "РПЛ",
-    "rubric": "Россия",
-    "title": "Фролов назначил больше всех пенальти в чемпионате России",
-    "lede": "По итогам 17 туров Антон Фролов лидирует по числу назначенных пенальти: восемь в восьми проведённых матчах.",
-    "read": 1,
-    "body": [
-      "По итогам 17 туров чемпионата России Антон Фролов стал лидером по количеству назначенных пенальти.",
-      "Он восемь раз указывал на 11-метровую отметку, проведя при этом восемь матчей."
-    ],
-    "src": {
-      "name": "Спорт-Экспресс",
-      "url": "https://www.sport-express.ru/football/rfpl/news/frolov-chasche-drugih-sudey-naznachaet-penalti-2486214/"
-    },
-    "added": "2026-12-14T14:59:18.717Z",
-    "sourceSnapshot": {
-      "title": "Фролов чаще других судей назначает пенальти",
-      "text": "По итогам 17 туров чемпионата России лидером по количеству назначенных пенальти стал Антон Фролов, восемь раз указавший на 11-метровую отметку в восьми проведенных матчах.",
-      "cats": [
-        "Футбол - РПЛ"
-      ]
-    },
-    "sourcePublished": "2026-12-14T14:35:01.000Z",
-    "origin": "auto",
-    "competitionId": "rpl",
-    "competitionBasis": "explicit"
-  },
-  {
-    "id": "an2yyw0-rx2p",
-    "type": "news",
-    "cat": "Новости",
-    "league": "РФС",
-    "rubric": "Россия",
-    "title": "Суперкубок России-2027 пройдёт 10 июля: РФС утвердил календарь",
-    "lede": "Бюро исполкома РФС утвердило календарь соревнований на сезон-2027/28. В нём уже есть дата матча за Суперкубок России: 10 июля 2027 года.",
-    "read": 1,
-    "body": [
-      "Бюро исполкома РФС утвердило календарь соревнований на сезон-2027/28.",
-      "Матч за Суперкубок России назначен на 10 июля 2027 года."
-    ],
-    "src": {
-      "name": "Спорт-Экспресс",
-      "url": "https://www.sport-express.ru/football/rus_cup/news/match-za-superkubok-rossii-po-futbolu-sostoitsya-10-iyulya-2027-goda-2486114/"
-    },
-    "added": "2026-12-14T12:11:10.525Z",
-    "photo": {
-      "src": "assets/news/an2yyw0-rx2p-official.webp",
-      "credit": "официальный сайт РФС",
-      "url": "https://www.rfs.ru/news/225737"
-    },
-    "alt": "Фото к материалу на официальном сайте",
-    "sourceSnapshot": {
-      "title": "Матч за Суперкубок России состоится 10 июля 2027 года",
-      "text": "Бюро исполкома Российского футбольного союза (РФС) утвердило календарь соревнований на сезон-2027/28.",
-      "cats": [
-        "Футбол - FONBET Кубок России"
-      ]
-    },
-    "sourcePublished": "2026-12-14T09:39:00.000Z",
-    "origin": "auto",
-    "competitionId": "cup-russia",
     "competitionBasis": "explicit"
   }
 ];

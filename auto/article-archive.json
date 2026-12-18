@@ -1,5 +1,91 @@
 [
   {
+    "id": "asnl6w0-ndm1",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "Расписание матчей 17-го тура чемпионата Испании",
+    "lede": "Матчи 17-го тура чемпионата Испании по футболу пройдут с 19 по 21 декабря 2026 года.",
+    "read": 1,
+    "body": [
+      "Центральными встречами станут игры «Барселоны» с «Реал Сосьедад» и «Депортиво» с мадридским «Реалом»."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/spain/news/la-liga-2026-27-raspisanie-matchey-i-translyaciy-17-go-tura-chempionata-ispanii-19-21-dekabrya-2026-goda-2487345/"
+    },
+    "added": "2026-12-18T07:41:43.278Z",
+    "sourcePublished": "2026-12-18T07:15:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 70
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Расписание матчей 17-го тура чемпионата Испании",
+      "text": "«Реал» сыграет с «Депортиво», «Барселона» примет «Реал Сосьедад».",
+      "cats": [
+        "Футбол - Испания"
+      ]
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/spain/news/la-liga-2026-27-raspisanie-matchey-i-translyaciy-17-go-tura-chempionata-ispanii-19-21-dekabrya-2026-goda-2487345/",
+      "checkedAt": "2026-12-18T07:41:40.823Z",
+      "hash": "138d923bc7c96fa46c02e38f8541c4c72fb9866f9b3f59355fd5e83ceb00f7ed"
+    }
+  },
+  {
+    "id": "asnmh6o-me0u",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Франция",
+    "league": "Франция",
+    "title": "«Милан» ищет замену Эступиньяну: интерес к Нагиду из «Ренна»",
+    "lede": "«Милан» планирует расстаться с Первисом Эступиньяном и рассматривает Махамаду Нагида из «Ренна» в качестве замены. «Ренн» оценивает игрока в почти 20 млн евро.",
+    "read": 1,
+    "body": [
+      "«Милан» намерен подписать левого защитника в январе. Главным кандидатом на замену Эступиньяну является Махамаду Нагида. Французский клуб требует за 21-летнего камерунца чуть менее 20 млн евро, тогда как «Милан» готов предложить 10 млн. В шорт-лист «Милана» также входят Дестини Удоджи из «Тоттенхэма» и Раян Аит-Нури из «Манчестер Сити»."
+    ],
+    "background": [
+      "«Ренн» недавно продлил контракт с Махамаду Нагидой до 2029 года. В последние месяцы за ним следил «Ювентус», а летом интерес к нему проявляли «Манчестер Юнайтед», «Порту» и «Бешикташ»."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Sports.ru",
+      "url": "https://www.sports.ru/football/1117476208-milan-rasstanetsya-s-estupinyanom-zimoj-i-rassmatrivaet-zashhitnika-re.html"
+    },
+    "added": "2026-12-18T07:41:39.899Z",
+    "sourcePublished": "2026-12-18T07:16:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 70
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Милан» расстанется с Эступиньяном зимой и рассматривает защитника «Ренна» Нагида. В шорт-листе также Удоджи и Аит-Нури",
+      "text": "«Милан» намерен подписать левого защитника в январе. «Россонери» планируют расстаться с Первисом Эступиньяном , и главным кандидатом на замену рассматривается Махамаду Нагида из « Ренна ». Французский клуб требует за 21-летнего камерунца чуть менее 20 млн евро, тогда как « Милан » готов предложить 1",
+      "cats": [
+        "Футбол"
+      ]
+    },
+    "competitionId": "ligue1",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.sports.ru/football/1117476208-milan-rasstanetsya-s-estupinyanom-zimoj-i-rassmatrivaet-zashhitnika-re.html",
+      "checkedAt": "2026-12-18T07:41:28.811Z",
+      "hash": "c036465678f64c8bb9ec996cab8f35c084f3d07132de546143796f2f05c365c4"
+    }
+  },
+  {
     "id": "asn9m80-port",
     "type": "news",
     "cat": "Новости",
