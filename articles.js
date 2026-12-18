@@ -5,6 +5,92 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "asqy3ig-n6rh",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Россия",
+    "league": "РПЛ",
+    "title": "Полузащитник «Динамо» Бителло — автор лучшего гола в РПЛ за ноябрь и декабрь",
+    "lede": "Полузащитник московского «Динамо» Бителло признан автором лучшего гола в РПЛ по итогам ноября и декабря, сообщает пресс-служба лиги.",
+    "read": 1,
+    "body": [
+      "Бразилец отличился на 80-й минуте выездного матча 17-го тура против «Спартака» (3:1), состоявшегося 6 декабря. Бителло победил в голосовании комментаторов, тогда как голоса экспертов РПЛ разделились между мячами Луиса Энрике («Зенит») и Константина Кучаева («Ростов»), а болельщики отдали предпочтение голу Виктора Парады («Спартак»). Окончательное решение приняла лига, присудив награду бразильцу, набравшему наибольшее суммарное количество голосов."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/rfpl/news/gol-poluzaschitnika-dinamo-bitello-priznan-luchshim-v-rpl-po-itogam-noyabrya-i-dekabrya-2487627/"
+    },
+    "added": "2026-12-18T09:12:32.150Z",
+    "sourcePublished": "2026-12-18T08:49:01.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Гол полузащитника «Динамо» Бителло признан лучшим в РПЛ по итогам ноября и декабря",
+      "text": "Полузащитник московского «Динамо» Бителло стал обладателем награды за лучший гол в РПЛ по итогам ноября и декабря, сообщает пресс-служба лиги.",
+      "cats": [
+        "Футбол - РПЛ"
+      ]
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/rfpl/news/gol-poluzaschitnika-dinamo-bitello-priznan-luchshim-v-rpl-po-itogam-noyabrya-i-dekabrya-2487627/",
+      "checkedAt": "2026-12-18T09:12:24.441Z",
+      "hash": "731de53103aca49f6edfcf7b5e92c162b55b137d0219914ee7a2530a084331f2"
+    }
+  },
+  {
+    "id": "asm9lxc-rf2d",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "«Лейпциг» не отпустит Нусу в «Арсенал» зимой",
+    "lede": "Спортивный директор «Лейпцига» Марсель Шефер опроверг слухи о возможном переходе нападающего Антонио Нусы в «Арсенал» в зимнее трансферное окно.",
+    "read": 1,
+    "body": [
+      "Немецкий клуб намерен сохранить игрока до конца сезона-2026/27. Шефер отметил, что Нуса играет важнейшую роль в команде и добился выдающегося прогресса за последние два года. Контракт Нусы с «Лейпцигом» действует до 30 июня 2029 года. По данным Evening Standard, «Лейпциг» оценивал стоимость спортивных прав на Нусу в сумму от 85 до 100 миллионов евро."
+    ],
+    "background": [
+      "В сезоне-2026/27 Антонио Нуса забил 10 голов и отдал 9 результативных передач в 22 матчах. Transfermarkt оценивает трансферную стоимость игрока в 70 миллионов евро."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/transfers/news/leypcig-ne-nameren-otpuskat-napadayuschego-antonio-nusu-v-arsenal-zimoy-2487566/"
+    },
+    "added": "2026-12-18T09:12:50.638Z",
+    "sourcePublished": "2026-12-18T06:38:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Лейпциг» не намерен отпускать Нусу в «Арсенал» зимой",
+      "text": "Планы «Арсенала» по приобретению спортивных прав на нападающего «Лейпцига» Антонио Нусы в январское трансферное окно столкнулись с препятствием: немецкий клуб намерен сохранить игрока до конца сезона-2026/27.",
+      "cats": [
+        "Футбол - Трансферы"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/transfers/news/leypcig-ne-nameren-otpuskat-napadayuschego-antonio-nusu-v-arsenal-zimoy-2487566/",
+      "checkedAt": "2026-12-18T09:12:43.222Z",
+      "hash": "d09016e7a8c36b7ffecbbb5d0940437102be110205a03deb04aeee4476c3651f"
+    }
+  },
+  {
     "id": "asn1x7s-qm53",
     "type": "news",
     "cat": "Новости",
@@ -4994,63 +5080,6 @@ window.ARTICLES = [
       ]
     },
     "competitionId": "intercontinental",
-    "competitionBasis": "explicit"
-  },
-  {
-    "id": "video-spartak-u17-chile-5807",
-    "type": "telegram",
-    "cat": "Видео",
-    "rubric": "Россия",
-    "league": "Спартак U-17 · Турнир в Чили",
-    "title": "«Спартак» U-17 взял бронзу в Чили — видео",
-    "lede": "Москвичи завершили турнир победой над «Универсидад Католика»: 2:0 в матче за третье место.",
-    "body": [
-      "Команда «Спартака» до 17 лет завоевала бронзовые медали на турнире в Чили. В решающей встрече за третье место москвичи победили «Универсидад Католика» со счётом 2:0.",
-      "Голы забили Кирилл Равнейко и Максим Родионов. Ролик опубликован в Telegram-канале Sport Baza."
-    ],
-    "read": 1,
-    "tg": "baza_sport/5807",
-    "added": "2026-12-14T18:23:31.590Z",
-    "poster": "https://cdn4.telesco.pe/file/kDrRlDFLbb9RDdhIlaP-rQxKdEXros7ECGiKe3kGPNs5Twyq4gGPONjQeW6GG2OouuH5nPtf0SZYk2cECvtGjMIRfeoNslksf9O15IxGDhmP627Yh5-hysbxAPvcgI9zipmchgybIu5yyhakVkfCeHMY4bcxHQnGQmqwdonUkfQrq4GDQUJ-C17GHCuqVF5KCMkHW-P6hgbMaJfOPj_Z5AfzlzcPRvkRORP0g0O-R1jXqHJmWkDBKGJvM3QVcTq0WbqtCEQwiPdNEGdvkzGEEHWsvaE9ojbkhHcPJljahQxjqri2kF0jL8vC3SWRXyHsK5l1tC9ucjp99i5mcBx18A",
-    "posterUpdated": "2026-12-18T05:12:31.390Z",
-    "competitionId": "youth",
-    "competitionBasis": "explicit",
-    "clip": "assets/video/telegram-baza_sport-5807.mp4"
-  },
-  {
-    "id": "an8oqao-jsrd",
-    "type": "news",
-    "cat": "Новости",
-    "rubric": "Франция",
-    "league": "Лига 1",
-    "title": "Валид Реграги стал тренером «Ренна»",
-    "lede": "Бывший наставник сборной Марокко возглавил французский клуб. Об этом сообщила пресс-служба «Ренна».",
-    "read": 1,
-    "body": [
-      "Валид Реграги получил пост главного тренера «Ренна». Назначение официально подтвердил клуб через свою пресс-службу.",
-      "Ранее Реграги руководил сборной Марокко."
-    ],
-    "src": {
-      "name": "Спорт-Экспресс",
-      "url": "https://www.sport-express.ru/football/france/news/eks-trener-sbornoy-marokko-valid-regragi-vozglavil-renn-2486150/"
-    },
-    "added": "2026-12-14T15:36:52.166Z",
-    "photo": {
-      "src": "assets/news/an8oqao-jsrd-official.webp",
-      "credit": "официальный сайт Stade Rennais F.C.",
-      "url": "https://www.staderennais.com/actualites/club/walid-regragui-nomme-entraineur-general-du-stade-rennais-fc"
-    },
-    "alt": "Фото к материалу на официальном сайте",
-    "sourceSnapshot": {
-      "title": "Валид Реграги возглавил «Ренн»",
-      "text": "Бывший главный тренер сборной Марокко Валид Реграги возглавил «Ренн», сообщает пресс-служба французского клуба.",
-      "cats": [
-        "Футбол - Франция"
-      ]
-    },
-    "sourcePublished": "2026-12-14T12:19:00.000Z",
-    "origin": "auto",
-    "competitionId": "ligue1",
     "competitionBasis": "explicit"
   }
 ];

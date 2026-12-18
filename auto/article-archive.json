@@ -1,5 +1,91 @@
 [
   {
+    "id": "asm9lxc-rf2d",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "«Лейпциг» не отпустит Нусу в «Арсенал» зимой",
+    "lede": "Спортивный директор «Лейпцига» Марсель Шефер опроверг слухи о возможном переходе нападающего Антонио Нусы в «Арсенал» в зимнее трансферное окно.",
+    "read": 1,
+    "body": [
+      "Немецкий клуб намерен сохранить игрока до конца сезона-2026/27. Шефер отметил, что Нуса играет важнейшую роль в команде и добился выдающегося прогресса за последние два года. Контракт Нусы с «Лейпцигом» действует до 30 июня 2029 года. По данным Evening Standard, «Лейпциг» оценивал стоимость спортивных прав на Нусу в сумму от 85 до 100 миллионов евро."
+    ],
+    "background": [
+      "В сезоне-2026/27 Антонио Нуса забил 10 голов и отдал 9 результативных передач в 22 матчах. Transfermarkt оценивает трансферную стоимость игрока в 70 миллионов евро."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/transfers/news/leypcig-ne-nameren-otpuskat-napadayuschego-antonio-nusu-v-arsenal-zimoy-2487566/"
+    },
+    "added": "2026-12-18T09:12:50.638Z",
+    "sourcePublished": "2026-12-18T06:38:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Лейпциг» не намерен отпускать Нусу в «Арсенал» зимой",
+      "text": "Планы «Арсенала» по приобретению спортивных прав на нападающего «Лейпцига» Антонио Нусы в январское трансферное окно столкнулись с препятствием: немецкий клуб намерен сохранить игрока до конца сезона-2026/27.",
+      "cats": [
+        "Футбол - Трансферы"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/transfers/news/leypcig-ne-nameren-otpuskat-napadayuschego-antonio-nusu-v-arsenal-zimoy-2487566/",
+      "checkedAt": "2026-12-18T09:12:43.222Z",
+      "hash": "d09016e7a8c36b7ffecbbb5d0940437102be110205a03deb04aeee4476c3651f"
+    }
+  },
+  {
+    "id": "asqy3ig-n6rh",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Россия",
+    "league": "РПЛ",
+    "title": "Полузащитник «Динамо» Бителло — автор лучшего гола в РПЛ за ноябрь и декабрь",
+    "lede": "Полузащитник московского «Динамо» Бителло признан автором лучшего гола в РПЛ по итогам ноября и декабря, сообщает пресс-служба лиги.",
+    "read": 1,
+    "body": [
+      "Бразилец отличился на 80-й минуте выездного матча 17-го тура против «Спартака» (3:1), состоявшегося 6 декабря. Бителло победил в голосовании комментаторов, тогда как голоса экспертов РПЛ разделились между мячами Луиса Энрике («Зенит») и Константина Кучаева («Ростов»), а болельщики отдали предпочтение голу Виктора Парады («Спартак»). Окончательное решение приняла лига, присудив награду бразильцу, набравшему наибольшее суммарное количество голосов."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/rfpl/news/gol-poluzaschitnika-dinamo-bitello-priznan-luchshim-v-rpl-po-itogam-noyabrya-i-dekabrya-2487627/"
+    },
+    "added": "2026-12-18T09:12:32.150Z",
+    "sourcePublished": "2026-12-18T08:49:01.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Гол полузащитника «Динамо» Бителло признан лучшим в РПЛ по итогам ноября и декабря",
+      "text": "Полузащитник московского «Динамо» Бителло стал обладателем награды за лучший гол в РПЛ по итогам ноября и декабря, сообщает пресс-служба лиги.",
+      "cats": [
+        "Футбол - РПЛ"
+      ]
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/rfpl/news/gol-poluzaschitnika-dinamo-bitello-priznan-luchshim-v-rpl-po-itogam-noyabrya-i-dekabrya-2487627/",
+      "checkedAt": "2026-12-18T09:12:24.441Z",
+      "hash": "731de53103aca49f6edfcf7b5e92c162b55b137d0219914ee7a2530a084331f2"
+    }
+  },
+  {
     "id": "asn1x7s-qm53",
     "type": "news",
     "cat": "Новости",
