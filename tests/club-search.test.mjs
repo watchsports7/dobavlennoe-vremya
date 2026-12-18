@@ -82,11 +82,16 @@ test('Every RPL club sees all league rows with only its own team highlighted',()
   const rows=$('#standing tbody tr'),selected=rows.filter('.is-current');
   assert.equal(rows.length,16,c.name);assert.equal(selected.length,1,c.name);
   assert.equal(selected.attr('aria-current'),'true');
+  assert.equal(selected.attr('id'),'standing-team');
+  assert.equal($('#standing .club-find-row').attr('href'),'teams/'+c.id+'.html#standing-team');
   const own=clubPageData(c,[],league,now).row;
   assert.equal(selected.find('th[scope=row]').text(),own.team,c.name);
   assert.equal(selected.find('.club-table-points').text(),String(own.pts));
   assert.equal($('.club-answers [href$="#standing"]').length,0);
   assert.equal($('#standing thead th').length,5);
   assert.equal($('#standing a[href="guides/how-to-read-rpl-table.html"]').length,1,c.name);
+  const stories=[{id:'phone-'+c.id,title:c.name+': подтверждённая новость',clubs:[c.id],added:'2026-12-16T10:00:00Z'}];
+  const withNews=load(clubPage(c,stories,league,now)),order=withNews('main>section[id]').map((_,el)=>withNews(el).attr('id')).get();
+  assert.ok(order.indexOf('news')<order.indexOf('standing'),c.name);
  }
 });
