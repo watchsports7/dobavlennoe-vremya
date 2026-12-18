@@ -446,6 +446,29 @@ html.is-mobile{--mobile-nav-space:calc(64px + env(safe-area-inset-bottom))}
 .is-mobile .chips{position:fixed;left:0;right:0;bottom:var(--analytics-space,0px);z-index:25;width:100%;min-height:var(--mobile-nav-space);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #ffffff25;background:#101a12;overflow:visible;touch-action:pan-y}
 .is-mobile .chips .chip{height:44px;min-width:0;padding:4px;border-radius:7px;font:600 12px/1.2 var(--body);text-transform:none;letter-spacing:0;background:none}.is-mobile .chips .chip[aria-pressed=true]{background:var(--lime)}
 .is-mobile .toast{bottom:calc(var(--mobile-nav-space) + var(--analytics-space,0px) + 12px)}
+.sheet-actions{display:none}
+.sheet__head{display:contents}
+.is-mobile .sheet{width:100%;height:94dvh;max-height:100dvh;margin:auto auto 0;border-radius:18px 18px 0 0}
+.is-mobile .sheet[open]{display:flex;flex-direction:column}
+.is-mobile .sheet__grab{display:grid;flex:none;height:28px}
+.is-mobile .sheet__inner{height:auto;flex:1;min-height:0;padding:8px 20px 24px;scroll-padding-top:56px;-webkit-overflow-scrolling:touch}
+.is-mobile .sheet__head{display:grid;grid-template-columns:minmax(0,1fr) 44px;column-gap:12px;grid-column:1/-1;align-items:center;position:sticky;top:-8px;z-index:3;margin:-8px -20px 0;padding:8px 20px;background:#f4f4ee;border-bottom:1px solid #d8d8cf}.is-mobile .sheet__close{position:static}
+.is-mobile .sheet h2{font-size:clamp(26px,7vw,32px);line-height:1.2;text-transform:none;text-wrap:pretty}
+.is-mobile .sheet__lede{font-size:18px;line-height:1.6}.is-mobile .sheet__body p{line-height:1.7}
+.is-mobile .sheet-actions{display:block;flex:none;padding:6px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #d8d8cf;background:#f4f4ee}
+.sheet-actions p{min-height:17px;max-height:60px;overflow:auto;overflow-wrap:anywhere;margin:0 0 5px;font:12px/1.4 var(--body);color:#3c4835}
+.sheet-actions>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sheet-actions button{min-height:46px;padding:8px 4px;border:1px solid #18241440;border-radius:8px;background:transparent;color:#182414;font:600 12px/1.25 var(--body)}
+.sheet-actions button[aria-pressed=true]{background:#d4ff3f;border-color:#71951b}.sheet-actions #sheet-back{background:#182414;color:#fff}
+.site-menu #saved-button{padding:8px 10px;min-height:44px;text-align:left;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.site-menu #saved-button:hover{background:#24331c;color:var(--lime)}
+.saved-dialog{width:min(100% - 24px,560px);max-height:88dvh;margin:auto;padding:0;border:1px solid #ffffff30;border-radius:16px;background:#101a13;color:#fff;font-family:var(--body);overflow:hidden}
+.saved-dialog[open]{display:flex;flex-direction:column}.saved-dialog::backdrop{background:#000b}
+.saved-dialog__head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:14px 16px;border-bottom:1px solid var(--line)}
+.saved-dialog__head h2{margin:0;font:600 26px/1.2 var(--head)}.saved-dialog button{min-width:44px;min-height:44px;border:1px solid #ffffff30;border-radius:8px;background:#ffffff08;color:inherit;font:24px var(--body)}
+.saved-dialog__body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 16px calc(16px + env(safe-area-inset-bottom))}
+.saved-dialog__note,#saved-status{font-size:12px;line-height:1.6;color:#b9c7b3}.saved-dialog a{color:inherit;text-underline-offset:3px}
+.saved-dialog ul{padding:0;margin:0;list-style:none}.saved-dialog li{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:start;gap:12px;border-top:1px solid var(--line);padding:14px 0}
+.saved-dialog li>a{min-height:44px;text-decoration:none;font-size:16px;line-height:1.55;overflow-wrap:anywhere}.saved-dialog li small{display:block;margin-top:6px;font-size:12px;color:#b9c7b3}.saved-dialog__empty{font-size:16px;line-height:1.7}
 .is-mobile .owner-counter{bottom:calc(var(--mobile-nav-space) + var(--analytics-space,0px) + 12px)}.is-mobile .owner-counter__panel{max-height:max(120px,calc(100dvh - var(--feed-top,170px) - var(--mobile-nav-space) - 80px))}
 html.feed-list .segs{display:none}
 html.feed-list .feed{position:relative;padding:var(--feed-top,170px) 12px 18px;scroll-snap-type:none;background:#09100c}

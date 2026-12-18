@@ -93,6 +93,7 @@
     return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
   }
   function toast(msg) {
+    if(sheet.open)document.getElementById('sheet-status').textContent=msg;
     toastEl.textContent = msg;
     toastEl.classList.add('is-on');
     clearTimeout(toast.t);
@@ -355,9 +356,41 @@
 
   function byId(id) { return ALL.filter(function (x) { return x.id === id; })[0]; }
 
+  var savedDialog=document.getElementById('saved-dialog'),savedItems=document.getElementById('saved-items');
+  function drawSaved(){
+    var ids=store.saved||[],items=ids.map(byId).filter(Boolean),missing=ids.length-items.length;
+    document.getElementById('saved-status').textContent=items.length?'Сохранено новостей: '+items.length:'';
+    savedItems.innerHTML=(items.length?'<ul>'+items.map(function(a){return '<li><a href="'+esc(F90ArticleURL.path(a))+'" data-saved-open="'+esc(a.id)+'">'+esc(a.title)+'<small>'+esc(a.league||a.rubric||'Футбол')+'</small></a><button type="button" data-saved-remove="'+esc(a.id)+'" aria-label="Убрать из сохранённых: '+esc(a.title)+'">×</button></li>';}).join('')+'</ul>':'<p class="saved-dialog__empty">Пока нет сохранённых новостей. Нажмите «Сохранить» в статье или значок закладки в ленте, чтобы вернуться к ней позже.</p>')+(missing?'<p class="saved-dialog__note">Некоторые сохранённые материалы сейчас недоступны. <a href="news/">Открыть архив новостей</a></p>':'');
+  }
+  function syncBookmark(id){
+    feed.querySelectorAll('.card').forEach(function(card){if(card.dataset.id===id){var button=card.querySelector('[data-act="save"]');if(button)button.setAttribute('aria-pressed',String(has('saved',id)));}});
+    if(sheet.dataset.articleId===id){var button=document.getElementById('sheet-save'),on=has('saved',id);button.setAttribute('aria-pressed',String(on));button.textContent=on?'Сохранено':'Сохранить';}
+  }
+  function toggleSaved(id){
+    var on=flip('saved',id);syncBookmark(id);buildRight();if(savedDialog.open)drawSaved();
+    toast(on?'Сохранено на этом устройстве':'Убрано из сохранённых');
+    if(on&&window.F90Analytics)window.F90Analytics.event('bookmark_add',{article_id:id});
+  }
+  document.getElementById('saved-button').addEventListener('click',function(){document.querySelector('.site-menu').open=false;drawSaved();savedDialog.showModal();});
+  document.getElementById('saved-close').addEventListener('click',function(){savedDialog.close();});
+  savedDialog.addEventListener('close',function(){if(!sheet.open)document.querySelector('.site-menu summary').focus({preventScroll:true});});
+  savedDialog.addEventListener('click',function(e){
+    if(e.target===savedDialog)return savedDialog.close();
+    var link=e.target.closest('[data-saved-open]');
+    if(link){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button>0)return;e.preventDefault();return openSheet(link.dataset.savedOpen);}
+    var remove=e.target.closest('[data-saved-remove]');if(!remove)return;
+    var buttons=Array.from(savedItems.querySelectorAll('[data-saved-remove]')),at=buttons.indexOf(remove);toggleSaved(remove.dataset.savedRemove);
+    var next=savedItems.querySelectorAll('[data-saved-remove]');(next[Math.min(at,next.length-1)]||document.getElementById('saved-close')).focus({preventScroll:true});
+  });
+  document.getElementById('sheet-save').addEventListener('click',function(){if(byId(sheet.dataset.articleId))toggleSaved(sheet.dataset.articleId);});
+  document.getElementById('sheet-share').addEventListener('click',function(){var a=byId(sheet.dataset.articleId);if(a)share(a);});
+  document.getElementById('sheet-back').addEventListener('click',function(){sheet.close();});
+
   function openSheet(id,fromHistory) {
     var a = byId(id);
     if (!a) return;
+    sheet.dataset.articleId=id;syncBookmark(id);document.getElementById('sheet-status').textContent='';
+    document.getElementById('sheet-back').textContent=savedDialog.open?'К закладкам':'К ленте';
     document.getElementById('sheet-meta').textContent = a.cat + (a.type==='telegram'?'':' · '+F90Reading.time(a)+' чтения');
     document.getElementById('sheet-title').textContent = a.title;
     var media = document.getElementById('sheet-media');
@@ -418,7 +451,7 @@
     var id = btn.closest('.card').getAttribute('data-id');
     var act = btn.getAttribute('data-act');
     if (act === 'like') btn.setAttribute('aria-pressed', flip('likes', id));
-    if (act === 'save') { var on = flip('saved', id); btn.setAttribute('aria-pressed', on); toast(on ? 'Сохранено на этом устройстве' : 'Убрано из сохранённых'); buildRight(); if(on&&window.F90Analytics)window.F90Analytics.event('bookmark_add',{article_id:id}); }
+    if (act === 'save') toggleSaved(id);
     if (act === 'share') share(byId(id));
   });
   feed.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
