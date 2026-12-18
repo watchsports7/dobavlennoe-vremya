@@ -5,6 +5,103 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "at758kg-j6xr",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Лига Европы",
+    "league": "Лига Европы",
+    "title": "УЕФА запретил фанатам «Марселя» посещение домашних игр в Лиге Европы",
+    "lede": "УЕФА вынес наказание для «Марселя» по итогам беспорядков на матче Лиги Европы с «Левски».",
+    "read": 1,
+    "body": [
+      "УЕФА запретил фанатам «Марселя» посещение домашних игр в Лиге Европы после беспорядков на матче с «Левски» (1:0)."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6745828-uefa-zapretil-fanatam-marselya-poseschenie-domashnih-igr-v-lige-evrope-klub-otreagiroval.html"
+    },
+    "added": "2026-12-18T17:12:33.139Z",
+    "sourcePublished": "2026-12-18T16:22:28.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "УЕФА запретил фанатам «Марселя» посещение домашних игр в Лиге Европы, клуб отреагировал",
+      "text": "УЕФА вынес наказание для «Марселя» по итогам беспорядков на матче Лиги Европы с «Левски» (1:0).",
+      "cats": [
+        "Футбол",
+        "Лига Европы",
+        "ФК Марсель",
+        "Левски",
+        "news"
+      ]
+    },
+    "competitionId": "uel",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6745828-uefa-zapretil-fanatam-marselya-poseschenie-domashnih-igr-v-lige-evrope-klub-otreagiroval.html",
+      "checkedAt": "2026-12-18T17:12:30.337Z",
+      "hash": "dba66d708609c09d9a881e60f3ac5ce388774c6d7a4528dfd152ea8795a32bbf"
+    }
+  },
+  {
+    "id": "at7mta8-w80s",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Россия",
+    "league": "РПЛ",
+    "title": "ЦСКА интересуется нападающим «Атлетико Минейро» Куэльо",
+    "lede": "По информации Силвы, ЦСКА проявляет интерес к крайнему нападающему «Атлетико Минейро» Томасу Куэльо, чья стоимость оценивается в € 15 млн.",
+    "read": 1,
+    "body": [
+      "ЦСКА рассматривает возможность приобретения игрока у «Атлетико Минейро»."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6745838-cska-interesen-napadayuschij-atletiko-minejro-kuelo-stoimostyu-eur-15-mln-silva.html"
+    },
+    "added": "2026-12-18T17:12:35.804Z",
+    "sourcePublished": "2026-12-18T16:36:08.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "ЦСКА интересен нападающий «Атлетико Минейро» Куэльо стоимостью € 15 млн — Силва",
+      "text": "ЦСКА проявляет интерес к крайнему нападающему «Атлетико Минейро» Томасу Куэльо.",
+      "cats": [
+        "Футбол",
+        "РПЛ",
+        "Южная Америка",
+        "Трансферы",
+        "ПФК ЦСКА",
+        "ФК Брайтон энд Хоув Альбион",
+        "Халл Сити",
+        "ФК Атлетико Минейро",
+        "news",
+        "breaking"
+      ]
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6745838-cska-interesen-napadayuschij-atletiko-minejro-kuelo-stoimostyu-eur-15-mln-silva.html",
+      "checkedAt": "2026-12-18T17:12:33.169Z",
+      "hash": "af57ee7072bbddb42a2c73eb95edec98bc3c9d8d74b879559c531a6833d2efc7"
+    }
+  },
+  {
     "id": "at69ruo-jpdh",
     "type": "news",
     "cat": "Новости",
@@ -3456,7 +3553,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-18T15:42:25.181Z",
+    "videoCheckedAt": "2026-12-18T17:12:35.909Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,
@@ -5156,73 +5253,6 @@ window.ARTICLES = [
     "sourceSnapshot": {
       "title": "«Бетис» усилил охрану домов футболистов после серии ограблений",
       "text": "«Бетис» усилил меры безопасности в домах футболистов команды после серии ограблений.",
-      "cats": [
-        "Футбол - Испания"
-      ]
-    },
-    "competitionId": "laliga",
-    "competitionBasis": "rubric"
-  },
-  {
-    "id": "aoplfqo-s16o",
-    "type": "news",
-    "cat": "Слух",
-    "rubric": "Германия",
-    "league": "Германия",
-    "title": "«Бавария» интересуется форвардом «Интера»",
-    "lede": "Мюнхенская «Бавария» рассматривает возможность подписания нападающего «Интера» Франческо Пио Эспозито.",
-    "read": 1,
-    "body": [
-      "По информации журналиста Конура, «Бавария» ищет замену травмированному Кейну и интересуется форвардом «Интера».",
-      "Трансфер в январе маловероятен."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6741364-bavariya-rassmatrivaet-forvarda-intera-na-zamenu-travmirovannomu-kejnu-konur.html"
-    },
-    "added": "2026-12-15T13:11:16.458Z",
-    "sourcePublished": "2026-12-15T13:00:06.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "«Бавария» рассматривает форварда «Интера» на замену травмированному Кейну — Конур",
-      "text": "Мюнхенская «Бавария» интересуется нападающим «Интера» Франческо Пио Эспозито, однако трансфер в январе маловероятен.",
-      "cats": [
-        "Футбол",
-        "Италия",
-        "Германия",
-        "Трансферы",
-        "ФК Бавария",
-        "ФК Интер",
-        "Франческо Пио Эспозито",
-        "news",
-        "breaking"
-      ]
-    },
-    "competitionId": "bundesliga",
-    "competitionBasis": "rubric"
-  },
-  {
-    "id": "aopevmo-5lis",
-    "type": "news",
-    "cat": "Новости",
-    "rubric": "Испания",
-    "league": "Испания",
-    "title": "Ламин Ямаль стал первым игроком с оценкой в 250 млн евро на Transfermarkt",
-    "lede": "Нападающий «Барселоны» Ламин Ямаль достиг рекордной стоимости в 250 миллионов евро на портале Transfermarkt.",
-    "read": 1,
-    "body": [
-      "Рыночная стоимость футболиста впервые достигла такой отметки."
-    ],
-    "src": {
-      "name": "Спорт-Экспресс",
-      "url": "https://www.sport-express.ru/football/spain/news/yamal-stal-pervym-futbolistom-v-istorii-chya-stoimost-na-transfermarkt-dostigla-250-millionov-evro-2486536/"
-    },
-    "added": "2026-12-15T13:11:19.737Z",
-    "sourcePublished": "2026-12-15T12:55:00.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "Ямаль стал первым футболистом в истории, чья стоимость на Transfermarkt достигла 250 миллионов евро",
-      "text": "Нападающий «Барселоны» Ламин Ямаль стал первым игроком в истории Transfermarkt, чья рыночная стоимость достигла 250 миллионов евро, следует из обновленных данных портала.",
       "cats": [
         "Футбол - Испания"
       ]
