@@ -8094,19 +8094,19 @@ window.TABLES = {
    },
    {
     "n": 3,
+    "team": "Бавария 0 - 0",
+    "logo": "https://pictures.cdn.sports.ru/r1hHuUU_ptbs_UpjvauLibmsTEWFNFkDf2ywrcuo8Ss/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9iYXllcm5fbXVuaWNoXzE3NTkyNTgxODIucG5n.webp",
+    "p": 14,
+    "gd": "+19",
+    "pts": 27
+   },
+   {
+    "n": 4,
     "team": "Фрайбург",
     "logo": "https://pictures.cdn.sports.ru/BFC0HVzemV7oko9eVMChm7OLMsXBsu7st4PjppcdV-c/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9zY19mcmVpYnVyZy5wbmc.webp",
     "p": 13,
     "gd": "+14",
     "pts": 27
-   },
-   {
-    "n": 4,
-    "team": "Бавария",
-    "logo": "https://pictures.cdn.sports.ru/r1hHuUU_ptbs_UpjvauLibmsTEWFNFkDf2ywrcuo8Ss/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9iYXllcm5fbXVuaWNoXzE3NTkyNTgxODIucG5n.webp",
-    "p": 13,
-    "gd": "+19",
-    "pts": 26
    },
    {
     "n": 5,
@@ -8118,19 +8118,19 @@ window.TABLES = {
    },
    {
     "n": 6,
+    "team": "Вердер 0 - 0",
+    "logo": "https://pictures.cdn.sports.ru/rt9HTqYgywlUB2yhqubdXE24dIfOb7zVQeyzKcdoARY/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi93ZXJkZXJfYnJlbWVuLnBuZw.webp",
+    "p": 14,
+    "gd": "+2",
+    "pts": 20
+   },
+   {
+    "n": 7,
     "team": "Айнтрахт Ф",
     "logo": "https://pictures.cdn.sports.ru/5ZF9DAXLZGgXT9Dtk5LFUvLV7MV89FGUc2FMCm3qwwk/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9laW50cmFjaHRfZnJhbmtmdXJ0XzE3NTkyNTgyNzAucG5n.webp",
     "p": 13,
     "gd": "-3",
     "pts": 20
-   },
-   {
-    "n": 7,
-    "team": "Вердер",
-    "logo": "https://pictures.cdn.sports.ru/rt9HTqYgywlUB2yhqubdXE24dIfOb7zVQeyzKcdoARY/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi93ZXJkZXJfYnJlbWVuLnBuZw.webp",
-    "p": 13,
-    "gd": "+2",
-    "pts": 19
    },
    {
     "n": 8,
@@ -8222,13 +8222,6 @@ window.TABLES = {
    }
   ],
   "calendar": [
-   {
-    "t": "2026-12-18T19:30:00Z",
-    "h": "Бавария",
-    "a": "Вердер",
-    "hl": "https://pictures.cdn.sports.ru/yYUskeMF9uEvTU4RXWI6nx4ETz9Bvs7t1tX9FMBIE0s/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9iYXllcm5fbXVuaWNoXzE3NTkyNTgxODIucG5n.png",
-    "al": "https://pictures.cdn.sports.ru/KiDFG4__Cbbjs7HEwok_c0NLdR9CvblfOadiFH2GzAk/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi93ZXJkZXJfYnJlbWVuLnBuZw.png"
-   },
    {
     "t": "2026-12-19T14:30:00Z",
     "h": "Байер",
@@ -8431,6 +8424,13 @@ window.TABLES = {
     "a": "РБ Лейпциг",
     "hl": "https://pictures.cdn.sports.ru/GLoQoy7ZgCULLwZs3GQoiGHo3jxKdyRuo9mRc_9O1W0/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi8xODk5X2hvZmZlbmhlaW1fMTc4MzE4MzQyNi5wbmc.png",
     "al": "https://pictures.cdn.sports.ru/1A6I5_wOhl1DsMTKRvQAWPmTRjn6m02KK2M14Zyojw8/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9yYl9sZWlwemlnLnBuZw.png"
+   },
+   {
+    "t": "2027-01-16T14:30:00Z",
+    "h": "Боруссия М",
+    "a": "Унион Берлин",
+    "hl": "https://pictures.cdn.sports.ru/KzCpD8vHEA05mPjIu_2XRC8rUAE8eAoL1Cj4thuyeaE/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9tb25jaGVuZ2xhZGJhY2gucG5n.png",
+    "al": "https://pictures.cdn.sports.ru/EuMrJ-TMtSMG35NTuwRyhpyGY4rJMdP17sBiO4omYqY/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9mY191bmlvbl9iZXJsaW5fMTc4MzE4MzQ1MS5wbmc.png"
    }
   ],
   "url": "https://www.sports.ru/football/tournament/bundesliga/"
