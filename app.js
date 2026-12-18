@@ -195,7 +195,8 @@
     document.getElementById('mobile-tools-count').textContent='Материалов в выбранном разделе: '+list.length;
     var filterCount=(F90.hasQuery()?1:0)+(tournament!=='Все'?1:0)+(readerMode!=='archive'?1:0),filterBadge=document.getElementById('active-filter-count');
     filterBadge.hidden=!filterCount;filterBadge.textContent=filterCount;toolsButton.setAttribute('aria-label','Поиск и фильтры'+(filterCount?'. Активных фильтров: '+filterCount:''));
-    var html = '<div class="feed-heading"><h2>'+esc(cat==='Все'?'Все новости':cat)+'</h2><span>Материалов: '+list.length+'</span></div>'+list.map(function (a, i) {
+    var followed=F90.followedClubs(),clubSummary=listView&&cat==='Мои клубы'&&followed.length?'<div class="my-clubs-summary"><p>'+esc(followed.slice(0,2).map(function(c){return c.name;}).join(', ')+(followed.length>2?' · ещё '+(followed.length-2):''))+'</p><button type="button" data-clubs>Настроить</button></div>':'';
+    var html = '<div class="feed-heading"><h2>'+esc(cat==='Все'?'Все новости':cat)+'</h2><span>Материалов: '+list.length+'</span></div>'+clubSummary+list.map(function (a, i) {
       var hideTitle = a.type === 'quote';
       var data = a.type === 'table' || a.type === 'tour';
       return '<article class="card' + (data ? ' card--data' : ((a.img || a.photo || a.poster) ? '' : ' card--nophoto')) + '" data-id="' + a.id + '" aria-label="Новость ' + (i + 1) + ' из ' + list.length + '">' +
@@ -367,7 +368,7 @@
     if(sheet.dataset.articleId===id){var button=document.getElementById('sheet-save'),on=has('saved',id);button.setAttribute('aria-pressed',String(on));button.textContent=on?'Сохранено':'Сохранить';}
   }
   function toggleSaved(id){
-    var on=flip('saved',id);syncBookmark(id);buildRight();if(savedDialog.open)drawSaved();
+    var on=flip('saved',id);syncBookmark(id);if(savedDialog.open)drawSaved();
     toast(on?'Сохранено на этом устройстве':'Убрано из сохранённых');
     if(on&&window.F90Analytics)window.F90Analytics.event('bookmark_add',{article_id:id});
   }
@@ -522,7 +523,6 @@
 
   // боковые панели на широких экранах
   var sideL = document.getElementById('side-l');
-  var sideR = document.getElementById('side-r');
   var sideItems=ALL.slice().sort(function(a,b){return (Date.parse(b.added)||0)-(Date.parse(a.added)||0);});
   function buildLeft() {
     sideL.innerHTML = '<div class="side__head"><h2>Новости</h2><a class="side__archive" href="news/">Все новости →</a></div><ul class="side__list">' + sideItems.map(function (x) {
@@ -536,23 +536,10 @@
     var id=openedId||(list[i]&&list[i].id),items = sideL.querySelectorAll('.side__item');
     for (var k = 0; k < items.length; k++) {var active=items[k].getAttribute('data-side-open')===id;items[k].classList.toggle('is-now',active);if(active)items[k].setAttribute('aria-current','true');else items[k].removeAttribute('aria-current');}
   }
-  function buildRight() {
-    var saved = ALL.filter(function (x) { return has('saved', x.id); }).slice(0, 8);
-    sideR.innerHTML = '<h2>Сохранённое</h2>' + (saved.length
-      ? '<ul class="side__list">' + saved.map(function (x) {
-          return '<li><button type="button" class="side__item" data-open="' + esc(x.id) + '"><span class="side__t">' + esc(x.title) + '</span><span class="side__m">' + esc(x.cat) + '</span></button></li>';
-        }).join('') + '</ul>'
-      : '<p class="side__empty">Нажмите закладку на карточке, и новость появится здесь. Список хранится только в вашем браузере.</p>') +
-      '<p class="side__foot"><a href="contacts.html">Контакты</a> · <a href="storage.html">Cookies и настройки</a> · <a href="about.html">О проекте</a> · <a href="guides/">Справочник</a></p>';
-  }
   sideL.addEventListener('click', function (e) {
     var link=e.target.closest('[data-side-open]');
     if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button>0)return;
     e.preventDefault();openSheet(link.getAttribute('data-side-open'));
-  });
-  sideR.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-open]');
-    if (b) openSheet(b.getAttribute('data-open'));
   });
 
   window.addEventListener('feed-settings',function(){render();});
@@ -562,7 +549,6 @@
   tournamentEl.addEventListener('change',function(){tournament=this.value;lgSync();render();});
   feed.addEventListener('click',function(e){if(e.target.closest('[data-reset-feed]')){cat='Все';readerMode='all';document.getElementById('reader-mode').value='all';tournament='Все';tournamentEl.value='Все';document.getElementById('clubs-button').hidden=true;document.getElementById('search-clear').click();buildChips();lgSync();render();}});
   buildChips();
-  buildRight();
   document.getElementById('reader-mode').addEventListener('change',function(){readerMode=this.value;if(window.F90Analytics)window.F90Analytics.event(readerMode==='digest'?'digest_open':'reader_mode',{mode:readerMode});render();});
   document.getElementById('mobile-tools-reset').addEventListener('click',function(){
     readerMode='archive';document.getElementById('reader-mode').value=readerMode;tournament='Все';tournamentEl.value=tournament;lgSync();

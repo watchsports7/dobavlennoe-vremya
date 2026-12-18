@@ -34,7 +34,8 @@ try{
    assert.equal(g.overflow,false,width+'px '+id+' horizontal overflow');assert.ok(g.top>=g.header,width+'px '+id+' overlaps toolbar');
   }
   await page.locator('[data-id="layout-news"]').scrollIntoViewIfNeeded();await settle(page);
-  if(width>=1180){const g=await page.evaluate(()=>{const rect=s=>document.querySelector(s).getBoundingClientRect();return {left:rect('#side-l').left,leftEnd:rect('#side-l').right,feedStart:rect('#feed').left,feedEnd:rect('#feed').right,rightStart:rect('#side-r').left,rightEnd:rect('#side-r').right,width:innerWidth};});assert.ok(g.left>=0&&g.rightEnd<=g.width&&g.leftEnd<g.feedStart&&g.feedEnd<g.rightStart,JSON.stringify(g));}
+  assert.equal(await page.locator('#side-r').count(),0);
+  if(width>=1180){const g=await page.evaluate(()=>{const rect=s=>document.querySelector(s).getBoundingClientRect();return {left:rect('#side-l').left,leftEnd:rect('#side-l').right,feedStart:rect('#feed').left,feedEnd:rect('#feed').right,feedBottom:rect('#feed').bottom,rightStart:rect('#prev').left,rightEnd:rect('#next').right,footerTop:rect('.site-footer').top,width:innerWidth};});assert.ok(g.left>=0&&g.rightEnd<=g.width&&g.leftEnd<g.feedStart&&g.feedEnd<g.rightStart,JSON.stringify(g));assert.ok(g.feedBottom<=g.footerTop+1,JSON.stringify(g));assert.equal(await page.locator('.site-footer a').count(),4);}
   if(width===1366||width===375)await page.screenshot({path:path.join(out,'feed-'+width+'.png')});
   await page.locator('[data-id="layout-news"] [data-open]').first().click();await settle(page);
   await page.locator('#sheet').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)));
