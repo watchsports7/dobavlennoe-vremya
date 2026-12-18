@@ -1,7 +1,7 @@
 // Local, intercepted browser check: node tests/sidebar.browser.mjs
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';import os from 'node:os';import {chromium} from 'playwright';
 const root=fileURLToPath(new URL('../',import.meta.url)),now=Date.now();
-const leagues=['РПЛ','АПЛ','Ла Лига','Бундеслига','Лига 1','Лига чемпионов','Лига Европы','Лига конференций','Кубок России','Сборная России','Неизвестный турнир'];
+const leagues=['РПЛ','АПЛ','Ла Лига','Бундеслига','Лига 1','Лига чемпионов','Лига Европы','Лига конференций','Евро','ЧМ','Кубок России','Сборная России','Неизвестный турнир'];
 const cards=Array.from({length:27},(_,i)=>({id:'side-'+i,title:['ЦСКА объявил о продлении контракта','Арсенал готовится к ближайшему матчу','Клуб подтвердил переход игрока'][i%3]+' '+i,lede:'Футбольный клуб сообщил подробности события.',type:'news',cat:'Новости',league:leagues[i%leagues.length],rubric:['Россия','Англия','Испания','Германия','Франция','Лига чемпионов','Лига Европы','Лига конференций'][i%8],added:new Date(now-(i<24?0:i===24?86400000:172800000)).toISOString()}));
 const browser=await chromium.launch({headless:true}),out=path.join(os.tmpdir(),'f90-sidebar-preview');fs.mkdirSync(out,{recursive:true});
 try{for(const width of [1440,390]){

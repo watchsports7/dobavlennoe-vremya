@@ -22,12 +22,26 @@ test('League badges use identified competitions and never turn national teams or
 });
 test('Badge assets are local, publishable and included in offline cache; unknown text is escaped',()=>{
  const files=publicFiles(root),sw=fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8');
- for(const league of ['РПЛ','АПЛ','Ла Лига','Бундеслига','Лига 1','Лига чемпионов','Лига Европы','Лига конференций','Кубок России','РФС','Неизвестный турнир']){
+ for(const league of ['РПЛ','АПЛ','Ла Лига','Бундеслига','Лига 1','Лига чемпионов','Лига Европы','Лига конференций','Евро','ЧМ','Кубок России','РФС','Неизвестный турнир']){
   const b=badge.resolve({league});assert.ok(b.src,league);
   assert.ok(files.includes(b.src),b.src);assert.ok(sw.includes("'"+b.src+"'"));
  }
  assert.ok(files.includes('league-badges.js'));
  assert.ok(!badge.markup({name:'<img src=x>',short:'<tag>'}).includes('<img src=x>'));
+});
+test('EURO and national World Cup remain distinct from currency, youth events, club World Cup and Europa League',()=>{
+ for(const league of ['Евро','ЕВРО-2028','UEFA EURO 2028','Чемпионат Европы','ЧЕ-2028','Евро 2028 Отбор'])assert.equal(badge.resolve({league}).id,'euro',league);
+ for(const league of ['ЧМ','ЧМ-2030','Чемпионат мира','FIFA World Cup 2030','ЧМ-2030. Отбор'])assert.equal(badge.resolve({league}).id,'world-cup',league);
+ assert.equal(badge.resolve({title:'Сборная Англии вышла на Евро',rubric:'Англия'}).id,'euro');
+ assert.equal(badge.resolve({title:'Евро: объявлены даты жеребьёвки'}).id,'euro');
+ assert.equal(badge.resolve({title:'Сборная Франции победила в отборе к ЧМ-2030',rubric:'Франция'}).id,'world-cup');
+ assert.equal(badge.resolve({title:'Сборная Англии объявила состав',sourceSnapshot:{cats:['Футбол - ЧМ-2030']}}).id,'world-cup');
+ for(const title of ['ПСЖ выиграл клубный ЧМ','ЧМ среди клубов завершён','FIFA Club World Cup'])assert.equal(badge.resolve({title}).id,'club-world-cup',title);
+ assert.equal(badge.resolve({title:'Монако оценил игрока в 30 миллионов евро',rubric:'Франция'}).id,'ligue1');
+ assert.equal(badge.resolve({league:'АПЛ',title:'Арсенал объявил состав на матч',sourceSnapshot:{cats:['АПЛ','ЧМ-2026']}}).id,'epl');
+ assert.equal(badge.resolve({league:'Лига Европы'}).id,'uel');
+ assert.equal(badge.resolve({title:'Сборная U-21 сыграет на Евро-2027'}).id,'youth');
+ const card={rubric:'Россия',title:'Сборная вышла на чемпионат мира'};assignCompetition(card);assert.equal(card.competitionId,'world-cup');
 });
 test('Bot competition metadata is stored without altering text, uses source event and is recalculated after editor changes',()=>{
  const card={league:'Россия',rubric:'Россия',title:'Локомотив подтвердил состав',body:['Текст события.'],sourceSnapshot:{title:'Локомотив сыграет в Кубке России',cats:['РПЛ']}};

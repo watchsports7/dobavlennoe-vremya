@@ -40,6 +40,17 @@
       "id": "uecl",
       "file": "assets/leagues/uecl.ico",
       "url": "https://img.uefa.com/imgml/favicon/comp/uecl.ico"
+    },
+    {
+      "id": "euro",
+      "file": "assets/leagues/euro.ico",
+      "url": "https://img.uefa.com/imgml/favicon/comp/euro.ico"
+    },
+    {
+      "id": "world-cup",
+      "file": "assets/leagues/world-cup.png",
+      "url": "https://www.citypng.com/public/uploads/preview/fifa-world-cup-trophy-download-png-704081695122857p3vfztgugg.png?v=2026031206",
+      "description": "Изображение трофея ЧМ без привязки к году проведения; источник изображения — CityPNG."
     }
   ]
 }
