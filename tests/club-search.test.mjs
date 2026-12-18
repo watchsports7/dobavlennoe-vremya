@@ -86,5 +86,6 @@ test('Every RPL club sees all league rows with only its own team highlighted',()
   assert.equal(selected.find('.club-table-points').text(),String(own.pts));
   assert.equal($('.club-answers [href$="#standing"]').length,0);
   assert.equal($('#standing thead th').length,5);
+  assert.equal($('#standing a[href="guides/how-to-read-rpl-table.html"]').length,1,c.name);
  }
 });

@@ -18,7 +18,11 @@ try{for(const width of [375,1280]){
  assert.match(await page.locator('h1').textContent(),/Рыночная стоимость/);assert.equal(await page.locator('html').evaluate(el=>el.scrollWidth>innerWidth),false);
  await page.locator('.section-nav a[href$="#example"]').click();assert.equal(new URL(page.url()).hash,'#example');assert.match(await page.locator('#example').textContent(),/Условный пример/);
  await page.goto('https://90plus.ru/guides/market-value-vs-transfer-fee.html?f90_test=1');await page.screenshot({path:path.join(out,'guide-'+width+'.png')});
- assert.deepEqual(errors,[]);await page.close();console.log(width+'px: article-to-guide link, mobile table, contents anchors OK');
+ await page.goto('https://90plus.ru/teams/club-5.html?f90_test=1');await page.locator('#standing a[href="guides/how-to-read-rpl-table.html"]').click();await page.waitForURL('https://90plus.ru/guides/how-to-read-rpl-table.html');
+ assert.match(await page.locator('h1').textContent(),/Как читать таблицу РПЛ/);assert.equal(await page.locator('.guide-comparison tbody tr').count(),7);
+ assert.equal(await page.locator('html').evaluate(el=>el.scrollWidth>innerWidth),false);await page.locator('.section-nav a[href$="#goals"]').click();assert.equal(new URL(page.url()).hash,'#goals');
+ await page.goto('https://90plus.ru/guides/how-to-read-rpl-table.html?f90_test=1');await page.screenshot({path:path.join(out,'standings-'+width+'.png')});
+ assert.deepEqual(errors,[]);await page.close();console.log(width+'px: article-to-guide link, club-table explanation, mobile tables and contents anchors OK');
  }
  const page=await browser.newPage({javaScriptEnabled:false,viewport:{width:375,height:950}});await routes(page);await page.goto('https://90plus.ru/guides/market-value-vs-transfer-fee.html?f90_test=1');assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('.guide-comparison tbody tr').count(),4);await page.close();console.log('Guide content available without JavaScript. Preview: '+out);
 }finally{await browser.close();}

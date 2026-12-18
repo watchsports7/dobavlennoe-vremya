@@ -33,6 +33,8 @@
     if(!a||a.publicationStatus==='review'||a.supersededBy||['video','telegram','table','tour'].indexOf(a.type)>=0)return null;
     var subject=String(a.title||'')+' '+String(a.lede||'');
     if(/рыночн[а-яё]*\s+(?:стоим|оцен)|стоимост[а-яё]*\s+(?:футболист|игрок|состав)|(?:подорожавш|подешевевш)[а-яё]*\s+(?:футболист|игрок)|transfermarkt.*(?:оцен|цен[ауы]|стоим|дорог)|(?:оцен|стоим|цен[ауы]|дорог).*transfermarkt/i.test(subject))return {href:'guides/market-value-vs-transfer-fee.html',title:'Рыночная стоимость и цена трансфера: в чём разница'};
+    var rpl=a.competitionId?a.competitionId==='rpl':/^РПЛ(?:\s|$)/i.test(a.league||'')||(!a.league||a.league==='Россия')&&(a.sourceSnapshot&&a.sourceSnapshot.cats||[]).some(function(c){return /^(?:Футбол\s*[-—:]\s*)?РПЛ$/i.test(c);});
+    if(rpl&&/турнирн[а-яё]*\s+таблиц|таблиц[а-яё]*\s+(?:РПЛ|чемпионат)|разниц[а-яё]*\s+мяч|\d+\s+очк[а-яё]*/i.test(subject))return {href:'guides/how-to-read-rpl-table.html',title:'Как читать таблицу РПЛ: очки, игры и разница мячей'};
     return null;
   }
   root.F90Reading={details:details,sections:sections,time:time,sameFact:sameFact,guideFor:guideFor};
