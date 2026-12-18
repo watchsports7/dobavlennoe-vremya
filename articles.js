@@ -5,6 +5,48 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "atc4p7s-mp9c",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Англия",
+    "league": "АПЛ",
+    "title": "Сильвия Туя пополнила тренерский штаб «Манчестер Юнайтед»",
+    "lede": "Специалист по физической подготовке Сильвия Туя приступила к работе в тренерском штабе Маурисио Почеттино в «Манчестер Юнайтед».",
+    "read": 1,
+    "body": [
+      "Сильвия Туя начала сотрудничество с аргентинским тренером в октябре 2024 года в сборной США. Она имеет докторскую степень в области спортивных наук. До работы в американской сборной специалист входила в штаб женского клуба «Леванте Бадалона» и преподавала в Национальном институте физической культуры Каталонии. В тренерском штабе «Манчестер Юнайтед» Туя будет работать вместе с Хесусом Пересом, Мигелем Д'Агостино, Тони Хименесом, Алеком Скоттом и Себастьяно Почеттино."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/england/news/manchester-yunayted-obyavil-o-nachale-raboty-silvii-tui-v-trenerskom-shtabe-maurisio-pochettino-2487846/"
+    },
+    "added": "2026-12-18T21:41:30.727Z",
+    "sourcePublished": "2026-12-18T18:42:01.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Манчестер Юнайтед» объявил о начале работы Сильвии Туи в тренерском штабе Почеттино",
+      "text": "«Манчестер Юнайтед» официально объявил о пополнении тренерского штаба Маурисио Почеттино. К работе приступила специалист по физической подготовке Сильвия Туя.",
+      "cats": [
+        "Футбол - Англия"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/england/news/manchester-yunayted-obyavil-o-nachale-raboty-silvii-tui-v-trenerskom-shtabe-maurisio-pochettino-2487846/",
+      "checkedAt": "2026-12-18T21:41:21.626Z",
+      "hash": "bd8a825c647aecb45b33808cf533c1da282f36cb600123ab0fb81f85e8484e85"
+    }
+  },
+  {
     "id": "atex3ew-f923",
     "type": "news",
     "cat": "Слух",
@@ -3883,7 +3925,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-18T20:13:17.097Z",
+    "videoCheckedAt": "2026-12-18T21:41:30.764Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,
@@ -5318,35 +5360,6 @@ window.ARTICLES = [
         "Мидлсбро",
         "news",
         "breaking"
-      ]
-    },
-    "competitionId": "epl",
-    "competitionBasis": "rubric"
-  },
-  {
-    "id": "aoy5yzs-6vr7",
-    "type": "news",
-    "cat": "Новости",
-    "rubric": "Англия",
-    "league": "Англия",
-    "title": "«Манчестер Сити» — «Брэдфорд Сити»",
-    "lede": "Четвертьфинал Кубка лиги пройдет на стадионе «Этихад» в Манчестере",
-    "read": 1,
-    "body": [
-      "Четвертьфинальный матч между «Манчестер Сити» и «Брэдфорд Сити» состоится на стадионе «Этихад» в Манчестере."
-    ],
-    "src": {
-      "name": "Спорт-Экспресс",
-      "url": "https://www.sport-express.ru/football/england/news/manchester-siti-bredford-siti-vo-skolko-nachalo-matcha-kubka-angliyskoy-ligi-gde-smotret-translyaciyu-15-dekabrya-2026-2486424/"
-    },
-    "added": "2026-12-15T17:42:21.018Z",
-    "sourcePublished": "2026-12-15T17:00:01.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "«Манчестер Сити» — «Брэдфорд Сити»: во сколько начало матча Кубка лиги, где смотреть трансляцию",
-      "text": "Четвертьфинал пройдет на стадионе «Этихад» в Манчестере.",
-      "cats": [
-        "Футбол - Англия"
       ]
     },
     "competitionId": "epl",
