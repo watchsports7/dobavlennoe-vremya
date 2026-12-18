@@ -1,5 +1,47 @@
 [
   {
+    "id": "asjzayo-n7ew",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Россия",
+    "league": "Россия",
+    "title": "Вальдемар Антон продлит контракт с «Боруссией» до 2030 года",
+    "lede": "Защитник сборной Германии Вальдемар Антон близок к продлению контракта с «Боруссией» до 2030 года. Его зарплата повысится до 10 млн евро в год.",
+    "read": 1,
+    "body": [
+      "Новое соглашение 30-летнего игрока будет включать значительные бонусы, и он станет одним из самых высокооплачиваемых игроков клуба."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Sports.ru",
+      "url": "https://www.sports.ru/football/1117476034-anton-prodlit-kontrakt-s-borussiej-do-2030-go-i-stanet-odnim-iz-samyx-.html"
+    },
+    "added": "2026-12-18T05:41:24.787Z",
+    "sourcePublished": "2026-12-18T05:34:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Антон продлит контракт с «Боруссией» до 2030-го и станет одним из самых высокооплачиваемых игроков клуба",
+      "text": "Защитник Вальдемар Антон близок к продлению контракта с «Боруссией», уточняются последние детали. Новое соглашение 30-летнего игрока сборной Германии будет рассчитано до 2030 года со значительным повышением зарплаты до 10 млн евро в год, включая бонусы, до вычета налогов. Таким образом, Антон станет",
+      "cats": [
+        "Футбол"
+      ]
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sports.ru/football/1117476034-anton-prodlit-kontrakt-s-borussiej-do-2030-go-i-stanet-odnim-iz-samyx-.html",
+      "checkedAt": "2026-12-18T05:41:22.151Z",
+      "hash": "30efea3f85adcc3c80b94ccb2828c30dfb05027495368c85c61aa3ffda656310"
+    }
+  },
+  {
     "id": "as7rtz4-xygj",
     "type": "news",
     "cat": "Новости",
@@ -2522,7 +2564,7 @@
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-18T04:12:45.353Z",
+    "videoCheckedAt": "2026-12-18T05:41:24.814Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,
