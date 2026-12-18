@@ -5,6 +5,48 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "asn1x7s-qm53",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Англия",
+    "league": "АПЛ",
+    "title": "Расписание матчей 16-го тура чемпионата Англии",
+    "lede": "С 19 по 21 декабря пройдут матчи 16-го тура АПЛ, включая игры «Арсенал» — «Манчестер Юнайтед» и «Ливерпуль» — «Тоттенхэм».",
+    "read": 1,
+    "body": [
+      "Запланированы встречи «Арсенала» с «Манчестер Юнайтед», «Ливерпуля» с «Тоттенхэмом» и «Челси» с «Астон Виллой». В России официального правообладателя трансляций АПЛ сезона-2026/27 нет."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/england/news/apl-sezona-2026-27-raspisanie-matchey-i-translyaciy-16-go-tura-chempionata-anglii-19-21-dekabrya-2026-goda-2487344/"
+    },
+    "added": "2026-12-18T08:41:47.020Z",
+    "sourcePublished": "2026-12-18T07:00:01.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 70
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Расписание матчей 16-го тура чемпионата Англии",
+      "text": "«Арсенал» сыграет с «Манчестер Юнайтед», а «Ливерпуль» встретится с «Тоттенхэмом».",
+      "cats": [
+        "Футбол - Англия"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/england/news/apl-sezona-2026-27-raspisanie-matchey-i-translyaciy-16-go-tura-chempionata-anglii-19-21-dekabrya-2026-goda-2487344/",
+      "checkedAt": "2026-12-18T08:41:41.681Z",
+      "hash": "1c7dfb01a090ff080e9ed6463e60968c0f0481290e70c9b72ad890b926600538"
+    }
+  },
+  {
     "id": "asnmh6o-me0u",
     "type": "news",
     "cat": "Слух",
@@ -2728,7 +2770,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-18T07:12:39.252Z",
+    "videoCheckedAt": "2026-12-18T08:41:47.057Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,
@@ -5009,45 +5051,6 @@ window.ARTICLES = [
     "sourcePublished": "2026-12-14T12:19:00.000Z",
     "origin": "auto",
     "competitionId": "ligue1",
-    "competitionBasis": "explicit"
-  },
-  {
-    "id": "aneh2ao-wsin",
-    "type": "match",
-    "cat": "Матч",
-    "rubric": "Германия",
-    "league": "Бундеслига",
-    "title": "Фридль установил антирекорд «Вердера» по числу удалений в Бундеслиге",
-    "lede": "Защитник «Вердера» Марко Фридль получил красную карточку в домашнем матче с «Байером» и сыграл свой 200-й матч в Бундеслиге.",
-    "read": 1,
-    "body": [
-      "В 13-м туре чемпионата Германии 13 декабря «Вердер» дома проиграл «Байеру» 0:3. Для Фридля этот матч стал 200-м в Бундеслиге, и запомнится он удалением.",
-      "Из-за этой карточки защитник установил антирекорд клуба по числу удалений в чемпионате."
-    ],
-    "src": {
-      "name": "Спорт-Экспресс",
-      "url": "https://www.sport-express.ru/football/germany/news/zaschitnik-marko-fridl-ustanovil-antirekord-verdera-po-chislu-udaleniy-v-bundeslige-sezon-2026-27-2486236/"
-    },
-    "added": "2026-12-14T15:37:03.816Z",
-    "match": {
-      "home": "Вердер",
-      "away": "Байер",
-      "hs": 0,
-      "as": 3,
-      "min": "Финал",
-      "hc": "hsl(58 70% 55%)",
-      "ac": "hsl(109 70% 55%)"
-    },
-    "sourceSnapshot": {
-      "title": "Фридль установил антирекорд «Вердера» по числу удалений в Бундеслиге",
-      "text": "Защитник «Вердера» Марко Фридль получил красную карточку в домашнем матче 13-го тура чемпионата Германии с «Байером» (0:3) 13 декабря. Для него эта игра стала 200-й в Бундеслиге.",
-      "cats": [
-        "Футбол - Германия"
-      ]
-    },
-    "sourcePublished": "2026-12-14T15:01:00.000Z",
-    "origin": "auto",
-    "competitionId": "bundesliga",
     "competitionBasis": "explicit"
   }
 ];
