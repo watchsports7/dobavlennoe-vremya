@@ -1,5 +1,98 @@
 [
   {
+    "id": "as1mfao-kf0e",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "«Атлетико» борется с «Арсеналом» за нападающего «Монцы» Гуштаву Варелу",
+    "lede": "Мадридский «Атлетико» включился в борьбу за нападающего «Монцы» Гуштаву Варелу, которого также хотят приобрести «Арсенал» и «Тоттенхэм».",
+    "read": 1,
+    "body": [
+      "По данным источника, стоимость трансфера игрока может составить € 50 млн."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744714-atletiko-mozhet-poborotsya-s-arsenalom-za-varelu-iz-moncy-cenoj-v-eur-50-mln-sw.html"
+    },
+    "added": "2026-12-18T00:13:19.037Z",
+    "sourcePublished": "2026-12-17T21:00:06.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Атлетико» может побороться с «Арсеналом» за Варелу из «Монцы» ценой в € 50 млн — SW",
+      "text": "Мадридский «Атлетико» включился в борьбу за нападающего «Монцы» Гуштаву Варелу, на которого также претендуют «Арсенал» и «Тоттенхэм».",
+      "cats": [
+        "Футбол",
+        "Англия",
+        "Италия",
+        "Испания",
+        "ФК Арсенал Лондон",
+        "ФК Атлетико Мадрид",
+        "ФК Тоттенхэм Хотспур",
+        "ФК Монца",
+        "Гуштаву Варела",
+        "news"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6744714-atletiko-mozhet-poborotsya-s-arsenalom-za-varelu-iz-moncy-cenoj-v-eur-50-mln-sw.html",
+      "checkedAt": "2026-12-18T00:13:16.076Z",
+      "hash": "051fa9596f1b0d6ceee9d810c203e4cd621a16ec48bbad67f98b27af34f00c7b"
+    }
+  },
+  {
+    "id": "as7srxc-lhdx",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "Винисиус Жуниор забил девять голов в девяти матчах",
+    "lede": "Нападающий «Реала» Винисиус Жуниор забил девять мячей в девяти последних встречах за клуб и сборную Бразилии.",
+    "read": 1,
+    "body": [
+      "Очередное взятие ворот произошло в матче 1/16 финала Кубка Испании против «Реал Авилы» (3:1)."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Soccer.ru",
+      "url": "https://www.soccer.ru/news/1445088/vinisius-zhunior"
+    },
+    "added": "2026-12-18T00:12:47.986Z",
+    "sourcePublished": "2026-12-17T23:53:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Винисиус забил девять голов в девяти последних матчах",
+      "text": "Нападающий «Реала» Винисиус Жуниор продолжает демонстрировать высокую результативность. Футболист забил девять мячей в девяти последних встречах за мадридский клуб и сборную Бразилии. Очередное взятие ворот соперника произошло в матче 1/16 финала Кубка Испании против «Реал Авилы» (3:1). Статистика п",
+      "cats": [
+        "Футбол"
+      ]
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.soccer.ru/news/1445088/vinisius-zhunior",
+      "checkedAt": "2026-12-18T00:12:45.043Z",
+      "hash": "6b6f5d22b06a9562078cebea7c87fe053ba1d6134c448f967f2124d0701ce991"
+    }
+  },
+  {
     "id": "as4aqw0-foda",
     "type": "news",
     "cat": "Новости",
@@ -2381,7 +2474,7 @@
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-17T23:12:33.778Z",
+    "videoCheckedAt": "2026-12-18T00:13:19.067Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,
