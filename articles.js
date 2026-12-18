@@ -5,6 +5,49 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "aszwv40-uttf",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Россия",
+    "league": "Россия",
+    "title": "Андреа Гребенар покидает ЖФК «Локомотив»",
+    "lede": "Нападающая ЖФК «Локомотив» Андреа Гребенар покидает клуб по окончании срока трудового договора.",
+    "read": 1,
+    "body": [
+      "Футболистка сборной Боснии и Герцеговины Андреа Гребенар пришла в «Локомотив» из хорватского «Хайдука» в феврале 2026 года. Она провела за красно-зелёных 16 официальных матчей, забила 4 мяча и помогла команде выйти в финал Кубка России."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Локомотив — официальный сайт",
+      "url": "https://www.fclm.ru/news/n/andrea-grebenar-pokidaet-zhenskiy-loko/"
+    },
+    "added": "2026-12-18T14:41:44.205Z",
+    "sourcePublished": "2026-12-18T13:00:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 70
+    },
+    "primarySource": true,
+    "sourceSnapshot": {
+      "title": "Андреа Гребенар покидает женский «Локо»",
+      "text": "Нападающая ЖФК «Локомотив» Андреа Гребенар покидает команду в связи с истечением срока действия трудового договора. Футболистка сборной Боснии и Герцеговины пришла в наш клуб из хорватского «Хайдука» в феврале 2026 года. Она провела за красно-зелёных 16 официальных матчей, забила 4 мяча, помогла «Ло",
+      "cats": [
+        "Футбол",
+        "Россия"
+      ]
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.fclm.ru/news/n/andrea-grebenar-pokidaet-zhenskiy-loko/",
+      "checkedAt": "2026-12-18T14:41:40.432Z",
+      "hash": "43a1c56d734f5daf007d6b3937b39c7addfd82d4c4209cf691e7cd5ed9096714"
+    }
+  },
+  {
     "id": "asysebk-835z",
     "type": "news",
     "cat": "Новости",
@@ -5148,40 +5191,5 @@ window.ARTICLES = [
     "alt": "Инал Танашев возглавил рейтинг арбитров",
     "competitionId": "rpl",
     "competitionBasis": "explicit"
-  },
-  {
-    "id": "aoh0ruw-td2p",
-    "type": "news",
-    "cat": "Слух",
-    "rubric": "Испания",
-    "league": "Испания",
-    "title": "Александер-Арнольд может покинуть «Реал»",
-    "lede": "По данным The Touchline, Трент Александер-Арнольд не исключает ухода из «Реала» следующим летом.",
-    "read": 1,
-    "body": [
-      "Трент Александер-Арнольд, выступающий за «Реал», выразил разочарование и рассматривает возможность ухода из клуба в следующем сезоне."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6741088-trent-aleksander-arnold-razocharovan-i-ne-isklyuchaet-uhoda-iz-reala-letom-the-touchline.html"
-    },
-    "added": "2026-12-15T11:11:17.857Z",
-    "sourcePublished": "2026-12-15T09:00:05.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "Трент Александер‑Арнольд разочарован и не исключает ухода из «Реала» летом — The Touchline",
-      "text": "Английский защитник «Реала» Трент Александер‑Арнольд больше не исключает ухода из клуба следующим летом.",
-      "cats": [
-        "Футбол",
-        "Испания",
-        "Трансферы",
-        "ФК Реал Мадрид",
-        "Трент Александер-Арнольд",
-        "news"
-      ]
-    },
-    "isRumor": true,
-    "competitionId": "laliga",
-    "competitionBasis": "rubric"
   }
 ];
