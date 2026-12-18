@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {articlePage,buildPages} from '../auto/build-pages.mjs';
 import {updateArchive} from '../auto/article-archive.mjs';
+import {load} from 'cheerio';
 test('Article HTML escapes text, has its own canonical and does not invent dates',()=>{
  const html=articlePage({id:'test-news',title:'Тест </script><img>',lede:'Анонс "новости"',body:['Подробности.'],src:{name:'Источник',url:'javascript:alert(1)'}});
  assert.ok(html.includes('news/test-news.html'));
@@ -46,6 +47,11 @@ test('Archive survives feed rotation; explicit editorial deletion removes the pa
  const second=fs.readFileSync(path.join(root,'news','page-2.html'),'utf8');
  assert.ok(second.includes('canonical" href="https://90plus.ru/news/page-2.html'));
  assert.ok(second.includes('news/page-3.html'));assert.ok(second.includes('Страница 2 из 3'));
+ const $=load(second),expected=all.slice().reverse().slice(30,60);
+ assert.equal($('.news-list article').length,30);
+ assert.deepEqual($('.news-list h2').map((_,el)=>$(el).text()).get(),expected.map(a=>a.title));
+ assert.deepEqual($('.news-list time').map((_,el)=>$(el).attr('datetime')).get(),expected.map(a=>a.added));
+ assert.equal($('.archive-pages').length,2);assert.equal($('.archive-pages a[rel=prev]').first().attr('href'),'news/');assert.equal($('.archive-rubrics a[aria-current=page]').text(),'Все новости');
  fs.writeFileSync(path.join(root,'articles.js'),'window.ARTICLES=[];');assert.equal(buildPages(root),65);
  assert.ok(fs.existsSync(path.join(root,'news','a0.html')));
  }finally{fs.rmSync(root,{recursive:true,force:true});}

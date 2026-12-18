@@ -18,8 +18,9 @@ export const SECTIONS=[
  {id:'conference-league',name:'Лига конференций',title:'Новости Лиги конференций УЕФА',description:'Лига конференций УЕФА: новости клубов и матчей турнира. Результаты, состав участников и события команд.',intro:'В разделе собраны события Лиги конференций УЕФА. Это отдельный архив турнира; публикации о Лиге чемпионов и Лиге Европы доступны по ссылкам на соседние рубрики.'}
 ];
 export const sectionOf=rubric=>SECTIONS.find(s=>s.name===rubric);
-export function sectionsNav(active=''){
- return `<nav class="section-nav" aria-label="Рубрики новостей"><a href="news/"${active==='all'?' aria-current="page"':''}>Все новости</a>${SECTIONS.map(s=>`<a href="sections/${s.id}.html"${active===s.id?' aria-current="page"':''}>${s.name}</a>`).join('')}</nav>`;
+export function sectionsNav(active='',{collapsible=false}={}){
+ const nav=`<nav class="section-nav" aria-label="Рубрики новостей"><a href="news/"${active==='all'?' aria-current="page"':''}>Все новости</a>${SECTIONS.map(s=>`<a href="sections/${s.id}.html"${active===s.id?' aria-current="page"':''}>${s.name}</a>`).join('')}</nav>`;
+ return collapsible?`<details class="archive-rubrics"><summary>Рубрики <span>${esc(SECTIONS.find(s=>s.id===active)?.name||'Все новости')}</span></summary>${nav}</details>`:nav;
 }
 export function articleBreadcrumb(article){
  const section=sectionOf(article.rubric);
