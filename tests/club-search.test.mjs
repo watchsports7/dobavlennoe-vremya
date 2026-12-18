@@ -38,7 +38,8 @@ test('Club section navigation stays on its own page despite the parent base URL'
   const u=new URL($(a).attr('href'),'https://90plus.ru/');
   assert.equal(u.pathname,'/teams/club-5.html');assert.equal($(u.hash).length,1);
  }
- assert.equal($('#transfers article').length,0);assert.equal($('#transfers a').length,1);
+ assert.equal($('#transfers article').length,0);assert.equal($('#transfers .club-topic-links a').length,1);
+ assert.equal($('#transfers a[href="guides/transfer-status.html"]').length,1);
  assert.equal($('[href$="#injuries"],[href$="#videos"]').length,0);
 });
 test('Club collections exclude review, superseded and unplayable video items',()=>{
