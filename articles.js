@@ -5,6 +5,102 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "at4s7m0-kdfa",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Россия",
+    "league": "РПЛ",
+    "title": "ЦСКА интересуется нападающим «Фламенго» Педро Абреу",
+    "lede": "Московский ЦСКА готов заплатить € 10-15 млн за нападающего «Фламенго» Педро Абреу, сообщил журналист Вене Касагранде.",
+    "read": 1,
+    "body": [
+      "По информации журналиста Вене Касагранде, после срыва трансфера нападающего «Атлетико Паранаэнсе» Кевина Вивероса ЦСКА заинтересовался приобретением форварда «Фламенго» Педро Абреу. «Армейцы» уже начали переговоры с представителями футболиста."
+    ],
+    "background": [
+      "Ранее ЦСКА объявил, что переход Вивероса не состоится из-за выявленных ограничений, не позволяющих футболисту получить разрешение на работу и осуществить переход в соответствии с требованиями действующего законодательства РФ."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6745746-cska-gotov-zaplatit-eur-10-15-mln-za-napadayuschego-flamengo-pedro-kasagrande.html"
+    },
+    "added": "2026-12-18T15:41:52.646Z",
+    "sourcePublished": "2026-12-18T15:16:21.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "ЦСКА готов заплатить € 10-15 млн за нападающего «Фламенго» Педро — Касагранде",
+      "text": "Московский ЦСКА готов заплатить € 10-15 млн за нападающего «Фламенго» Педро Абреу.",
+      "cats": [
+        "Футбол",
+        "РПЛ",
+        "Южная Америка",
+        "Трансферы",
+        "ПФК ЦСКА",
+        "ФК Фламенго",
+        "Педро Абреу",
+        "news",
+        "breaking"
+      ]
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6745746-cska-gotov-zaplatit-eur-10-15-mln-za-napadayuschego-flamengo-pedro-kasagrande.html",
+      "checkedAt": "2026-12-18T15:41:35.446Z",
+      "hash": "fd2a328d36c5cbe42dbe16ca21220204f1e64a7b631feab1860f06aeed12b3f3"
+    }
+  },
+  {
+    "id": "asyca2o-im8e",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "«Валенсия» продаёт участок под стадионом «Месталья»",
+    "lede": "«Валенсия» достигла соглашения с компанией Acciona о продаже земельного участка, на котором находится стадион «Месталья», за около 170 миллионов евро.",
+    "read": 1,
+    "body": [
+      "По информации издания, покупатель также возьмёт на себя расходы на снос арены и вывоз строительного мусора. «Валенсия» продолжит проводить домашние матчи на «Месталье» до переезда на новый стадион, который намечен на лето 2027 года. В октябре 2025-го клуб поручил компании CBRE организовать продажу участка."
+    ],
+    "background": [
+      "На территории, где расположен стадион, можно будет построить около 90 тысяч квадратных метров жилой и коммерческой недвижимости, в том числе гостиницы и офисы. «Месталья» была открыта в 1923 году."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/spain/news/futbolnyy-klub-valensiya-dogovorilsya-o-prodazhe-uchastka-pod-stadionom-mestalya-2487723/"
+    },
+    "added": "2026-12-18T15:42:25.149Z",
+    "sourcePublished": "2026-12-18T12:16:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Валенсия» договорилась о продаже участка под стадионом «Месталья»",
+      "text": "«Валенсия» достигла соглашения с компанией Acciona о продаже земельного участка, на котором находится домашний стадион клуба «Месталья». Заявление испанской команды приводит AS.",
+      "cats": [
+        "Футбол - Испания"
+      ]
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/spain/news/futbolnyy-klub-valensiya-dogovorilsya-o-prodazhe-uchastka-pod-stadionom-mestalya-2487723/",
+      "checkedAt": "2026-12-18T15:42:19.471Z",
+      "hash": "c7d00e9ab125ef2af275556a2271895ed1f0c8508752e36540603befee282a22"
+    }
+  },
+  {
     "id": "aszwv40-uttf",
     "type": "news",
     "cat": "Новости",
@@ -3318,7 +3414,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-18T14:13:04.261Z",
+    "videoCheckedAt": "2026-12-18T15:42:25.181Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,
@@ -5126,70 +5222,5 @@ window.ARTICLES = [
     "supersededBy": "aopevmo-5lis",
     "competitionId": "laliga",
     "competitionBasis": "rubric"
-  },
-  {
-    "id": "aoly4w0-rpmp",
-    "type": "news",
-    "cat": "Слух",
-    "rubric": "Россия",
-    "league": "Россия",
-    "title": "Батраков хочет видеть Кисляка в «Галатасарае»",
-    "lede": "Турецкие СМИ сообщают о желании Батракова видеть Кисляка в составе «Галатасарая».",
-    "read": 1,
-    "body": [
-      "По информации изданий Fotomac и A Spor, полузащитник «Галатасарая» Алексей Батраков хотел бы видеть в турецком клубе своего партнёра по сборной России Матвея Кисляка.",
-      "ЦСКА, в свою очередь, рассчитывает на 40 миллионов евро за хавбека."
-    ],
-    "src": {
-      "name": "Спорт-Экспресс",
-      "url": "https://www.sport-express.ru/football/turkey/news/tureckie-smi-batrakov-hochet-videt-kislyaka-v-galatasarae-cska-rasschityvaet-na-40-millionov-evro-za-havbeka-2486515/"
-    },
-    "added": "2026-12-15T11:42:19.654Z",
-    "sourcePublished": "2026-12-15T11:18:00.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "Турецкие СМИ: Батраков хочет видеть Кисляка в «Галатасарае», ЦСКА рассчитывает на 40 миллионов евро за хавбека",
-      "text": "Полузащитник «Галатасарая» Алексей Батраков хотел бы видеть в турецком клубе своего партнера по сборной России Матвея Кисляка. Об этом сообщают издания Fotomac и A Spor.",
-      "cats": [
-        "Футбол - Турция"
-      ]
-    },
-    "competitionId": "rpl",
-    "competitionBasis": "rubric"
-  },
-  {
-    "id": "aok74dc-v03u",
-    "type": "news",
-    "cat": "Новости",
-    "rubric": "Россия",
-    "league": "РПЛ",
-    "title": "Инал Танашев возглавил рейтинг арбитров",
-    "lede": "Инал Танашев стал лидером среди главных арбитров по итогам первой части сезона-2026/27.",
-    "read": 1,
-    "body": [
-      "Российский футбольный союз опубликовал рейтинги арбитров РПЛ и Кубка России. Впервые в лидерах оказался Инал Танашев."
-    ],
-    "src": {
-      "name": "Спорт-Экспресс",
-      "url": "https://www.sport-express.ru/football/rfpl/news/tanashev-vpervye-vozglavil-reyting-futbolnyh-arbitrov-po-itogam-pervoy-chasti-sezona-2026-27-2486474/"
-    },
-    "added": "2026-12-15T11:42:23.631Z",
-    "sourcePublished": "2026-12-15T10:29:00.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "Танашев впервые возглавил рейтинг футбольных арбитров по итогам первой части сезона-2026/27",
-      "text": "Российский футбольный союз (РФС) опубликовал рейтинги главных арбитров и видеоассистентов судей, работавших на матчах РПЛ и FONBET Кубка России в первой части сезона-2026/27. Впервые лидером среди главных арбитров стал Инал Танашев.",
-      "cats": [
-        "Футбол - РПЛ"
-      ]
-    },
-    "photo": {
-      "src": "assets/news/aok74dc-v03u-official.webp",
-      "credit": "официальный сайт РФС",
-      "url": "https://www.rfs.ru/news/225761"
-    },
-    "alt": "Инал Танашев возглавил рейтинг арбитров",
-    "competitionId": "rpl",
-    "competitionBasis": "explicit"
   }
 ];
