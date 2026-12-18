@@ -5,6 +5,54 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "as7rtz4-xygj",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "Жеребьевка полуфинала Кубка английской лиги",
+    "lede": "В полуфинале Кубка английской лиги сезона-2026/2027 «Манчестер Сити» сыграет с «Эвертоном», а «Ливерпуль» — с «Кристал Пэлас».",
+    "read": 1,
+    "body": [
+      "Состоялась жеребьевка полуфинальной стадии Кубка английской лиги сезона-2026/2027."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744798-man-siti-sygraet-s-evertonom-v-polufinale-kubka-ligi-liverpul-s-kristal-pelas.html"
+    },
+    "added": "2026-12-18T00:41:38.281Z",
+    "sourcePublished": "2026-12-17T23:52:16.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Ман Сити» сыграет с «Эвертоном» в полуфинале Кубка лиги, «Ливерпуль» — с «Кристал Пэлас»",
+      "text": "Состоялась жеребьевка полуфинальной стадии Кубка английской лиги сезона-2026/2027.",
+      "cats": [
+        "Футбол",
+        "Англия",
+        "ФК Манчестер Сити",
+        "ФК Ливерпуль",
+        "ФК Эвертон",
+        "ФК Кристал Пэлас",
+        "news"
+      ]
+    },
+    "competitionId": "cup-efl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6744798-man-siti-sygraet-s-evertonom-v-polufinale-kubka-ligi-liverpul-s-kristal-pelas.html",
+      "checkedAt": "2026-12-18T00:41:24.079Z",
+      "hash": "695fb9adc650781c794e72e6391e79f6153611583440b53623426b293d5cce1f"
+    }
+  },
+  {
     "id": "as7srxc-lhdx",
     "type": "news",
     "cat": "Новости",
