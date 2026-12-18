@@ -10,7 +10,7 @@
  }
  function select(){
   var next=null;
-  if(document.visibilityState!=='hidden'&&document.hasFocus()&&!document.querySelector('dialog[open]'))candidates.forEach(function(ratio,el){if(ratio>=0.7&&el.isConnected)next=el;});
+  if(document.visibilityState!=='hidden'&&document.hasFocus()&&!document.querySelector('dialog[open]'))candidates.forEach(function(ratio,el){if(ratio>=0.7&&el.isConnected&&(!next||el.getBoundingClientRect().top<next.getBoundingClientRect().top))next=el;});
   if(next===current)return;
   finish();if(!next)return;current=next;entered=Date.now();
   if(window.F90Analytics&&window.F90Analytics.allowed())analyticsEntered=entered;
@@ -20,11 +20,12 @@
    if(!viewed.has(next.dataset.id)&&event('card_view',{article_id:next.dataset.id}))viewed.add(next.dataset.id);
   },2000);
  }
- var io=new IntersectionObserver(function(entries){entries.forEach(function(en){candidates.set(en.target,en.intersectionRatio);});select();},{root:feed,threshold:[0,0.7,1]});
- function watch(){finish();io.disconnect();candidates.clear();feed.querySelectorAll('.card[data-id]').forEach(function(el){io.observe(el);});}
+ var io;
+ function watch(){finish();if(io)io.disconnect();candidates.clear();var inset=document.documentElement.classList.contains('feed-list')?Math.ceil(document.querySelector('.top').getBoundingClientRect().bottom):0;io=new IntersectionObserver(function(entries){entries.forEach(function(en){candidates.set(en.target,en.intersectionRatio);});select();},{root:feed,rootMargin:'-'+inset+'px 0px 0px 0px',threshold:[0,0.7,1]});feed.querySelectorAll('.card[data-id]').forEach(function(el){io.observe(el);});}
  new MutationObserver(watch).observe(feed,{childList:true});watch();
  new MutationObserver(select).observe(document.body,{attributes:true,subtree:true,attributeFilter:['open']});
  document.addEventListener('visibilitychange',select);
+ window.addEventListener('resize',watch);
  window.addEventListener('pagehide',finish);
  window.addEventListener('blur',finish);window.addEventListener('focus',select);
  window.addEventListener('f90-consent',function(){finish();select();});

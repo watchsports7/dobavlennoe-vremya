@@ -23,6 +23,7 @@ const browser=await chromium.launch({headless:true});
 try{
  for(const [width,height] of [[320,640],[375,667],[390,844],[768,1024],[1024,600],[1093,550],[1180,650],[1280,600],[1366,650],[1440,900],[1920,1080]]){
   const page=await browser.newPage({viewport:{width,height},serviceWorkers:'block'}),errors=[];page.setDefaultTimeout(8000);page.on('pageerror',e=>errors.push(e.message));await routes(page);
+  await page.addInitScript(()=>localStorage.setItem('f90-feed-view','cards'));
   await page.goto('https://90plus.ru/?f90_test=1');await page.evaluate(()=>document.fonts.ready);
   await page.locator('[data-section="Все"]').click();await settle(page);
   const content=await page.locator('[data-id="layout-news"] .card__text').evaluate(el=>{const r=el.getBoundingClientRect(),card=el.closest('.card').getBoundingClientRect(),header=document.querySelector('.top').getBoundingClientRect();return {top:r.top,header:header.bottom,bottom:r.bottom,cardBottom:card.bottom,overflow:el.scrollWidth>el.clientWidth+1};});

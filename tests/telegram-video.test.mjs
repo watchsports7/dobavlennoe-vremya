@@ -73,6 +73,8 @@ test('Failed, invalid and oversized video downloads cannot be published as worki
 
 test('Media checks are available before rendering and exported with the site',()=>{
  const index=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.ok(index.indexOf('src="video-media.js"')<index.indexOf('src="app.js"'));
+ const scripts=[...index.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(m=>new URL(m[1],'https://90plus.ru/').pathname);
+ assert.ok(scripts.includes('/video-media.js')&&scripts.includes('/app.js'));
+ assert.ok(scripts.indexOf('/video-media.js')<scripts.indexOf('/app.js'));
  assert.ok(publicFiles(fileURLToPath(new URL('../',import.meta.url))).includes('video-media.js'));
 });

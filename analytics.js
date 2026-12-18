@@ -102,7 +102,7 @@
     if (button) setChoice(button.getAttribute('data-analytics-choice'));
   });
   document.body.appendChild(banner);
-  function reserveSpace(){if(document.documentElement?.style&&banner.getBoundingClientRect)document.documentElement.style.setProperty('--analytics-space',!banner.hidden&&window.innerWidth<=600?(Math.ceil(banner.getBoundingClientRect().height)+24)+'px':'0px');}
+  function reserveSpace(){if(document.documentElement?.style&&banner.getBoundingClientRect)document.documentElement.style.setProperty('--analytics-space',!banner.hidden&&(window.innerWidth<=600||document.documentElement.classList.contains('is-mobile'))?(Math.ceil(banner.getBoundingClientRect().height)+24)+'px':'0px');}
   if(typeof ResizeObserver!=='undefined')new ResizeObserver(reserveSpace).observe(banner);
   window.addEventListener('resize',reserveSpace);reserveSpace();
   document.addEventListener('click', function (event) {

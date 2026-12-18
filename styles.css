@@ -390,7 +390,7 @@ a { color: inherit; }
 .end__archive{font-size:13px;color:var(--lime);text-underline-offset:4px}
 .end__links{display:flex;flex:none;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
 .end__links .credit-link{padding:0;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
-.card__text{max-height:max(96px,calc(100dvh - var(--analytics-space,0px) - var(--feed-top,210px) - 48px));min-height:0;overflow-y:auto;overflow-wrap:anywhere;overscroll-behavior-y:auto;scrollbar-width:thin;scrollbar-color:#647156 transparent}
+.card__text{max-height:max(96px,calc(100dvh - var(--analytics-space,0px) - var(--mobile-nav-space,0px) - var(--feed-top,210px) - 48px));min-height:0;overflow-y:auto;overflow-wrap:anywhere;overscroll-behavior-y:auto;scrollbar-width:thin;scrollbar-color:#647156 transparent}
 .card--data .card__text{justify-content:flex-start}.card--data .card__text>*{flex-shrink:0}
 .score,.move,.game{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.team,.move>div,.game__t,.lgc__h,.lgc__a{min-width:0;overflow-wrap:anywhere}
 .side__item{min-width:0}.side__t,.side__m{min-width:0;overflow-wrap:anywhere}
@@ -410,3 +410,35 @@ a { color: inherit; }
 .sheet__media,.sheet__lede,.sheet__body{grid-column:1/-1;min-width:0}
 @media(min-width:760px){.sheet{width:min(720px,calc(100vw - 64px));height:min(86dvh,900px);margin:auto;border-radius:18px}.sheet__inner{padding:28px 32px 32px}.sheet h2{font-size:38px;line-height:1.15;text-transform:none}}
 @media(max-width:360px){.logo{font-size:18px;gap:5px}.logo__ball{width:25px;height:25px}.logo b{padding:0 5px}.header-clubs{font-size:11px;padding:6px 7px}.site-menu summary{font-size:12px;padding:5px 6px}}
+
+/* Phone navigation and the continuous news feed. */
+.feed-view,.feed-heading,.feed-badge{display:none}
+html.is-mobile{--mobile-nav-space:calc(64px + env(safe-area-inset-bottom))}
+.is-mobile .stage,.is-mobile .feed,.is-mobile .card{height:calc(100dvh - var(--analytics-space,0px) - var(--mobile-nav-space))}
+.is-mobile .top{left:0;transform:none;width:100%;padding-bottom:10px;background:linear-gradient(#0b130ffb 85%,#0b130fee);border-bottom:1px solid #ffffff15}
+.is-mobile .nav-btn,.is-mobile .side{display:none}
+.is-mobile .feed-tools select,.is-mobile #search-button,.is-mobile #clubs-button{min-height:44px}
+.is-mobile .reader-tools{gap:8px}.is-mobile .reader-tools select{min-height:40px;max-width:none;min-width:0;flex:1;font-size:12px}.is-mobile #reader-status{display:none}
+.is-mobile .feed-view{display:flex;flex:none;border:1px solid #ffffff30;border-radius:7px;padding:2px;gap:2px;background:#080e0a}
+.feed-view button{min-height:36px;padding:0 10px;border:0;border-radius:4px;background:none;color:#b5c1b1;font:600 11px/1.2 var(--body)}.feed-view button[aria-pressed=true]{background:#d4ff3f;color:#10170b}
+.is-mobile .chips{position:fixed;left:0;right:0;bottom:var(--analytics-space,0px);z-index:25;width:100%;min-height:var(--mobile-nav-space);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #ffffff25;background:#101a12;overflow:visible;touch-action:pan-y}
+.is-mobile .chips .chip{height:44px;min-width:0;padding:4px;border-radius:7px;font:600 12px/1.2 var(--body);text-transform:none;letter-spacing:0;background:none}.is-mobile .chips .chip[aria-pressed=true]{background:var(--lime)}
+.is-mobile .toast{bottom:calc(var(--mobile-nav-space) + var(--analytics-space,0px) + 12px)}
+.is-mobile .owner-counter{bottom:calc(var(--mobile-nav-space) + var(--analytics-space,0px) + 12px)}.is-mobile .owner-counter__panel{max-height:max(120px,calc(100dvh - var(--feed-top,170px) - var(--mobile-nav-space) - 80px))}
+html.feed-list .segs{display:none}
+html.feed-list .feed{position:relative;padding:var(--feed-top,170px) 12px 18px;scroll-snap-type:none;background:#09100c}
+html.feed-list .feed-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:4px 3px 14px}.feed-heading h2{margin:0;font:600 23px/1.3 var(--head)}.feed-heading span{font-size:11px;color:#a6b3a1}
+html.feed-list .card{display:block;height:auto;min-height:0;margin:0 0 12px;padding:16px;border:1px solid #ffffff20;border-radius:12px;background:#111b14;scroll-snap-align:none;scroll-snap-stop:normal;isolation:isolate}
+html.feed-list .card::after{display:none}
+html.feed-list .card--nophoto:has(.news-art) .news-art,html.feed-list .hint{display:none}
+html.feed-list .card .card__text{position:relative;inset:auto;display:block;min-height:0;max-height:none;padding:0;overflow:visible}
+html.feed-list .card .meta{gap:6px;margin:0 0 7px;font-size:11px}.feed-list .tag{padding:3px 6px;font-size:11px}
+.feed-list .feed-badge{display:inline-flex}.feed-badge .side__league{display:grid;place-items:center;width:24px;height:24px;border-radius:5px;background:#f4f5ef;overflow:hidden}.feed-badge .side__league--dark{background:#092364}.feed-badge img{display:block;width:20px;height:20px;object-fit:contain}
+html.feed-list .card-stamps{margin:0 0 8px}.feed-list .card-time{font-size:10px}
+html.feed-list .card h2{margin:0 0 8px;font:600 21px/1.28 var(--head);text-wrap:pretty;overflow-wrap:anywhere}
+html.feed-list .card__lede{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 14px;font:14px/1.55 var(--body);color:#c3cebd}
+html.feed-list .more{min-height:44px;padding:0 12px;font-size:14px}.feed-list .more small{display:none}
+html.feed-list .rail{right:12px;bottom:16px;flex-direction:row;gap:3px}.feed-list .rail button{width:44px;height:44px;background:none;border-color:transparent}.feed-list .rail svg{width:21px;height:21px}
+html.feed-list.editor-mode .rail{position:static;justify-content:flex-end;margin-top:12px}
+html.feed-list .card__img{position:relative;inset:auto;z-index:0;width:100%;height:160px;object-fit:cover;border-radius:7px;margin-bottom:14px}.feed-list .play{top:96px;width:56px;height:56px;margin:-28px 0 0 -28px}.feed-list .card:not(:has(.card__img)) .play{display:none}
+html.feed-list .card.end{padding:24px 16px}.feed-list .end__content{margin:0;padding:8px 0 20px}.feed-list .end h2{font-size:26px}.feed-list .end__actions{margin-top:18px}.feed-list .end__links{margin-top:12px}

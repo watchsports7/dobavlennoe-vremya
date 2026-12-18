@@ -14,6 +14,15 @@
   var sheet = document.getElementById('sheet');
   var toastEl = document.getElementById('toast');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobileMedia=matchMedia('(max-width: 767px), (max-width: 1024px) and (pointer: coarse)'),viewChoice='';
+  try{viewChoice=localStorage.getItem('f90-feed-view')||'';}catch(_){}
+  var listView=mobileMedia.matches&&viewChoice!=='cards';
+  function syncView(){
+    document.documentElement.classList.toggle('is-mobile',mobileMedia.matches);
+    document.documentElement.classList.toggle('feed-list',listView);
+    document.querySelectorAll('[data-feed-view]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.feedView===(listView?'list':'cards')));});
+  }
+  syncView();
   var feedTitle=document.title,canonical=document.querySelector('link[rel="canonical"]'),feedCanonical=canonical&&canonical.getAttribute('href'),sheetRouteActive=false;
   function articleUrl(id){return new URL('/'+F90ArticleURL.path(id),location.origin).href;}
   function routeMeta(article){document.title=article?article.title+' — Футбол 90+':feedTitle;if(canonical)canonical.setAttribute('href',article?articleUrl(article.id):feedCanonical);}
@@ -27,9 +36,9 @@
 
   // Фото без версии 1280px (см. assets/img)
   var NO_FULL = { 'photo-f158515625': true };
-  var cat = !location.hash&&F90Reader.dayItems(ALL,'today').some(function(a){return F90Highlights.active(a);})?'Главное':'Все';
+  var cat = !listView&&!location.hash&&F90Reader.dayItems(ALL,'today').some(function(a){return F90Highlights.active(a);})?'Главное':'Все';
   var linked=ALL.find(function(a){return a.id===location.hash.slice(1);});
-  var readerMode=linked&&!F90Reader.dayItems([linked],'today').length?'archive':'all';
+  var readerMode=listView||linked&&!F90Reader.dayItems([linked],'today').length?'archive':'all';
   document.getElementById('reader-mode').value=readerMode;
   var calendarDay=F90Reader.day(Date.now()),dayTimer;
   var tournament='Все';
@@ -141,20 +150,22 @@
   }
 
   function render() {
+    feed.querySelectorAll('video').forEach(function(v){v.pause();});
     list = ALL.filter(function(a) { return (cat === 'Все' || (cat==='Главное'?F90Highlights.active(a):cat === 'Видео' ? F90.isVideo(a) : cat === 'Мои клубы' ? F90.selected(a) : false)) && (tournament==='Все'||a.rubric===tournament) && F90.matches(a); });
     list=F90Reader.dayItems(list,readerMode==='all'?'today':readerMode==='yesterday'?'yesterday':'archive');
     list=F90Reader.filter(list,readerMode);
+    if(listView)list.sort(function(a,b){return (Date.parse(b.added)||0)-(Date.parse(a.added)||0);});
     var readerStatus=document.getElementById('reader-status');
     readerStatus.textContent=readerMode==='catchup'?(F90Reader.previous?'Новых материалов: '+list.length:'Откройте сайт позже — здесь появятся новые материалы.'):readerMode==='digest'?'Свежие новости за сутки · ≈90 сек':readerMode==='unread'?'Осталось: '+list.length:readerMode==='all'||readerMode==='yesterday'?'День по Москве':'';
     document.getElementById('search-count').textContent = F90.hasQuery() ? 'Найдено: ' + list.length : '';
-    var html = list.map(function (a, i) {
+    var html = '<div class="feed-heading"><h2>'+esc(cat==='Все'?'Все новости':cat)+'</h2><span>Материалов: '+list.length+'</span></div>'+list.map(function (a, i) {
       var hideTitle = a.type === 'quote';
       var data = a.type === 'table' || a.type === 'tour';
       return '<article class="card' + (data ? ' card--data' : ((a.img || a.photo || a.poster) ? '' : ' card--nophoto')) + '" data-id="' + a.id + '" aria-label="Новость ' + (i + 1) + ' из ' + list.length + '">' +
         ((a.img || a.photo || a.poster || (a.type === 'video' && a.video && a.video.src)) ? mediaTag(a, i === 0) : '') + F90.art(a) + playBtn(a) +
         '<div class="card__text">' +
-          '<p class="meta">'+(F90Highlights.active(a)?'<span class="highlight-stamp">Выбор редактора</span>':'')+'<span class="tag tag--' + a.type + '">' + esc(a.cat) + '</span>' +
-            (a.video ? '<span class="vlen">' + esc(a.video.len) + '</span>' : '') + esc(a.league || '') + '</p>' +
+          '<p class="meta"><span class="feed-badge">'+F90LeagueBadge.markup(F90LeagueBadge.resolve(a))+'</span>'+(F90Highlights.active(a)?'<span class="highlight-stamp">Выбор редактора</span>':'')+'<span class="tag tag--' + a.type + '">' + esc(a.cat) + '</span>' +
+            (a.video ? '<span class="vlen">' + esc(a.video.len) + '</span>' : '') + esc(a.league || a.rubric || 'Футбол') + '</p>' +
           '<div class="card-stamps">' + F90.time(a) + F90.mark(a) + '</div>' +
           feature(a) +
           '<h2><a class="card-title-link" href="'+esc(F90ArticleURL.path(a))+'" data-open="'+esc(a.id)+'">' + esc(a.title) + '</a></h2>' +
@@ -190,18 +201,20 @@
     io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         var v = en.target;
+        if(!v.isConnected)return;
         var card = v.closest('.card');
+        if(listView){if(!en.isIntersecting||en.intersectionRatio<.25){v.pause();card.classList.remove('is-playing');}return;}
         if (en.isIntersecting && en.intersectionRatio > 0.6) {
           if (!v.dataset.paused && !reduce) v.play().then(function () { card.classList.add('is-playing'); }, function () {});
         } else { v.pause(); card.classList.remove('is-playing'); }
       });
-    }, { root: feed, threshold: [0, 0.6, 1] });
+    }, { root: feed, threshold: [0, 0.25, 0.6, 1] });
     feed.querySelectorAll('video[data-video]').forEach(function (v) { io.observe(v); });
   }
 
   var RUBRICS = ["Россия","Англия","Испания","Франция","Германия","Лига чемпионов","Лига Европы","Лига конференций"];
   function buildChips() {
-    var cats = ['Главное','Все','Видео','Мои клубы'];
+    var cats = mobileMedia.matches?['Все','Главное','Видео','Мои клубы']:['Главное','Все','Видео','Мои клубы'];
     chipsEl.innerHTML = cats.map(function (c) {
       return '<button class="chip" type="button" aria-pressed="' + (c === cat) + '" data-section="'+esc(c)+'">' + (c==='Все'?'Все новости':esc(c)) + '</button>';
     }).join('');
@@ -261,7 +274,8 @@
   }
   lgBtn.addEventListener('click', function () {
     if (!lgp.hidden) { lgClose(); return; }
-    lgp.hidden = false; lgp.style.maxHeight = Math.max(160, innerHeight - lgBtn.getBoundingClientRect().bottom - 20) + 'px'; lgBtn.setAttribute('aria-expanded', 'true'); lg.classList.add('is-open');
+    var panelBottom=mobileMedia.matches?chipsEl.getBoundingClientRect().top:innerHeight;
+    lgp.hidden = false; lgp.style.maxHeight = Math.max(120,panelBottom-lgBtn.getBoundingClientRect().bottom-20)+'px'; lgBtn.setAttribute('aria-expanded', 'true'); lg.classList.add('is-open');
     lgp.innerHTML = '<p class="lgp__empty">Загрузка…</p>';
     lgLoad().then(lgRender);
   });
@@ -272,7 +286,17 @@
   document.addEventListener('click', function (e) { if (e.composedPath().indexOf(lg) < 0) lgClose(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lgClose(); });
 
-  function index() { return Math.round(feed.scrollTop / (feed.clientHeight || 1)); }
+  function index() {
+    if(!listView)return Math.round(feed.scrollTop/(feed.clientHeight||1));
+    var cards=feed.querySelectorAll('.card'),edge=feed.getBoundingClientRect().top+(parseFloat(getComputedStyle(feed).paddingTop)||0)+2,at=0;
+    for(var n=0;n<cards.length;n++){if(cards[n].getBoundingClientRect().top>edge)break;at=n;}
+    return at;
+  }
+  function cardTop(i){
+    if(!listView)return i*feed.clientHeight;
+    var card=feed.querySelectorAll('.card')[i];
+    return card?Math.max(0,card.getBoundingClientRect().top-feed.getBoundingClientRect().top+feed.scrollTop-(parseFloat(getComputedStyle(feed).paddingTop)||0)):0;
+  }
   function update() {
     var at=Math.max(0,index()),i=Math.min(at,list.length-1),total=list.length,current=total?i+1:0;
     segs.hidden=!total;
@@ -291,7 +315,7 @@
   }
   function go(d) {
     var i = Math.max(0, Math.min(index() + d, list.length));
-    feed.scrollTo({ top: i * feed.clientHeight, behavior: reduce ? 'auto' : 'smooth' });
+    feed.scrollTo({ top:cardTop(i), behavior: reduce ? 'auto' : 'smooth' });
   }
 
   function byId(id) { return ALL.filter(function (x) { return x.id === id; })[0]; }
@@ -339,6 +363,10 @@
 
   feed.addEventListener('click', function (e) {
     var open = e.target.closest('[data-open]');
+    if(!open&&listView&&!e.target.closest('a,button,input,select,textarea,video,audio,summary')){
+      var row=e.target.closest('article[data-id]'),selection=window.getSelection&&window.getSelection();
+      if(row&&(!selection||selection.isCollapsed))return openSheet(row.dataset.id);
+    }
     if(open){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();return openSheet(open.getAttribute('data-open'));}
     var pl = e.target.closest('[data-play]');
     if (pl) {
@@ -484,12 +512,20 @@
   function syncFeedInset(){document.documentElement.style.setProperty('--feed-top',Math.ceil(topBar.getBoundingClientRect().bottom+16)+'px');}
   if(typeof ResizeObserver!=='undefined')new ResizeObserver(syncFeedInset).observe(topBar);
   window.addEventListener('resize',syncFeedInset);syncFeedInset();
+  document.querySelectorAll('[data-feed-view]').forEach(function(button){button.addEventListener('click',function(){
+    var current=list[Math.min(index(),list.length-1)],id=current&&current.id;
+    viewChoice=button.dataset.feedView;try{localStorage.setItem('f90-feed-view',viewChoice);}catch(_){}
+    listView=mobileMedia.matches&&viewChoice==='list';syncView();render();syncFeedInset();
+    var at=list.findIndex(function(a){return a.id===id;});if(at>=0)feed.scrollTop=cardTop(at);
+  });});
+  function changeViewport(){var current=list[Math.min(index(),list.length-1)],id=current&&current.id;listView=mobileMedia.matches&&viewChoice!=='cards';syncView();buildChips();render();syncFeedInset();var at=list.findIndex(function(a){return a.id===id;});if(at>=0)feed.scrollTop=cardTop(at);}
+  if(mobileMedia.addEventListener)mobileMedia.addEventListener('change',changeViewport);else mobileMedia.addListener(changeViewport);
   chipEdge();
 
   var hash = location.hash.slice(1);
   if (hash) {
     var at = list.map(function (a) { return a.id; }).indexOf(hash);
-    if (at > -1) feed.scrollTop = at * feed.clientHeight;
+    if (at > -1) feed.scrollTop =cardTop(at);
     update();
     if(byId(hash))openSheet(hash);
   }

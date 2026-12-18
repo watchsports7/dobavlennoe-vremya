@@ -17,6 +17,7 @@ try{for(const [width,height] of [[375,667],[390,844],[844,430]]){
   const file=path.resolve(root,u.pathname==='/'?'index.html':u.pathname.slice(1));if(!file.startsWith(root)||!fs.existsSync(file)||!fs.statSync(file).isFile())return route.fulfill({status:404,body:''});
   return route.fulfill({contentType:({'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp'})[path.extname(file)]||'application/octet-stream',body:fs.readFileSync(file)});
  });
+ await page.addInitScript(()=>localStorage.setItem('f90-feed-view','cards'));
  await page.goto(home);await page.evaluate(()=>document.fonts.ready);
  await page.evaluate(()=>{window.feedPositions=[];document.getElementById('feed').addEventListener('scroll',()=>window.feedPositions.push(document.getElementById('feed').scrollTop),{passive:true});});
  async function moved(index){await page.waitForFunction(i=>Math.abs(document.getElementById('feed').scrollTop-i*document.getElementById('feed').clientHeight)<3,index);assert.equal(await page.locator('#sheet').evaluate(el=>el.open),false);assert.equal(page.url(),home);}

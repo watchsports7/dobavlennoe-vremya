@@ -1,5 +1,6 @@
 .analytics-notice{position:fixed;right:16px;bottom:16px;z-index:1000;box-sizing:border-box;width:min(440px,calc(100vw - 32px));padding:18px;border:1px solid #536045;border-radius:14px;background:#121a13;color:#f3f5ef;box-shadow:0 8px 32px #0007;font:14px/1.5 Inter,Arial,sans-serif;text-align:left}
 .analytics-notice[hidden]{display:none}
+.is-mobile .analytics-notice{bottom:max(8px,env(safe-area-inset-bottom));right:8px;width:min(440px,calc(100vw - 16px));padding:10px 12px;font-size:12px;line-height:1.4}
 .analytics-notice p{margin:0 0 14px}
 .analytics-notice strong{display:block;margin-bottom:5px;font-size:17px}
 .analytics-notice a{color:#d4ff3f;text-decoration:underline}
