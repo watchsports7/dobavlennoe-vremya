@@ -1,5 +1,94 @@
 [
   {
+    "id": "askhbvs-hwsc",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Германия",
+    "league": "Германия",
+    "title": "Вальдемар Антон продлит контракт с дортмундской «Боруссией» до 2030 года",
+    "lede": "Защитник дортмундской «Боруссии» Вальдемар Антон близок к продлению контракта с клубом до лета 2030 года.",
+    "read": 1,
+    "body": [
+      "По информации журналиста Sky Sport Флориана Плеттенберга, стороны достигли принципиальной договорённости и согласовывают последние детали соглашения. Зарплата 30-летнего футболиста сборной Германии может составить до 10 миллионов евро в год с учётом бонусов до вычета налогов. Ожидается, что о подписании нового контракта будет объявлено до конца 2026 года."
+    ],
+    "background": [
+      "Вальдемар Антон выступает за «Боруссию» с 8 июля 2024 года, когда он перешёл из «Штутгарта» за 22,5 миллиона евро. Действующий контракт футболиста рассчитан до 30 июня 2028 года. По оценке портала Transfermarkt, его трансферная стоимость составляет 18 миллионов евро."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/germany/news/sky-sport-anton-stanet-odnim-iz-samyh-vysokooplachivaemyh-igrokov-dortmundskoy-borussii-posle-prodleniya-kontrakta-2487553/"
+    },
+    "added": "2026-12-18T06:12:41.670Z",
+    "sourcePublished": "2026-12-18T05:48:01.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 60
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Sky Sport: Антон станет одним из самых высокооплачиваемых игроков дортмундской «Боруссии» после продления контракта",
+      "text": "Защитник дортмундской «Боруссии» Вальдемар Антон близок к продлению контракта с клубом, сообщает журналист Sky Sport Флориан Плеттенберг.",
+      "cats": [
+        "Футбол - Германия"
+      ]
+    },
+    "competitionId": "bundesliga",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/germany/news/sky-sport-anton-stanet-odnim-iz-samyh-vysokooplachivaemyh-igrokov-dortmundskoy-borussii-posle-prodleniya-kontrakta-2487553/",
+      "checkedAt": "2026-12-18T06:12:36.092Z",
+      "hash": "00bdd2b498da73dd5f121206e8fb35f82a0b9b33f00ec12582b86360baeca014"
+    }
+  },
+  {
+    "id": "askovhk-1nwg",
+    "type": "news",
+    "cat": "Судейство",
+    "rubric": "Франция",
+    "league": "Франция",
+    "title": "Во французской Лиге 2 игрока не удалили за две жёлтые карточки",
+    "lede": "В матче французской Лиги 2 игрок получил две жёлтые карточки, но не был удалён с поля, так как судья забыл о первом предупреждении.",
+    "read": 1,
+    "body": [
+      "Необычный эпизод произошёл во французской Лиге 2, сообщает издание L’Equipe."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6744968-vo-francii-igroka-ne-udalili-za-2-zhyoltye-kartochki-sudya-zabyl-o-pervom-preduprezhdenii.html"
+    },
+    "added": "2026-12-18T06:12:28.891Z",
+    "sourcePublished": "2026-12-18T05:53:53.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 70
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Во Франции игрока не удалили за две жёлтые карточки. Судья забыл о первом предупреждении",
+      "text": "Необычный эпизод, связанный с судейством, произошёл во французской Лиге 2, сообщает издание L’Equipe.",
+      "cats": [
+        "Футбол",
+        "Франция",
+        "Футбольное судейство",
+        "news"
+      ]
+    },
+    "competitionId": "ligue1",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6744968-vo-francii-igroka-ne-udalili-za-2-zhyoltye-kartochki-sudya-zabyl-o-pervom-preduprezhdenii.html",
+      "checkedAt": "2026-12-18T06:12:25.640Z",
+      "hash": "eaef096d46ce36e83ab73f9f15625bca56beb35bcd225ddcde1b0519cb85079d"
+    }
+  },
+  {
     "id": "asjzayo-n7ew",
     "type": "news",
     "cat": "Новости",
