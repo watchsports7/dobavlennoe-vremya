@@ -5,6 +5,48 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "asn9m80-port",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "Футбольному агенту Алаби предъявили обвинения в угрозах Удоджи",
+    "lede": "Тоби Алаби и Филипп Д'Соуза обвиняются в шантаже и угрозах защитнику «Тоттенхэма» Дестини Удоджи с использованием муляжа оружия.",
+    "read": 1,
+    "body": [
+      "33-летнему Тоби Алаби предъявлены обвинения в шантаже и хранении муляжа огнестрельного оружия. 42-летнему Филлипу Д'Соузе предъявлено обвинение в шантаже. Расследование начато в сентябре 2025 года после инцидента на севере Лондона. Удоджи играет за «Тоттенхэм» с августа 2022 года."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/england/news/futbolnomu-agentu-alabi-predyavili-obvineniya-v-ugrozah-zaschitniku-tottenhema-udodzhi-2487573/"
+    },
+    "added": "2026-12-18T07:12:39.223Z",
+    "sourcePublished": "2026-12-18T07:06:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Футбольному агенту Алаби предъявили обвинения в угрозах защитнику «Тоттенхэма» Удоджи",
+      "text": "Двум мужчинам предъявлены обвинения в связи с инцидентом, в ходе которого футбольный агент, предположительно, угрожал защитнику «Тоттенхэма» Дестини Удоджи, используя муляж огнестрельного оружия, сообщает AP.",
+      "cats": [
+        "Футбол - Англия"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/england/news/futbolnomu-agentu-alabi-predyavili-obvineniya-v-ugrozah-zaschitniku-tottenhema-udodzhi-2487573/",
+      "checkedAt": "2026-12-18T07:12:34.227Z",
+      "hash": "5e813b423f8a6345b8e82399a822e89cd541a58aabe5d5a8df1888a66d5e8838"
+    }
+  },
+  {
     "id": "askovhk-1nwg",
     "type": "news",
     "cat": "Судейство",
@@ -2600,7 +2642,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-18T05:41:24.814Z",
+    "videoCheckedAt": "2026-12-18T07:12:39.252Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,
@@ -4987,22 +5029,5 @@ window.ARTICLES = [
     "origin": "auto",
     "competitionId": "cup-russia",
     "competitionBasis": "explicit"
-  },
-  {
-    "id": "sportivno-kancelyarskaya-drama-7sy0",
-    "type": "news",
-    "cat": "Футбол",
-    "league": "",
-    "title": "Спортивно-канцелярская драма — в Уганде арбитр отбивался от возмущённых футболистов шариковой ручкой",
-    "lede": "Произошло это после финального свистка в матче турнира MTN Busoga Masaza. На поле встречались команды «Бутембе» и «Луука» — последние проиграли, пропустив один мяч.",
-    "read": 1,
-    "body": [
-      "Недовольные судейством игроки «Лууки» окружили арбитра Дуулу Джошуа и вступили с ним в агрессивные переговоры. Но мужчина не был настроен на диалог и пустил в ход шариковую ручку, попытавшись уколоть особенно ретивого футболиста.",
-      "Обошлось без кровопролития: участников перепалки разняли сотрудники полиции и службы безопасности."
-    ],
-    "img": "photo-umxn76cgy",
-    "alt": "Спортивно-канцелярская драма — в Уганде арбитр отбивался от возмущённых футболистов шариковой ручкой",
-    "competitionId": "football",
-    "competitionBasis": "general"
   }
 ];
