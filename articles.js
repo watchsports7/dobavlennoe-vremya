@@ -5,6 +5,102 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "asysebk-835z",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Россия",
+    "league": "Зимний Кубок РПЛ",
+    "title": "Расписание матчей Winline Зимнего Кубка РПЛ",
+    "lede": "Стали известны даты игр предстоящего Winline Зимнего Кубка РПЛ с участием «Зенита», «Краснодара», «Локомотива», «Динамо», «Спартака» и ЦСКА.",
+    "read": 1,
+    "body": [
+      "В турнире примут участие «Зенит», «Краснодар», московские «Локомотив», «Динамо», «Спартак» и ЦСКА."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6745472-stalo-izvestno-raspisanie-matchej-zimnego-kubka-rpl.html"
+    },
+    "added": "2026-12-18T14:12:37.320Z",
+    "sourcePublished": "2026-12-18T12:28:32.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Стало известно расписание матчей Зимнего Кубка РПЛ",
+      "text": "Стало известно расписание игр предстоящего Winline Зимнего Кубка РПЛ, в котором примут участие «Зенит», «Краснодар», московские «Локомотив», «Динамо», «Спартак» и ЦСКА.",
+      "cats": [
+        "Футбол",
+        "РПЛ",
+        "Зимний Кубок РПЛ",
+        "ФК Спартак",
+        "ФК Зенит",
+        "ПФК ЦСКА",
+        "ФК Локомотив",
+        "ФК Динамо Москва",
+        "ФК Краснодар",
+        "news",
+        "breaking"
+      ]
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "source",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6745472-stalo-izvestno-raspisanie-matchej-zimnego-kubka-rpl.html",
+      "checkedAt": "2026-12-18T14:12:34.447Z",
+      "hash": "bcb4349c6d34a31b6a1a44055d4e698f6d8e3b1ca2b480e0ce14d3651fb8ef36"
+    }
+  },
+  {
+    "id": "at2cb9c-v45j",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Россия",
+    "league": "РПЛ",
+    "title": "«Спартак» начнёт подготовку ко второй части сезона 15 января",
+    "lede": "Московский «Спартак» выйдет из отпуска 15 января и начнёт подготовку ко второй части сезона-2026/27. Команда проведёт три тренировочных сбора в Дубае.",
+    "read": 1,
+    "body": [
+      "После завершения сборов 25 февраля «Спартак» отправится в Краснодар, где 27 февраля проведёт первый официальный матч в 2027 году."
+    ],
+    "background": [
+      "После 17 туров «Спартак» с 31 очком занимает четвёртое место в турнирной таблице чемпионата России."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/rfpl/news/spartak-vyydet-iz-otpuska-15-yanvarya-i-provedet-tri-sbora-v-dubae-2487727/"
+    },
+    "added": "2026-12-18T14:13:03.877Z",
+    "sourcePublished": "2026-12-18T14:08:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Спартак» выйдет из отпуска 15 января и проведет три сбора в Дубае",
+      "text": "«Спартак» выйдет из отпуска 15 января и начнет подготовку ко второй части сезона-2026/27, сообщает пресс-служба московского клуба.",
+      "cats": [
+        "Футбол - РПЛ"
+      ]
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/rfpl/news/spartak-vyydet-iz-otpuska-15-yanvarya-i-provedet-tri-sbora-v-dubae-2487727/",
+      "checkedAt": "2026-12-18T14:12:57.540Z",
+      "hash": "ff2e0646d80c7260ec88dee361f8921e697a07745aded73816ae4f439fb6be33"
+    }
+  },
+  {
     "id": "asytxvk-2oqe",
     "type": "news",
     "cat": "Новости",
@@ -3179,7 +3275,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-18T13:12:50.236Z",
+    "videoCheckedAt": "2026-12-18T14:13:04.261Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,
@@ -5087,76 +5183,5 @@ window.ARTICLES = [
     "isRumor": true,
     "competitionId": "laliga",
     "competitionBasis": "rubric"
-  },
-  {
-    "id": "aojaoxk-8ylc",
-    "type": "news",
-    "cat": "Трансфер",
-    "rubric": "Россия",
-    "league": "РПЛ",
-    "title": "«Спартак» продлил контракт с Максименко",
-    "lede": "Московский «Спартак» объявил о продлении контракта с голкипером Александром Максименко.",
-    "read": 1,
-    "body": [
-      "Московский «Спартак» официально подтвердил продление контракта с вратарём Александром Максименко."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6741192-spartak-obyavil-o-prodlenii-kontrakta-s-aleksandrom-maksimenko.html"
-    },
-    "added": "2026-12-15T10:11:09.552Z",
-    "sourcePublished": "2026-12-15T10:03:47.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "«Спартак» объявил о продлении контракта с Александром Максименко",
-      "text": "Московский «Спартак» официально объявил о продлении контракта с голкипером Александром Максименко.",
-      "cats": [
-        "Футбол",
-        "РПЛ",
-        "ФК Спартак",
-        "Александр Максименко",
-        "news",
-        "breaking"
-      ]
-    },
-    "competitionId": "rpl",
-    "competitionBasis": "explicit"
-  },
-  {
-    "id": "aoht1ls-36dw",
-    "type": "news",
-    "cat": "Трансфер",
-    "rubric": "Англия",
-    "league": "АПЛ",
-    "title": "Осимхен может перейти в «Манчестер Юнайтед»",
-    "lede": "Нападающий «Галатасарая» Виктор Осимхен рассматривает вариант продолжения карьеры в английской Премьер-лиге.",
-    "read": 1,
-    "body": [
-      "Приоритетным вариантом для Осимхена является «Манчестер Юнайтед»."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6741110-teamtalk-osimhen-rassmatrivaet-transfer-v-apl-prioritetnyj-variant-man-yunajted.html"
-    },
-    "added": "2026-12-15T09:42:14.134Z",
-    "sourcePublished": "2026-12-15T09:22:04.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "TEAMtalk: Осимхен рассматривает трансфер в АПЛ, приоритетный вариант — «Ман Юнайтед»",
-      "text": "Нападающий «Галатасарая» Виктор Осимхен рассматривает вариант продолжения карьеры в английской Премьер‑лиге.",
-      "cats": [
-        "Футбол",
-        "Англия",
-        "Турция",
-        "Трансферы",
-        "ФК Манчестер Юнайтед",
-        "АПЛ",
-        "ФК Галатасарай",
-        "Виктор Осимхен",
-        "news"
-      ]
-    },
-    "competitionId": "epl",
-    "competitionBasis": "explicit"
   }
 ];
