@@ -4,9 +4,12 @@ const root=fileURLToPath(new URL('../',import.meta.url)),home='https://90plus.ru
 const cards=Array.from({length:3},(_,i)=>({id:'feed-swipe-'+i,type:'news',cat:'Новости',rubric:'Россия',league:'РПЛ',title:'Клуб сообщил подробности события '+(i+1),lede:'Команда опубликовала сообщение. В карточке собраны главные сведения, а подробности доступны в открытой новости.',body:['Дополнительные сведения для проверки перехода из ленты в новость.'],added:new Date().toISOString()}));
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function swipe(cdp,x,y,dy){
- await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1}]});
- for(let i=1;i<=8;i++){await pause(30);await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y+dy*i/8,id:1}]});}
- await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ // Explicit timing keeps this a flick even if CDP dispatch is slow. From a
+ // summary, the available finger travel can be less than half a full card.
+ const start=Date.now()/1000;
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',timestamp:start,touchPoints:[{x,y,id:1}]});
+ for(let i=1;i<=8;i++){await pause(16);await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',timestamp:start+i*.016,touchPoints:[{x,y:y+dy*i/8,id:1}]});}
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',timestamp:start+.132,touchPoints:[]});
 }
 const browser=await chromium.launch({headless:true});
 try{for(const [width,height] of [[375,667],[390,844],[844,430]]){
@@ -20,7 +23,7 @@ try{for(const [width,height] of [[375,667],[390,844],[844,430]]){
  await page.addInitScript(()=>localStorage.setItem('f90-feed-view','cards'));
  await page.goto(home);await page.evaluate(()=>document.fonts.ready);
  await page.evaluate(()=>{window.feedPositions=[];document.getElementById('feed').addEventListener('scroll',()=>window.feedPositions.push(document.getElementById('feed').scrollTop),{passive:true});});
- async function moved(index){await page.waitForFunction(i=>Math.abs(document.getElementById('feed').scrollTop-i*document.getElementById('feed').clientHeight)<3,index);assert.equal(await page.locator('#sheet').evaluate(el=>el.open),false);assert.equal(page.url(),home);}
+ async function moved(index){await page.waitForFunction(i=>Math.abs(document.getElementById('feed').scrollTop-i*document.getElementById('feed').clientHeight)<3,index).catch(async()=>{throw Error(JSON.stringify(await page.evaluate(i=>{const feed=document.getElementById('feed');return {expected:i,scroll:feed.scrollTop,height:feed.clientHeight,transform:feed.style.transform,positions:window.feedPositions?.slice(-8)};},index)));});assert.equal(await page.locator('#sheet').evaluate(el=>el.open),false);assert.equal(page.url(),home);}
  async function from(selector,index,direction){
   await page.locator('#feed').evaluate((el,i)=>el.scrollTo({top:i*el.clientHeight,behavior:'instant'}),index);await moved(index);
   const card=page.locator('[data-id="feed-swipe-'+index+'"]'),text=card.locator('.card__text');

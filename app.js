@@ -605,6 +605,50 @@
   function scheduleDay(){clearTimeout(dayTimer);dayTimer=setTimeout(function(){checkDay();scheduleDay();},Math.max(100,F90Reader.nextDay()-Date.now()+50));}
   scheduleDay();
   document.addEventListener('visibilitychange',function(){if(!document.hidden){checkDay();scheduleDay();}});
+  // The feed is a contained scroller, so mobile browser pull-to-refresh cannot
+  // reliably reach the document. Handle a deliberate pull at its start only.
+  var refreshHint=document.getElementById('feed-refresh'),pull=null,pullRecovery=null,refreshBusy=false,suppressPullClickUntil=0;
+  function resetPull(animate){
+    var offset=pull&&pull.offset||0;pull=null;
+    feed.removeEventListener('touchmove',movePull);
+    if(pullRecovery){pullRecovery.cancel();pullRecovery=null;}
+    feed.style.transform='';feed.classList.remove('is-pulling');refreshHint.hidden=true;refreshHint.classList.remove('is-ready');
+    if(animate&&offset&&!reduce&&feed.animate)pullRecovery=feed.animate([{transform:'translateY('+offset+'px)'},{transform:'translateY(0)'}],{duration:180,easing:'ease-out'});
+  }
+  function hasSelection(){var selection=window.getSelection&&window.getSelection();return selection&&!selection.isCollapsed;}
+  feed.addEventListener('touchstart',function(e){
+    if(refreshBusy)return;resetPull(false);
+    if(!mobileMedia.matches||e.touches.length!==1||feed.scrollTop>1||document.querySelector('dialog[open]')||hasSelection()||e.target.closest('button,input,textarea,select,video,audio,[contenteditable]'))return;
+    for(var node=e.target;node&&node!==feed;node=node.parentElement)if(node.scrollTop>1)return;
+    pull={x:e.touches[0].clientX,y:e.touches[0].clientY,distance:0,offset:0,active:false};
+    feed.addEventListener('touchmove',movePull,{passive:false});
+  },{passive:true});
+  function movePull(e){
+    if(!pull)return;
+    if(e.touches.length!==1||hasSelection()||document.querySelector('dialog[open]')){resetPull(true);return;}
+    var dy=e.touches[0].clientY-pull.y,dx=e.touches[0].clientX-pull.x;
+    if(!pull.active){
+      if(dy< -8||Math.abs(dx)>Math.max(12,Math.abs(dy))||feed.scrollTop>1){resetPull(false);return;}
+      if(dy<12)return;
+      if(!e.cancelable){resetPull(false);return;}
+      pull.active=true;feed.classList.add('is-pulling');refreshHint.hidden=false;
+    }
+    if(!e.cancelable){resetPull(true);return;}e.preventDefault();
+    pull.distance=Math.max(0,dy);pull.offset=Math.min(96,pull.distance*.55);feed.style.transform='translateY('+pull.offset+'px)';
+    var ready=pull.distance>=120;refreshHint.classList.toggle('is-ready',ready);refreshHint.textContent=ready?'Отпустите, чтобы обновить':'Потяните вниз, чтобы обновить';
+  }
+  feed.addEventListener('touchend',function(){
+    if(!pull)return;
+    var refresh=pull.active&&pull.distance>=120;
+    if(pull.active)suppressPullClickUntil=performance.now()+450;
+    resetPull(!refresh);
+    if(!refresh)return;
+    if(navigator.onLine===false){toast('Нет подключения. Обновите ленту, когда появится интернет.');return;}
+    refreshBusy=true;refreshHint.hidden=false;refreshHint.textContent='Обновляем…';location.reload();
+  });
+  feed.addEventListener('touchcancel',function(){if(pull&&pull.active)suppressPullClickUntil=performance.now()+450;resetPull(true);});
+  feed.addEventListener('click',function(e){if(performance.now()<suppressPullClickUntil){e.preventDefault();e.stopImmediatePropagation();}},{capture:true});
+  window.addEventListener('resize',function(){resetPull(false);});
   setInterval(function(){if(cat==='Главное'&&list.some(function(a){return !F90Highlights.active(a);})){if(!ALL.some(function(a){return F90Highlights.active(a);}))cat='Все';buildChips();render();}feed.querySelectorAll('.card-time').forEach(function(el){el.textContent=ago({added:el.dateTime});});},60000);
   feed.focus({ preventScroll: true });
 })();

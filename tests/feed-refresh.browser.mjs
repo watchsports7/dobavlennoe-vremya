@@ -1,0 +1,27 @@
+// Native touch input and intercepted local requests: no live visits or counter hits.
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';import {chromium} from 'playwright';
+const root=fileURLToPath(new URL('../',import.meta.url)),home='https://90plus.ru/?f90_test=1';
+const cards=Array.from({length:8},(_,i)=>({id:'refresh-'+i,type:'news',cat:'Новости',rubric:'Россия',league:'РПЛ',title:'Клуб объявил о продлении контракта '+i,lede:'Подробности события опубликованы в новости. Ленту можно потянуть вниз для обновления.',body:['Соглашение действует до 2030 года.'],added:new Date(Date.now()-i*1000).toISOString()}));
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function drag(cdp,x,y,dx,dy,{cancel=false,release=true}={}){await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1}]});for(let i=1;i<=7;i++){await pause(30);await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx*i/7,y:y+dy*i/7,id:1}]});}if(release){await cdp.send('Input.dispatchTouchEvent',{type:cancel?'touchCancel':'touchEnd',touchPoints:[]});await pause(250);}}
+const browser=await chromium.launch({headless:true});
+try{for(const [width,height] of [[390,844],[844,430]])for(const view of ['list','cards']){
+ const context=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,serviceWorkers:'block'}),page=await context.newPage(),cdp=await context.newCDPSession(page),errors=[];let loads=0;page.setDefaultTimeout(8000);page.on('pageerror',e=>errors.push(e.message));
+ await page.addInitScript(value=>localStorage.setItem('f90-feed-view',value),view);
+ await page.route('**/*',async route=>{const u=new URL(route.request().url());if(u.hostname!=='90plus.ru')return route.abort();if(u.pathname==='/'&&route.request().resourceType()==='document')loads++;if(u.pathname==='/articles.js')return route.fulfill({contentType:'text/javascript',body:'window.SITE={demo:false};window.ARTICLES='+JSON.stringify(cards.map((a,i)=>i===0?{...a,title:loads>1?'Свежая новость после обновления':a.title}:a))+';'});const file=path.resolve(root,u.pathname==='/'?'index.html':u.pathname.slice(1));if(!file.startsWith(root)||!fs.existsSync(file)||!fs.statSync(file).isFile())return route.fulfill({status:404,body:''});return route.fulfill({contentType:({'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp'})[path.extname(file)]||'application/octet-stream',body:fs.readFileSync(file)});});
+ await page.goto(home);await page.evaluate(()=>document.fonts.ready);
+ async function top(){await page.locator('#feed').evaluate(el=>{el.querySelectorAll('.card__text').forEach(text=>text.scrollTop=0);el.scrollTop=0;});await pause(250);}
+ async function point(){const r=await page.locator('[data-id="refresh-0"] h2 a').boundingBox();return {x:r.x+Math.min(60,r.width/2),y:r.y+Math.min(15,r.height/2)};}
+ async function unchanged(){assert.equal(loads,1);assert.equal(await page.locator('#sheet').evaluate(el=>el.open),false);assert.equal(await page.locator('#feed').evaluate(el=>el.style.transform),'');assert.equal(await page.locator('#feed-refresh').isVisible(),false);}
+ let p=await point();await drag(cdp,p.x,p.y,0,45);await unchanged();
+ await drag(cdp,p.x,p.y,90,12);await unchanged();
+ await drag(cdp,p.x,p.y,0,150,{cancel:true});await unchanged();
+ await drag(cdp,p.x,p.y,0,90,{release:false});await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:p.x,y:p.y+90,id:1},{x:p.x+40,y:p.y+90,id:2}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:p.x,y:p.y+110,id:1},{x:p.x+40,y:p.y+110,id:2}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await pause(250);await unchanged();
+ await page.locator('#feed').evaluate(el=>el.scrollTop=500);await pause(250);await drag(cdp,width/2,Math.min(230,height-130),0,150);await unchanged();
+ await top();p=await point();await context.setOffline(true);await drag(cdp,p.x,p.y,0,155);await unchanged();assert.match(await page.locator('#toast').textContent(),/Нет подключения/);await context.setOffline(false);
+ // The article gesture closes the article; it must not reload the feed.
+ await pause(500);await page.locator('[data-id="refresh-0"] .more').click();await page.locator('#sheet').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)));const grab=await page.locator('.sheet__grab').boundingBox();await drag(cdp,grab.x+grab.width/2,grab.y+10,0,145);await page.waitForURL(home);await unchanged();
+ await top();p=await point();await drag(cdp,p.x,p.y,0,150,{release:false});assert.match(await page.locator('#feed-refresh').textContent(),/Отпустите/);assert.equal(loads,1);
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await page.waitForFunction(()=>document.querySelector('[data-id="refresh-0"] h2').textContent==='Свежая новость после обновления');assert.equal(loads,2);assert.equal(page.url(),home);assert.equal(await page.locator('#feed-refresh').isVisible(),false);assert.equal(await page.locator('#feed').evaluate(el=>el.style.transform),'');assert.deepEqual(errors,[]);
+ console.log(width+'×'+height+' '+view+': deliberate top pull loads fresh news once; short, horizontal, cancelled, offline and article gestures do not reload');await context.close();
+}}finally{await browser.close();}
