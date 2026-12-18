@@ -4711,10 +4711,10 @@ window.ARTICLES = [
     "tg": "baza_sport/5807",
     "added": "2026-12-14T18:23:31.590Z",
     "poster": "https://cdn4.telesco.pe/file/kDrRlDFLbb9RDdhIlaP-rQxKdEXros7ECGiKe3kGPNs5Twyq4gGPONjQeW6GG2OouuH5nPtf0SZYk2cECvtGjMIRfeoNslksf9O15IxGDhmP627Yh5-hysbxAPvcgI9zipmchgybIu5yyhakVkfCeHMY4bcxHQnGQmqwdonUkfQrq4GDQUJ-C17GHCuqVF5KCMkHW-P6hgbMaJfOPj_Z5AfzlzcPRvkRORP0g0O-R1jXqHJmWkDBKGJvM3QVcTq0WbqtCEQwiPdNEGdvkzGEEHWsvaE9ojbkhHcPJljahQxjqri2kF0jL8vC3SWRXyHsK5l1tC9ucjp99i5mcBx18A",
-    "posterUpdated": "2026-12-17T08:42:13.882Z",
-    "clip": "assets/video/telegram-baza_sport-5807.mp4",
+    "posterUpdated": "2026-12-18T05:12:31.390Z",
     "competitionId": "youth",
-    "competitionBasis": "explicit"
+    "competitionBasis": "explicit",
+    "clip": "assets/video/telegram-baza_sport-5807.mp4"
   },
   {
     "id": "an8oqao-jsrd",
