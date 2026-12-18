@@ -1,6 +1,6 @@
 {
   "Россия": {
-    "updated": "2026-12-18T21:11:13.150Z",
+    "updated": "2026-12-18T22:11:13.091Z",
     "rounds": [
       {
         "name": "1 тур",
@@ -1314,7 +1314,7 @@
     ]
   },
   "Англия": {
-    "updated": "2026-12-18T21:11:21.720Z",
+    "updated": "2026-12-18T22:11:21.990Z",
     "rounds": [
       {
         "name": "1 тур",
@@ -2744,7 +2744,7 @@
     ]
   },
   "Испания": {
-    "updated": "2026-12-18T21:11:30.238Z",
+    "updated": "2026-12-18T22:11:30.542Z",
     "rounds": [
       {
         "name": "1 тур",
@@ -4292,7 +4292,7 @@
     ]
   },
   "Франция": {
-    "updated": "2026-12-18T21:11:38.537Z",
+    "updated": "2026-12-18T22:11:38.767Z",
     "rounds": [
       {
         "name": "1 тур",
@@ -5501,7 +5501,7 @@
     ]
   },
   "Германия": {
-    "updated": "2026-12-18T21:11:46.757Z",
+    "updated": "2026-12-18T22:11:46.972Z",
     "rounds": [
       {
         "name": "1 тур",
@@ -6620,11 +6620,25 @@
             "t": "2026-12-13T18:30:00Z"
           }
         ]
+      },
+      {
+        "name": "14 тур",
+        "games": [
+          {
+            "h": "Бавария",
+            "a": "Вердер",
+            "hs": 2,
+            "as": 0,
+            "hl": "https://pictures.cdn.sports.ru/yYUskeMF9uEvTU4RXWI6nx4ETz9Bvs7t1tX9FMBIE0s/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9iYXllcm5fbXVuaWNoXzE3NTkyNTgxODIucG5n.png",
+            "al": "https://pictures.cdn.sports.ru/KiDFG4__Cbbjs7HEwok_c0NLdR9CvblfOadiFH2GzAk/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi93ZXJkZXJfYnJlbWVuLnBuZw.png",
+            "t": "2026-12-18T19:30:00Z"
+          }
+        ]
       }
     ]
   },
   "Лига чемпионов": {
-    "updated": "2026-12-18T21:11:54.835Z",
+    "updated": "2026-12-18T22:11:55.047Z",
     "rounds": [
       {
         "name": "1-й квалификационный раунд",
@@ -8461,7 +8475,7 @@
     ]
   },
   "Лига Европы": {
-    "updated": "2026-12-18T21:12:02.991Z",
+    "updated": "2026-12-18T22:12:03.215Z",
     "rounds": [
       {
         "name": "1-й квалификационный раунд",

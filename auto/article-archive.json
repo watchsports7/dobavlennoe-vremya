@@ -1,5 +1,100 @@
 [
   {
+    "id": "aticg00-lyey",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "Жоау Канселу дисквалифицирован на два матча Кубка Испании",
+    "lede": "Защитник «Барселоны» Жоау Канселу дисквалифицирован на два матча Кубка Испании за жест в адрес арбитра.",
+    "read": 1,
+    "body": [
+      "Португалец получил прямую красную карточку на 66-й минуте матча 1/16 финала против «Сарагосы» (3:0) за изображение руками очков, выразив несогласие с решением судьи. Наказание вынесено в соответствии со статьёй 124 дисциплинарного регламента и предусматривает также денежный штраф."
+    ],
+    "background": [
+      "В первом тайме Канселу сделал три результативные передачи: дважды ассистировал Габриэлу Жезусу и один раз — Кариму Адейеми. Все три гола каталонцы забили ударами головой."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/spain/news/zaschitnik-barselony-zhoau-kanselu-diskvalificirovan-na-dva-matcha-kubka-ispanii-za-neuvazhenie-k-arbitru-2487852/"
+    },
+    "added": "2026-12-18T22:12:50.617Z",
+    "sourcePublished": "2026-12-18T21:36:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Канселу дисквалифицирован на два матча Кубка Испании за неуважение к арбитру",
+      "text": "Защитник «Барселоны» Жоау Канселу дисквалифицирован на два матча Кубка Испании после удаления в игре 1/16 финала против «Сарагосы» (3:0).",
+      "cats": [
+        "Футбол - Испания"
+      ]
+    },
+    "competitionId": "cup-spain",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/spain/news/zaschitnik-barselony-zhoau-kanselu-diskvalificirovan-na-dva-matcha-kubka-ispanii-za-neuvazhenie-k-arbitru-2487852/",
+      "checkedAt": "2026-12-18T22:12:41.667Z",
+      "hash": "b26dfd795a55359bf5ae172e2f5bbdd5822b7769a55a8e6f6689f741960b091a"
+    }
+  },
+  {
+    "id": "atix0qo-z8w3",
+    "type": "match",
+    "cat": "Матч",
+    "rubric": "Франция",
+    "league": "Франция",
+    "title": "«Страсбур» разгромил любительский «Оберлаутербак-Эбербак» в Кубке Франции",
+    "lede": "«Страсбур» крупно обыграл любительский «Оберлаутербак-Эбербак» со счётом 8:0 в матче 1/32 финала Кубка Франции.",
+    "read": 1,
+    "body": [
+      "В других встречах «Версаль» разгромил «Нант» (3:0), «Клермон» выиграл у «Ред Стар» (6:1), «Лорьян» победил «Стад Борделе» (5:1), «Анже» крупно проиграл «Байонне» (0:3), а «Сент-Этьен» выиграл у «Понтарлье» (2:1)."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/france/news/oberlauterbak-strasbur-schet-0-8-rezultat-matcha-kubka-francii-18-dekabrya-2026-goda-2487854/"
+    },
+    "added": "2026-12-18T22:12:40.751Z",
+    "sourcePublished": "2026-12-18T21:52:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Страсбур» забил 8 мячей любительскому «Оберлаутербаку» в Кубке Франции",
+      "text": "«Страсбур» крупно обыграл любительский «Оберлаутербак-Эбербак» в матче 1/32 финала Кубка Франции — 8:0.",
+      "cats": [
+        "Футбол - Франция"
+      ]
+    },
+    "match": {
+      "home": "«Страсбур»",
+      "away": "«Оберлаутербак-Эбербак»",
+      "hs": 8,
+      "as": 0,
+      "min": "Финал",
+      "hc": "hsl(66 70% 55%)",
+      "ac": "hsl(297 70% 55%)"
+    },
+    "competitionId": "cup-france",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/france/news/oberlauterbak-strasbur-schet-0-8-rezultat-matcha-kubka-francii-18-dekabrya-2026-goda-2487854/",
+      "checkedAt": "2026-12-18T22:12:36.798Z",
+      "hash": "5934f8fba5e8ceb19b5b32c931edcfd8a034d46cbeb9aad1ed32f5854000b6ef"
+    }
+  },
+  {
     "id": "atc4p7s-mp9c",
     "type": "news",
     "cat": "Новости",

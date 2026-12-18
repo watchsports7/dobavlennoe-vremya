@@ -5,6 +5,101 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "atix0qo-z8w3",
+    "type": "match",
+    "cat": "Матч",
+    "rubric": "Франция",
+    "league": "Франция",
+    "title": "«Страсбур» разгромил любительский «Оберлаутербак-Эбербак» в Кубке Франции",
+    "lede": "«Страсбур» крупно обыграл любительский «Оберлаутербак-Эбербак» со счётом 8:0 в матче 1/32 финала Кубка Франции.",
+    "read": 1,
+    "body": [
+      "В других встречах «Версаль» разгромил «Нант» (3:0), «Клермон» выиграл у «Ред Стар» (6:1), «Лорьян» победил «Стад Борделе» (5:1), «Анже» крупно проиграл «Байонне» (0:3), а «Сент-Этьен» выиграл у «Понтарлье» (2:1)."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/france/news/oberlauterbak-strasbur-schet-0-8-rezultat-matcha-kubka-francii-18-dekabrya-2026-goda-2487854/"
+    },
+    "added": "2026-12-18T22:12:40.751Z",
+    "sourcePublished": "2026-12-18T21:52:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Страсбур» забил 8 мячей любительскому «Оберлаутербаку» в Кубке Франции",
+      "text": "«Страсбур» крупно обыграл любительский «Оберлаутербак-Эбербак» в матче 1/32 финала Кубка Франции — 8:0.",
+      "cats": [
+        "Футбол - Франция"
+      ]
+    },
+    "match": {
+      "home": "«Страсбур»",
+      "away": "«Оберлаутербак-Эбербак»",
+      "hs": 8,
+      "as": 0,
+      "min": "Финал",
+      "hc": "hsl(66 70% 55%)",
+      "ac": "hsl(297 70% 55%)"
+    },
+    "competitionId": "cup-france",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/france/news/oberlauterbak-strasbur-schet-0-8-rezultat-matcha-kubka-francii-18-dekabrya-2026-goda-2487854/",
+      "checkedAt": "2026-12-18T22:12:36.798Z",
+      "hash": "5934f8fba5e8ceb19b5b32c931edcfd8a034d46cbeb9aad1ed32f5854000b6ef"
+    }
+  },
+  {
+    "id": "aticg00-lyey",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "Жоау Канселу дисквалифицирован на два матча Кубка Испании",
+    "lede": "Защитник «Барселоны» Жоау Канселу дисквалифицирован на два матча Кубка Испании за жест в адрес арбитра.",
+    "read": 1,
+    "body": [
+      "Португалец получил прямую красную карточку на 66-й минуте матча 1/16 финала против «Сарагосы» (3:0) за изображение руками очков, выразив несогласие с решением судьи. Наказание вынесено в соответствии со статьёй 124 дисциплинарного регламента и предусматривает также денежный штраф."
+    ],
+    "background": [
+      "В первом тайме Канселу сделал три результативные передачи: дважды ассистировал Габриэлу Жезусу и один раз — Кариму Адейеми. Все три гола каталонцы забили ударами головой."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/spain/news/zaschitnik-barselony-zhoau-kanselu-diskvalificirovan-na-dva-matcha-kubka-ispanii-za-neuvazhenie-k-arbitru-2487852/"
+    },
+    "added": "2026-12-18T22:12:50.617Z",
+    "sourcePublished": "2026-12-18T21:36:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Канселу дисквалифицирован на два матча Кубка Испании за неуважение к арбитру",
+      "text": "Защитник «Барселоны» Жоау Канселу дисквалифицирован на два матча Кубка Испании после удаления в игре 1/16 финала против «Сарагосы» (3:0).",
+      "cats": [
+        "Футбол - Испания"
+      ]
+    },
+    "competitionId": "cup-spain",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/spain/news/zaschitnik-barselony-zhoau-kanselu-diskvalificirovan-na-dva-matcha-kubka-ispanii-za-neuvazhenie-k-arbitru-2487852/",
+      "checkedAt": "2026-12-18T22:12:41.667Z",
+      "hash": "b26dfd795a55359bf5ae172e2f5bbdd5822b7769a55a8e6f6689f741960b091a"
+    }
+  },
+  {
     "id": "atc4p7s-mp9c",
     "type": "news",
     "cat": "Новости",
@@ -5297,72 +5392,5 @@ window.ARTICLES = [
     },
     "competitionId": "ligue1",
     "competitionBasis": "explicit"
-  },
-  {
-    "id": "ap1ltbs-9ihj",
-    "type": "news",
-    "cat": "Новости",
-    "rubric": "Испания",
-    "league": "Испания",
-    "title": "«Реал» подозревается в получении незаконной помощи",
-    "lede": "Европейская комиссия изучает документацию о переквалификации земель «Реала» в Вальдебебасе и возможной незаконной государственной поддержке.",
-    "read": 1,
-    "body": [
-      "Европейская комиссия проверяет мадридский «Реал» на предмет получения незаконной государственной помощи в связи с переквалификацией земель в Вальдебебасе."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6741762-real-podozrevaetsya-v-poluchenii-nezakonnoj-gosudarstvennoj-pomoschi-el-confidencial.html"
-    },
-    "added": "2026-12-15T18:42:14.700Z",
-    "sourcePublished": "2026-12-15T18:36:19.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "«Реал» подозревается в получении незаконной государственной помощи — El Confidencial",
-      "text": "Европейская комиссия изучает полученную документацию о переквалификации земель, принадлежащих мадридскому «Реалу» в Вальдебебасе, и предполагаемой незаконной государственной помощи, которую он мог бы получить в этой операции.",
-      "cats": [
-        "Футбол",
-        "Испания",
-        "ФК Реал Мадрид",
-        "news"
-      ]
-    },
-    "competitionId": "laliga",
-    "competitionBasis": "rubric"
-  },
-  {
-    "id": "aozgp3c-rpbu",
-    "type": "news",
-    "cat": "Слух",
-    "rubric": "Англия",
-    "league": "Англия",
-    "title": "«Манчестер Юнайтед» интересуется форвардом из Чемпионшипа",
-    "lede": "По данным Hayters, «Манчестер Юнайтед» рассматривает возможность подписания 21-летнего нападающего из Чемпионшипа.",
-    "read": 1,
-    "body": [
-      "Манчестер Юнайтед ищет усиление в линии атаки, рассматривая форварда из Чемпионшипа."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6741694-manchester-yunajted-rassmatrivaet-21-letnego-forvarda-iz-chempionshipa-hayters.html"
-    },
-    "added": "2026-12-15T17:42:12.808Z",
-    "sourcePublished": "2026-12-15T17:36:21.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "«Манчестер Юнайтед» рассматривает 21-летнего форварда из Чемпионшипа — Hayters",
-      "text": "«Манчестер Юнайтед» может усилиться форвардом из Чемпионшипа.",
-      "cats": [
-        "Футбол",
-        "Англия",
-        "Трансферы",
-        "ФК Манчестер Юнайтед",
-        "Мидлсбро",
-        "news",
-        "breaking"
-      ]
-    },
-    "competitionId": "epl",
-    "competitionBasis": "rubric"
   }
 ];

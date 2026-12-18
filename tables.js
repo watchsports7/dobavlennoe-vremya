@@ -8073,6 +8073,20 @@ window.TABLES = {
       "t": "2026-12-13T18:30:00Z"
      }
     ]
+   },
+   {
+    "name": "14 тур",
+    "games": [
+     {
+      "h": "Бавария",
+      "a": "Вердер",
+      "hs": 2,
+      "as": 0,
+      "hl": "https://pictures.cdn.sports.ru/yYUskeMF9uEvTU4RXWI6nx4ETz9Bvs7t1tX9FMBIE0s/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9iYXllcm5fbXVuaWNoXzE3NTkyNTgxODIucG5n.png",
+      "al": "https://pictures.cdn.sports.ru/KiDFG4__Cbbjs7HEwok_c0NLdR9CvblfOadiFH2GzAk/fill/64/64/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi93ZXJkZXJfYnJlbWVuLnBuZw.png",
+      "t": "2026-12-18T19:30:00Z"
+     }
+    ]
    }
   ],
   "table": [
