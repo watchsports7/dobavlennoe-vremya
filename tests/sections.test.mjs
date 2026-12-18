@@ -1,7 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
 import {load} from 'cheerio';
-import {buildSections,articleBreadcrumb} from '../auto/section-pages.mjs';
+import {buildSections,articleBreadcrumb,SECTIONS} from '../auto/section-pages.mjs';
+import {sectionTopics} from '../auto/section-topics.mjs';
 import {buildPages} from '../auto/build-pages.mjs';
 const item=(id,rubric='Россия')=>({id,title:'Новость '+id,lede:'Подтверждённое событие.',type:'news',cat:'Новости',rubric,body:[],added:'2026-12-16T12:00:00Z'});
 test('Section archives have crawlable pagination, their own canonical URLs, and exclude superseded and unavailable videos',()=>{
@@ -19,6 +20,64 @@ test('Section archives have crawlable pagination, their own canonical URLs, and 
   const empty=load(fs.readFileSync(path.join(root,'sections/conference-league.html'),'utf8'));assert.equal(empty('meta[name=robots]').attr('content'),'noindex, follow');assert.match(empty('main').text(),/Пока нет опубликованных/);
   fs.writeFileSync(path.join(root,'sections/manual.html'),'Preserve manual page');buildSections(root,[item('only')],{pageSize:2});
   assert.ok(!fs.existsSync(path.join(root,'sections/russia-2.html')));assert.ok(!fs.existsSync(path.join(root,'sections/russia-3.html')));assert.equal(fs.readFileSync(path.join(root,'sections/manual.html'),'utf8'),'Preserve manual page');
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+
+test('Section topics find recent stories beyond page one, keep rumor labels and stay within their own country',()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'f90-section-topics-'));
+ try{
+  const articles=[item('new1'),item('new2'),{...item('old-rumor'),cat:'Слух',added:'2026-12-15T12:00:00Z'},
+   {...item('injury'),type:'injury'}, {...item('match'),type:'match'},
+   {...item('english-transfer','Англия'),type:'transfer'},
+   {...item('review'),cat:'Слух',publicationStatus:'review'},
+   {...item('duplicate'),cat:'Слух',supersededBy:'old-rumor'},
+   {...item('video'),type:'video',cat:'Трансфер'}];
+  buildSections(root,articles,{pageSize:2});
+  const $=load(fs.readFileSync(path.join(root,'sections/russia.html'),'utf8'));
+  assert.equal($('.news-list article').length,2);
+  assert.equal($('#transfers .club-topic-links a').length,1);
+  assert.equal($('#transfers .club-topic-links a').attr('href'),'news/old-rumor.html');
+  assert.match($('#transfers .meta').text(),/Слух.*15 декабря 2026/);
+  assert.ok(!$('.section-topic').text().includes('english-transfer'));
+  assert.ok(!$('.section-topic').text().includes('review'));
+  assert.equal($('#transfers a[href="guides/transfer-status.html"]').length,1);
+  for(const link of $('nav[aria-label="Темы раздела"] a').toArray()){
+   const url=new URL($(link).attr('href'),'https://90plus.ru/');
+   assert.equal(url.pathname,'/sections/russia.html');assert.equal($(url.hash).length,1);
+  }
+  const older=load(fs.readFileSync(path.join(root,'sections/russia-2.html'),'utf8'));
+  assert.equal(older('.section-topic,nav[aria-label="Темы раздела"]').length,0);
+  assert.match(older('h1').text(),/страница 2/);
+  assert.equal(older('.breadcrumbs a').last().attr('href'),'sections/russia.html');
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+
+test('Topic collections are bounded, newest first and never infer event types from historical background',()=>{
+ const articles=Array.from({length:6},(_,i)=>({...item('t'+i),type:'transfer',added:'2026-12-'+String(10+i)+'T12:00:00Z'}));
+ const before=articles.map(a=>a.id);
+ const groups=sectionTopics([...articles,{...item('history'),body:['Футболист получил травму и сменил клуб.']},{...item('video'),type:'telegram',cat:'Трансфер',clip:'assets/video/telegram-test-2.mp4'}]);
+ assert.deepEqual(groups.map(g=>g.id),['transfers']);assert.deepEqual(groups[0].items.map(a=>a.id),['t5','t4','t3']);
+ assert.deepEqual(articles.map(a=>a.id),before);
+});
+
+test('Structured section lists match the visible archive page, escape headlines and have no made-up dates',()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'f90-section-schema-'));
+ try{
+  const articles=[{...item('hostile'),title:'Тест </script><script>alert(1)</script>',cat:'Слух'},item('second'),item('third')];
+  buildSections(root,articles,{pageSize:2});
+  for(const file of ['russia.html','russia-2.html']){
+   const $=load(fs.readFileSync(path.join(root,'sections',file),'utf8')),json=$('script[type="application/ld+json"]').text(),graph=JSON.parse(json)['@graph'];
+   assert.ok(!json.includes('<'));assert.equal($('script').length,3);
+   const page=graph.find(g=>g['@type']==='CollectionPage'),crumb=graph.find(g=>g['@type']==='BreadcrumbList');
+   assert.equal(page.url,$('link[rel=canonical]').attr('href'));assert.ok(!page.dateModified&&!page.datePublished);
+   assert.equal(page.mainEntity.numberOfItems,$('.news-list article').length);
+   assert.deepEqual(page.mainEntity.itemListElement.map(x=>x.url),$('.news-list h2 a').map((_,a)=>new URL($(a).attr('href'),'https://90plus.ru/').href).get());
+   assert.equal(crumb.itemListElement.at(-1).item,page.url);
+  }
+  const empty=load(fs.readFileSync(path.join(root,'sections/germany.html'),'utf8'));
+  assert.equal(empty('.section-topic,nav[aria-label="Темы раздела"]').length,0);
+  assert.equal(JSON.parse(empty('script[type="application/ld+json"]').text())['@graph'][0].mainEntity.numberOfItems,0);
+  assert.equal(new Set(SECTIONS.map(s=>s.description)).size,SECTIONS.length);
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
 test('New and archived articles remain linked through section navigation and sitemap; hostile text is escaped',()=>{
