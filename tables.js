@@ -8086,19 +8086,19 @@ window.TABLES = {
    },
    {
     "n": 2,
+    "team": "Бавария 1 - 0",
+    "logo": "https://pictures.cdn.sports.ru/r1hHuUU_ptbs_UpjvauLibmsTEWFNFkDf2ywrcuo8Ss/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9iYXllcm5fbXVuaWNoXzE3NTkyNTgxODIucG5n.webp",
+    "p": 14,
+    "gd": "+20",
+    "pts": 29
+   },
+   {
+    "n": 3,
     "team": "Байер",
     "logo": "https://pictures.cdn.sports.ru/Hos329w7SELVgVyy57pp7og7jULWetF-jq7L0X300pw/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9iYXllcl9sZXZlcmt1c2VuXzE3NTkzNDUwMTAucG5n.webp",
     "p": 13,
     "gd": "+13",
     "pts": 28
-   },
-   {
-    "n": 3,
-    "team": "Бавария 0 - 0",
-    "logo": "https://pictures.cdn.sports.ru/r1hHuUU_ptbs_UpjvauLibmsTEWFNFkDf2ywrcuo8Ss/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9iYXllcm5fbXVuaWNoXzE3NTkyNTgxODIucG5n.webp",
-    "p": 14,
-    "gd": "+19",
-    "pts": 27
    },
    {
     "n": 4,
@@ -8118,19 +8118,19 @@ window.TABLES = {
    },
    {
     "n": 6,
-    "team": "Вердер 0 - 0",
-    "logo": "https://pictures.cdn.sports.ru/rt9HTqYgywlUB2yhqubdXE24dIfOb7zVQeyzKcdoARY/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi93ZXJkZXJfYnJlbWVuLnBuZw.webp",
-    "p": 14,
-    "gd": "+2",
-    "pts": 20
-   },
-   {
-    "n": 7,
     "team": "Айнтрахт Ф",
     "logo": "https://pictures.cdn.sports.ru/5ZF9DAXLZGgXT9Dtk5LFUvLV7MV89FGUc2FMCm3qwwk/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9laW50cmFjaHRfZnJhbmtmdXJ0XzE3NTkyNTgyNzAucG5n.webp",
     "p": 13,
     "gd": "-3",
     "pts": 20
+   },
+   {
+    "n": 7,
+    "team": "Вердер 0 - 1",
+    "logo": "https://pictures.cdn.sports.ru/rt9HTqYgywlUB2yhqubdXE24dIfOb7zVQeyzKcdoARY/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi93ZXJkZXJfYnJlbWVuLnBuZw.webp",
+    "p": 14,
+    "gd": "+1",
+    "pts": 19
    },
    {
     "n": 8,
