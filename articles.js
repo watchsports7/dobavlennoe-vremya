@@ -5,6 +5,92 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "asry31c-r8l4",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "«Ковентри» не продаст Рудони в январе 2027 года",
+    "lede": "По данным talkSPORT, «Ковентри» заблокирует трансфер полузащитника Джека Рудони в январское трансферное окно 2026/2027 года.",
+    "read": 1,
+    "body": [
+      "Главным претендентом на 25-летнего англичанина называется «Лидс Юнайтед», который ищет креативного полузащитника из-за травмы Брендена Ааронсона. Контракт игрока действует до лета 2028 года, и в январе он вступит в последние 18 месяцев. Transfermarkt оценивает трансферную стоимость игрока в 25 миллионов евро."
+    ],
+    "background": [
+      "В текущем сезоне в 16 матчах Рудони забил 5 голов и отдал 3 результативные передачи."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/transfers/news/talksport-koventri-zablokiruet-transfer-rudoni-v-yanvare-2027-goda-2487632/"
+    },
+    "added": "2026-12-18T10:41:35.620Z",
+    "sourcePublished": "2026-12-18T09:17:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Talksport: «Ковентри» заблокирует трансфер Рудони в январе 2027 года",
+      "text": "«Ковентри» не намерен расставаться с полузащитником Джеком Рудони в январское трансферное окно, сообщает talkSPORT.",
+      "cats": [
+        "Футбол - Трансферы"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/transfers/news/talksport-koventri-zablokiruet-transfer-rudoni-v-yanvare-2027-goda-2487632/",
+      "checkedAt": "2026-12-18T10:41:30.311Z",
+      "hash": "87cca37a36e2482f3c79a6405f7310cd87b25f65ac25d71664a0be61fcb1ecfe"
+    }
+  },
+  {
+    "id": "asujyo0-ajjs",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Германия",
+    "league": "Германия",
+    "title": "Расписание матчей 14-го тура чемпионата Германии",
+    "lede": "14-й тур чемпионата Германии стартует в пятницу матчем «Бавария» — «Вердер».",
+    "read": 1,
+    "body": [
+      "В субботу «Байер» примет «Айнтрахт», «Боруссия» Дортмунд сыграет с «РБ Лейпциг»."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Sports.ru",
+      "url": "https://www.sports.ru/football/1117476120-chempionat-germanii-bavariya-primet-verder-borussiya-sygraet-s-lejpczi.html"
+    },
+    "added": "2026-12-18T10:41:43.587Z",
+    "sourcePublished": "2026-12-18T10:30:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 70
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Чемпионат Германии. «Бавария» примет «Вердер», «Боруссия» сыграет с «Лейпцигом» в субботу",
+      "text": "14-й тур чемпионата Германии стартует в пятницу матчем « Бавария » – « Вердер ». В субботу « Байер » примет « Айнтрахт », « Боруссия » Дортмунд сыграет с «РБ Лейпциг». Чемпионат Германии 14-й тур ПРИМЕЧАНИЕ: время начала матчей – московское. Таблица Бундеслиги Статистика Бундеслиги За всеми матчами ",
+      "cats": [
+        "Футбол"
+      ]
+    },
+    "competitionId": "bundesliga",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sports.ru/football/1117476120-chempionat-germanii-bavariya-primet-verder-borussiya-sygraet-s-lejpczi.html",
+      "checkedAt": "2026-12-18T10:41:37.372Z",
+      "hash": "12dd409cd07f3e9c2e6f8b54e9c8d46403a89da1b401fe20cec75a7a2e322ede"
+    }
+  },
+  {
     "id": "ast38io-8cbz",
     "type": "news",
     "cat": "Новости",
@@ -5024,68 +5110,5 @@ window.ARTICLES = [
     },
     "competitionId": "ligue1",
     "competitionBasis": "rubric"
-  },
-  {
-    "id": "an51wf4-yeum",
-    "type": "telegram",
-    "cat": "Видео",
-    "league": "Футбол",
-    "title": "Игроки «Кошице» устроили снежки с фанатами после гостевой победы",
-    "lede": "Футболисты словацкого «Кошице» закрыли год гостевой победой в снежном матче и затем устроили перестрелку снежками со своими болельщиками.",
-    "read": 1,
-    "body": [
-      "Команда завершила год выездным выигрышем в снежных условиях, а после игры футболисты весело отпраздновали с фанатами, забросав их снежками."
-    ],
-    "added": "2026-12-14T19:10:52.946Z",
-    "sourcePublished": "2026-12-14T10:37:16.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "Футболисты словацкого «Кошице» сыграли в снежки со своими фанатами ❄️ Парни закрыли год гостевой победой в сне",
-      "text": "Футболисты словацкого «Кошице» сыграли в снежки со своими фанатами ❄️ Парни закрыли год гостевой победой в снежном матче и весело отпраздновали перестрелкой с болельщиками 🤩 😍 Подпишись на нас в МАХ",
-      "cats": []
-    },
-    "tg": "championat/90184",
-    "poster": "https://cdn4.telesco.pe/file/aUwKgPaSy8f_6A_OITvkUsHjcmem2WxLWMyr9a0bgGByAeJOKhqGRhJlrO4oLcDyfqi88zohfGnUVgXAL4rDhoY6NG1RQGDiKD_ZCWAM6614ZzHd2rClOtPegc5wqDJOg6qI8TF8SzcM-SBlmkUEioE0JukB7tJeIsNvXiUsyUzH_rP3mezyLudZmK7DOVkPjCMB5wICpMvNbkF4lJ0SIlSISbf_5ieBD6glIxHhEVV1x2ooTx3IDoGGrvlcOjJtmXJAkQuPDlW7OOGSgS6cDTqcyKTtmSBvMMA2JX1QxyCsC_zRyVdNLt2XNNrEpCquCLNtJrsQz7h9HekZQr4-xA",
-    "posterUpdated": "2026-12-17T08:42:13.782Z",
-    "clip": "assets/video/telegram-championat-90184.mp4",
-    "competitionId": "football",
-    "competitionBasis": "general"
-  },
-  {
-    "id": "ann7aso-tdvp",
-    "type": "news",
-    "cat": "Трансфер",
-    "rubric": "Россия",
-    "league": "РПЛ",
-    "title": "Переход Кевина Вивероса в ЦСКА сорвался",
-    "lede": "ЦСКА сообщил, что нападающий «Атлетико Паранаэнсе» Кевин Виверос не пополнит команду.",
-    "read": 1,
-    "body": [
-      "ЦСКА объявил, что нападающий «Атлетико Паранаэнсе» Кевин Виверос не перейдёт в армейский клуб."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6740550-cska-obyavil-o-sryve-transfera-viverosa-i-ozvuchil-prichinu.html"
-    },
-    "added": "2026-12-14T19:10:40.393Z",
-    "sourcePublished": "2026-12-14T19:05:21.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "ЦСКА объявил о срыве трансфера Вивероса и озвучил причину",
-      "text": "ЦСКА объявил, что нападающий «Атлетико Паранаэнсе» Кевин Виверос не перейдёт в армейский клуб, и озвучил причину.",
-      "cats": [
-        "Футбол",
-        "РПЛ",
-        "Южная Америка",
-        "Трансферы",
-        "ПФК ЦСКА",
-        "Атлетико Паранаэнсе",
-        "Кевин Виверос",
-        "news",
-        "breaking"
-      ]
-    },
-    "competitionId": "rpl",
-    "competitionBasis": "explicit"
   }
 ];
