@@ -5,6 +5,56 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "asytxvk-2oqe",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Россия",
+    "league": "Россия",
+    "title": "Участники Winline Зимнего Кубка РПЛ 2027 года распределены по группам",
+    "lede": "Участники Winline Зимнего Кубка РПЛ 2027 года распределены по группам.",
+    "read": 1,
+    "body": [
+      "Участники турнира Winline Зимний Кубок РПЛ 2027 года узнали свои группы."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6745478-opredeleny-gruppy-zimnego-kubka-rpl-2027.html"
+    },
+    "added": "2026-12-18T13:12:50.200Z",
+    "sourcePublished": "2026-12-18T12:29:44.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 70
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Определены группы Зимнего Кубка РПЛ — 2027",
+      "text": "Участники Winline Зимнего Кубка РПЛ 2027 года распределены по группам.",
+      "cats": [
+        "Футбол",
+        "РПЛ",
+        "ФК Спартак",
+        "ФК Зенит",
+        "ПФК ЦСКА",
+        "ФК Локомотив",
+        "ФК Динамо Москва",
+        "ФК Краснодар",
+        "news"
+      ]
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "source",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6745478-opredeleny-gruppy-zimnego-kubka-rpl-2027.html",
+      "checkedAt": "2026-12-18T13:12:44.849Z",
+      "hash": "0683ad8d4e4d19e131c5c511d3767a6a906f5c7be50b2eb33f7f7ffa6626000d"
+    }
+  },
+  {
     "id": "asynuqo-84a8",
     "type": "news",
     "cat": "Новости",
@@ -3129,7 +3179,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-18T11:41:59.164Z",
+    "videoCheckedAt": "2026-12-18T13:12:50.236Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,
@@ -5108,43 +5158,5 @@ window.ARTICLES = [
     },
     "competitionId": "epl",
     "competitionBasis": "explicit"
-  },
-  {
-    "id": "aoe5vds-la9d",
-    "type": "news",
-    "cat": "Слух",
-    "rubric": "Испания",
-    "league": "Испания",
-    "title": "«Барселона» рассматривает Малена из «Ромы» как приоритетную цель на лето",
-    "lede": "По данным The Touchline, «Барселона» рассматривает Дониэлла Малена из «Ромы» как приоритетную цель на летнее трансферное окно.",
-    "read": 1,
-    "body": [
-      "По данным The Touchline, «Барселона» рассматривает Дониэлла Малена из «Ромы» как приоритетную цель на летнее трансферное окно."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6740984-barselona-hochet-podpisat-luchshego-bombardira-serii-a-v-letnee-okno-the-touchline.html"
-    },
-    "added": "2026-12-15T08:26:21.017Z",
-    "sourcePublished": "2026-12-15T07:40:04.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "«Барселона» хочет подписать лучшего бомбардира Серии А в летнее окно — The Touchline",
-      "text": "«Барселона» рассматривает нападающего итальянской «Ромы» Дониэлла Малена в качестве приоритетной цели для летнего трансферного окна.",
-      "cats": [
-        "Футбол",
-        "Испания",
-        "Италия",
-        "Трансферы",
-        "ФК Барселона",
-        "ФК Рома",
-        "Серия А",
-        "Дониэлл Мален",
-        "news",
-        "breaking"
-      ]
-    },
-    "competitionId": "laliga",
-    "competitionBasis": "rubric"
   }
 ];
