@@ -516,7 +516,7 @@
   sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
 
   document.addEventListener('keydown', function (e) {
-    if (document.querySelector('dialog[open]') || e.target.closest('input,textarea,select,[contenteditable]')) return;
+    if (document.querySelector('dialog[open],.site-menu[open]') || e.target.closest('input,textarea,select,[contenteditable]')) return;
     if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); go(1); }
     if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); go(-1); }
   });

@@ -32,6 +32,25 @@
 
   var dialog=document.getElementById('clubs-dialog'), grid=document.getElementById('club-options'), search=document.getElementById('club-query');
   var region=document.getElementById('club-region'),onlySelected=document.getElementById('club-selected-only'),phone=matchMedia('(max-width: 767px), (max-width: 1024px) and (pointer: coarse)');
+  // Reuse the same navigation and saved-news button in the phone dialog.
+  var menu=document.querySelector('.site-menu'),menuTrigger=menu.querySelector('summary'),menuNav=menu.querySelector('nav'),menuDialog=document.getElementById('site-menu-dialog'),menuHome=document.createComment('site navigation');menuNav.before(menuHome);
+  function returnMenu(){menuHome.after(menuNav);menu.open=false;if(phone.matches)menuTrigger.setAttribute('aria-expanded','false');}
+  function closeMenu(){menu.open=false;if(menuDialog.open)menuDialog.close();returnMenu();}
+  function fitMenu(){if(menuDialog.open){var vv=window.visualViewport;menuDialog.style.maxHeight=Math.max(120,(vv?vv.height:innerHeight)-16)+'px';menuDialog.style.bottom=(vv?Math.max(0,innerHeight-vv.height-vv.offsetTop):0)+'px';}}
+  function syncMenu(){
+    if(phone.matches){menu.open=false;menuTrigger.setAttribute('aria-haspopup','dialog');menuTrigger.setAttribute('aria-controls','site-menu-dialog');menuTrigger.setAttribute('aria-expanded',String(menuDialog.open));fitMenu();}
+    else{closeMenu();menuTrigger.removeAttribute('aria-haspopup');menuTrigger.removeAttribute('aria-controls');menuTrigger.removeAttribute('aria-expanded');}
+  }
+  menuTrigger.addEventListener('click',function(e){if(!phone.matches)return;e.preventDefault();menu.open=false;menuDialog.querySelector('.mobile-menu__body').appendChild(menuNav);menuDialog.showModal();menuTrigger.setAttribute('aria-expanded','true');fitMenu();});
+  document.getElementById('site-menu-close').addEventListener('click',closeMenu);
+  menuDialog.addEventListener('close',function(){returnMenu();if(!document.querySelector('dialog[open]'))menuTrigger.focus({preventScroll:true});});
+  menuDialog.addEventListener('click',function(e){if(e.target===menuDialog)closeMenu();});
+  menuDialog.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeMenu();}});
+  menuNav.addEventListener('click',function(e){if(e.target.closest('a,button'))closeMenu();},{capture:true});
+  document.addEventListener('click',function(e){if(menu.open&&e.composedPath().indexOf(menu)<0)menu.open=false;});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.open){e.preventDefault();e.stopImmediatePropagation();menu.open=false;menuTrigger.focus({preventScroll:true});}});
+  window.addEventListener('open-feed-tools',closeMenu);window.addEventListener('resize',fitMenu);if(phone.addEventListener)phone.addEventListener('change',syncMenu);else phone.addListener(syncMenu);
+  if(window.visualViewport){visualViewport.addEventListener('resize',fitMenu);visualViewport.addEventListener('scroll',fitMenu);}syncMenu();
   region.innerHTML='<option value="Все">Все страны</option>'+Array.from(new Set(clubs.map(function(c){return c.rubric;}).filter(Boolean))).sort(function(a,b){return a.localeCompare(b,'ru');}).map(function(r){return '<option value="'+esc(r)+'">'+esc(r)+'</option>';}).join('');
   function countClubs(){document.getElementById('club-count').textContent='Выбрано: '+prefs.clubs.length;}
   function drawClubs(){
