@@ -5,6 +5,97 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "atbdrb4-i1if",
+    "type": "news",
+    "cat": "Судейство",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "Жоау Канселу дисквалифицирован на два матча за жест в адрес судьи",
+    "lede": "Защитник «Барселоны» Жоау Канселу дисквалифицирован на два матча после удаления в игре с «Сарагосой» за жест, расценённый как неуважение к судье.",
+    "read": 1,
+    "body": [
+      "На 66-й минуте матча 1/16 финала Кубка Испании арбитр Алехандро Кинтеро показал португальцу прямую красную карточку."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6745946-zaschitnik-barselony-kanselu-diskvalificirovan-na-dva-matcha-za-zhest-v-adres-sudi.html"
+    },
+    "added": "2026-12-18T18:41:29.049Z",
+    "sourcePublished": "2026-12-18T18:21:04.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Защитник «Барселоны» Канселу дисквалифицирован на два матча за жест в адрес судьи",
+      "text": "Защитник «Барселоны» Жоау Канселу дисквалифицирован на два матча после удаления в матче 1/16 финала Кубка Испании с «Сарагосой» (0:3), сообщает Diario Sport в соцсети Х. На 66‑й минуте арбитр Алехандро Кинтеро показал португальцу прямую красную карточку за жест, расценённый как неуважение к судье.",
+      "cats": [
+        "Футбол",
+        "Испания",
+        "ФК Барселона",
+        "Футбольное судейство",
+        "Жоау Канселу",
+        "news"
+      ]
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6745946-zaschitnik-barselony-kanselu-diskvalificirovan-na-dva-matcha-za-zhest-v-adres-sudi.html",
+      "checkedAt": "2026-12-18T18:41:25.927Z",
+      "hash": "705d0d300baeacfc9b98911e8894035375d3731d49f02ff884ae05d0cac93f01"
+    }
+  },
+  {
+    "id": "atab3c0-u2c3",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Лига Европы",
+    "league": "Лига Европы",
+    "title": "УЕФА обязал «Марсель» провести оставшиеся матчи в Лиге Европы без зрителей",
+    "lede": "УЕФА обязал «Марсель» провести оставшиеся домашние матчи сезона-2026/27 в Лиге Европы без зрителей из-за беспорядков на трибунах в матче против «Левски».",
+    "read": 1,
+    "body": [
+      "УЕФА также запретил продажу билетов болельщикам «Марселя» на все оставшиеся выездные матчи клуба в еврокубках в этом сезоне и оштрафовал французский клуб на 200 тысяч евро. «Марсель» получил условное наказание в виде исключения из одного из следующих турниров под эгидой УЕФА с испытательным сроком в два года. Клуб назвал санкции неоправданными и объявил о намерении обжаловать решение УЕФА в Спортивном арбитражном суде (CAS)."
+    ],
+    "background": [
+      "Решение было принято по итогам матча 5-го тура общего этапа Лиги Европы против болгарского «Левски» (1:0), который состоялся 26 ноября. Перед началом встречи на стадионе «Велодром» произошли столкновения болельщиков двух команд. По данным СМИ, пострадали 11 болгарских фанатов."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/europa-league/news/uefa-obyazal-marsel-provesti-ostavshiesya-matchi-v-lige-evropy-bez-zriteley-2487799/"
+    },
+    "added": "2026-12-18T18:41:35.483Z",
+    "sourcePublished": "2026-12-18T17:51:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "УЕФА обязал «Марсель» провести оставшиеся матчи в Лиге Европы без зрителей",
+      "text": "УЕФА обязал «Марсель» провести оставшиеся домашние матчи сезона-2026/27 в Лиге Европы без зрителей, сообщает пресс-служба организации.",
+      "cats": [
+        "Футбол - Лига Европы"
+      ]
+    },
+    "competitionId": "uel",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/europa-league/news/uefa-obyazal-marsel-provesti-ostavshiesya-matchi-v-lige-evropy-bez-zriteley-2487799/",
+      "checkedAt": "2026-12-18T18:41:29.173Z",
+      "hash": "b41815495749322bb082fc6c0890652b87e7eaa73c104b9a3b712dfd3c95a536"
+    }
+  },
+  {
     "id": "at8vnhc-x4s7",
     "type": "news",
     "cat": "Новости",
@@ -3597,7 +3688,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-18T17:12:35.909Z",
+    "videoCheckedAt": "2026-12-18T18:41:35.515Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,
@@ -5203,74 +5294,6 @@ window.ARTICLES = [
         "Антонио Нуса",
         "news"
       ]
-    },
-    "competitionId": "epl",
-    "competitionBasis": "rubric"
-  },
-  {
-    "id": "aosy6yo-4d23",
-    "type": "news",
-    "cat": "Трансфер",
-    "rubric": "Россия",
-    "league": "Россия",
-    "title": "АЕК интересуется защитником ЦСКА Даниловым",
-    "lede": "Главный тренер АЕК Марко Николич заинтересован в приобретении 19-летнего защитника ЦСКА Кирилла Данилова.",
-    "read": 1,
-    "body": [
-      "Главный тренер АЕК Марко Николич заинтересован в приобретении 19-летнего защитника ЦСКА Кирилла Данилова."
-    ],
-    "src": {
-      "name": "Спорт-Экспресс",
-      "url": "https://www.sport-express.ru/football/rfpl/news/istochnik-aek-interesuetsya-zaschitnikom-cska-danilovym-2486575/"
-    },
-    "added": "2026-12-15T14:42:14.864Z",
-    "sourcePublished": "2026-12-15T14:34:00.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "Источник: АЕК интересуется защитником ЦСКА Даниловым",
-      "text": "Главный тренер АЕК Марко Николич заинтересован в приобретении 19-летнего защитника ЦСКА Кирилла Данилова.",
-      "cats": [
-        "Футбол - РПЛ"
-      ]
-    },
-    "competitionId": "rpl",
-    "competitionBasis": "source"
-  },
-  {
-    "id": "aosnqf4-soto",
-    "type": "transfer",
-    "cat": "Трансфер",
-    "rubric": "Англия",
-    "league": "Англия",
-    "title": "Джейкоб Мёрфи продлил контракт с «Ньюкасл Юнайтед»",
-    "lede": "Нападающий Джейкоб Мёрфи подписал новый контракт с «Ньюкасл Юнайтед».",
-    "read": 1,
-    "body": [
-      "Нападающий Джейкоб Мёрфи останется в «Ньюкасл Юнайтед», подписав новый контракт."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6741498-nyukasl-yunajted-obyavil-o-prodlenii-kontrakta-s-napadayuschim-dzhejkobom-myorfi.html"
-    },
-    "added": "2026-12-15T14:42:19.981Z",
-    "sourcePublished": "2026-12-15T14:25:52.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "«Ньюкасл Юнайтед» объявил о продлении контракта с нападающим Джейкобом Мёрфи",
-      "text": "Нападающий Джейкоб Мёрфи подписал новый контракт с «Ньюкасл Юнайтед».",
-      "cats": [
-        "Футбол",
-        "Англия",
-        "ФК Ньюкасл Юнайтед",
-        "Джейкоб Мёрфи",
-        "news"
-      ]
-    },
-    "transfer": {
-      "player": "Джейкоб Мёрфи",
-      "from": "Ньюкасл Юнайтед",
-      "to": "Ньюкасл Юнайтед",
-      "fee": "сумма не названа"
     },
     "competitionId": "epl",
     "competitionBasis": "rubric"
