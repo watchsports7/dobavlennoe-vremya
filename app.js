@@ -523,19 +523,10 @@
   // боковые панели на широких экранах
   var sideL = document.getElementById('side-l');
   var sideR = document.getElementById('side-r');
-  function ago(x) {
-    if (!x.added) return '';
-    var m = Math.round((Date.now() - new Date(x.added).getTime()) / 60000);
-    if (isNaN(m)) return '';
-    if (m < 1) return 'только что';
-    if (m < 60) return m + ' мин назад';
-    var hrs = Math.round(m / 60);
-    return hrs < 24 ? hrs + ' ч назад' : Math.round(hrs / 24) + ' дн назад';
-  }
   var sideItems=ALL.slice().sort(function(a,b){return (Date.parse(b.added)||0)-(Date.parse(a.added)||0);});
   function buildLeft() {
     sideL.innerHTML = '<div class="side__head"><h2>Новости</h2><a class="side__archive" href="news/">Все новости →</a></div><ul class="side__list">' + sideItems.map(function (x) {
-      var t = ago(x),badge=F90LeagueBadge.resolve(x);
+      var t = F90.time(x),badge=F90LeagueBadge.resolve(x);
       return '<li><a class="side__item" data-side-open="'+esc(x.id)+'" href="'+esc(F90ArticleURL.path(x))+'">'+F90LeagueBadge.markup(badge)+
         '<span class="side__t">' + esc(x.title) + '</span><span class="side__m">' + esc(badge.name) + (t ? ' · ' + t : '') + '</span></a></li>';
     }).join('') + '</ul>'+(!sideItems.length?'<p class="side__empty">Пока нет опубликованных новостей.</p>':'');
@@ -649,6 +640,6 @@
   feed.addEventListener('touchcancel',function(){if(pull&&pull.active)suppressPullClickUntil=performance.now()+450;resetPull(true);});
   feed.addEventListener('click',function(e){if(performance.now()<suppressPullClickUntil){e.preventDefault();e.stopImmediatePropagation();}},{capture:true});
   window.addEventListener('resize',function(){resetPull(false);});
-  setInterval(function(){if(cat==='Главное'&&list.some(function(a){return !F90Highlights.active(a);})){if(!ALL.some(function(a){return F90Highlights.active(a);}))cat='Все';buildChips();render();}feed.querySelectorAll('.card-time').forEach(function(el){el.textContent=ago({added:el.dateTime});});},60000);
+  setInterval(function(){if(cat==='Главное'&&list.some(function(a){return !F90Highlights.active(a);})){if(!ALL.some(function(a){return F90Highlights.active(a);}))cat='Все';buildChips();render();}},60000);
   feed.focus({ preventScroll: true });
 })();
