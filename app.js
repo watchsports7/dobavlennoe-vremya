@@ -310,6 +310,8 @@
     document.getElementById('sheet-body').innerHTML = F90Reading.details(a).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
       (a.type === 'telegram' && a.tg ? '<p class="sheet__src">Видео: <a href="https://t.me/' + esc(a.tg) + '" target="_blank" rel="noopener nofollow">Telegram-канал @' + esc(a.tg.split('/')[0]) + '</a></p>' : '') +
       (a.photo && a.photo.credit ? '<p class="sheet__src">Фото: ' + (/^https?:\/\//.test(a.photo.url || '') ? '<a href="' + esc(a.photo.url) + '" target="_blank" rel="noopener nofollow">' + esc(a.photo.credit) + '</a>' : esc(a.photo.credit)) + '</p>' : '') ;
+    var guide=F90Reading.guideFor(a);
+    if(guide)document.getElementById('sheet-body').insertAdjacentHTML('beforeend','<aside class="article-guide" aria-label="Разобраться в теме"><span>Разобраться в теме</span><a href="'+guide.href+'">'+esc(guide.title)+' →</a></aside>');
     var correction='mailto:jekator@mail.ru?subject='+encodeURIComponent('Ошибка в новости: '+String(a.title).replace(/[\r\n]/g,' '))+'&body='+encodeURIComponent('Ссылка на материал: '+articleUrl(a.id)+'\n\nЧто нужно исправить:\n');
     document.getElementById('sheet-body').insertAdjacentHTML('beforeend','<p class="sheet__src"><a href="'+esc(correction)+'">Сообщить об ошибке</a></p>');
     var clubLinks=F90.clubLinks(a);

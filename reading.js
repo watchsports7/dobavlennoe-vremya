@@ -29,5 +29,11 @@
     var seconds=Math.max(10,Math.ceil(count/200*60/5)*5);
     return seconds<60?seconds+' сек':Math.ceil(seconds/60)+' мин';
   }
-  root.F90Reading={details:details,sections:sections,time:time,sameFact:sameFact};
+  function guideFor(a){
+    if(!a||a.publicationStatus==='review'||a.supersededBy||['video','telegram','table','tour'].indexOf(a.type)>=0)return null;
+    var subject=String(a.title||'')+' '+String(a.lede||'');
+    if(/рыночн[а-яё]*\s+(?:стоим|оцен)|стоимост[а-яё]*\s+(?:футболист|игрок|состав)|(?:подорожавш|подешевевш)[а-яё]*\s+(?:футболист|игрок)|transfermarkt.*(?:оцен|цен[ауы]|стоим|дорог)|(?:оцен|стоим|цен[ауы]|дорог).*transfermarkt/i.test(subject))return {href:'guides/market-value-vs-transfer-fee.html',title:'Рыночная стоимость и цена трансфера: в чём разница'};
+    return null;
+  }
+  root.F90Reading={details:details,sections:sections,time:time,sameFact:sameFact,guideFor:guideFor};
 })(globalThis);
