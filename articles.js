@@ -5,6 +5,52 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "ast38io-8cbz",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "Хаби Алонсо: Жоао Педро вернулся к тренировкам перед матчем с «Астон Виллой»",
+    "lede": "Главный тренер «Челси» Хаби Алонсо сообщил, что нападающий Жоао Педро вернулся к тренировкам перед матчем 16-го тура чемпионата Англии с «Астон Виллой».",
+    "read": 1,
+    "body": [
+      "Жоао Педро провёл три полноценных тренировочных дня на этой неделе. Главный тренер «Челси» отметил, что футболист полон энергии и тренируется в хорошем настроении.",
+      "Хаби Алонсо также рассказал о состоянии полузащитника Мойсеса Кайседо, который готов к матчу, и нападающего Эмануэля Эмеги, который выбыл на несколько недель."
+    ],
+    "background": [
+      "Матч «Челси» против «Астон Виллы» состоится 21 декабря в Лондоне. Начало игры — в 23:00 по московскому времени.",
+      "«Челси» занимает восьмое место в турнирной таблице чемпионата Англии, набрав 23 очка после 15 туров."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/england/news/alonso-soobschil-o-vozvraschenii-zhoao-pedro-k-trenirovkam-pered-matchem-s-aston-villoy-2487640/"
+    },
+    "added": "2026-12-18T10:12:40.943Z",
+    "sourcePublished": "2026-12-18T09:49:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Алонсо сообщил о возвращении Жоао Педро к тренировкам перед матчем с «Астон Виллой»",
+      "text": "Главный тренер «Челси» Хаби Алонсо сообщил, что нападающий Жоао Педро вернулся к тренировкам перед матчем с «Астон Виллой».",
+      "cats": [
+        "Футбол - Англия"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/england/news/alonso-soobschil-o-vozvraschenii-zhoao-pedro-k-trenirovkam-pered-matchem-s-aston-villoy-2487640/",
+      "checkedAt": "2026-12-18T10:12:34.972Z",
+      "hash": "d3282e56a35466ac28ead0958524e1277263f01c958b68d399bb4136f50343e3"
+    }
+  },
+  {
     "id": "asqy3ig-n6rh",
     "type": "news",
     "cat": "Новости",
@@ -2856,7 +2902,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-18T08:41:47.057Z",
+    "videoCheckedAt": "2026-12-18T10:12:40.974Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,
@@ -5040,46 +5086,6 @@ window.ARTICLES = [
       ]
     },
     "competitionId": "rpl",
-    "competitionBasis": "explicit"
-  },
-  {
-    "id": "ann6xog-1s17",
-    "type": "injury",
-    "cat": "Травма",
-    "rubric": "Франция",
-    "league": "Франция",
-    "title": "Кварацхелия и Дуэ отправились с «ПСЖ» в Доху",
-    "lede": "Травмированные Кварацхелия и Дуэ вместе с «ПСЖ» отправились в Доху, где парижане сыграют с «Мамелоди Сандаунз» в финале Межконтинентального кубка ФИФА.",
-    "read": 1,
-    "body": [
-      "Хвича Кварацхелия и Дезире Дуэ, которые сейчас травмированы, отправились вместе с командой в Доху.",
-      "Там «ПСЖ» встретится с южноафриканской «Мамелоди Сандаунз» в решающем матче Межконтинентального кубка ФИФА."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6740528-kvaracheliya-i-due-otpravilis-v-dohu-s-pszh-na-final-mezhkontinentalnogo-kubka-fifa.html"
-    },
-    "added": "2026-12-14T19:10:47.773Z",
-    "sourcePublished": "2026-12-14T19:05:04.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "Кварацхелия и Дуэ отправились в Доху с «ПСЖ» на финал Межконтинентального кубка ФИФА",
-      "text": "Травмированные футболисты «ПСЖ» Хвича Кварацхелия и Дезире Дуэ вместе с командой отправились в Доху, где пройдёт финальный матч Межконтинентального кубка ФИФА, в котором парижане встретятся с «Мамелоди Сандаунз» из ЮАР.",
-      "cats": [
-        "Футбол",
-        "Франция",
-        "Прочие",
-        "Фото",
-        "ФК ПСЖ",
-        "Травмы — футбол",
-        "Матвей Сафонов",
-        "Хвича Кварацхелия",
-        "Дезире Дуэ",
-        "news",
-        "breaking"
-      ]
-    },
-    "competitionId": "intercontinental",
     "competitionBasis": "explicit"
   }
 ];
