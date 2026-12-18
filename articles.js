@@ -5,6 +5,109 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "atex3ew-f923",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Россия",
+    "league": "РПЛ",
+    "title": "Московское «Динамо» готово заплатить около € 25 млн за Данило",
+    "lede": "Московское «Динамо» готово заплатить около € 25 млн за полузащитника Данило, однако футболист не хочет переезжать в Россию.",
+    "read": 1,
+    "body": [
+      "По информации Globo, «Ботафого» просит около € 25 млн за своего полузащитника Данило. При этом сам футболист не желает переезжать в Россию. По данным «Спорт-Экспресс», на Данило также претендует «Палмейрас», предлагающий 15 миллионов евро и полузащитника Ромуло в качестве компенсации."
+    ],
+    "background": [
+      "Ранее журналист Анар Ибрагимов сообщал, что «Ботафого» ожидает предложения от «Зенита» по поводу трансфера Данило. Данило выступает за «Ботафого» с 2025 года. Его контракт с клубом рассчитан до лета 2029-го."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6746080-globo-dinamo-gotovo-zaplatit-okolo-eur-25-mln-za-danilo-no-on-ne-hochet-ehat-v-rossiyu.html"
+    },
+    "added": "2026-12-18T20:41:44.762Z",
+    "sourcePublished": "2026-12-18T20:00:05.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Globo: «Динамо» готово заплатить около € 25 млн за Данило, но он не хочет ехать в Россию",
+      "text": "Московское «Динамо» готово заплатить около € 25 млн, которые «Ботафого» просит за полузащитника Данило, однако 25-летний футболист не желает переезжать в Россию.",
+      "cats": [
+        "Футбол",
+        "РПЛ",
+        "Южная Америка",
+        "Трансферы",
+        "ФК Динамо Москва",
+        "Палмейрас",
+        "Ботафого",
+        "Данило дос Сантос де Оливейра",
+        "news",
+        "breaking"
+      ]
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6746080-globo-dinamo-gotovo-zaplatit-okolo-eur-25-mln-za-danilo-no-on-ne-hochet-ehat-v-rossiyu.html",
+      "checkedAt": "2026-12-18T20:41:36.038Z",
+      "hash": "105233eaa7c8890bbfafc9a05530ea12b6b6885a44d2bd7b6240d6ba1512eaae"
+    }
+  },
+  {
+    "id": "atd5wq0-zdt7",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "«Манчестер Юнайтед» интересуется Тилльманом",
+    "lede": "Атакующий полузащитник «Байера» Малик Тилльман интересен «Манчестер Юнайтед». «Байер» оценивает игрока в € 35-45 млн.",
+    "read": 1,
+    "body": [
+      "По информации источника, «Манчестер Юнайтед» проявляет интерес к атакующему полузащитнику «Байера» Малику Тилльману."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6746008-manchester-yunajted-interesen-tillman-bajer-ocenivaet-igroka-v-eur-35-45-mln-tt.html"
+    },
+    "added": "2026-12-18T20:41:55.567Z",
+    "sourcePublished": "2026-12-18T19:10:57.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Манчестер Юнайтед» интересен Тилльман, «Байер» оценивает игрока в € 35-45 млн — TT",
+      "text": "«Манчестер Юнайтед» проявляет интерес к атакующему полузащитнику «Байера» Малику Тилльману.",
+      "cats": [
+        "Футбол",
+        "Англия",
+        "Германия",
+        "Трансферы",
+        "ФК Манчестер Юнайтед",
+        "ФК Байер",
+        "Малик Тилльман",
+        "news",
+        "breaking"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6746008-manchester-yunajted-interesen-tillman-bajer-ocenivaet-igroka-v-eur-35-45-mln-tt.html",
+      "checkedAt": "2026-12-18T20:41:47.593Z",
+      "hash": "c31931c7007d2e4e5fc108c05a035265be03a00a8df01c3516377e787e0030cd"
+    }
+  },
+  {
     "id": "atc3h8g-1x7t",
     "type": "news",
     "cat": "Новости",
@@ -5248,69 +5351,5 @@ window.ARTICLES = [
     },
     "competitionId": "epl",
     "competitionBasis": "rubric"
-  },
-  {
-    "id": "aoy5zrk-jwiu",
-    "type": "news",
-    "cat": "Новости",
-    "rubric": "Испания",
-    "league": "Испания",
-    "title": "Матч «Сарагоса» — «Барселона»",
-    "lede": "Встреча 1/16 финала Кубка Испании пройдёт на стадионе «Иберкаха Эстадио» в Сарагосе.",
-    "read": 1,
-    "body": [
-      "Матч между «Сарагосой» и «Барселоной» состоится в рамках 1/16 финала Кубка Испании."
-    ],
-    "src": {
-      "name": "Спорт-Экспресс",
-      "url": "https://www.sport-express.ru/football/spain/news/saragosa-barselona-vo-skolko-nachalo-matcha-kubka-ispanii-gde-smotret-translyaciyu-15-dekabrya-2026-2486425/"
-    },
-    "added": "2026-12-15T17:11:09.936Z",
-    "sourcePublished": "2026-12-15T17:00:02.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "«Сарагоса» — «Барселона»: во сколько начало матча Кубка Испании, где смотреть трансляцию",
-      "text": "Встреча 1/16 финала пройдет на стадионе «Иберкаха Эстадио» в Сарагосе.",
-      "cats": [
-        "Футбол - Испания"
-      ]
-    },
-    "competitionId": "cup-spain",
-    "competitionBasis": "explicit"
-  },
-  {
-    "id": "aow7y5s-zgyi",
-    "type": "news",
-    "cat": "Трансфер",
-    "rubric": "Россия",
-    "league": "Россия",
-    "title": "Агенты Ндомбеле запросили у «Рубина» € 800 тыс. за полгода",
-    "lede": "Танги Ндомбеле не перешёл в казанский «Рубин», поскольку агенты игрока запросили высокую сумму",
-    "read": 1,
-    "body": [
-      "Агенты бывшего полузащитника «Тоттенхэма», «Наполи» и сборной Франции Танги Ндомбеле запросили у «Рубина» € 800 тыс. за полгода."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6741612-agenty-ndombele-zaprosili-u-rubina-eur-800-tys-za-polgoda-igrok-interesen-elimayu-ef.html"
-    },
-    "added": "2026-12-15T16:11:15.173Z",
-    "sourcePublished": "2026-12-15T16:05:34.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "Агенты Ндомбеле запросили у «Рубина» € 800 тыс. за полгода, игрок интересен «Елимаю» — EF",
-      "text": "Бывший полузащитник «Тоттенхэма», «Наполи» и сборной Франции Танги Ндомбеле не перешёл в казанский «Рубин», поскольку агенты игрока запросили у российского клуба € 800 тыс.",
-      "cats": [
-        "Футбол",
-        "РПЛ",
-        "Прочие",
-        "Трансферы",
-        "ФК Рубин Казань",
-        "Танги Ндомбеле",
-        "news"
-      ]
-    },
-    "competitionId": "rpl",
-    "competitionBasis": "source"
   }
 ];
