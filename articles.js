@@ -5,6 +5,48 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "at69ruo-jpdh",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "Сильвия Туя стала первым тренером-женщиной в истории «МЮ»",
+    "lede": "33-летняя испанка Сильвия Туя вошла в тренерский штаб «Манчестер Юнайтед». Она будет отвечать за физподготовку футболистов при Маурисио Почеттино.",
+    "read": 1,
+    "body": [
+      "Сильвия Туя имеет докторскую степень (PhD) в области спортивных наук. Ранее она работала в клубе высшего дивизиона женского чемпионата Испании «Леванте Бадалона», а также преподавала в Национальном институте физической культуры Каталонии при Барселонском университете. С октября 2024 года Туя помогала Почеттино в сборной США."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Sports.ru",
+      "url": "https://www.sports.ru/football/1117477315-vpervye-v-istorii-myu-v-trenerskij-shtab-voshla-zhenshhina-silviya-tuy.html"
+    },
+    "added": "2026-12-18T16:12:24.979Z",
+    "sourcePublished": "2026-12-18T15:58:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Впервые в истории «МЮ» в тренерский штаб вошла женщина. Сильвия Туя будет отвечать за физподготовку при Почеттино",
+      "text": "« Манчестер Юнайтед » объявил об историческом назначении. В тренерский штаб команды впервые вошла женщина – 33-летняя испанка Сильвия Туя. Она будет заниматься физподготовкой футболистов. Туя начала работать с Маурисио Почеттино с октября 2024 года – она помогала ему в сборной США . Она имеет доктор",
+      "cats": [
+        "Футбол"
+      ]
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sports.ru/football/1117477315-vpervye-v-istorii-myu-v-trenerskij-shtab-voshla-zhenshhina-silviya-tuy.html",
+      "checkedAt": "2026-12-18T16:12:20.110Z",
+      "hash": "ae97fd855441520b0d515f603cde50d5d7f7dbbdfe395cfe01b7e2c2f6fa401e"
+    }
+  },
+  {
     "id": "at4s7m0-kdfa",
     "type": "news",
     "cat": "Слух",
@@ -5185,41 +5227,6 @@ window.ARTICLES = [
         "Футбол - Испания"
       ]
     },
-    "competitionId": "laliga",
-    "competitionBasis": "rubric"
-  },
-  {
-    "id": "aoofu20-ggsz",
-    "type": "news",
-    "cat": "Новости",
-    "rubric": "Испания",
-    "league": "Испания",
-    "title": "Ламин Ямаль обновил рекорд по трансферной стоимости",
-    "lede": "Transfermarkt повысил рыночную стоимость футболиста Ламина Ямаля, играющего в испанской Ла Лиге.",
-    "read": 1,
-    "body": [
-      "Интернет-портал Transfermarkt обновил рыночные стоимости футболистов испанской Ла Лиги. Ламин Ямаль установил мировой рекорд по трансферной стоимости."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6741362-lamin-yamal-ustanovil-mirovoj-rekord-po-transfernoj-stoimosti.html"
-    },
-    "added": "2026-12-15T12:42:20.783Z",
-    "sourcePublished": "2026-12-15T12:27:45.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "Ламин Ямаль установил мировой рекорд по трансферной стоимости",
-      "text": "Известный интернет-портал Transfermarkt обновил рыночные стоимости футболистов испанской Ла Лиги.",
-      "cats": [
-        "Футбол",
-        "Испания",
-        "ФК Барселона",
-        "Ламин Ямаль",
-        "news",
-        "breaking"
-      ]
-    },
-    "supersededBy": "aopevmo-5lis",
     "competitionId": "laliga",
     "competitionBasis": "rubric"
   }
