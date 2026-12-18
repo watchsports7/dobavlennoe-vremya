@@ -17,10 +17,43 @@
   var mobileMedia=matchMedia('(max-width: 767px), (max-width: 1024px) and (pointer: coarse)'),viewChoice='';
   try{viewChoice=localStorage.getItem('f90-feed-view')||'';}catch(_){}
   var listView=mobileMedia.matches&&viewChoice!=='cards';
+  var toolsDialog=document.getElementById('mobile-tools'),toolsButton=document.getElementById('mobile-tools-button'),desktopSearchOpen=false;
+  // Move the existing controls so search and filters keep a single state at every width.
+  var toolLocations=[['.feed-tools','tournament'],['#feed-search','search'],['.reader-filter','reader'],['#lg','matches']].map(function(pair){
+    var node=document.querySelector(pair[0]),home=document.createComment('toolbar '+pair[1]);node.before(home);
+    return {node:node,home:home,slot:toolsDialog.querySelector('[data-tool-slot="'+pair[1]+'"]')};
+  });
+  function placeTools(){
+    var movingToPhone=mobileMedia.matches&&!toolsDialog.contains(toolLocations[0].node);
+    if(movingToPhone)desktopSearchOpen=!document.getElementById('feed-search').hidden;
+    if(!mobileMedia.matches&&toolsDialog.open)toolsDialog.close();
+    toolLocations.forEach(function(part){if(mobileMedia.matches)part.slot.appendChild(part.node);else part.home.after(part.node);});
+    var searchBox=document.getElementById('feed-search');searchBox.hidden=mobileMedia.matches?false:!desktopSearchOpen&&!F90.hasQuery();
+    document.getElementById('search-button').setAttribute('aria-expanded',String(!searchBox.hidden));
+  }
+  function fitTools(){
+    if(!toolsDialog.open)return;
+    var vv=window.visualViewport,height=vv?vv.height:innerHeight,bottom=vv?Math.max(0,innerHeight-vv.height-vv.offsetTop):0;
+    toolsDialog.style.maxHeight=Math.max(120,height-16)+'px';toolsDialog.style.bottom=bottom+'px';
+  }
+  function openTools(){
+    if(!mobileMedia.matches||toolsDialog.open)return;
+    var menu=document.querySelector('.site-menu');if(menu)menu.open=false;
+    toolsDialog.showModal();toolsButton.setAttribute('aria-expanded','true');fitTools();
+  }
+  toolsButton.addEventListener('click',openTools);
+  window.addEventListener('open-feed-tools',openTools);
+  ['mobile-tools-close','mobile-tools-done'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){toolsDialog.close();});});
+  toolsDialog.addEventListener('close',function(){toolsButton.setAttribute('aria-expanded','false');if(mobileMedia.matches)toolsButton.focus({preventScroll:true});});
+  toolsDialog.addEventListener('click',function(e){if(e.target===toolsDialog)toolsDialog.close();});
+  toolsDialog.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();toolsDialog.close();}});
+  window.addEventListener('resize',fitTools);
+  if(window.visualViewport){visualViewport.addEventListener('resize',fitTools);visualViewport.addEventListener('scroll',fitTools);}
   function syncView(){
     document.documentElement.classList.toggle('is-mobile',mobileMedia.matches);
     document.documentElement.classList.toggle('feed-list',listView);
     document.querySelectorAll('[data-feed-view]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.feedView===(listView?'list':'cards')));});
+    placeTools();
   }
   syncView();
   var feedTitle=document.title,canonical=document.querySelector('link[rel="canonical"]'),feedCanonical=canonical&&canonical.getAttribute('href'),sheetRouteActive=false;
@@ -158,6 +191,9 @@
     var readerStatus=document.getElementById('reader-status');
     readerStatus.textContent=readerMode==='catchup'?(F90Reader.previous?'Новых материалов: '+list.length:'Откройте сайт позже — здесь появятся новые материалы.'):readerMode==='digest'?'Свежие новости за сутки · ≈90 сек':readerMode==='unread'?'Осталось: '+list.length:readerMode==='all'||readerMode==='yesterday'?'День по Москве':'';
     document.getElementById('search-count').textContent = F90.hasQuery() ? 'Найдено: ' + list.length : '';
+    document.getElementById('mobile-tools-count').textContent='Материалов в выбранном разделе: '+list.length;
+    var filterCount=(F90.hasQuery()?1:0)+(tournament!=='Все'?1:0)+(readerMode!=='archive'?1:0),filterBadge=document.getElementById('active-filter-count');
+    filterBadge.hidden=!filterCount;filterBadge.textContent=filterCount;toolsButton.setAttribute('aria-label','Поиск и фильтры'+(filterCount?'. Активных фильтров: '+filterCount:''));
     var html = '<div class="feed-heading"><h2>'+esc(cat==='Все'?'Все новости':cat)+'</h2><span>Материалов: '+list.length+'</span></div>'+list.map(function (a, i) {
       var hideTitle = a.type === 'quote';
       var data = a.type === 'table' || a.type === 'tour';
@@ -274,8 +310,7 @@
   }
   lgBtn.addEventListener('click', function () {
     if (!lgp.hidden) { lgClose(); return; }
-    var panelBottom=mobileMedia.matches?chipsEl.getBoundingClientRect().top:innerHeight;
-    lgp.hidden = false; lgp.style.maxHeight = Math.max(120,panelBottom-lgBtn.getBoundingClientRect().bottom-20)+'px'; lgBtn.setAttribute('aria-expanded', 'true'); lg.classList.add('is-open');
+    lgp.hidden = false; lgp.style.maxHeight = mobileMedia.matches?'260px':Math.max(120,innerHeight-lgBtn.getBoundingClientRect().bottom-20)+'px'; lgBtn.setAttribute('aria-expanded', 'true'); lg.classList.add('is-open');
     lgp.innerHTML = '<p class="lgp__empty">Загрузка…</p>';
     lgLoad().then(lgRender);
   });
@@ -505,6 +540,10 @@
   buildChips();
   buildRight();
   document.getElementById('reader-mode').addEventListener('change',function(){readerMode=this.value;if(window.F90Analytics)window.F90Analytics.event(readerMode==='digest'?'digest_open':'reader_mode',{mode:readerMode});render();});
+  document.getElementById('mobile-tools-reset').addEventListener('click',function(){
+    readerMode='archive';document.getElementById('reader-mode').value=readerMode;tournament='Все';tournamentEl.value=tournament;lgSync();
+    document.getElementById('search-clear').click();this.focus({preventScroll:true});
+  });
   render();
 
   // Toolbar height changes with search, tournament controls and text wrapping.

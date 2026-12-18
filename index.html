@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="assets/brand/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=24">
+<link rel="stylesheet" href="styles.css?v=25">
 <script src="migration.js"></script><link rel="stylesheet" href="analytics.css?v=2"><script src="analytics.js?v=2" defer></script></head>
 <body>
 <a class="skip-link" href="#feed">К ленте новостей</a>
@@ -32,7 +32,7 @@
   </div>
   <div class="feed-tools"><label class="tournament-filter" for="tournament-filter"><span class="sr-only">Фильтр по турниру</span><select id="tournament-filter"><option value="Все">Все турниры</option></select></label><button id="clubs-button" type="button" hidden>Выбрать клубы</button><button id="search-button" type="button" aria-controls="feed-search" aria-expanded="false">Поиск</button><span id="offline-indicator" hidden>Без сети</span></div>
   <div id="feed-search" class="feed-search" hidden><label class="sr-only" for="search-input">Поиск по новостям</label><input id="search-input" type="search" placeholder="Клуб, игрок, турнир…" autocomplete="off"><button id="search-clear" type="button" aria-label="Очистить поиск">×</button><span id="search-count" role="status" aria-live="polite"></span></div>
-  <div class="reader-tools"><label for="reader-mode" class="sr-only">Режим чтения</label><select id="reader-mode"><option value="all">Сегодня</option><option value="yesterday">Вчера</option><option value="archive">Все дни</option><option value="unread">Непрочитанные</option><option value="catchup">Пока вас не было</option><option value="digest">90 секунд</option></select><span id="reader-status" role="status"></span><div class="feed-view" role="group" aria-label="Вид ленты"><button type="button" data-feed-view="list" aria-pressed="false">Лента</button><button type="button" data-feed-view="cards" aria-pressed="false">Карточки</button></div></div>
+  <div class="reader-tools"><button class="mobile-tools-button" id="mobile-tools-button" type="button" aria-controls="mobile-tools" aria-haspopup="dialog" aria-expanded="false">Поиск и фильтры<span id="active-filter-count" hidden></span></button><div class="reader-filter"><label for="reader-mode" class="sr-only">Режим чтения</label><select id="reader-mode"><option value="all">Сегодня</option><option value="yesterday">Вчера</option><option value="archive">Все дни</option><option value="unread">Непрочитанные</option><option value="catchup">Пока вас не было</option><option value="digest">90 секунд</option></select><span id="reader-status" role="status"></span></div><div class="feed-view" role="group" aria-label="Вид ленты"><button type="button" data-feed-view="list" aria-pressed="false">Лента</button><button type="button" data-feed-view="cards" aria-pressed="false">Карточки</button></div></div>
   <nav class="chips" id="chips" aria-label="Разделы ленты"></nav>
   <div class="lg" id="lg" hidden>
     <button class="lg__btn" id="lg-btn" type="button" aria-expanded="false" aria-controls="lgp"><span id="lg-label">Таблица, календарь, результаты</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -70,6 +70,15 @@
   </div>
 </dialog>
 
+<dialog id="mobile-tools" class="mobile-tools" aria-labelledby="mobile-tools-title">
+  <div class="mobile-tools__head"><h2 id="mobile-tools-title">Поиск и фильтры</h2><button id="mobile-tools-close" type="button" aria-label="Закрыть поиск и фильтры">×</button></div>
+  <div class="mobile-tools__body">
+    <section><h3>Найти новость</h3><div data-tool-slot="search"></div></section>
+    <section><h3>Турнир</h3><div data-tool-slot="tournament"></div><div data-tool-slot="matches"></div></section>
+    <section><h3>Что показать</h3><div data-tool-slot="reader"></div></section>
+  </div>
+  <div class="mobile-tools__footer"><p id="mobile-tools-count" role="status" aria-live="polite"></p><div><button id="mobile-tools-reset" type="button">Сбросить</button><button id="mobile-tools-done" type="button">Показать новости</button></div></div>
+</dialog>
 <dialog id="clubs-dialog" class="preferences" aria-labelledby="clubs-title"><div class="preferences__head"><h2 id="clubs-title">Мои клубы</h2><button id="clubs-done" type="button">Готово</button></div><p>Выберите команды для своей ленты. Выбор сохранится на этом устройстве.</p><label for="club-query">Найти команду</label><input type="search" id="club-query" placeholder="Название клуба или страна"><div class="preferences__count"><span id="club-count"></span><button type="button" id="clubs-reset">Сбросить</button></div><p><a href="teams/">Страницы клубов РПЛ: новости и матчи →</a></p><div id="club-options" class="club-options"></div></dialog>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
@@ -85,9 +94,9 @@
 <script src="highlights.js"></script>
 <script src="editor-tools.js"></script>
 <script src="site-counter.js"></script>
-<script src="features.js"></script>
+<script src="features.js?v=25"></script>
 <script src="league-badges.js"></script>
-<script src="app.js?v=24"></script>
+<script src="app.js?v=25"></script>
 <script src="sheet-swipe.js?v=22"></script>
 <script src="engagement.js?v=24"></script>
 </body>

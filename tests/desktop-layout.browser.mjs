@@ -49,8 +49,9 @@ try{
    if(width===1366||width===375)await page.screenshot({path:path.join(out,({Главное:'highlights',Видео:'video','Мои клубы':'clubs'})[section]+'-'+width+'.png')});
   }
   await page.locator('.end [data-clubs]').click();assert.equal(await page.locator('#clubs-dialog').evaluate(el=>el.open),true);await page.locator('#clubs-done').click();
-  await page.locator('#search-button').click();await emptyGeometry(page,width+'px search open');
-  await page.selectOption('#tournament-filter','Россия');await emptyGeometry(page,width+'px tournament controls');
+  const mobile=await page.locator('html').evaluate(el=>el.classList.contains('is-mobile'));
+  await page.locator(mobile?'#mobile-tools-button':'#search-button').click();
+  await page.selectOption('#tournament-filter','Россия');if(mobile)await page.locator('#mobile-tools-done').click();await emptyGeometry(page,width+'px tournament controls');
   await page.locator('[data-section="Видео"]').click();await page.locator('.end [data-reset-feed]').click();assert.equal(await page.locator('article.card').count(),stories.length);
   await page.locator('#feed').evaluate(el=>el.scrollTop=el.scrollHeight);await emptyGeometry(page,width+'px populated feed end');
   assert.deepEqual(errors,[]);await page.close();console.log(width+'×'+height+': cards, tabs, empty states, search, tournament toolbar, club selection and article layout OK');
