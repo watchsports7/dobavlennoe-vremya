@@ -5,6 +5,50 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "at8vnhc-x4s7",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Россия",
+    "league": "РПЛ",
+    "title": "Евгений Ставер продлил контракт с «Рубином» до 2030 года",
+    "lede": "Вратарь Евгений Ставер продолжит выступать за «Рубин» до 2030 года.",
+    "read": 1,
+    "body": [
+      "Новое соглашение рассчитано до 2030 года. Вратарь выступает за «Рубин» с 2024 года."
+    ],
+    "background": [
+      "В этом сезоне он провёл три сухих матча в 17 турах РПЛ."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Sports.ru",
+      "url": "https://www.sports.ru/football/1117477448-rubin-i-staver-prodlili-kontrakt-do-2030-goda-vratar-igraet-v-kazani-s.html"
+    },
+    "added": "2026-12-18T17:41:47.795Z",
+    "sourcePublished": "2026-12-18T17:11:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 70
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Рубин» и Ставер продлили контракт до 2030 года. Вратарь играет в Казани с 2024-го",
+      "text": "Евгений Ставер продолжит выступать за « Рубин ». Казанский клуб объявил о продлении контракта с 28-летним голкипером. Новое соглашение рассчитано до 2030 года. Вратарь выступает за «Рубин» с 2024 года. В этом сезоне он провел три сухих матча в 17 турах Альфа-Банк РПЛ . Подробно со статистикой Ставер",
+      "cats": [
+        "Футбол"
+      ]
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.sports.ru/football/1117477448-rubin-i-staver-prodlili-kontrakt-do-2030-goda-vratar-igraet-v-kazani-s.html",
+      "checkedAt": "2026-12-18T17:41:43.468Z",
+      "hash": "ca44206e1a45856a1056cb6c0464b7a523efc0d3607985efa34e42ad5de2445b"
+    }
+  },
+  {
     "id": "at758kg-j6xr",
     "type": "news",
     "cat": "Новости",
@@ -5229,35 +5273,6 @@ window.ARTICLES = [
       "fee": "сумма не названа"
     },
     "competitionId": "epl",
-    "competitionBasis": "rubric"
-  },
-  {
-    "id": "aorwx54-sq0e",
-    "type": "news",
-    "cat": "Новости",
-    "rubric": "Испания",
-    "league": "Испания",
-    "title": "«Бетис» усилил охрану домов футболистов",
-    "lede": "Футбольный клуб «Бетис» принял меры по усилению безопасности в домах своих игроков после серии ограблений.",
-    "read": 1,
-    "body": [
-      "Футбольный клуб «Бетис» повысил уровень охраны домов своих футболистов в ответ на произошедшие ограбления."
-    ],
-    "src": {
-      "name": "Спорт-Экспресс",
-      "url": "https://www.sport-express.ru/football/spain/news/betis-usilil-ohranu-domov-futbolistov-posle-serii-ogrableniy-2486566/"
-    },
-    "added": "2026-12-15T14:11:09.378Z",
-    "sourcePublished": "2026-12-15T14:05:01.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "«Бетис» усилил охрану домов футболистов после серии ограблений",
-      "text": "«Бетис» усилил меры безопасности в домах футболистов команды после серии ограблений.",
-      "cats": [
-        "Футбол - Испания"
-      ]
-    },
-    "competitionId": "laliga",
     "competitionBasis": "rubric"
   }
 ];
