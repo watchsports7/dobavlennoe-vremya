@@ -29,3 +29,5 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 5px;t
 .article-guide{margin:24px 0;padding:16px;border:1px solid #7e8f634d;border-radius:9px;background:#82954d0d}.article-guide>span{display:block;margin-bottom:7px;font-size:11px;letter-spacing:.06em;color:inherit;opacity:.72}.article-guide a{display:block;color:inherit;font-size:15px;line-height:1.5;text-underline-offset:3px;overflow-wrap:anywhere}
 
 .guide-comparison th,.guide-comparison td{vertical-align:top;overflow-wrap:anywhere}.guide-comparison th:first-child{width:34%}.guide-example{margin:28px 0;padding:18px;border-left:3px solid #d4ff3f;background:#152017;border-radius:0 9px 9px 0}.guide-example h2{margin-top:0}.guide-example p:last-child{margin-bottom:0}main>article>section[id],.guide-example{scroll-margin-top:20px}
+
+header{flex-wrap:wrap;row-gap:10px}.brand{white-space:nowrap}header,main,footer{min-width:0}h1,h2,h3,p,li,a{overflow-wrap:anywhere}

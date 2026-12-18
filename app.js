@@ -170,10 +170,10 @@
         (i === 0 && list.length > 1 ? '<p class="hint" aria-hidden="true">Свайп вверх</p>' : '') +
       '</article>';
     }).join('');
-    html += '<section class="card end" aria-label="Конец ленты"><h2>' + (list.length ? (readerMode==='all'?'Это всё на сегодня':readerMode==='yesterday'?'Все новости за вчера':'Конец подборки') : (F90.hasQuery() ? 'Ничего не найдено' : cat==='Все'&&readerMode==='all'&&tournament==='Все'?'Сегодня пока нет новостей':cat === 'Мои клубы' && !F90.hasClubs() ? 'Выберите свои клубы' : 'Здесь пока пусто')) + '</h2>' +
+    html += '<section class="card end" aria-label="'+(list.length?'Конец ленты':'Подборка без материалов')+'"><div class="end__content"><span class="end__eyebrow">'+esc(cat==='Все'?'Все новости':cat)+'</span><h2>' + (list.length ? (readerMode==='all'?'Это всё на сегодня':readerMode==='yesterday'?'Все новости за вчера':'Конец подборки') : (F90.hasQuery() ? 'Ничего не найдено' : cat==='Все'&&readerMode==='all'&&tournament==='Все'?'Сегодня пока нет новостей':cat === 'Мои клубы' && !F90.hasClubs() ? 'Выберите свои клубы' : cat==='Видео'?'Видео пока нет':'Здесь пока пусто')) + '</h2>' +
       '<p>' + (DEMO ? 'Клубы, игроки и счета в этой ленте вымышлены. Это демо-версия сайта.' : (list.length ? 'Новые материалы появятся здесь.' : (F90.hasQuery()?'Попробуйте другое имя или название клуба.':cat==='Мои клубы'&&!F90.hasClubs()?'Выберите команды, чтобы собрать свою ленту.':cat==='Главное'?'В этой подборке пока нет материалов. Откройте все новости.':tournament!=='Все'?'Свежих новостей пока нет. Таблица, календарь и результаты доступны в меню турнира выше.':readerMode==='all'?'Новые публикации появятся здесь. В меню режима чтения можно выбрать «Вчера» или «Все дни».':'Подходящих материалов пока нет. Посмотрите другие новости.'))) + '</p>' +
-      (cat === 'Мои клубы' ? '<button class="more" type="button" data-clubs>Выбрать клубы</button>' : (list.length?'<button class="more" type="button" data-top>Наверх</button>':'<button class="more" type="button" data-reset-feed>Все новости</button>')) +
-      '<a class="credit-link" href="contacts.html">Контакты</a><a class="credit-link" href="storage.html">Cookies и настройки</a><a class="credit-link" href="about.html">О проекте</a><a class="credit-link" href="teams/">Клубы РПЛ</a><a class="credit-link" href="news/">Архив новостей</a><a class="credit-link" href="guides/">Справочник</a><a class="credit-link" href="digest/">Подборки «90 секунд»</a><a class="credit-link" href="insights/">РПЛ в цифрах</a><a class="credit-link" href="advertising.html">Рекламодателям</a></section>';
+      '<div class="end__actions">'+(cat === 'Мои клубы' ? '<button class="more" type="button" data-clubs>Выбрать клубы</button>' : (list.length?'<button class="more" type="button" data-top>Наверх</button>':'<button class="more" type="button" data-reset-feed>Все новости</button>')) +
+      '<a class="end__archive" href="news/">Открыть полный архив →</a></div></div><nav class="end__links" aria-label="Информация о сайте"><a class="credit-link" href="about.html">О проекте</a><a class="credit-link" href="contacts.html">Контакты</a><a class="credit-link" href="storage.html">Cookies и настройки</a></nav></section>';
     feed.innerHTML = html;
     feed.scrollTop = 0;
     progressIndex='';
@@ -478,6 +478,12 @@
   buildRight();
   document.getElementById('reader-mode').addEventListener('change',function(){readerMode=this.value;if(window.F90Analytics)window.F90Analytics.event(readerMode==='digest'?'digest_open':'reader_mode',{mode:readerMode});render();});
   render();
+
+  // Toolbar height changes with search, tournament controls and text wrapping.
+  var topBar=document.querySelector('.top');
+  function syncFeedInset(){document.documentElement.style.setProperty('--feed-top',Math.ceil(topBar.getBoundingClientRect().bottom+16)+'px');}
+  if(typeof ResizeObserver!=='undefined')new ResizeObserver(syncFeedInset).observe(topBar);
+  window.addEventListener('resize',syncFeedInset);syncFeedInset();
   chipEdge();
 
   var hash = location.hash.slice(1);

@@ -101,7 +101,7 @@ a { color: inherit; }
 .card--nophoto { background: repeating-linear-gradient(90deg, #0d2713 0 52px, #11331a 52px 104px); }
 .card--nophoto::after { background: linear-gradient(to top, rgba(0, 0, 0, .75), rgba(0, 0, 0, 0) 55%), linear-gradient(to bottom, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 22%); }
 .card--data::after { background: linear-gradient(to top, rgba(0, 0, 0, .75), rgba(0, 0, 0, 0) 45%), linear-gradient(to bottom, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 22%); }
-.card--data .card__text { top: 118px; right: 0; padding-right: 76px; display: flex; flex-direction: column; justify-content: flex-end; }
+.card--data .card__text { top:var(--feed-top,210px); right: 0; padding-right: 76px; display: flex; flex-direction: column; justify-content: flex-end; }
 .card--data .card__lede { display: none; }
 .tbl, .games { margin: 0 0 14px; background: rgba(0, 0, 0, .6); border: 1px solid var(--line); border-radius: 10px; backdrop-filter: blur(6px); overflow: hidden; }
 .tbl__row { display: grid; grid-template-columns: 20px 1fr 40px 34px; align-items: center; gap: 6px; padding: 0 12px; height: 34px; font-size: 14px; font-variant-numeric: tabular-nums; border-top: 1px solid rgba(255, 255, 255, .08); }
@@ -307,10 +307,10 @@ a { color: inherit; }
 @media(max-height:570px) { .news-art { display:none; } }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; } }
 /* Видеокарточка помещается под меню и сохраняет место для заголовка. */
-.card:has(.tgbox) .card__text { top:178px; }
+.card:has(.tgbox) .card__text { top:var(--feed-top,210px); }
 .card:has(.tgbox) .tgbox { height:min(40dvh,360px); max-height:360px; min-height:120px; flex:1 1 auto; }
 .card:has(.tgbox) .meta, .card:has(.tgbox) .card-stamps, .card:has(.tgbox) h2, .card:has(.tgbox) .more { flex-shrink:0; }
-@media(max-height:640px) { .card:has(.tgbox) .card__text { top:166px; padding-bottom:24px; } .card:has(.tgbox) .tgbox { min-height:80px; } .card:has(.tgbox) h2 { font-size:24px; } }
+@media(max-height:640px) { .card:has(.tgbox) .card__text { padding-bottom:24px; } .card:has(.tgbox) .tgbox { min-height:80px; } .card:has(.tgbox) h2 { font-size:24px; } }
 .sheet__media { clear:both; margin:0 0 18px; }
 .sheet__media[hidden] { display:none; }
 .sheet__media .tgbox { height:min(76dvh,680px); margin:0; border-radius:12px; background:#17212b; }
@@ -326,11 +326,10 @@ a { color: inherit; }
 .feed-tools button { flex-shrink:0; min-height:34px; }
 .chips .chip { flex:1; padding:0 10px; text-align:center; white-space:nowrap; font-size:14px; }
 .chips { mask-image:none; cursor:default; }
-.top:has(#lg:not([hidden])) ~ .stage .card:has(.tgbox) .card__text { top:220px; }
 @media(max-width:359px) { .chips { gap:5px; } .chips .chip { padding:0 7px; font-size:13px; } }
 
 /* Информация о событии вместо большой декоративной заглушки. */
-.card--nophoto:has(.news-art) { display:flex; flex-direction:column; justify-content:center; padding-top:180px; padding-bottom:38px; }
+.card--nophoto:has(.news-art) { display:flex; flex-direction:column; justify-content:center; padding-top:var(--feed-top,210px); padding-bottom:38px; }
 .card--nophoto:has(.news-art) .news-art { position:relative; inset:auto; flex:none; height:auto; min-height:102px; margin:0 76px 24px 16px; padding:15px 16px; display:block; border:1px solid #ffffff21; border-radius:12px; background:linear-gradient(130deg,#ffffff08,#ffffff02); opacity:1; }
 .card--nophoto:has(.news-art) .card__text { position:relative; inset:auto; padding:0 76px 0 16px; }
 .event-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; font:600 11px var(--body); text-transform:uppercase; letter-spacing:.09em; color:#b4bfb0; }
@@ -345,7 +344,6 @@ a { color: inherit; }
 .card__lede { font-size:15px; line-height:1.55; color:#d7dfd3; }
 .card-stamps { margin-bottom:10px; }
 .more small { font:500 11px var(--body); }
-.top:has(#lg:not([hidden])) ~ .stage .card--nophoto:has(.news-art) { padding-top:220px; }
 @media(max-height:740px) { .card--nophoto:has(.news-art) .news-art { min-height:0; padding:10px 12px; margin-bottom:14px; } .event-clubs { margin-top:7px; } .card h2 { font-size:28px; } }
 @media(max-height:660px) { .card--nophoto:has(.news-art) .news-art { display:none; } .card h2 { font-size:25px; } .card__lede { font-size:14px; line-height:1.4; margin-bottom:10px; } }
 @media(max-height:660px) { .card--nophoto:has(.score) .card__lede { display:none; } .score__num strong { font-size:34px; } }
@@ -381,3 +379,34 @@ a { color: inherit; }
 .owner-counter button,.owner-counter select{font:inherit;color:inherit;background:#172117;border:1px solid #64794b;border-radius:7px;padding:8px 10px;cursor:pointer}.owner-counter__badge{box-shadow:0 3px 16px #0008;color:var(--lime)!important}.owner-counter__panel{position:absolute;bottom:calc(100% + 9px);left:0;width:min(350px,calc(100vw - 24px));max-height:min(70dvh,500px);overflow:auto;padding:16px;background:#101910;border:1px solid #64794b;border-radius:12px;box-shadow:0 8px 32px #000b}.owner-counter__panel[hidden]{display:none}.owner-counter__head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.owner-counter h2{font:600 21px/1.2 var(--head);margin:0}.owner-counter p{margin:12px 0;color:#bdc9b1;font-size:12px}.owner-counter__values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.owner-counter__values strong,.owner-counter__values span{display:block;overflow-wrap:anywhere}.owner-counter__values strong{font-size:24px;color:var(--lime)}.owner-counter__values span{font-size:11px}.owner-counter__actions{display:flex;gap:12px;align-items:center}.owner-counter a{color:var(--lime);font-size:12px}
 
 .article-guide{margin:24px 0;padding:16px;border:1px solid #7e8f634d;border-radius:9px;background:#82954d0d}.article-guide>span{display:block;margin-bottom:7px;font-size:11px;letter-spacing:.06em;color:inherit;opacity:.72}.article-guide a{display:block;color:inherit;font-size:15px;line-height:1.5;text-underline-offset:3px;overflow-wrap:anywhere}
+
+/* Empty selections remain below the toolbar, including short desktop windows. */
+.end{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:var(--feed-top,210px) 24px 24px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.end__content{flex:none;margin:auto 0;padding:24px 0;overflow-wrap:anywhere}
+.end__eyebrow{display:block;margin-bottom:12px;color:var(--lime);font:600 11px/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase}
+.end h2{font:600 clamp(27px,4vw,36px)/1.15 var(--head);text-transform:none;margin:0 0 16px;overflow-wrap:anywhere}
+.end p{max-width:34ch;margin:0 auto;font-size:15px;line-height:1.65}
+.end__actions{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:24px}
+.end__archive{font-size:13px;color:var(--lime);text-underline-offset:4px}
+.end__links{display:flex;flex:none;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.end__links .credit-link{padding:0;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.card__text{max-height:max(96px,calc(100dvh - var(--analytics-space,0px) - var(--feed-top,210px) - 48px));min-height:0;overflow-y:auto;overflow-wrap:anywhere;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#647156 transparent}
+.card--data .card__text{justify-content:flex-start}.card--data .card__text>*{flex-shrink:0}
+.score,.move,.game{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.team,.move>div,.game__t,.lgc__h,.lgc__a{min-width:0;overflow-wrap:anywhere}
+.side__item{min-width:0}.side__t,.side__m{min-width:0;overflow-wrap:anywhere}
+.lg__btn{max-width:100%}.lg__btn svg{flex:none}#lg-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* A reading column for desktop, with space reserved for both side panels. */
+@media(min-width:1180px){
+ :root{--card-w:clamp(460px,40vw,600px)}
+ .side--l{width:min(300px,calc((100vw - var(--card-w))/2 - 56px))}
+ .side--r{width:min(260px,calc((100vw - var(--card-w))/2 - 108px))}
+ .side--l .side__item{grid-template-columns:28px minmax(0,1fr)}
+}
+.sheet__inner{display:grid;grid-template-columns:minmax(0,1fr) 44px;column-gap:12px;align-content:start;overflow-wrap:anywhere}
+.sheet__close{grid-row:1;grid-column:2;float:none;margin:0;align-self:start;z-index:2}
+.sheet__meta{grid-row:1;grid-column:1;align-self:center;margin:0}
+.sheet h2{grid-column:1/-1;margin-top:12px;min-width:0}
+.sheet__media,.sheet__lede,.sheet__body{grid-column:1/-1;min-width:0}
+@media(min-width:760px){.sheet{width:min(720px,calc(100vw - 64px));height:min(86dvh,900px);margin:auto;border-radius:18px}.sheet__inner{padding:28px 32px 32px}.sheet h2{font-size:38px;line-height:1.15;text-transform:none}}
+@media(max-width:360px){.logo{font-size:18px;gap:5px}.logo__ball{width:25px;height:25px}.logo b{padding:0 5px}.header-clubs{font-size:11px;padding:6px 7px}.site-menu summary{font-size:12px;padding:5px 6px}}
