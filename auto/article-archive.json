@@ -1,5 +1,49 @@
 [
   {
+    "id": "asw74ao-uimz",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Германия",
+    "league": "Германия",
+    "title": "Вальдемар Антон продлил контракт с «Боруссией» до 2030 года",
+    "lede": "Дортмундская «Боруссия» досрочно продлила контракт с 30-летним защитником Вальдемаром Антоном на два года — до 30 июня 2030 года.",
+    "read": 1,
+    "body": [
+      "По новому соглашению Антон будет получать до 10 млн евро в год, включая бонусы, до вычета налогов. Ожидается, что о подписании нового контракта будет объявлено до конца 2026 года."
+    ],
+    "background": [
+      "Антон перешёл в «Боруссию» из «Штутгарта» в 2024 году за 22,5 миллиона евро и с тех пор провёл за клуб 107 официальных матчей. Действующий контракт футболиста был рассчитан до 30 июня 2028 года. По оценке портала Transfermarkt, его трансферная стоимость составляет 18 миллионов евро."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Sports.ru",
+      "url": "https://www.sports.ru/football/1117476805-borussiya-i-anton-prodlili-kontrakt-do-2030-goda-30-letnij-zashhitnik-.html"
+    },
+    "added": "2026-12-18T11:41:59.128Z",
+    "sourcePublished": "2026-12-18T11:16:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Боруссия» и Антон продлили контракт до 2030 года. 30-летний защитник станет одним из самых высокооплачиваемых игроков клуба",
+      "text": "«Боруссия» объявила о продлении контракта с Вальдемаром Антоном. Ранее сообщалось , что защитник станет одним из самых высокооплачиваемых игроков клуба. По новому соглашению он будет получать до 10 млн евро в год, включая бонусы, до вычета налогов. «Дортмундская « Боруссия » досрочно продлила контра",
+      "cats": [
+        "Футбол"
+      ]
+    },
+    "competitionId": "bundesliga",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sports.ru/football/1117476805-borussiya-i-anton-prodlili-kontrakt-do-2030-goda-30-letnij-zashhitnik-.html",
+      "checkedAt": "2026-12-18T11:41:40.774Z",
+      "hash": "20d0aabd198d30d0c9de6eb658482701d327261a901c5975ad09f93ce7f24287"
+    }
+  },
+  {
     "id": "asujyo0-ajjs",
     "type": "news",
     "cat": "Новости",
@@ -3041,7 +3085,7 @@
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-18T10:12:40.974Z",
+    "videoCheckedAt": "2026-12-18T11:41:59.164Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,
