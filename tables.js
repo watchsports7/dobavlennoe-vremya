@@ -8086,10 +8086,10 @@ window.TABLES = {
    },
    {
     "n": 2,
-    "team": "Бавария 1 - 0",
+    "team": "Бавария 2 - 0",
     "logo": "https://pictures.cdn.sports.ru/r1hHuUU_ptbs_UpjvauLibmsTEWFNFkDf2ywrcuo8Ss/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi9iYXllcm5fbXVuaWNoXzE3NTkyNTgxODIucG5n.webp",
     "p": 14,
-    "gd": "+20",
+    "gd": "+21",
     "pts": 29
    },
    {
@@ -8126,10 +8126,10 @@ window.TABLES = {
    },
    {
     "n": 7,
-    "team": "Вердер 0 - 1",
+    "team": "Вердер 0 - 2",
     "logo": "https://pictures.cdn.sports.ru/rt9HTqYgywlUB2yhqubdXE24dIfOb7zVQeyzKcdoARY/fill/32/32/no/1/czM6Ly9zcG9ydHMtYmFja2VuZC1zdGF0LXBpY3R1cmVzLXh3enltd3NyL1RFQU0vbWFpbi93ZXJkZXJfYnJlbWVuLnBuZw.webp",
     "p": 14,
-    "gd": "+1",
+    "gd": "0",
     "pts": 19
    },
    {
