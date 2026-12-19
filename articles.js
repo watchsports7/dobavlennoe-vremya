@@ -5,6 +5,90 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "atyyadk-hys1",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Лига Европы",
+    "league": "Лига Европы",
+    "title": "УЕФА запретил «Марселю» проводить домашние матчи Лиги Европы со зрителями",
+    "lede": "Апелляционный орган УЕФА постановил, что «Марсель» должен провести все оставшиеся домашние игры в Лиге Европы в нынешнем сезоне при пустых трибунах.",
+    "read": 1,
+    "body": [
+      "Клуб наказан за беспорядки на трибунах, использование пиротехники, проявления расизма и/или дискриминации, а также за неспособность обеспечить надлежащий порядок и безопасность. «Марсель» также исключён из числа участников следующего клубного турнира УЕФА на условной основе с испытательным двухлетним сроком и оштрафован на 200 000 евро."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Soccer.ru",
+      "url": "https://www.soccer.ru/news/1445167/marsel-levski"
+    },
+    "added": "2026-12-19T05:41:27.087Z",
+    "sourcePublished": "2026-12-19T05:20:53.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "\"Марселю\" запретили принимать оставшиеся матчи Лиги Европы со зрителями",
+      "text": "",
+      "cats": [
+        "Футбол"
+      ]
+    },
+    "competitionId": "uel",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.soccer.ru/news/1445167/marsel-levski",
+      "checkedAt": "2026-12-19T05:41:23.499Z",
+      "hash": "1fb24e5c8f1949bf8d0a187c5d73a36733ed7bf8d413082d3c3477592d04bed5"
+    }
+  },
+  {
+    "id": "atz8q5c-5mw6",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "Расписание матчей 17-го тура чемпионата Испании",
+    "lede": "В 17-м туре чемпионата Испании «Барселона» примет «Реал Сосьедад», «Атлетико» сыграет с «Сельтой», а «Реал» — с «Депортиво».",
+    "read": 1,
+    "body": [
+      "Матч между «Барселоной» и «Реал Сосьедадом» состоится 19 декабря на стадионе «Камп Ноу». Начало — в 23:00 по московскому времени. Перед матчем мотогонщик Марк Маркес нанесёт символический первый удар по мячу, а защитник «Барселоны» Пау Кубарси представит болельщикам награду Golden Boy, которую он получил как лучший молодой футболист Европы 2026 года."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Sports.ru",
+      "url": "https://www.sports.ru/football/1117478328-chempionat-ispanii-barselona-protiv-sosedada-zaxaryana-real-sygraet-s-.html"
+    },
+    "added": "2026-12-19T05:41:44.315Z",
+    "sourcePublished": "2026-12-19T05:29:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Чемпионат Испании. «Барселона» против «Сосьедада» Захаряна, «Реал» сыграет с «Депортиво» в воскресенье",
+      "text": "В 17-м туре чемпионата Испании в субботу « Барселона » примет « Сосьедад » Арсена Захаряна. В воскресенье « Атлетико » сыграет с «Сельтой», « Реал » – с « Депортиво ». Завершится тур в понедельник матчем «Атлетик» – « Бетис ». Чемпионат Испании 17-й тур ПРИМЕЧАНИЕ: время начала матчей – московское. ",
+      "cats": [
+        "Футбол"
+      ]
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sports.ru/football/1117478328-chempionat-ispanii-barselona-protiv-sosedada-zaxaryana-real-sygraet-s-.html",
+      "checkedAt": "2026-12-19T05:41:27.409Z",
+      "hash": "714135c945a119200732f11b63ac168c21e3d0870bdbef0b1ab79699914ce7b3"
+    }
+  },
+  {
     "id": "atxduqo-1pg3",
     "type": "news",
     "cat": "Новости",
@@ -4437,7 +4521,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-19T04:12:37.819Z",
+    "videoCheckedAt": "2026-12-19T05:41:44.354Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,
@@ -5382,77 +5466,5 @@ window.ARTICLES = [
     },
     "competitionId": "epl",
     "competitionBasis": "rubric"
-  },
-  {
-    "id": "apbi8cg-enp3",
-    "type": "news",
-    "cat": "Новости",
-    "rubric": "Англия",
-    "league": "Кубок английской лиги",
-    "title": "Энцо Мареска — главный тренер «Манчестер Сити»",
-    "lede": "Энцо Мареска прокомментировал победу «Манчестер Сити» над «Брэдфордом» в 1/4 финала Кубка английской лиги.",
-    "read": 1,
-    "body": [
-      "Главный тренер «Манчестер Сити» Энцо Мареска высказался о разгромной победе своей команды над «Брэдфордом»."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6742032-mareska-imenno-takogo-nastroya-nam-ne-hvatalo-ot-sherki-i-ot-ostalnyh.html"
-    },
-    "added": "2026-12-15T23:42:19.542Z",
-    "sourcePublished": "2026-12-15T23:13:28.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "Мареска: именно такого настроя нам не хватало от Шерки и от остальных",
-      "text": "Главный тренер «Манчестер Сити» Энцо Мареска прокомментировал разгромную победу своей команды над «Брэдфордом» (5:0) в 1/4 финала Кубка английской лиги.",
-      "cats": [
-        "Футбол",
-        "Англия",
-        "ФК Манчестер Сити",
-        "Энцо Мареска",
-        "Кубок английской лиги",
-        "Брэдфорд",
-        "news"
-      ]
-    },
-    "competitionId": "cup-efl",
-    "competitionBasis": "explicit"
-  },
-  {
-    "id": "apcbyk8-wxrn",
-    "type": "news",
-    "cat": "Новости",
-    "rubric": "Испания",
-    "league": "Кубок Испании",
-    "title": "«Барселона» вышла в 1/8 финала Кубка Испании",
-    "lede": "Команда Ханса-Дитера Флика победила «Сарагосу» в матче 1/16 финала турнира",
-    "read": 1,
-    "body": [
-      "Главный тренер «Барселоны» Ханс-Дитер Флик прокомментировал выход команды в 1/8 финала Кубка Испании после победы над «Сарагосой», а также объяснил ситуацию с удалением португальца Жоау Канселу."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6742040-flik-prokommentiroval-udalenie-kanselu-v-matche-kubka-gde-zhoau-sdelal-het-trik-iz-assistov.html"
-    },
-    "added": "2026-12-15T23:42:22.821Z",
-    "sourcePublished": "2026-12-15T23:36:35.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "Флик прокомментировал удаление Канселу в матче Кубка, где Жоау сделал хет-трик из ассистов",
-      "text": "Главный тренер «Барселоны» Ханс-Дитер Флик прокомментировал выход команды в 1/8 финала Кубка Испании после победы над «Сарагосой» в матче 1/16 финала турнира, а также объяснил ситуацию с удалением португальца Жоау Канселу.",
-      "cats": [
-        "Футбол",
-        "Испания",
-        "ФК Барселона",
-        "Ханс-Дитер Флик",
-        "ФК Сарагоса",
-        "Жоау Канселу",
-        "Кубок Испании",
-        "news",
-        "breaking"
-      ]
-    },
-    "competitionId": "cup-spain",
-    "competitionBasis": "explicit"
   }
 ];
