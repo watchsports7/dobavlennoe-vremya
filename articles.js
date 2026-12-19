@@ -5,6 +5,65 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "au62glk-r59u",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "Арсенал ищет альтернативы Антонио Нусе",
+    "lede": "«Арсенал» ищет другие варианты усиления атаки после запроса «Лейпцига» о сумме в € 130 млн за нападающего Антонио Нусу.",
+    "read": 1,
+    "body": [
+      "«Арсенал» рассматривает несколько других игроков, поскольку сумма в € 130 млн, запрошенная «Лейпцигом» за Антонио Нусу, оказалась слишком высокой."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6746524-arsenal-izuchaet-pyat-alternativ-nuse-za-kotorogo-lejpcig-zaprosil-eur-130-mln-mirror.html"
+    },
+    "added": "2026-12-19T09:11:55.906Z",
+    "sourcePublished": "2026-12-19T08:40:05.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Арсенал» изучает пять альтернатив Нусе, за которого «Лейпциг» запросил € 130 млн — Mirror",
+      "text": "«Арсенал» начал изучать другие варианты для усиления атаки после того, как «Лейпциг» запросил € 130 млн за нападающего Антонио Нусу.",
+      "cats": [
+        "Футбол",
+        "Англия",
+        "Германия",
+        "Трансферы",
+        "ФК Арсенал Лондон",
+        "ФК Милан",
+        "ФК Байер",
+        "ФК Бетис",
+        "РБ Лейпциг",
+        "ФК Борнмут",
+        "ФК Монца",
+        "Эли Крупи",
+        "Антонио Нуса",
+        "Абде Эззалзули",
+        "Альфаджо Сиссе",
+        "Гуштаву Варела",
+        "news",
+        "breaking"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6746524-arsenal-izuchaet-pyat-alternativ-nuse-za-kotorogo-lejpcig-zaprosil-eur-130-mln-mirror.html",
+      "checkedAt": "2026-12-19T09:11:40.639Z",
+      "hash": "f99f29e40811de5024b10a6632604079dfe5c528968b0f58ee16e1d03036892c"
+    }
+  },
+  {
     "id": "au1lbo8-42px",
     "type": "news",
     "cat": "Новости",
@@ -4844,7 +4903,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-19T07:44:53.243Z",
+    "videoCheckedAt": "2026-12-19T09:11:55.944Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,
@@ -5541,36 +5600,6 @@ window.ARTICLES = [
       ]
     },
     "competitionId": "ucl",
-    "competitionBasis": "explicit"
-  },
-  {
-    "id": "ap79vs0-lecb",
-    "type": "news",
-    "cat": "Новости",
-    "rubric": "Англия",
-    "league": "АПЛ",
-    "title": "Джексон забил три гола в гостевом матче за «Астон Виллу»",
-    "lede": "Нападающий «Астон Виллы» Николас Джексон оформил хет-трик в матче с «Ковентри».",
-    "read": 1,
-    "body": [
-      "Николас Джексон забил три гола в гостевом матче 15-го тура чемпионата Англии с «Ковентри» 13 декабря.",
-      "Это первый случай с 2006 года, когда игрок «Астон Виллы» оформляет хет-трик в гостевом матче в АПЛ."
-    ],
-    "src": {
-      "name": "Спорт-Экспресс",
-      "url": "https://www.sport-express.ru/football/england/news/napadayuschiy-nikolas-dzhekson-pervym-s-2006-goda-oformil-vyezdnoy-het-trik-za-aston-villu-v-apl-2486724/"
-    },
-    "added": "2026-12-16T03:11:23.692Z",
-    "sourcePublished": "2026-12-15T21:15:00.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "Джексон первым с 2006 года оформил выездной хет-трик за «Астон Виллу» в АПЛ",
-      "text": "Нападающий «Астон Виллы» Николас Джексон забил три гола в гостевом матче 15-го тура чемпионата Англии с «Ковентри» (6:0) 13 декабря.",
-      "cats": [
-        "Футбол - Англия"
-      ]
-    },
-    "competitionId": "epl",
     "competitionBasis": "explicit"
   }
 ];
