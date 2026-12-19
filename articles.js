@@ -5,6 +5,48 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "atq62w0-br1c",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Россия",
+    "league": "Россия",
+    "title": "Бердыев хочет видеть Мусаева в «Локомотиве»",
+    "lede": "Нападающий ЦСКА Тамерлан Мусаев интересен московскому «Локомотиву» и казанскому «Рубину». «Локомотив» рассматривает аренду с правом выкупа.",
+    "read": 1,
+    "body": [
+      "Курбан Бердыев, ожидаемо возглавивший «Локомотив», заинтересован в форварде «армейцев»."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Soccer.ru",
+      "url": "https://www.soccer.ru/news/1445152/musaev-tamerlan-lokomotiv"
+    },
+    "added": "2026-12-19T02:41:26.345Z",
+    "sourcePublished": "2026-12-19T01:15:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Бердыеву в \"Локомотив\" нужен Мусаев",
+      "text": "Нападающий ЦСКА Тамерлан Мусаев оказался в сфере интересов сразу нескольких клубов. На 25-летнего футболиста претендуют московский «Локомотив» и казанский «Рубин». Курбан Бердыев, который, как ожидается, возглавит \"железнодорожников\", хотел бы видеть форварда \"армейцев\" в своей команде. «Локомотив» ",
+      "cats": [
+        "Футбол"
+      ]
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.soccer.ru/news/1445152/musaev-tamerlan-lokomotiv",
+      "checkedAt": "2026-12-19T02:41:18.221Z",
+      "hash": "66241d0460b4ea7569b50870747b8d2bff9f42d990ca1cf7eba6d87e85cb9f18"
+    }
+  },
+  {
     "id": "athvlio-64q5",
     "type": "match",
     "cat": "Матч",
@@ -5406,43 +5448,6 @@ window.ARTICLES = [
       "ac": "hsl(85 70% 55%)"
     },
     "competitionId": "epl",
-    "competitionBasis": "rubric"
-  },
-  {
-    "id": "ap8pbmo-bdw0",
-    "type": "news",
-    "cat": "Новости",
-    "rubric": "Испания",
-    "league": "Испания",
-    "title": "Transfermarkt снизил стоимость Захаряна и Лунина",
-    "lede": "Портал Transfermarkt понизил трансферную стоимость Андрея Лунина из «Реала» и Арсена Захаряна из «Реал Сосьедад».",
-    "read": 1,
-    "body": [
-      "Снижение стоимости игроков произошло после первой части сезона Ла Лиги."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6742006-transfermarkt-snizil-stoimosti-zaharyana-i-lunina-posle-pervoj-chasti-sezona-la-ligi.html"
-    },
-    "added": "2026-12-15T22:11:09.145Z",
-    "sourcePublished": "2026-12-15T21:55:00.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "Transfermarkt снизил стоимость Захаряна и Лунина после первой части сезона Ла Лиги",
-      "text": "Специализирующийся на оценке трансферной стоимости футболистов портал Transfermarkt понизил цены на украинского вратаря мадридского «Реала» Андрея Лунина и российского полузащитника «Реала Сосьедад» Арсена Захаряна после первой части сезона испанской Ла Лиги.",
-      "cats": [
-        "Футбол",
-        "Испания",
-        "ФК Реал Мадрид",
-        "ФК Вильярреал",
-        "ФК Реал Сосьедад",
-        "Арсен Захарян",
-        "Андрей Лунин",
-        "Жорж Микаутадзе",
-        "news"
-      ]
-    },
-    "competitionId": "laliga",
     "competitionBasis": "rubric"
   }
 ];
