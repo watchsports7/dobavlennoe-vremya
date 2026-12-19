@@ -1,5 +1,57 @@
 [
   {
+    "id": "atp4228-70ks",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Россия",
+    "league": "РПЛ",
+    "title": "Фламенго отклонил предложение Краснодара по Карраскалю",
+    "lede": "Бразильский клуб «Фламенго» отклонил официальное предложение от «Краснодара» о переходе колумбийского полузащитника Хорхе Карраскаля.",
+    "read": 1,
+    "body": [
+      "Бразильский «Фламенго» отклонил официальное предложение от «Краснодара» по поводу перехода колумбийского атакующего полузащитника Хорхе Карраскаля."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6746274-flamengo-otklonil-oficialnoe-predlozhenie-krasnodara-po-karraskalyu-izvestna-summa.html"
+    },
+    "added": "2026-12-19T01:12:27.882Z",
+    "sourcePublished": "2026-12-19T00:45:26.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Фламенго» отклонил официальное предложение «Краснодара» по Карраскалю. Раскрыта сумма",
+      "text": "Бразильский «Фламенго» отклонил официальное предложение от «Краснодара» по поводу перехода колумбийского атакующего полузащитника Хорхе Карраскаля.",
+      "cats": [
+        "Футбол",
+        "РПЛ",
+        "Южная Америка",
+        "Трансферы",
+        "ПФК ЦСКА",
+        "ФК Динамо Москва",
+        "ФК Краснодар",
+        "ФК Фламенго",
+        "Хорхе Карраскаль",
+        "news",
+        "breaking"
+      ]
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6746274-flamengo-otklonil-oficialnoe-predlozhenie-krasnodara-po-karraskalyu-izvestna-summa.html",
+      "checkedAt": "2026-12-19T01:12:24.417Z",
+      "hash": "641e46c324e14ae1b3f3bde5dd1365a8b5d684e83e974bac4df17d2585d6ccbd"
+    }
+  },
+  {
     "id": "atroclc-g8vo",
     "type": "news",
     "cat": "Новости",

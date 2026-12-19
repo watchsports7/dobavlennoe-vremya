@@ -5,6 +5,58 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "atp4228-70ks",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Россия",
+    "league": "РПЛ",
+    "title": "Фламенго отклонил предложение Краснодара по Карраскалю",
+    "lede": "Бразильский клуб «Фламенго» отклонил официальное предложение от «Краснодара» о переходе колумбийского полузащитника Хорхе Карраскаля.",
+    "read": 1,
+    "body": [
+      "Бразильский «Фламенго» отклонил официальное предложение от «Краснодара» по поводу перехода колумбийского атакующего полузащитника Хорхе Карраскаля."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6746274-flamengo-otklonil-oficialnoe-predlozhenie-krasnodara-po-karraskalyu-izvestna-summa.html"
+    },
+    "added": "2026-12-19T01:12:27.882Z",
+    "sourcePublished": "2026-12-19T00:45:26.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Фламенго» отклонил официальное предложение «Краснодара» по Карраскалю. Раскрыта сумма",
+      "text": "Бразильский «Фламенго» отклонил официальное предложение от «Краснодара» по поводу перехода колумбийского атакующего полузащитника Хорхе Карраскаля.",
+      "cats": [
+        "Футбол",
+        "РПЛ",
+        "Южная Америка",
+        "Трансферы",
+        "ПФК ЦСКА",
+        "ФК Динамо Москва",
+        "ФК Краснодар",
+        "ФК Фламенго",
+        "Хорхе Карраскаль",
+        "news",
+        "breaking"
+      ]
+    },
+    "competitionId": "rpl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6746274-flamengo-otklonil-oficialnoe-predlozhenie-krasnodara-po-karraskalyu-izvestna-summa.html",
+      "checkedAt": "2026-12-19T01:12:24.417Z",
+      "hash": "641e46c324e14ae1b3f3bde5dd1365a8b5d684e83e974bac4df17d2585d6ccbd"
+    }
+  },
+  {
     "id": "atroclc-g8vo",
     "type": "news",
     "cat": "Новости",
@@ -5376,41 +5428,5 @@ window.ARTICLES = [
     },
     "competitionId": "epl",
     "competitionBasis": "rubric"
-  },
-  {
-    "id": "ap5oz60-vht8",
-    "type": "news",
-    "cat": "Новости",
-    "rubric": "Испания",
-    "league": "Испания",
-    "title": "На автобус «Барселоны» напали перед матчем с «Сарагосой»",
-    "lede": "Болельщики «Сарагосы» напали на автобус «Барселоны» перед игрой в Кубке Испании.",
-    "read": 1,
-    "body": [
-      "Перед матчем 1/16 финала Кубка Испании болельщики «Сарагосы» из третьей лиги напали на автобус каталонской «Барселоны»."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6741904-na-avtobus-barselony-napali-pered-matchem-s-saragosoj-v-kubke-ispanii.html"
-    },
-    "added": "2026-12-15T20:42:14.794Z",
-    "sourcePublished": "2026-12-15T20:30:45.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "На автобус «Барселоны» напали перед матчем с «Сарагосой» в Кубке Испании",
-      "text": "Болельщики «Сарагосы» из третьей лиги Испании напали на автобус каталонской «Барселоны» перед матчем между командами в 1/16 финала Кубка страны.",
-      "cats": [
-        "Футбол",
-        "Испания",
-        "Видео",
-        "ФК Барселона",
-        "Болельщики — Футбол",
-        "ФК Сарагоса",
-        "news",
-        "breaking"
-      ]
-    },
-    "competitionId": "cup-spain",
-    "competitionBasis": "explicit"
   }
 ];
