@@ -1,5 +1,47 @@
 [
   {
+    "id": "atqb82o-r9r7",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Германия",
+    "league": "Германия",
+    "title": "Дайо Упамекано забил шестой гол в сезоне",
+    "lede": "Защитник «Баварии» Дайо Упамекано забил 6-й гол в текущем сезоне во всех турнирах — больше всех среди центральных защитников в топ-5 лиг Европы.",
+    "read": 1,
+    "body": [
+      "Дайо Упамекано отличился в матче Бундеслиги с «Вердером», который завершился со счётом 2:0."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Sports.ru",
+      "url": "https://www.sports.ru/football/1117478127-upamekano-zabil-6-j-gol-v-sezone-bolshe-vsex-sredi-czentralnyx-zashhit.html"
+    },
+    "added": "2026-12-19T01:41:43.535Z",
+    "sourcePublished": "2026-12-19T01:19:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Упамекано забил 6-й гол в сезоне – больше всех среди центральных защитников в топ-5 лиг",
+      "text": "Защитник «Баварии» Дайо Упамекано забил гол в матче Бундеслиги с «Вердером» (2:0). На счету француза 6 мячей в текущем сезоне во всех турнирах – больше всех среди центральных защитников в топ-5 лиг Европы.",
+      "cats": [
+        "Футбол"
+      ]
+    },
+    "competitionId": "bundesliga",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sports.ru/football/1117478127-upamekano-zabil-6-j-gol-v-sezone-bolshe-vsex-sredi-czentralnyx-zashhit.html",
+      "checkedAt": "2026-12-19T01:41:40.534Z",
+      "hash": "0b349d1083ce3d78d2abbd15d75ab3fdd9cd110f8f3a29b6bfdb5eb2b52b8cba"
+    }
+  },
+  {
     "id": "atp4228-70ks",
     "type": "news",
     "cat": "Слух",
@@ -4305,7 +4347,7 @@
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-19T00:12:30.697Z",
+    "videoCheckedAt": "2026-12-19T01:41:43.571Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,
