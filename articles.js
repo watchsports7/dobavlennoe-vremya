@@ -5,6 +5,52 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "au3wve0-q4km",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Англия",
+    "league": "АПЛ",
+    "title": "Матч «Ливерпуль» — «Тоттенхэм» в 16-м туре АПЛ",
+    "lede": "Сегодня, 19 декабря, состоится матч 16-го тура английской Премьер-лиги между «Ливерпулем» и «Тоттенхэмом».",
+    "read": 1,
+    "body": [
+      "Сегодня состоится матч между «Ливерпулем» и «Тоттенхэмом» в рамках 16-го тура английской Премьер-лиги сезона 2026/2027."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6746492-liverpul-tottenhem-vo-skolko-nachalo-matcha-apl-gde-smotret-translyaciyu.html"
+    },
+    "added": "2026-12-19T07:44:53.185Z",
+    "sourcePublished": "2026-12-19T07:39:45.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Ливерпуль» — «Тоттенхэм»: во сколько начало матча АПЛ, где смотреть трансляцию",
+      "text": "Сегодня, 19 декабря, состоится матч 16-го тура английской Премьер-лиги сезона-2026/2027 между «Ливерпулем» и лондонским «Тоттенхэмом».",
+      "cats": [
+        "Футбол",
+        "Англия",
+        "ФК Ливерпуль",
+        "ФК Тоттенхэм Хотспур",
+        "news"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6746492-liverpul-tottenhem-vo-skolko-nachalo-matcha-apl-gde-smotret-translyaciyu.html",
+      "checkedAt": "2026-12-19T07:44:44.671Z",
+      "hash": "1f2044c8a256ea5d511c0332b839a4c1e8efc5c91d04fe75efd61297120a462c"
+    }
+  },
+  {
     "id": "au2s1hc-159s",
     "type": "news",
     "cat": "Слух",
@@ -4687,7 +4733,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-19T06:41:44.852Z",
+    "videoCheckedAt": "2026-12-19T07:44:53.243Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,
@@ -5493,39 +5539,6 @@ window.ARTICLES = [
       ]
     },
     "competitionId": "epl",
-    "competitionBasis": "rubric"
-  },
-  {
-    "id": "apc5rkg-q70r",
-    "type": "news",
-    "cat": "Новости",
-    "rubric": "Испания",
-    "league": "Испания",
-    "title": "Канселу грозит дисквалификация на два матча",
-    "lede": "Защитнику «Барселоны» Жоау Канселу грозит длительная дисквалификация после удаления в матче с «Сарагосой».",
-    "read": 1,
-    "body": [
-      "Жоау Канселу может пропустить два матча из-за жеста в адрес судьи в игре 1/16 финала Кубка Испании."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6742038-kanselu-grozit-diskvalifikaciya-na-dva-matcha-za-zhest-v-adres-sudi.html"
-    },
-    "added": "2026-12-16T01:42:39.237Z",
-    "sourcePublished": "2026-12-15T23:31:46.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "Канселу грозит дисквалификация на два матча за жест в адрес судьи",
-      "text": "Защитнику «Барселоны» Жоау Канселу грозит длительная дисквалификация после удаления в матче 1/16 финала Кубка Испании с «Сарагосой» (0:3).",
-      "cats": [
-        "Футбол",
-        "Испания",
-        "ФК Барселона",
-        "Жоау Канселу",
-        "news"
-      ]
-    },
-    "competitionId": "laliga",
     "competitionBasis": "rubric"
   }
 ];
