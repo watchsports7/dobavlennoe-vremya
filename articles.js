@@ -5524,82 +5524,50 @@ window.ARTICLES = [
     "competitionBasis": "rubric"
   },
   {
-    "id": "appvsag-s5le",
-    "type": "news",
-    "cat": "Новости",
-    "rubric": "Россия",
-    "league": "Россия",
-    "title": "Нижегородские спортсмены на упаковке йогурта",
-    "lede": "В Нижнем Новгороде выпустили серию йогуртов с портретами известных спортсменов местных команд.",
+    "id": "an51wf4-yeum",
+    "type": "telegram",
+    "cat": "Видео",
+    "league": "Футбол",
+    "title": "Игроки «Кошице» устроили снежки с фанатами после гостевой победы",
+    "lede": "Футболисты словацкого «Кошице» закрыли год гостевой победой в снежном матче и затем устроили перестрелку снежками со своими болельщиками.",
     "read": 1,
     "body": [
-      "На упаковках размещены портреты известных спортсменов нижегородских команд.",
-      "Об этом сообщает сайт Центра управления и развития спорта в Нижегородской области."
+      "Команда завершила год выездным выигрышем в снежных условиях, а после игры футболисты весело отпраздновали с фанатами, забросав их снежками."
     ],
-    "background": [],
-    "editorialVersion": 2,
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6742224-obzhorin-popal-na-upakovku-jogurta-tam-zhe-obnaruzhen-brat-anny-kalinskoj.html"
-    },
-    "added": "2026-12-16T06:11:11.502Z",
-    "sourcePublished": "2026-12-16T05:55:55.000Z",
+    "added": "2026-12-14T19:10:52.946Z",
+    "sourcePublished": "2026-12-14T10:37:16.000Z",
     "origin": "auto",
-    "primarySource": false,
     "sourceSnapshot": {
-      "title": "Обжорин попал на упаковку йогурта. Там же обнаружен брат Анны Калинской",
-      "text": "В Нижнем Новгороде выпущена серия йогуртов с малиновым и персиковым вкусами, на упаковках которых размещены портреты известных спортсменов нижегородских команд, об этом сообщает сайт Центра управления и развития спорта в Нижегородской области.",
-      "cats": [
-        "Футбол",
-        "РПЛ",
-        "Фото",
-        "Анна Калинская",
-        "Николай Калинский",
-        "Егор Виноградов",
-        "Павел Железняков",
-        "news"
-      ]
+      "title": "Футболисты словацкого «Кошице» сыграли в снежки со своими фанатами ❄️ Парни закрыли год гостевой победой в сне",
+      "text": "Футболисты словацкого «Кошице» сыграли в снежки со своими фанатами ❄️ Парни закрыли год гостевой победой в снежном матче и весело отпраздновали перестрелкой с болельщиками 🤩 😍 Подпишись на нас в МАХ",
+      "cats": []
     },
-    "sourceProof": {
-      "kind": "feed",
-      "url": "https://www.championat.com/football/news-6742224-obzhorin-popal-na-upakovku-jogurta-tam-zhe-obnaruzhen-brat-anny-kalinskoj.html",
-      "checkedAt": "2026-12-16T06:11:08.702Z",
-      "hash": "2c282b5fa5faa3912549aed0771fc367451af685e08a9fe8f2391736523d4e83"
-    },
-    "competitionId": "rpl",
-    "competitionBasis": "source"
+    "tg": "championat/90184",
+    "poster": "https://cdn4.telesco.pe/file/aUwKgPaSy8f_6A_OITvkUsHjcmem2WxLWMyr9a0bgGByAeJOKhqGRhJlrO4oLcDyfqi88zohfGnUVgXAL4rDhoY6NG1RQGDiKD_ZCWAM6614ZzHd2rClOtPegc5wqDJOg6qI8TF8SzcM-SBlmkUEioE0JukB7tJeIsNvXiUsyUzH_rP3mezyLudZmK7DOVkPjCMB5wICpMvNbkF4lJ0SIlSISbf_5ieBD6glIxHhEVV1x2ooTx3IDoGGrvlcOjJtmXJAkQuPDlW7OOGSgS6cDTqcyKTtmSBvMMA2JX1QxyCsC_zRyVdNLt2XNNrEpCquCLNtJrsQz7h9HekZQr4-xA",
+    "posterUpdated": "2026-12-17T08:42:13.782Z",
+    "clip": "assets/video/telegram-championat-90184.mp4",
+    "competitionId": "football",
+    "competitionBasis": "general"
   },
   {
-    "id": "apnw5l4-zeg6",
-    "type": "news",
-    "cat": "Новости",
-    "rubric": "Лига чемпионов",
-    "league": "Лига чемпионов",
-    "title": "Бавария рискует не выйти в плей-офф ЛЧ",
-    "lede": "В «Баварии» опасаются невыхода в плей-офф Лиги чемпионов по итогам общего этапа.",
+    "id": "video-spartak-u17-chile-5807",
+    "type": "telegram",
+    "cat": "Видео",
+    "rubric": "Россия",
+    "league": "Спартак U-17 · Турнир в Чили",
+    "title": "«Спартак» U-17 взял бронзу в Чили — видео",
+    "lede": "Москвичи завершили турнир победой над «Универсидад Католика»: 2:0 в матче за третье место.",
+    "body": [
+      "Команда «Спартака» до 17 лет завоевала бронзовые медали на турнире в Чили. В решающей встрече за третье место москвичи победили «Универсидад Католика» со счётом 2:0.",
+      "Голы забили Кирилл Равнейко и Максим Родионов. Ролик опубликован в Telegram-канале Sport Baza."
+    ],
     "read": 1,
-    "body": [],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6742198-v-bavarii-opasayutsya-nevyhoda-v-plej-off-lch-bild.html"
-    },
-    "added": "2026-12-16T05:11:11.207Z",
-    "sourcePublished": "2026-12-16T05:00:13.000Z",
-    "origin": "auto",
-    "primarySource": false,
-    "sourceSnapshot": {
-      "title": "В «Баварии» опасаются невыхода в плей-офф ЛЧ — Bild",
-      "text": "В руководстве мюнхенской «Баварии» растёт обеспокоенность тем, что клуб может впервые не выйти в плей-офф Лиги чемпионов по итогам общего этапа.",
-      "cats": [
-        "Футбол",
-        "Лига чемпионов",
-        "Германия",
-        "ФК Бавария",
-        "Лига чемпионов — Футбол",
-        "news"
-      ]
-    },
-    "competitionId": "ucl",
-    "competitionBasis": "explicit"
+    "tg": "baza_sport/5807",
+    "added": "2026-12-14T18:23:31.590Z",
+    "poster": "https://cdn4.telesco.pe/file/kDrRlDFLbb9RDdhIlaP-rQxKdEXros7ECGiKe3kGPNs5Twyq4gGPONjQeW6GG2OouuH5nPtf0SZYk2cECvtGjMIRfeoNslksf9O15IxGDhmP627Yh5-hysbxAPvcgI9zipmchgybIu5yyhakVkfCeHMY4bcxHQnGQmqwdonUkfQrq4GDQUJ-C17GHCuqVF5KCMkHW-P6hgbMaJfOPj_Z5AfzlzcPRvkRORP0g0O-R1jXqHJmWkDBKGJvM3QVcTq0WbqtCEQwiPdNEGdvkzGEEHWsvaE9ojbkhHcPJljahQxjqri2kF0jL8vC3SWRXyHsK5l1tC9ucjp99i5mcBx18A",
+    "posterUpdated": "2026-12-18T05:12:31.390Z",
+    "competitionId": "youth",
+    "competitionBasis": "explicit",
+    "clip": "assets/video/telegram-baza_sport-5807.mp4"
   }
 ];

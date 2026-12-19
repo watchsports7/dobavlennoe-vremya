@@ -12,11 +12,12 @@ import {publicFiles} from '../auto/publish-public.mjs';
 test('Editor: stale drafts cannot overwrite news; private files and foreign hosts are blocked',async()=>{
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'f90-editor-test-'));
  const free=net.createServer();free.listen(0,'127.0.0.1');await once(free,'listening');const port=free.address().port;await new Promise(r=>free.close(r));
- for(const file of ['auto/competition.mjs','league-badges.js','auto/metrika-stats.mjs','auto/source-evidence.mjs','reading.js','video-media.js','auto/quality.mjs','auto/required-facts.mjs','auto/ranking.mjs','auto/content-review.mjs','auto/article-archive.mjs','auto/editorial-queue.mjs','auto/editorial-review.mjs','auto/article-dates.mjs','auto/news-selection.mjs','server.mjs','auto/editor-publish.mjs','auto/editor-session.mjs','auto/editor-password.mjs','auto/editor-recovery.mjs','auto/dashboard.mjs','auto/telegram-preview.mjs']){
+ for(const file of ['auto/competition.mjs','auto/video-plan.mjs','league-badges.js','auto/metrika-stats.mjs','auto/source-evidence.mjs','reading.js','video-media.js','auto/quality.mjs','auto/required-facts.mjs','auto/ranking.mjs','auto/content-review.mjs','auto/article-archive.mjs','auto/editorial-queue.mjs','auto/editorial-review.mjs','auto/article-dates.mjs','auto/news-selection.mjs','server.mjs','auto/editor-publish.mjs','auto/editor-session.mjs','auto/editor-password.mjs','auto/editor-recovery.mjs','auto/dashboard.mjs','auto/telegram-preview.mjs']){
   await fs.mkdir(path.dirname(path.join(root,file)),{recursive:true});await fs.copyFile(new URL('../'+file,import.meta.url),path.join(root,file));
  }
  await fs.symlink(fileURLToPath(new URL('../node_modules',import.meta.url)),path.join(root,'node_modules'),'junction');
  await fs.writeFile(path.join(root,'articles.js'),'window.SITE={demo:false};window.ARTICLES=[{id:"one",title:"Initial"}];');
+ await fs.writeFile(path.join(root,'auto/config.json'),JSON.stringify({telegram:{maxPerDay:1}}));
  const child=spawn(process.execPath,['server.mjs'],{cwd:root,env:{...process.env,PORT:String(port),SELECTEL_EDITOR:'0'},stdio:['ignore','pipe','pipe']});
  try{
   await Promise.race([once(child.stdout,'data'),new Promise((_,reject)=>setTimeout(()=>reject(Error('server start timeout')),5000).unref())]);
@@ -57,5 +58,8 @@ test('Editor: stale drafts cannot overwrite news; private files and foreign host
   await fs.writeFile(pendingFile,JSON.stringify([video]));assert.ok(!publicFiles(root).includes(clip));
   assert.equal((await fetch(url+'/api/editorial-media?id='+video.id)).status,403);const media=await fetch(url+'/api/editorial-media?id='+video.id,{headers});assert.equal(media.status,200);assert.equal((await media.arrayBuffer()).byteLength,1200);
   const videoApproval=await fetch(url+'/api/save',{method:'POST',headers,body:JSON.stringify({...current,articles:current.articles.concat(video.draft)})});assert.equal(videoApproval.status,200);assert.ok(publicFiles(root).includes(clip));
+  current=await(await fetch(url+'/api/data',{headers})).json();
+  const secondVideo=await fetch(url+'/api/save',{method:'POST',headers,body:JSON.stringify({...current,articles:current.articles.concat({id:'second-video',type:'video',video:{src:clip},title:'Второе видео',lede:'Подпись',added:'2000-01-01T00:00:00Z'})})});assert.equal(secondVideo.status,400);assert.match((await secondVideo.json()).error,/Лимит видео/);
+  const editVideo=await fetch(url+'/api/save',{method:'POST',headers,body:JSON.stringify({...current,articles:current.articles.map(a=>a.id==='editorial-video'?{...a,title:'Уточнённый заголовок видео'}:a)})});assert.equal(editVideo.status,200);
  }finally{if(child.exitCode===null){child.kill();await once(child,'exit');}await fs.rm(root,{recursive:true,force:true});}
 });

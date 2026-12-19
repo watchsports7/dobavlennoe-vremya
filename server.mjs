@@ -1,4 +1,5 @@
 import {assignCompetition} from './auto/competition.mjs';
+import {videoPublicationIssue,videoPlan} from './auto/video-plan.mjs';
 // Локальный сервер сайта и редактора. Запуск: node server.mjs
 // Сайт: http://localhost:5180/   Редактор: http://localhost:5180/admin/
 // Слушает только этот компьютер (127.0.0.1). Редактор пишет только articles.js и фото в assets/img.
@@ -106,7 +107,7 @@ const server = http.createServer(async (req, res) => {
       }
       if(REMOTE&&url.pathname==='/api/bot'){
         const file=path.join(ROOT,'auto/config.json');
-        if(req.method==='GET')return json(res,200,{enabled:JSON.parse(fs.readFileSync(file)).enabled,report:JSON.parse(fs.readFileSync(path.join(ROOT,'auto/status.json'))),runs:[],scheduleConfirmed:false,server:'Selectel'});
+        if(req.method==='GET')return json(res,200,{enabled:JSON.parse(fs.readFileSync(file)).enabled,report:{...JSON.parse(fs.readFileSync(path.join(ROOT,'auto/status.json'))),videoPlan:videoPlan(readData().articles,readArchive(ROOT),readEditorialQueue(ROOT),JSON.parse(fs.readFileSync(file)))},runs:[],scheduleConfirmed:false,server:'Selectel'});
         if(req.method==='POST'){const d=JSON.parse(await body(req,1000));if(typeof d.enabled!=='boolean')return json(res,400,{error:'Неверная настройка'});await syncEditor(ROOT);const c=JSON.parse(fs.readFileSync(file));c.enabled=d.enabled;fs.writeFileSync(file,JSON.stringify(c,null,2)+'\n');await publishEditor(ROOT);return json(res,200,{ok:true,enabled:d.enabled});}
       }
       if (req.method === 'GET' && url.pathname === '/api/bot') return json(res,200,await botStatus());
@@ -117,6 +118,10 @@ const server = http.createServer(async (req, res) => {
         if(REMOTE)await syncEditor(ROOT);
         if(typeof d.revision!=='string'||d.revision!==revision())return json(res,409,{error:'Лента обновилась после открытия редактора. Скопируйте свой текст и обновите редактор, чтобы загрузить новые новости.'});
         if (!Array.isArray(d.articles)) return json(res, 400, { error: 'articles must be an array' });
+        const videoIssue=videoPublicationIssue(d.articles,readData().articles,readArchive(ROOT),JSON.parse(fs.readFileSync(path.join(ROOT,'auto/config.json'),'utf8')));
+        if(videoIssue)return json(res,400,{error:videoIssue});
+        const knownVideos=new Set(readArchive(ROOT).concat(readData().articles).filter(a=>['telegram','video'].includes(a.type)).map(a=>a.id));
+        for(const a of d.articles)if(['telegram','video'].includes(a.type)&&!knownVideos.has(a.id))a.added=new Date().toISOString();
         const pending=readEditorialQueue(ROOT),resolvedReviews=[];
         for(const article of d.articles)if(article.editorialReviewId){
           const q=pending.find(q=>q.id===article.editorialReviewId);
@@ -174,7 +179,7 @@ const server = http.createServer(async (req, res) => {
     // static files
     let rel = decodeURIComponent(url.pathname);
     if (rel.endsWith('/')) rel += 'index.html';
-    if(!/^(?:\/(?:index\.html|analytics\.js|analytics\.css|styles\.css|app\.js|league-badges\.js|features\.js|reading\.js|video-media\.js|reader\.js|engagement\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html|about\.html|advertising\.html|contacts\.html|storage\.html|storage\.js|sheet-swipe\.js|news\.css|club-follow\.js|club-matching\.js|highlights\.js|page-route\.js|article-url\.js|article-links\.js|editor-tools\.js|site-counter\.js|login\.html|login\.js|sitemap\.xml|migration\.js|robots\.txt)|\/(?:news|teams|guides|insights|digest)\/[a-zA-Z0-9_-]+\.html|\/admin\/(?:index\.html|admin\.js|bot\.js|stats\.js|review\.js|editorial\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
+    if(!/^(?:\/(?:index\.html|analytics\.js|analytics\.css|styles\.css|app\.js|league-badges\.js|features\.js|reading\.js|video-media\.js|video-player\.js|video-player\.css|reader-text\.js|reader-text\.css|reader\.js|engagement\.js|clubs\.js|articles\.js|tables\.js|favicon\.svg|manifest\.webmanifest|sw\.js|credits\.html|about\.html|advertising\.html|contacts\.html|storage\.html|storage\.js|sheet-swipe\.js|news\.css|club-follow\.js|club-matching\.js|highlights\.js|page-route\.js|article-url\.js|article-links\.js|editor-tools\.js|site-counter\.js|login\.html|login\.js|sitemap\.xml|migration\.js|robots\.txt)|\/(?:news|teams|guides|insights|digest)\/[a-zA-Z0-9_-]+\.html|\/admin\/(?:index\.html|admin\.js|bot\.js|stats\.js|review\.js|editorial\.js)|\/assets\/[a-zA-Z0-9_./-]+)$/.test(rel))return json(res,404,{error:'Not found'});
     const file = path.normalize(path.join(ROOT, rel));
     if (!file.startsWith(ROOT + path.sep) || /(^|[\\/])server\.mjs$/.test(file) || /[\\/]\./.test(file.slice(ROOT.length))) {
       res.writeHead(404); return res.end('Not found');

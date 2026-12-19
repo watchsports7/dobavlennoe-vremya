@@ -21,10 +21,12 @@ import {updateArchive,readArchive} from './article-archive.mjs';
 import {shortlistNews,editorialSelection,limitValuationCoverage,reviewContractUpdate} from './news-selection.mjs';
 import {createEditorialAssessor} from './editorial-model.mjs';
 import {readEditorialQueue,saveEditorialQueue,queueEntry,expireQueue} from './editorial-queue.mjs';
-import {rubricOf,excludedReason,validateCard,duplicateOf,injuryUpdateOf,remainingNewsBudget,remainingVideoBudget,sourceQualityIssue} from './quality.mjs';
+import {rubricOf,excludedReason,validateCard,duplicateOf,injuryUpdateOf,remainingNewsBudget,sourceQualityIssue} from './quality.mjs';
 import {createCardModel,createFactVerifier,createEvidenceSelector,createAnswerPlanner,createRankingPlanner} from './model.mjs';
 import {createPhotoFinder} from './photos.mjs';
-import {thumbnail,videoSource,prepareTelegramVideo,cleanupTelegramVideos} from './telegram-preview.mjs';
+import {prepareTelegramVideo,cleanupTelegramVideos} from './telegram-preview.mjs';
+import {parseTelegramCandidates} from './telegram-candidates.mjs';
+import {retainFeedVideos,videoPlan} from './video-plan.mjs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
@@ -158,24 +160,7 @@ function cleanupNews(articles) {
 
 // ---------- видео из Telegram-каналов (обложка и прямой видеоплеер) ----------
 async function readTelegram(ch) {
-  const html = await getText('https://t.me/s/' + ch.user);
-  const out = [];
-  for (const m of html.split('tgme_widget_message_wrap').slice(1)) {
-    const post = (m.match(/data-post="([^"]+)"/) || [])[1];
-    const ratio = +((m.match(/tgme_widget_message_video_wrap"[^>]*style="[^"]*padding-top:([\d.]+)%/) || [])[1] || 0);
-    const dt = (m.match(/datetime="([^"]+)"/) || [])[1];
-    const body = (m.match(/tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/) || [])[1];
-    if (!post || !dt || ratio < 120 || !body || m.includes('tgme_widget_message_forwarded_from')) continue;   // только вертикальное видео со своей подписью
-    if(!videoSource(m)||m.includes('not_supported')){log('видео недоступно в веб-версии Telegram:',post);continue;}
-    const text = decode(body);
-    if (text.length < 25) continue;
-    out.push({
-      source: 'Telegram: ' + ch.name, title: text.split(/(?<=[.!?])\s/)[0].slice(0, 110), text: text.slice(0, 1500),
-      link: 'https://t.me/' + post, guid: 'tg:' + post, date: new Date(dt), cats: [], tg: post, poster: thumbnail(m), stream: videoSource(m),
-      note: 'Это подпись к видео из Telegram-канала. Самого видео ты не видишь: не описывай, что в нём происходит, пересказывай только подпись.'
-    });
-  }
-  return out;
+  return parseTelegramCandidates(await getText('https://t.me/s/' + ch.user),ch);
 }
 
 async function telegramCandidates(seen) {
@@ -184,7 +169,7 @@ async function telegramCandidates(seen) {
   const cutoff = Date.now() - (T.maxAgeHours || 12) * 3600e3;
   let all = [];
   for (const ch of T.channels) {
-    try { const got = await readTelegram(ch); log('Telegram ' + ch.name + ': вертикальных видео с подписью ' + got.length); all = all.concat(got); }
+    try { const got = await readTelegram(ch); log('Telegram ' + ch.name + ': доступных видео с подписью ' + got.length); all = all.concat(got); }
     catch (e) { log('ошибка канала', ch.name, e.message); }
   }
   const ok = all.filter((i) => !seen.has(i.guid) && i.date.getTime() >= cutoff).filter((i) => {
@@ -363,8 +348,8 @@ async function main() {
   const added = [];
   const newsAvailable=remainingNewsBudget(articles,CONFIG);
   if(!newsAvailable)log('лимит новостей за 60 минут достигнут');
-  const videoAvailable=remainingVideoBudget(articles,CONFIG);
-  if(!videoAvailable)log('лимит видео за 60 минут достигнут');
+  const videoAvailable=videoPlan(articles,publishedHistory,editorialQueue,CONFIG).remaining;
+  if(!videoAvailable)log(CONFIG.telegram?.maxPerDay!==undefined?'лимит видео за день по Москве достигнут':'лимит видео за 60 минут достигнут');
   const candidates=shortlistNews(fresh.filter(item=>!have.has(item.link)),articles.concat(editorialQueue.map(q=>q.draft)),CONFIG.editorial);
   let newsPlan=[];
   if(candidates.length){
@@ -376,7 +361,7 @@ async function main() {
   for(const row of newsPlan)if(row.assessment.action==='skip'){seen.add(row.item.guid);log('отклонено:',row.item.title,'→ редакционный отбор: '+row.assessment.reason);}
   let tgAdded = 0, tgQueued=0, tgTry = 0;
   const reviewVideos=CONFIG.editorial?.reviewVideos===true;
-  const tgLimit=reviewVideos?(CONFIG.telegram?.maxPerRun??1):Math.min(CONFIG.telegram?.maxPerRun??1,videoAvailable);
+  const tgLimit=Math.min(CONFIG.telegram?.maxPerRun??1,videoAvailable);
   for (const item of tgItems) {
     if (tgAdded+tgQueued >= tgLimit || tgTry >= ((CONFIG.telegram && CONFIG.telegram.maxAttempts) || 4)) break;
     if(reviewVideos&&(queuedDrafts>=draftLimit||editorialQueue.filter(q=>q.kind==='video').length>=6))break;
@@ -435,6 +420,7 @@ async function main() {
     } catch (e) { log('ошибка обработки:', item.title, '→', e.message); }
   }
   log('отбор:',JSON.stringify(newsPlan.map(({item,assessment})=>({title:item.title,rubric:item.rubric,...assessment}))));
+  log('видеоплан:',JSON.stringify(videoPlan(articles.concat(added),publishedHistory,editorialQueue,CONFIG)));
   saveEditorialQueue(ROOT,editorialQueue);
   fs.writeFileSync(SEEN_FILE, JSON.stringify([...seen].slice(-1500), null, 0));
   let posterChanged = false;
@@ -446,10 +432,10 @@ async function main() {
   const oldTech = readArticles().articles.some((a) => a.id === 'rpl-table' || a.id === 'rpl-tour');
   cleanupTelegramVideos(readArchive(ROOT).concat(articles,added,editorialQueue.map(q=>q.draft)));
   cleanupTelegramVideos(editorialQueue.filter(q=>q.draft.mediaPending).map(q=>q.draft),{root:path.join(ROOT,'.editorial-media')});
-  if (!added.length && !oldTech && !posterChanged) return log('новых карточек нет');
-  dataNow.forEach((d) => log('данные обновлены:', d.title));
   const dataIds = new Set(dataNow.map((d) => d.id));
-  const next = dataNow.concat(added, articles.filter((a) => !dataIds.has(a.id) && a.id !== 'rpl-table' && a.id !== 'rpl-tour')).slice(0, CONFIG.keepCards);
+  const next = retainFeedVideos(dataNow.concat(added, articles.filter((a) => !dataIds.has(a.id) && a.id !== 'rpl-table' && a.id !== 'rpl-tour')),publishedHistory,CONFIG.keepCards,{root:ROOT});
+  if (!added.length && !oldTech && !posterChanged && JSON.stringify(next)===JSON.stringify(articles)) return log('новых карточек нет');
+  dataNow.forEach((d) => log('данные обновлены:', d.title));
   writeArticles({ ...site, demo: false }, next);
   const archived=updateArchive(ROOT,dataNow.concat(added,articles));
   cleanupNews(archived);

@@ -244,6 +244,15 @@ export function remainingNewsBudget(articles,config,now=Date.now()){
  return Math.max(0,(config.maxPerHour??3)-count);
 }
 export function remainingVideoBudget(articles,config,now=Date.now()){
+ if(Number.isInteger(config.telegram?.maxPerDay)){
+  const day=date=>new Date(date+3*3600000).toISOString().slice(0,10),today=day(now),seen=new Set();let count=0;
+  for(const a of articles){
+   const date=Date.parse(a.added),key=a.id||a.tg||a;
+   if(!isVideoCard(a)||a.publicationStatus==='review'||a.supersededBy||a.videoUnavailable||!Number.isFinite(date)||date>now||day(date)!==today||seen.has(key))continue;
+   seen.add(key);count++;
+  }
+  return Math.max(0,config.telegram.maxPerDay-count);
+ }
  const count=recentAutomaticCards(articles,config,now).filter(isVideoCard).length;
  return Math.max(0,(config.telegram?.maxPerHour??1)-count);
 }
