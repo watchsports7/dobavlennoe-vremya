@@ -63,7 +63,7 @@
     var current=history.state&&history.state.f90News;
     if(current&&current.kind==='article'&&current.id===article.id)return;
     var depth=current&&current.kind==='article'?current.depth:0;
-    if(!depth)history.replaceState(Object.assign({},history.state,{f90News:{kind:'feed'}}),'',location.href);
+    if(!depth){rememberFeed();history.replaceState(Object.assign({},history.state,{f90News:{kind:'feed'}}),'',location.href);}
     history.pushState(Object.assign({},history.state,{f90News:{kind:'article',id:article.id,depth:depth+1}}),'',articleUrl(article.id));
   }
 
@@ -334,6 +334,27 @@
     var card=feed.querySelectorAll('.card')[i];
     return card?Math.max(0,card.getBoundingClientRect().top-feed.getBoundingClientRect().top+feed.scrollTop-(parseFloat(getComputedStyle(feed).paddingTop)||0)):0;
   }
+  function readFeedReturn(state){
+    if(!state||state.version!==1||typeof state!=='object')return null;
+    return {cat:state.cat,mode:state.mode,tournament:state.tournament,query:typeof state.query==='string'?state.query.slice(0,4096):'',view:state.view,
+      id:typeof state.id==='string'&&/^[a-zA-Z0-9_-]+$/.test(state.id)?state.id:'',index:Number.isInteger(state.index)?Math.max(0,Math.min(9999,state.index)):0,
+      offset:Number.isFinite(state.offset)?Math.max(-20000,Math.min(20000,state.offset)):0};
+  }
+  function rememberFeed(){
+    if(!Array.isArray(list))return;
+    var at=Math.max(0,Math.min(index(),list.length-1)),article=list[at];
+    var state={version:1,cat:cat,mode:readerMode,tournament:tournament,query:document.getElementById('search-input').value.slice(0,4096),view:listView?'list':'cards',id:article?article.id:'',index:at,offset:feed.scrollTop-cardTop(at)};
+    try{history.replaceState(Object.assign({},history.state,{f90Feed:state}),'',location.href);}catch(_){}
+  }
+  var returnTicket=0,returnInterrupted=false;
+  function restoreFeedPosition(state){
+    if(!state||returnInterrupted)return;var ticket=++returnTicket;
+    Promise.resolve(document.fonts?document.fonts.ready:null).then(function(){requestAnimationFrame(function(){
+      if(ticket!==returnTicket)return;syncFeedInset();
+      var at=list.findIndex(function(a){return a.id===state.id;});if(at<0)at=Math.min(state.index,Math.max(0,list.length-1));
+      feed.scrollTop=cardTop(at)+state.offset;update();
+    });});
+  }
   function update() {
     var at=Math.max(0,index()),i=Math.min(at,list.length-1),total=list.length,current=total?i+1:0;
     segs.hidden=!total;
@@ -546,6 +567,16 @@
   feed.addEventListener('click',function(e){if(e.target.closest('[data-clubs]')) F90.openClubs();});
   var available=RUBRICS.filter(function(r){return r!=='Лига конференций'||ALL.some(function(a){return a.rubric===r;});});
   tournamentEl.innerHTML='<option value="Все">Все турниры</option>'+available.map(function(r){var count=ALL.filter(function(a){return a.rubric===r;}).length;return '<option value="'+esc(r)+'">'+esc(r)+(count?' · '+count:' · матчи')+'</option>';}).join('');
+  var navigation=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],historyEntry=history.state||{};
+  var feedReturn=!location.hash&&((navigation&&navigation.type==='back_forward')||historyEntry.f90FeedReturn===true)?readFeedReturn(historyEntry.f90Feed):null;
+  if(historyEntry.f90FeedReturn){var cleanEntry=Object.assign({},historyEntry);delete cleanEntry.f90FeedReturn;try{history.replaceState(cleanEntry,'',location.href);}catch(_){}}
+  if(feedReturn){
+    if(['Все','Главное','Видео','Мои клубы'].indexOf(feedReturn.cat)>=0)cat=feedReturn.cat;
+    if(['all','yesterday','archive','unread','catchup','digest'].indexOf(feedReturn.mode)>=0)readerMode=feedReturn.mode;
+    if(Array.from(tournamentEl.options).some(function(option){return option.value===feedReturn.tournament;}))tournament=feedReturn.tournament;
+    if(feedReturn.view==='list'||feedReturn.view==='cards'){viewChoice=feedReturn.view;listView=mobileMedia.matches&&viewChoice==='list';}
+    F90.restoreSearch(feedReturn.query);document.getElementById('reader-mode').value=readerMode;tournamentEl.value=tournament;document.getElementById('clubs-button').hidden=cat!=='Мои клубы';syncView();lgSync();
+  }
   tournamentEl.addEventListener('change',function(){tournament=this.value;lgSync();render();});
   feed.addEventListener('click',function(e){if(e.target.closest('[data-reset-feed]')){cat='Все';readerMode='all';document.getElementById('reader-mode').value='all';tournament='Все';tournamentEl.value='Все';document.getElementById('clubs-button').hidden=true;document.getElementById('search-clear').click();buildChips();lgSync();render();}});
   buildChips();
@@ -582,6 +613,15 @@
   function scheduleDay(){clearTimeout(dayTimer);dayTimer=setTimeout(function(){checkDay();scheduleDay();},Math.max(100,F90Reader.nextDay()-Date.now()+50));}
   scheduleDay();
   document.addEventListener('visibilitychange',function(){if(!document.hidden){checkDay();scheduleDay();}});
+  // Navigation history belongs to this entry. Refresh and new visits stay fresh.
+  window.addEventListener('pagehide',function(){rememberFeed();returnTicket++;returnInterrupted=false;});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download')||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button>0)return;
+    if(a.hasAttribute('data-open')||a.hasAttribute('data-related-open')||a.hasAttribute('data-side-open')||a.hasAttribute('data-saved-open'))return;
+    try{var url=new URL(a.href);if(url.origin===location.origin&&url.pathname!==location.pathname)rememberFeed();}catch(_){}
+  },{capture:true});
+  window.addEventListener('pageshow',function(e){if(e.persisted)restoreFeedPosition(readFeedReturn(history.state&&history.state.f90Feed));else if(feedReturn)restoreFeedPosition(feedReturn);});
+  ['pointerdown','wheel','touchstart'].forEach(function(name){document.addEventListener(name,function(){returnTicket++;returnInterrupted=true;},{capture:true,passive:true});});
   // The feed is a contained scroller, so mobile browser pull-to-refresh cannot
   // reliably reach the document. Handle a deliberate pull at its start only.
   var refreshHint=document.getElementById('feed-refresh'),pull=null,pullRecovery=null,refreshBusy=false,suppressPullClickUntil=0;

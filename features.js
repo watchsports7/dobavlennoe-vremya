@@ -72,6 +72,7 @@
   window.addEventListener('storage',function(e){if(e.key==='f90-preferences'||e.key===null)reloadPrefs();});window.addEventListener('pageshow',function(e){if(e.persisted)reloadPrefs();});
   dialog.addEventListener('click',function(e){if(e.target===dialog)dialog.close();});
   var searchBox=document.getElementById('feed-search'), input=document.getElementById('search-input');
+  function restoreSearch(value){clearTimeout(searchTimer);query=typeof value==='string'?value.slice(0,4096):'';input.value=query;if(query){searchBox.hidden=false;document.getElementById('search-button').setAttribute('aria-expanded','true');}}
   document.getElementById('search-button').addEventListener('click',function(){searchBox.hidden=!searchBox.hidden;this.setAttribute('aria-expanded',!searchBox.hidden);if(!searchBox.hidden)input.focus();});
   input.addEventListener('input',function(){clearTimeout(searchTimer);searchTimer=setTimeout(function(){query=input.value;changed();},150);});
   document.getElementById('search-clear').addEventListener('click',function(){clearTimeout(searchTimer);input.value='';query='';changed();input.focus();});
@@ -79,5 +80,5 @@
   function online(){document.getElementById('offline-indicator').hidden=navigator.onLine;}
   window.addEventListener('online',online);window.addEventListener('offline',online);online();
   if('serviceWorker' in navigator) window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});});
-  window.F90={clubLinks:function(a){return articleClubs(a).filter(function(c){return c.rubric==='Россия';}).map(function(c){return '<a href="teams/'+esc(c.id)+'.html">'+esc(c.name)+'</a>';}).join('');},isVideo:function(a){return ['video','telegram'].indexOf(a.type)>=0;},selected:selected,followedClubs:function(){return clubs.filter(function(c){return prefs.clubs.indexOf(c.id)>=0;});},matches:matches,art:art,time:time,mark:mark,openClubs:openClubs,clubMatch:clubMatch,hasClubs:function(){return prefs.clubs.length>0;},hasQuery:function(){return !!query;}};
+  window.F90={clubLinks:function(a){return articleClubs(a).filter(function(c){return c.rubric==='Россия';}).map(function(c){return '<a href="teams/'+esc(c.id)+'.html">'+esc(c.name)+'</a>';}).join('');},isVideo:function(a){return ['video','telegram'].indexOf(a.type)>=0;},selected:selected,followedClubs:function(){return clubs.filter(function(c){return prefs.clubs.indexOf(c.id)>=0;});},matches:matches,art:art,time:time,mark:mark,openClubs:openClubs,clubMatch:clubMatch,hasClubs:function(){return prefs.clubs.length>0;},hasQuery:function(){return !!query;},restoreSearch:restoreSearch};
 })();

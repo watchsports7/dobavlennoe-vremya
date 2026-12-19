@@ -3,7 +3,10 @@
  // After refreshing a pushed article URL, the browser now holds static article HTML.
  // A same-document Back entry must load the HTML that belongs to its restored path.
  var loadedPath=location.pathname;
- window.addEventListener('popstate',function(){if(location.pathname!==loadedPath)location.reload();});
+ window.addEventListener('popstate',function(){if(location.pathname!==loadedPath){
+  if((location.pathname==='/'||location.pathname==='/index.html')&&history.state&&history.state.f90Feed){try{history.replaceState(Object.assign({},history.state,{f90FeedReturn:true}),'',location.href);}catch(_){}}
+  location.reload();
+ }});
  var toolbar=document.querySelector('.article-toolbar');if(!toolbar)return;
  var mobile=matchMedia('(max-width: 767px), (max-width: 1024px) and (pointer: coarse)');
  function mobileLayout(){document.documentElement.classList.toggle('is-mobile',mobile.matches);window.dispatchEvent(new Event('resize'));}
