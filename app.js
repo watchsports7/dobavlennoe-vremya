@@ -26,7 +26,7 @@
   function placeTools(){
     var movingToPhone=mobileMedia.matches&&!toolsDialog.contains(toolLocations[0].node);
     if(movingToPhone)desktopSearchOpen=!document.getElementById('feed-search').hidden;
-    if(!mobileMedia.matches&&toolsDialog.open)toolsDialog.close();
+    if(!mobileMedia.matches&&toolsDialog.open){F90.commitSearch();toolsDialog.close();}
     toolLocations.forEach(function(part){if(mobileMedia.matches)part.slot.appendChild(part.node);else part.home.after(part.node);});
     var searchBox=document.getElementById('feed-search');searchBox.hidden=mobileMedia.matches?false:!desktopSearchOpen&&!F90.hasQuery();
     document.getElementById('search-button').setAttribute('aria-expanded',String(!searchBox.hidden));
@@ -43,10 +43,12 @@
   }
   toolsButton.addEventListener('click',openTools);
   window.addEventListener('open-feed-tools',openTools);
-  ['mobile-tools-close','mobile-tools-done'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){toolsDialog.close();});});
-  toolsDialog.addEventListener('close',function(){toolsButton.setAttribute('aria-expanded','false');if(mobileMedia.matches)toolsButton.focus({preventScroll:true});});
-  toolsDialog.addEventListener('click',function(e){if(e.target===toolsDialog)toolsDialog.close();});
-  toolsDialog.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();toolsDialog.close();}});
+  function closeTools(){F90.commitSearch();toolsDialog.close();}
+  ['mobile-tools-close','mobile-tools-done'].forEach(function(id){document.getElementById(id).addEventListener('click',closeTools);});
+  toolsDialog.addEventListener('close',function(){F90.commitSearch();toolsButton.setAttribute('aria-expanded','false');if(mobileMedia.matches)toolsButton.focus({preventScroll:true});});
+  window.addEventListener('submit-feed-search',function(){if(toolsDialog.open)toolsDialog.close();});
+  toolsDialog.addEventListener('click',function(e){if(e.target===toolsDialog)closeTools();});
+  toolsDialog.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeTools();}});
   window.addEventListener('resize',fitTools);
   if(window.visualViewport){visualViewport.addEventListener('resize',fitTools);visualViewport.addEventListener('scroll',fitTools);}
   function syncView(){
@@ -195,6 +197,13 @@
     document.getElementById('mobile-tools-count').textContent='Материалов в выбранном разделе: '+list.length;
     var filterCount=(F90.hasQuery()?1:0)+(tournament!=='Все'?1:0)+(readerMode!=='archive'?1:0),filterBadge=document.getElementById('active-filter-count');
     filterBadge.hidden=!filterCount;filterBadge.textContent=filterCount;toolsButton.setAttribute('aria-label','Поиск и фильтры'+(filterCount?'. Активных фильтров: '+filterCount:''));
+    var context=document.getElementById('feed-context'),filters=[];
+    if(F90.hasQuery())filters.push({key:'query',label:'Поиск: '+F90.searchQuery()});
+    if(tournament!=='Все')filters.push({key:'tournament',label:tournament});
+    if(readerMode!=='archive')filters.push({key:'period',label:document.getElementById('reader-mode').selectedOptions[0].textContent});
+    context.hidden=!filters.length;context.innerHTML=filters.map(function(f){return '<button type="button" data-clear-filter="'+f.key+'" aria-label="Убрать фильтр: '+esc(f.label)+'"><span>'+esc(f.label)+'</span><b aria-hidden="true">×</b></button>';}).join('');
+    var widen=document.getElementById('search-widen');widen.hidden=!(F90.hasQuery()&&(cat!=='Все'||tournament!=='Все'||readerMode!=='archive'));
+    if(!widen.hidden)widen.textContent='Искать во всей ленте · '+ALL.filter(F90.matches).length;
     var followed=F90.followedClubs(),clubSummary=listView&&cat==='Мои клубы'&&followed.length?'<div class="my-clubs-summary"><p>'+esc(followed.slice(0,2).map(function(c){return c.name;}).join(', ')+(followed.length>2?' · ещё '+(followed.length-2):''))+'</p><button type="button" data-clubs>Настроить</button></div>':'';
     var html = '<div class="feed-heading"><h2>'+esc(cat==='Все'?'Все новости':cat)+'</h2><span>Материалов: '+list.length+'</span></div>'+clubSummary+list.map(function (a, i) {
       var hideTitle = a.type === 'quote';
@@ -220,8 +229,8 @@
       '</article>';
     }).join('');
     html += '<section class="card end" aria-label="'+(list.length?'Конец ленты':'Подборка без материалов')+'"><div class="end__content"><span class="end__eyebrow">'+esc(cat==='Все'?'Все новости':cat)+'</span><h2>' + (list.length ? (readerMode==='all'?'Это всё на сегодня':readerMode==='yesterday'?'Все новости за вчера':'Конец подборки') : (F90.hasQuery() ? 'Ничего не найдено' : cat==='Все'&&readerMode==='all'&&tournament==='Все'?'Сегодня пока нет новостей':cat === 'Мои клубы' && !F90.hasClubs() ? 'Выберите свои клубы' : cat==='Видео'?'Видео пока нет':'Здесь пока пусто')) + '</h2>' +
-      '<p>' + (DEMO ? 'Клубы, игроки и счета в этой ленте вымышлены. Это демо-версия сайта.' : (list.length ? 'Новые материалы появятся здесь.' : (F90.hasQuery()?'Попробуйте другое имя или название клуба.':cat==='Мои клубы'&&!F90.hasClubs()?'Выберите команды, чтобы собрать свою ленту.':cat==='Главное'?'В этой подборке пока нет материалов. Откройте все новости.':tournament!=='Все'?'Свежих новостей пока нет. Таблица, календарь и результаты доступны в меню турнира выше.':readerMode==='all'?'Новые публикации появятся здесь. В меню режима чтения можно выбрать «Вчера» или «Все дни».':'Подходящих материалов пока нет. Посмотрите другие новости.'))) + '</p>' +
-      '<div class="end__actions">'+(cat === 'Мои клубы' ? '<button class="more" type="button" data-clubs>Выбрать клубы</button>' : (list.length?'<button class="more" type="button" data-top>Наверх</button>':'<button class="more" type="button" data-reset-feed>Все новости</button>')) +
+      '<p>' + (DEMO ? 'Клубы, игроки и счета в этой ленте вымышлены. Это демо-версия сайта.' : (list.length ? 'Новые материалы появятся здесь.' : (F90.hasQuery()?(!widen.hidden?'В этой подборке совпадений нет. Уберите фильтр или проверьте всю ленту.':'Попробуйте другое имя или название клуба.'):cat==='Мои клубы'&&!F90.hasClubs()?'Выберите команды, чтобы собрать свою ленту.':cat==='Главное'?'В этой подборке пока нет материалов. Откройте все новости.':tournament!=='Все'?'Свежих новостей пока нет. Таблица, календарь и результаты доступны в меню турнира выше.':readerMode==='all'?'Новые публикации появятся здесь. В меню режима чтения можно выбрать «Вчера» или «Все дни».':'Подходящих материалов пока нет. Посмотрите другие новости.'))) + '</p>' +
+      '<div class="end__actions">'+(!list.length&&!widen.hidden?'<button class="more" type="button" data-widen-search>Искать во всей ленте</button>':'')+(cat === 'Мои клубы' ? '<button class="more" type="button" data-clubs>Выбрать клубы</button>' : (list.length?'<button class="more" type="button" data-top>Наверх</button>':'<button class="more" type="button" data-reset-feed>Все новости</button>')) +
       '<a class="end__archive" href="news/">Открыть полный архив →</a></div></div><nav class="end__links" aria-label="Информация о сайте"><a class="credit-link" href="about.html">О проекте</a><a class="credit-link" href="contacts.html">Контакты</a><a class="credit-link" href="storage.html">Cookies и настройки</a></nav></section>';
     feed.innerHTML = html;
     feed.scrollTop = 0;
@@ -578,7 +587,21 @@
     F90.restoreSearch(feedReturn.query);document.getElementById('reader-mode').value=readerMode;tournamentEl.value=tournament;document.getElementById('clubs-button').hidden=cat!=='Мои клубы';syncView();lgSync();
   }
   tournamentEl.addEventListener('change',function(){tournament=this.value;lgSync();render();});
-  feed.addEventListener('click',function(e){if(e.target.closest('[data-reset-feed]')){cat='Все';readerMode='all';document.getElementById('reader-mode').value='all';tournament='Все';tournamentEl.value='Все';document.getElementById('clubs-button').hidden=true;document.getElementById('search-clear').click();buildChips();lgSync();render();}});
+  function widenSearch(){
+    F90.commitSearch();cat='Все';readerMode='archive';tournament='Все';
+    document.getElementById('reader-mode').value=readerMode;tournamentEl.value=tournament;document.getElementById('clubs-button').hidden=true;buildChips();lgSync();render();
+    if(toolsDialog.open)toolsDialog.close();
+  }
+  document.getElementById('search-widen').addEventListener('click',widenSearch);
+  feed.addEventListener('click',function(e){if(e.target.closest('[data-widen-search]'))widenSearch();});
+  document.getElementById('feed-context').addEventListener('click',function(e){
+    var button=e.target.closest('[data-clear-filter]');if(!button)return;
+    if(button.dataset.clearFilter==='query')F90.restoreSearch('');
+    if(button.dataset.clearFilter==='tournament'){tournament='Все';tournamentEl.value=tournament;lgSync();}
+    if(button.dataset.clearFilter==='period'){readerMode='archive';document.getElementById('reader-mode').value=readerMode;}
+    render();toolsButton.focus({preventScroll:true});
+  });
+  feed.addEventListener('click',function(e){if(e.target.closest('[data-reset-feed]')){cat='Все';readerMode=mobileMedia.matches?'archive':'all';document.getElementById('reader-mode').value=readerMode;tournament='Все';tournamentEl.value='Все';document.getElementById('clubs-button').hidden=true;document.getElementById('search-clear').click();buildChips();lgSync();render();}});
   buildChips();
   document.getElementById('reader-mode').addEventListener('change',function(){readerMode=this.value;if(window.F90Analytics)window.F90Analytics.event(readerMode==='digest'?'digest_open':'reader_mode',{mode:readerMode});render();});
   document.getElementById('mobile-tools-reset').addEventListener('click',function(){

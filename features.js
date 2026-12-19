@@ -3,7 +3,7 @@
   var clubs = window.CLUBS || [], prefs;
   function readPrefs(){try{prefs=JSON.parse(localStorage.getItem('f90-preferences')||'{}');}catch(_){prefs={};}if(!prefs||typeof prefs!=='object'||Array.isArray(prefs))prefs={};if(!Array.isArray(prefs.clubs))prefs.clubs=[];}
   readPrefs();
-  var query = '', searchTimer;
+  var query = '', searchTimer, composing=false;
   var esc = function (s) { return String(s || '').replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); };
   function norm(s) { return String(s || '').toLowerCase().replace(/ё/g,'е').replace(/[«»"“”]/g,'').replace(/\s+/g,' ').trim(); }
   function clubMatch(a,c) { return F90ClubMatching.matches(a,c); }
@@ -72,13 +72,18 @@
   window.addEventListener('storage',function(e){if(e.key==='f90-preferences'||e.key===null)reloadPrefs();});window.addEventListener('pageshow',function(e){if(e.persisted)reloadPrefs();});
   dialog.addEventListener('click',function(e){if(e.target===dialog)dialog.close();});
   var searchBox=document.getElementById('feed-search'), input=document.getElementById('search-input');
-  function restoreSearch(value){clearTimeout(searchTimer);query=typeof value==='string'?value.slice(0,4096):'';input.value=query;if(query){searchBox.hidden=false;document.getElementById('search-button').setAttribute('aria-expanded','true');}}
+  function restoreSearch(value){clearTimeout(searchTimer);query=typeof value==='string'?value.slice(0,4096).trim():'';input.value=query;if(query){searchBox.hidden=false;document.getElementById('search-button').setAttribute('aria-expanded','true');}}
+  function commitSearch(){clearTimeout(searchTimer);var next=input.value.slice(0,4096).trim();if(next!==query){query=next;changed();}}
+  function scheduleSearch(){clearTimeout(searchTimer);if(!composing)searchTimer=setTimeout(commitSearch,150);}
   document.getElementById('search-button').addEventListener('click',function(){searchBox.hidden=!searchBox.hidden;this.setAttribute('aria-expanded',!searchBox.hidden);if(!searchBox.hidden)input.focus();});
-  input.addEventListener('input',function(){clearTimeout(searchTimer);searchTimer=setTimeout(function(){query=input.value;changed();},150);});
+  input.addEventListener('compositionstart',function(){composing=true;clearTimeout(searchTimer);});
+  input.addEventListener('compositionend',function(){composing=false;scheduleSearch();});
+  input.addEventListener('input',scheduleSearch);
+  input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!composing&&!e.isComposing){e.preventDefault();commitSearch();input.blur();window.dispatchEvent(new Event('submit-feed-search'));}});
   document.getElementById('search-clear').addEventListener('click',function(){clearTimeout(searchTimer);input.value='';query='';changed();input.focus();});
   document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(document.documentElement.classList.contains('is-mobile'))window.dispatchEvent(new Event('open-feed-tools'));else searchBox.hidden=false;input.focus();}if(e.key==='Escape'&&!document.querySelector('dialog[open]')){searchBox.hidden=true;input.value='';query='';changed();}});
   function online(){document.getElementById('offline-indicator').hidden=navigator.onLine;}
   window.addEventListener('online',online);window.addEventListener('offline',online);online();
   if('serviceWorker' in navigator) window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});});
-  window.F90={clubLinks:function(a){return articleClubs(a).filter(function(c){return c.rubric==='Россия';}).map(function(c){return '<a href="teams/'+esc(c.id)+'.html">'+esc(c.name)+'</a>';}).join('');},isVideo:function(a){return ['video','telegram'].indexOf(a.type)>=0;},selected:selected,followedClubs:function(){return clubs.filter(function(c){return prefs.clubs.indexOf(c.id)>=0;});},matches:matches,art:art,time:time,mark:mark,openClubs:openClubs,clubMatch:clubMatch,hasClubs:function(){return prefs.clubs.length>0;},hasQuery:function(){return !!query;},restoreSearch:restoreSearch};
+  window.F90={clubLinks:function(a){return articleClubs(a).filter(function(c){return c.rubric==='Россия';}).map(function(c){return '<a href="teams/'+esc(c.id)+'.html">'+esc(c.name)+'</a>';}).join('');},isVideo:function(a){return ['video','telegram'].indexOf(a.type)>=0;},selected:selected,followedClubs:function(){return clubs.filter(function(c){return prefs.clubs.indexOf(c.id)>=0;});},matches:matches,art:art,time:time,mark:mark,openClubs:openClubs,clubMatch:clubMatch,hasClubs:function(){return prefs.clubs.length>0;},hasQuery:function(){return !!query;},searchQuery:function(){return query;},commitSearch:commitSearch,restoreSearch:restoreSearch};
 })();
