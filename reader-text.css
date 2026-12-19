@@ -1,0 +1,13 @@
+.reader-text-controls{display:flex;align-items:center;gap:6px;min-width:0;margin:10px 0 14px;font:12px/1.4 Inter,system-ui,sans-serif;color:inherit}
+.reader-text-label{margin-right:auto}.reader-text-controls button{display:grid;place-items:center;flex:none;width:44px;min-height:44px;padding:6px;border:1px solid currentColor;border-radius:7px;background:transparent;color:inherit;font:600 16px/1 Inter,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.reader-text-controls button:disabled{opacity:.35;cursor:default}.reader-text-controls button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.reader-text-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.reader-text-notice{grid-column:1/-1;margin:8px 0 12px;font:12px/1.5 Inter,system-ui,sans-serif;color:inherit}.reader-text-notice[hidden]{display:none}
+.sheet .reader-text-controls{grid-column:1/-1;grid-row:2;margin:8px 0 0;color:#24311e}.sheet .reader-text-label{margin-right:auto}
+.is-mobile .sheet .sheet__head{grid-template-columns:minmax(0,1fr) auto 44px;gap:8px}.is-mobile .sheet .sheet__close{grid-column:3}.is-mobile .sheet .reader-text-controls{grid-column:2;grid-row:1;margin:0;gap:4px}.is-mobile .sheet .reader-text-label{display:none}
+.sheet[data-reader-size]{overflow-anchor:none}.sheet[data-reader-size] .sheet__inner{overflow-anchor:none}
+.sheet[data-reader-size="1"] .sheet__lede,.sheet[data-reader-size="1"] .sheet__body p{font-size:20px;line-height:1.7}
+.sheet[data-reader-size="2"] .sheet__lede,.sheet[data-reader-size="2"] .sheet__body p{font-size:23px;line-height:1.75}
+.article-page main>article[data-reader-size]{overflow-anchor:none}.article-page:has([data-reader-size]){overflow-anchor:none}
+.article-page main>article[data-reader-size="1"]>p:not(.meta):not(.source):not(.reader-text-notice){font-size:20px;line-height:1.7}
+.article-page main>article[data-reader-size="2"]>p:not(.meta):not(.source):not(.reader-text-notice){font-size:23px;line-height:1.75}
