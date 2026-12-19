@@ -3,7 +3,7 @@ import fs from 'node:fs';import os from 'node:os';import path from 'node:path';i
 import vm from 'node:vm';
 import {publicFiles} from '../auto/publish-public.mjs';
 const exec=promisify(execFile),project=fileURLToPath(new URL('../',import.meta.url));
-test('A full bot run queues a sensitive story and video, skips filler and never publishes either draft',async()=>{
+for(const reviewVideos of [true,false])test(reviewVideos?'A full bot run queues a sensitive story and video when video review is enabled':'A full bot run publishes a checked video automatically while sensitive news still require review',async()=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'f90-editorial-run-'));
  try{
   fs.mkdirSync(path.join(root,'auto'));
@@ -15,7 +15,7 @@ test('A full bot run queues a sensitive story and video, skips filler and never 
   Object.assign(existing[1],{rubric:'Россия',title:'Transfermarkt: стоимость состава Ростова выросла'});
   fs.writeFileSync(path.join(root,'articles.js'),'window.SITE={demo:false};window.ARTICLES='+JSON.stringify(existing)+';');
   fs.writeFileSync(path.join(root,'auto/seen.json'),'[]');fs.writeFileSync(path.join(root,'auto/editorial-queue.json'),'[]');
-  fs.writeFileSync(path.join(root,'auto/config.json'),JSON.stringify({enabled:true,model:'synthetic-test',maxPerRun:2,maxPerHour:3,maxAgeHours:6,maxAttempts:8,keepCards:120,sources:[{name:'Спорт-Экспресс',url:'https://www.sport-express.ru/services/materials/news/se/'}],exclude:[],photos:{enabled:false},rubrics:{enabled:['Россия']},research:{enabled:false},editorial:{enabled:true,maxCandidates:24,minScore:60,reviewSensitive:true,reviewVideos:true,maxDraftsPerRun:3,valuationCoverage:{enabled:true,windowHours:6,maxPerRubric:1}},telegram:{enabled:true,maxPerRun:1,maxPerDay:1,maxAgeHours:72,maxAttempts:8,channels:[{name:'Test',user:'test_channel'}]}}));
+  fs.writeFileSync(path.join(root,'auto/config.json'),JSON.stringify({enabled:true,model:'synthetic-test',maxPerRun:2,maxPerHour:3,maxAgeHours:6,maxAttempts:8,keepCards:120,sources:[{name:'Спорт-Экспресс',url:'https://www.sport-express.ru/services/materials/news/se/'}],exclude:[],photos:{enabled:false},rubrics:{enabled:['Россия']},research:{enabled:false},editorial:{enabled:true,maxCandidates:24,minScore:60,reviewSensitive:true,reviewVideos,maxDraftsPerRun:3,valuationCoverage:{enabled:true,windowHours:6,maxPerRubric:1}},telegram:{enabled:true,maxPerRun:1,maxPerDay:1,maxAgeHours:72,maxAttempts:8,channels:[{name:'Test',user:'test_channel'}]}}));
   fs.writeFileSync(path.join(root,'mock.mjs'),`
    import os from 'node:os';os.homedir=()=>process.cwd();
    const now=new Date().toISOString();
@@ -44,9 +44,17 @@ test('A full bot run queues a sensitive story and video, skips filler and never 
   assert.match(result.stdout,/отложено: Кисляк/);assert.match(result.stdout,/отложено: Вендел/);
   const selection=JSON.parse(result.stdout.split('\n').find(line=>line.startsWith('[auto] отбор: ')).slice('[auto] отбор: '.length));assert.equal(selection.filter(row=>row.action==='defer').length,2);
   const seen=JSON.parse(fs.readFileSync(path.join(root,'auto/seen.json')));assert.ok(!seen.includes('source-4'));assert.ok(!seen.includes('source-5'));
-  const queue=JSON.parse(fs.readFileSync(path.join(root,'auto/editorial-queue.json')));assert.equal(queue.length,3);assert.ok(queue.some(q=>q.kind==='video'&&q.draft.clip));assert.ok(queue.some(q=>q.kind==='news'&&q.draft.lede===''));assert.ok(queue.some(q=>q.draft.title.includes('Бруннер')&&q.draft.lede.includes('2030')));
-  const published=fs.readFileSync(path.join(root,'articles.js'),'utf8');assert.ok(!published.includes('Тренер Зенита рассказал'));assert.ok(!published.includes('test_channel/123'));assert.equal((published.match(/"origin": "auto"/g)||[]).length,3);assert.match(published,/продлил контракт/);assert.ok(!published.includes('2030'));
+  const queue=JSON.parse(fs.readFileSync(path.join(root,'auto/editorial-queue.json')));assert.equal(queue.length,reviewVideos?3:2);assert.equal(queue.some(q=>q.kind==='video'&&q.draft.clip),reviewVideos);assert.ok(queue.some(q=>q.kind==='news'&&q.draft.lede===''));assert.ok(queue.some(q=>q.draft.title.includes('Бруннер')&&q.draft.lede.includes('2030')));
+  const published=fs.readFileSync(path.join(root,'articles.js'),'utf8');assert.ok(!published.includes('Тренер Зенита рассказал'));assert.equal(published.includes('test_channel/123'),!reviewVideos);assert.equal((published.match(/"origin": "auto"/g)||[]).length,reviewVideos?3:4);assert.match(published,/продлил контракт/);assert.ok(!published.includes('2030'));
   const context={window:{}};vm.runInNewContext(published,context);assert.ok(context.window.ARTICLES.every(a=>a.competitionId));assert.ok(context.window.ARTICLES.some(a=>a.competitionId==='rpl'));
+  if(reviewVideos){
   const queuedVideo=queue.find(q=>q.kind==='video').draft,clip=queuedVideo.clip;assert.equal(queuedVideo.mediaPending,true);assert.ok(fs.existsSync(path.join(root,'.editorial-media',clip)));assert.ok(!fs.existsSync(path.join(root,clip)));assert.ok(!publicFiles(root).includes(clip));
+  }else{
+   const video=context.window.ARTICLES.find(a=>a.type==='telegram');assert.ok(video);assert.equal(video.mediaPending,undefined);assert.ok(fs.existsSync(path.join(root,video.clip)));assert.ok(publicFiles(root).includes(video.clip));assert.equal(queue.filter(q=>q.kind==='video').length,0);
+   const config=JSON.parse(fs.readFileSync(path.join(root,'auto/config.json')));assert.equal(config.telegram.maxPerDay,1);
+   const mockFile=path.join(root,'mock.mjs');fs.writeFileSync(mockFile,fs.readFileSync(mockFile,'utf8').replaceAll('test_channel/123','test_channel/124'));
+   const second=await exec(process.execPath,['--import','./mock.mjs','auto/run.mjs'],{cwd:root,env:{...process.env,AI_PROVIDER:'anthropic',ANTHROPIC_API_KEY:'synthetic-test-only',AUTO_MOCK:''},timeout:15000});assert.match(second.stdout,/лимит видео за день по Москве достигнут/);
+   const next={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'articles.js'),'utf8'),next);assert.equal(next.window.ARTICLES.filter(a=>a.type==='telegram').length,1);
+  }
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
