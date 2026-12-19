@@ -5,6 +5,108 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "au2s1hc-159s",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Англия",
+    "league": "АПЛ",
+    "title": "Манчестер Юнайтед интересуется защитником Интера Джоном Стоунзом",
+    "lede": "Манчестер Юнайтед рассматривает возможность подписания центрального защитника Интера Джона Стоунза.",
+    "read": 1,
+    "body": [
+      "По информации Football Insider, Манчестер Юнайтед интересуется защитником Интера Джоном Стоунзом."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6746446-myu-mozhet-podpisat-shestikratnogo-chempiona-apl-v-sostave-siti-football-insider.html"
+    },
+    "added": "2026-12-19T07:13:44.142Z",
+    "sourcePublished": "2026-12-19T07:08:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«МЮ» может подписать шестикратного чемпиона АПЛ в составе «Сити» — Football Insider",
+      "text": "«Манчестер Юнайтед» рассматривает вариант с подписанием центрального защитника «Интера» Джона Стоунза.",
+      "cats": [
+        "Футбол",
+        "Англия",
+        "Италия",
+        "Трансферы",
+        "ФК Манчестер Юнайтед",
+        "ФК Манчестер Сити",
+        "ФК Интер",
+        "Джон Стоунз",
+        "news",
+        "breaking"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6746446-myu-mozhet-podpisat-shestikratnogo-chempiona-apl-v-sostave-siti-football-insider.html",
+      "checkedAt": "2026-12-19T07:13:40.982Z",
+      "hash": "0677d7506226459657ec2bc7a8acbb025dbeed1290452db5fe3f2ab45a09ef0c"
+    }
+  },
+  {
+    "id": "au22vm8-emvr",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "«Манчестер Юнайтед» планирует приобрести пять игроков",
+    "lede": "«Манчестер Юнайтед» намерен подписать пять футболистов в зимнее трансферное окно по просьбе главного тренера Маурисио Почеттино.",
+    "read": 1,
+    "body": [
+      "Главный тренер «Манчестер Юнайтед» Маурисио Почеттино попросил руководство клуба приобрести пять новых игроков в зимнее трансферное окно."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6746434-manchester-yunajted-nameren-priobresti-pyat-igrokov-za-eur-200-mln-the-touchline.html"
+    },
+    "added": "2026-12-19T07:13:51.707Z",
+    "sourcePublished": "2026-12-19T06:48:26.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Манчестер Юнайтед» намерен приобрести пять игроков за € 200 млн — The Touchline",
+      "text": "«Манчестер Юнайтед» намерен побороться за подписание пяти футболистов в зимнее трансферное окно по просьбе главного тренера команды Маурисио Почеттино.",
+      "cats": [
+        "Футбол",
+        "Англия",
+        "ФК Манчестер Юнайтед",
+        "Маурисио Почеттино",
+        "Ришарлисон де Андраде",
+        "Фоларин Балогун",
+        "Жан-Филипп Матета",
+        "Мохамед Симакан",
+        "news",
+        "breaking"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6746434-manchester-yunajted-nameren-priobresti-pyat-igrokov-za-eur-200-mln-the-touchline.html",
+      "checkedAt": "2026-12-19T07:13:44.180Z",
+      "hash": "2a7bdfb75f9bfa195ebf7a4c8d3167c22dcee5659a92109dc0ae47e33bd5ddfa"
+    }
+  },
+  {
     "id": "au1sdj4-jr9n",
     "type": "news",
     "cat": "Новости",
@@ -5425,74 +5527,5 @@ window.ARTICLES = [
     },
     "competitionId": "laliga",
     "competitionBasis": "rubric"
-  },
-  {
-    "id": "ap713f4-ikhu",
-    "type": "news",
-    "cat": "Новости",
-    "rubric": "Россия",
-    "league": "Россия",
-    "title": "«Коринтианс» выиграл суд у Юри Алберто",
-    "lede": "Суд удовлетворил апелляцию «Коринтианса» в деле с нападающим Юри Алберто.",
-    "read": 1,
-    "body": [
-      "Нападающий хотел расторгнуть контракт с клубом в одностороннем порядке и взыскать с работодателя € 25 млн в качестве компенсации за оставшийся до лета 2030 года срок контракта.",
-      "Теперь пункт о 50% «Зенита» остаётся в силе."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6741956-korintians-vyigral-sud-u-alberto-punkt-o-50-zenita-ostayotsya-v-sile-kasagrande.html"
-    },
-    "added": "2026-12-16T01:11:11.119Z",
-    "sourcePublished": "2026-12-15T21:08:10.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "«Коринтианс» выиграл суд у Алберто, пункт о 50% «Зенита» остаётся в силе — Касагранде",
-      "text": "Суд удовлетворил апелляцию «Коринтианса» в деле с нападающим Юри Алберто, который хотел расторгнуть контракт с клубом в одностороннем порядке и взыскать с работодателя € 25 млн в качестве компенсации за оставшийся до лета 2030 года срок контракта.",
-      "cats": [
-        "Футбол",
-        "РПЛ",
-        "Германия",
-        "Южная Америка",
-        "ФК Зенит",
-        "Трансферы",
-        "ФК Бавария",
-        "ФК Коринтианс",
-        "Юри Алберто",
-        "news",
-        "breaking"
-      ]
-    },
-    "competitionId": "rpl",
-    "competitionBasis": "source"
-  },
-  {
-    "id": "ap37a00-azy4",
-    "type": "news",
-    "cat": "Новости",
-    "rubric": "Россия",
-    "league": "РПЛ",
-    "title": "«Интернасьонал» не может выкупить Вильягру у ЦСКА",
-    "lede": "Бразильский клуб испытывает финансовые трудности и не может выкупить полузащитника Родриго Вильягру у ЦСКА.",
-    "read": 1,
-    "body": [
-      "По информации источника, «Интернасьонал» не располагает средствами для обязательного выкупа игрока у московского клуба."
-    ],
-    "src": {
-      "name": "Спорт-Экспресс",
-      "url": "https://www.sport-express.ru/football/rfpl/news/istochnik-u-internasonala-net-sredstv-dlya-obyazatelnogo-vykupa-vilyagry-u-cska-2486680/"
-    },
-    "added": "2026-12-16T01:11:19.914Z",
-    "sourcePublished": "2026-12-15T19:21:00.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "Источник: у «Интернасьонала» нет средств для обязательного выкупа Вильягры у ЦСКА",
-      "text": "Бразильский «Интернасьонал» испытывает финансовые трудности и не располагает средствами для выкупа полузащитника ЦСКА Родриго Вильягры.",
-      "cats": [
-        "Футбол - РПЛ"
-      ]
-    },
-    "competitionId": "rpl",
-    "competitionBasis": "explicit"
   }
 ];

@@ -1,5 +1,107 @@
 [
   {
+    "id": "au22vm8-emvr",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "«Манчестер Юнайтед» планирует приобрести пять игроков",
+    "lede": "«Манчестер Юнайтед» намерен подписать пять футболистов в зимнее трансферное окно по просьбе главного тренера Маурисио Почеттино.",
+    "read": 1,
+    "body": [
+      "Главный тренер «Манчестер Юнайтед» Маурисио Почеттино попросил руководство клуба приобрести пять новых игроков в зимнее трансферное окно."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6746434-manchester-yunajted-nameren-priobresti-pyat-igrokov-za-eur-200-mln-the-touchline.html"
+    },
+    "added": "2026-12-19T07:13:51.707Z",
+    "sourcePublished": "2026-12-19T06:48:26.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Манчестер Юнайтед» намерен приобрести пять игроков за € 200 млн — The Touchline",
+      "text": "«Манчестер Юнайтед» намерен побороться за подписание пяти футболистов в зимнее трансферное окно по просьбе главного тренера команды Маурисио Почеттино.",
+      "cats": [
+        "Футбол",
+        "Англия",
+        "ФК Манчестер Юнайтед",
+        "Маурисио Почеттино",
+        "Ришарлисон де Андраде",
+        "Фоларин Балогун",
+        "Жан-Филипп Матета",
+        "Мохамед Симакан",
+        "news",
+        "breaking"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6746434-manchester-yunajted-nameren-priobresti-pyat-igrokov-za-eur-200-mln-the-touchline.html",
+      "checkedAt": "2026-12-19T07:13:44.180Z",
+      "hash": "2a7bdfb75f9bfa195ebf7a4c8d3167c22dcee5659a92109dc0ae47e33bd5ddfa"
+    }
+  },
+  {
+    "id": "au2s1hc-159s",
+    "type": "news",
+    "cat": "Слух",
+    "rubric": "Англия",
+    "league": "АПЛ",
+    "title": "Манчестер Юнайтед интересуется защитником Интера Джоном Стоунзом",
+    "lede": "Манчестер Юнайтед рассматривает возможность подписания центрального защитника Интера Джона Стоунза.",
+    "read": 1,
+    "body": [
+      "По информации Football Insider, Манчестер Юнайтед интересуется защитником Интера Джоном Стоунзом."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6746446-myu-mozhet-podpisat-shestikratnogo-chempiona-apl-v-sostave-siti-football-insider.html"
+    },
+    "added": "2026-12-19T07:13:44.142Z",
+    "sourcePublished": "2026-12-19T07:08:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 3,
+      "score": 100
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«МЮ» может подписать шестикратного чемпиона АПЛ в составе «Сити» — Football Insider",
+      "text": "«Манчестер Юнайтед» рассматривает вариант с подписанием центрального защитника «Интера» Джона Стоунза.",
+      "cats": [
+        "Футбол",
+        "Англия",
+        "Италия",
+        "Трансферы",
+        "ФК Манчестер Юнайтед",
+        "ФК Манчестер Сити",
+        "ФК Интер",
+        "Джон Стоунз",
+        "news",
+        "breaking"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6746446-myu-mozhet-podpisat-shestikratnogo-chempiona-apl-v-sostave-siti-football-insider.html",
+      "checkedAt": "2026-12-19T07:13:40.982Z",
+      "hash": "0677d7506226459657ec2bc7a8acbb025dbeed1290452db5fe3f2ab45a09ef0c"
+    }
+  },
+  {
     "id": "au1sdj4-jr9n",
     "type": "news",
     "cat": "Новости",
