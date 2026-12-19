@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="assets/brand/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=35">
+<link rel="stylesheet" href="styles.css?v=36">
 <link rel="stylesheet" href="reader-text.css?v=1">
 <script src="migration.js"></script><link rel="stylesheet" href="analytics.css?v=2"><script src="analytics.js?v=2" defer></script></head>
 <body>
@@ -31,6 +31,7 @@
     <details class="site-menu"><summary>Меню</summary><nav class="site-menu__nav" aria-label="Разделы сайта"><div class="site-menu__group"><p>Читать</p><button id="saved-button" type="button" aria-haspopup="dialog" aria-controls="saved-dialog">Сохранённое</button><a href="news/">Архив новостей</a><a href="sections/">Рубрики</a><a href="digest/">90 секунд</a><a href="teams/">Клубы РПЛ</a><a href="insights/">РПЛ в цифрах</a><a href="guides/">Справочник</a></div><div class="site-menu__group"><p>О сайте</p><a href="about.html">О проекте</a><a href="contacts.html">Контакты</a><a href="storage.html">Cookies и настройки</a><a href="advertising.html">Рекламодателям</a></div></nav></details>
     <span class="demo" id="demo" title="Все клубы, игроки и счета в ленте вымышлены" hidden>ДЕМО</span>
   </div>
+  <div class="connection-status" id="connection-status" hidden><p id="connection-message" role="status" aria-live="polite"></p><button id="connection-retry" type="button" hidden>Обновить</button></div>
   <div class="feed-tools"><label class="tournament-filter" for="tournament-filter"><span class="sr-only">Фильтр по турниру</span><select id="tournament-filter"><option value="Все">Все турниры</option></select></label><button id="clubs-button" type="button" hidden>Выбрать клубы</button><button id="search-button" type="button" aria-controls="feed-search" aria-expanded="false">Поиск</button><span id="offline-indicator" hidden>Без сети</span></div>
   <div id="feed-search" class="feed-search" hidden><label class="sr-only" for="search-input">Поиск по новостям</label><input id="search-input" type="search" placeholder="Клуб, игрок, турнир…" autocomplete="off" enterkeyhint="search" maxlength="4096" aria-describedby="search-scope"><button id="search-clear" type="button" aria-label="Очистить поиск">×</button><span id="search-count" role="status" aria-live="polite"></span></div>
   <div class="reader-tools"><button class="mobile-tools-button" id="mobile-tools-button" type="button" aria-controls="mobile-tools" aria-haspopup="dialog" aria-expanded="false">Поиск и фильтры<span id="active-filter-count" hidden></span></button><div class="feed-view" role="group" aria-label="Вид ленты"><button type="button" data-feed-view="list" aria-pressed="false">Лента</button><button type="button" data-feed-view="cards" aria-pressed="false">Карточки</button></div></div>
@@ -119,7 +120,7 @@
 <script src="highlights.js"></script>
 <script src="editor-tools.js"></script>
 <script src="site-counter.js"></script>
-<script src="features.js?v=33"></script>
+<script src="features.js?v=36"></script>
 <script src="league-badges.js"></script>
 <script src="app.js?v=35"></script>
 <script src="sheet-swipe.js?v=22"></script>

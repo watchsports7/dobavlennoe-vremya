@@ -82,8 +82,24 @@
   input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!composing&&!e.isComposing){e.preventDefault();commitSearch();input.blur();window.dispatchEvent(new Event('submit-feed-search'));}});
   document.getElementById('search-clear').addEventListener('click',function(){clearTimeout(searchTimer);input.value='';query='';changed();input.focus();});
   document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(document.documentElement.classList.contains('is-mobile'))window.dispatchEvent(new Event('open-feed-tools'));else searchBox.hidden=false;input.focus();}if(e.key==='Escape'&&!document.querySelector('dialog[open]')){searchBox.hidden=true;input.value='';query='';changed();}});
-  function online(){document.getElementById('offline-indicator').hidden=navigator.onLine;}
-  window.addEventListener('online',online);window.addEventListener('offline',online);online();
+  var connection=document.getElementById('connection-status');
+  if(connection){
+    var connectionMessage=document.getElementById('connection-message'),retry=document.getElementById('connection-retry'),savedFeed=false,disconnected=navigator.onLine===false,reconnected=false;
+    function connectionState(){
+      var offline=navigator.onLine===false;if(offline)disconnected=true;else if(disconnected)reconnected=true;
+      connection.hidden=!offline&&!savedFeed&&!reconnected;
+      connectionMessage.textContent=offline?'Нет связи. Можно читать уже загруженные новости.':savedFeed?'Показана сохранённая лента.':reconnected?'Связь появилась. Можно обновить новости.':'';
+      retry.hidden=offline;
+    }
+    retry.addEventListener('click',function(){if(navigator.onLine===false){connectionState();return;}retry.disabled=true;connectionMessage.textContent='Обновляем новости…';location.reload();});
+    window.addEventListener('online',connectionState);window.addEventListener('offline',connectionState);window.addEventListener('pageshow',connectionState);
+    if('serviceWorker' in navigator){
+      function requestFeedState(){var worker=navigator.serviceWorker.controller;if(worker)worker.postMessage({type:'f90-feed-status-request'});}
+      navigator.serviceWorker.addEventListener('message',function(e){if(e.source===navigator.serviceWorker.controller&&e.data&&e.data.type==='f90-feed-status'&&['saved','network'].indexOf(e.data.state)>=0){savedFeed=e.data.state==='saved';connectionState();}});
+      navigator.serviceWorker.addEventListener('controllerchange',requestFeedState);window.addEventListener('pageshow',requestFeedState);requestFeedState();
+    }
+    connectionState();
+  }
   if('serviceWorker' in navigator) window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});});
   window.F90={clubLinks:function(a){return articleClubs(a).filter(function(c){return c.rubric==='Россия';}).map(function(c){return '<a href="teams/'+esc(c.id)+'.html">'+esc(c.name)+'</a>';}).join('');},isVideo:function(a){return ['video','telegram'].indexOf(a.type)>=0;},selected:selected,followedClubs:function(){return clubs.filter(function(c){return prefs.clubs.indexOf(c.id)>=0;});},matches:matches,art:art,time:time,mark:mark,openClubs:openClubs,clubMatch:clubMatch,hasClubs:function(){return prefs.clubs.length>0;},hasQuery:function(){return !!query;},searchQuery:function(){return query;},commitSearch:commitSearch,restoreSearch:restoreSearch};
 })();
