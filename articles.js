@@ -5,6 +5,70 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "au1sdj4-jr9n",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Испания",
+    "league": "Испания",
+    "title": "17-й тур Ла Лиги стартует 19 декабря",
+    "lede": "Матчи 17-го тура чемпионата Испании по футболу сезона-2026/27 пройдут с 19 по 21 декабря.",
+    "read": 1,
+    "body": [
+      "Центральными встречами станут игры «Барселоны» с «Реал Сосьедад» и «Депортиво» с мадридским «Реалом»."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6746426-raspisanie-matchej-17-go-tura-chempionata-ispanii-po-futbolu-2026-2027.html"
+    },
+    "added": "2026-12-19T06:41:44.815Z",
+    "sourcePublished": "2026-12-19T06:40:16.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Расписание матчей 17-го тура чемпионата Испании по футболу – 2026/2027",
+      "text": "Сегодня, 19 декабря, стартует 17-й тур испанской Ла Лиги сезона-2026/2027.",
+      "cats": [
+        "Футбол",
+        "Испания",
+        "ФК Реал Мадрид",
+        "ФК Барселона",
+        "ФК Атлетико Мадрид",
+        "ФК Севилья",
+        "ФК Валенсия",
+        "ФК Вильярреал",
+        "ФК Реал Сосьедад",
+        "ФК Атлетик Бильбао",
+        "ФК Бетис",
+        "ФК Сельта",
+        "ФК Эспаньол",
+        "ФК Хетафе",
+        "ФК Малага",
+        "ФК Райо Вальекано",
+        "ФК Осасуна",
+        "Леванте",
+        "ФК Алавес",
+        "Депортиво",
+        "ФК Эльче",
+        "Расинг Сантандер",
+        "news"
+      ]
+    },
+    "competitionId": "laliga",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6746426-raspisanie-matchej-17-go-tura-chempionata-ispanii-po-futbolu-2026-2027.html",
+      "checkedAt": "2026-12-19T06:41:30.581Z",
+      "hash": "4df996c7e98124d5b082e9669042eab10a97f7ed58d884722324c6b51cfb060a"
+    }
+  },
+  {
     "id": "atyyadk-hys1",
     "type": "news",
     "cat": "Новости",
@@ -4521,7 +4585,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-19T05:41:44.354Z",
+    "videoCheckedAt": "2026-12-19T06:41:44.852Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,
@@ -5430,41 +5494,5 @@ window.ARTICLES = [
     },
     "competitionId": "rpl",
     "competitionBasis": "explicit"
-  },
-  {
-    "id": "apdi9pk-tg3x",
-    "type": "news",
-    "cat": "Трансфер",
-    "rubric": "Англия",
-    "league": "Англия",
-    "title": "Три английских клуба интересуются Куансой",
-    "lede": "Защитник «Байера» Джарелл Куанса попал в сферу интересов трёх английских клубов.",
-    "read": 1,
-    "body": [
-      "Среди заинтересованных в Куансе клубов упоминаются «Челси» и «МЮ»."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6742060-chelsi-i-myu-hotyat-podpisat-kuansu-zimoj-sky-sport.html"
-    },
-    "added": "2026-12-16T00:11:30.176Z",
-    "sourcePublished": "2026-12-16T00:09:29.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "«Челси» и «МЮ» хотят подписать Куансу зимой — Sky Sport",
-      "text": "Защитник «Байера» Джарелл Куанса попал в сферу интересов сразу трёх английских клубов.",
-      "cats": [
-        "Футбол",
-        "Англия",
-        "Трансферы",
-        "ФК Манчестер Юнайтед",
-        "ФК Челси",
-        "ФК Ливерпуль",
-        "Джарелл Куанса",
-        "news"
-      ]
-    },
-    "competitionId": "epl",
-    "competitionBasis": "rubric"
   }
 ];
