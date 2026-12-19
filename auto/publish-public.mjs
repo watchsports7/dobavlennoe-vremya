@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {prepareIndexNow,notifyIndexNow} from './indexnow.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const TARGET='/var/www/football90';
-const ROOT_FILES=new Set(['analytics.js','analytics.css','login.html','login.js','page-route.js','article-url.js','article-links.js','editor-tools.js','site-counter.js','highlights.js','club-matching.js','contacts.html','storage.html','storage.js','sheet-swipe.js','robots.txt','migration.js','index.html','styles.css','news.css','app.js','league-badges.js','features.js','reading.js','reader-text.js','reader-text.css','related.js','video-media.js','reader.js','engagement.js','clubs.js','club-follow.js','articles.js','tables.js','sw.js','manifest.webmanifest','favicon.svg','credits.html','about.html','advertising.html','sitemap.xml']);
+const ROOT_FILES=new Set(['analytics.js','analytics.css','login.html','login.js','page-route.js','article-url.js','article-links.js','editor-tools.js','site-counter.js','highlights.js','club-matching.js','contacts.html','storage.html','storage.js','sheet-swipe.js','robots.txt','migration.js','index.html','styles.css','news.css','app.js','league-badges.js','features.js','reading.js','reader-text.js','reader-text.css','related.js','video-media.js','video-player.js','video-player.css','reader.js','engagement.js','clubs.js','club-follow.js','articles.js','tables.js','sw.js','manifest.webmanifest','favicon.svg','credits.html','about.html','advertising.html','sitemap.xml']);
 export function publicFiles(root){
  const files=[];
  const queueFile=path.join(root,'auto/editorial-queue.json');

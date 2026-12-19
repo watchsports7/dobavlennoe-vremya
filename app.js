@@ -113,7 +113,7 @@
       esc(a.alt) + '" decoding="async"' + (first ? ' fetchpriority="high"' : ' loading="lazy"') + '>';
   }
 
-  // видео: если в articles.js указан video.src, карточка играет ролик без звука по кругу
+  // Phones open the player explicitly; desktop cards can keep a muted preview.
   function mediaTag(a, first) {
     if (a.type === 'telegram' && !a.img && /^https:\/\//.test(a.poster || '')) {
       return '<img class="card__img video-poster" src="' + esc(a.poster) + '" alt="Кадр из видео" decoding="async"' + (first ? ' fetchpriority="high"' : ' loading="lazy"') + ' onerror="this.hidden=true;this.closest(\'.card\').classList.add(\'card--nophoto\')">';
@@ -121,12 +121,12 @@
     if (a.type === 'video' && a.video && a.video.src) {
       var f = a.img;
       return '<video class="card__img" src="' + esc(a.video.src) + '" poster="assets/img/' + f + (NO_FULL[f] ? '-960' : '') +
-        '.webp" muted loop playsinline preload="metadata" aria-label="' + esc(a.alt) + '" data-video></video>';
+        '.webp" muted loop playsinline preload="'+(mobileMedia.matches?'none':'metadata')+'" aria-label="' + esc(a.alt) + '" data-video></video>';
     }
     return imgTag(a, first);
   }
   function playBtn(a) {
-    if (a.type === 'telegram') return '<button class="play" type="button" data-open="' + esc(a.id) + '" aria-label="Открыть видео"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>';
+    if (a.type === 'telegram'||a.type==='video'&&mobileMedia.matches) return '<button class="play" type="button" data-open="' + esc(a.id) + '" aria-label="Открыть видео"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>';
     if (a.type !== 'video') return '';
     return '<button class="play" type="button" data-play aria-label="Включить видео">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>';
@@ -205,7 +205,7 @@
           feature(a) +
           '<h2><a class="card-title-link" href="'+esc(F90ArticleURL.path(a))+'" data-open="'+esc(a.id)+'">' + esc(a.title) + '</a></h2>' +
           '<p class="card__lede">' + esc(a.lede) + '</p>' +
-          '<button class="more" type="button" data-open="' + a.id + '">' + (a.type === 'telegram' ? 'Смотреть видео' : F90Reading.details(a).length ? 'Подробнее' : 'Коротко') + (a.type === 'telegram' ? '' : ' <small>' + F90Reading.time(a) + '</small>') + '</button>' +
+          '<button class="more" type="button" data-open="' + a.id + '">' + (F90.isVideo(a) ? 'Смотреть видео' : F90Reading.details(a).length ? 'Подробнее' : 'Коротко') + (F90.isVideo(a) ? '' : ' <small>' + F90Reading.time(a) + '</small>') + '</button>' +
         '</div>' +
         '<div class="rail">' +
           '<a class="editor-edit" href="admin/?edit='+encodeURIComponent(a.id)+'" target="_blank" rel="noopener" aria-label="Править новость"><b aria-hidden="true">✎</b><span>Править</span></a>' +
@@ -235,7 +235,7 @@
         var v = en.target;
         if(!v.isConnected)return;
         var card = v.closest('.card');
-        if(listView){if(!en.isIntersecting||en.intersectionRatio<.25){v.pause();card.classList.remove('is-playing');}return;}
+        if(mobileMedia.matches||document.hidden||document.querySelector('dialog[open]')){if(!en.isIntersecting||en.intersectionRatio<.25){v.pause();card.classList.remove('is-playing');}return;}
         if (en.isIntersecting && en.intersectionRatio > 0.6) {
           if (!v.dataset.paused && !reduce) v.play().then(function () { card.classList.add('is-playing'); }, function () {});
         } else { v.pause(); card.classList.remove('is-playing'); }
@@ -406,12 +406,14 @@
     if (!a) return;
     sheet.dataset.articleId=id;syncBookmark(id);document.getElementById('sheet-status').textContent='';
     document.getElementById('sheet-back').textContent=savedDialog.open?'К закладкам':'К ленте';
-    document.getElementById('sheet-meta').textContent = a.cat + (a.type==='telegram'?'':' · '+F90Reading.time(a)+' чтения');
+    document.getElementById('sheet-meta').textContent = a.cat + (F90.isVideo(a)?'':' · '+F90Reading.time(a)+' чтения');
     document.getElementById('sheet-title').textContent = a.title;
     var media = document.getElementById('sheet-media');
-    var videoSrc = F90Video.telegramSource(a);
+    if(window.F90Player){F90Player.pauseAll();F90Player.release(media);}
+    var videoSrc = a.type==='video'&&a.video?a.video.src:F90Video.telegramSource(a);
     var validVideo = !!videoSrc;
-    media.innerHTML = a.type === 'telegram' && validVideo ? '<video class="article-video" controls playsinline preload="metadata" src="' + esc(videoSrc) + '"' + (a.poster ? ' poster="' + esc(a.poster) + '"' : '') + ' aria-label="Видео к новости" onerror="this.nextElementSibling.hidden=false"></video><p class="video-error" hidden>Видео не загрузилось. Ссылка на источник — ниже.</p>' : (a.type === 'telegram' ? '<p class="video-error">Ролик пока недоступен. Ссылка на источник — ниже.</p>' : '');
+    media.innerHTML = ['telegram','video'].indexOf(a.type)>=0 && validVideo ? '<video class="article-video" data-news-video controls playsinline preload="none" src="' + esc(videoSrc) + '"' + (a.poster ? ' poster="' + esc(a.poster) + '"' : '') + ' aria-label="Видео к новости"></video>' : (a.type === 'telegram' ? '<p class="video-error">Ролик пока недоступен. Ссылка на источник — ниже.</p>' : '');
+    if(window.F90Player)F90Player.attach(media);
     media.hidden = !media.innerHTML;
     document.getElementById('sheet-lede').textContent = a.lede;
     document.getElementById('sheet-body').innerHTML = F90Reading.details(a).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
@@ -506,7 +508,7 @@
   document.getElementById('next').addEventListener('click', function () { go(1); });
   document.getElementById('sheet-close').addEventListener('click', function () { sheet.close(); });
   sheet.addEventListener('close', function () {
-    if(window.F90Analytics)window.F90Analytics.feed();var m=document.getElementById('sheet-media');m.querySelectorAll('video').forEach(function(v){v.pause();v.removeAttribute('src');v.load();});m.innerHTML='';
+    if(window.F90Analytics)window.F90Analytics.feed();var m=document.getElementById('sheet-media');if(window.F90Player)F90Player.release(m);else m.querySelectorAll('video').forEach(function(v){v.pause();v.removeAttribute('src');v.load();});m.innerHTML='';
     var current=history.state&&history.state.f90News,restore=sheetRouteActive;
     sheetRouteActive=false;routeMeta(null);
     if(restore&&current&&current.kind==='article')history.go(-current.depth);
