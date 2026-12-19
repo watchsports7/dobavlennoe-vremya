@@ -14,12 +14,33 @@
   // A new number or name must survive; only remove close restatements.
   function sameFact(a,b){
     var wa=words(a),wb=words(b);
+    var currency=function(s){return [/€|евро/i.test(s)?'EUR':'',/\$|доллар/i.test(s)?'USD':'',/₽|рубл/i.test(s)?'RUB':''].filter(Boolean).join('|');};
+    if(currency(a)&&currency(a)!==currency(b))return false;
     if(wa.join(' ')===wb.join(' '))return true;
-    var stems=function(w){return w.filter(function(x){return x.length>3||/^\d/.test(x);}).map(function(x){return x.replace(/[ьъ]/g,'').slice(0,6);});};
+    // Do not hide a change of certainty or a denial as a paraphrase.
+    var negative=function(s){return words(s).indexOf('не')>=0||/отказ|опроверг|отрица/.test(String(s).toLowerCase());};
+    if(negative(a)!==negative(b))return false;
+    if(/подписал|приобрел|приобрёл|перешел|перешёл/i.test(a)&&/планиру|намерен|может|хочет/i.test(b)&&!/подписал|приобрел|приобрёл|перешел|перешёл/i.test(b))return false;
+    var uncertain=function(s){return /может|вероятно|предполож|по данным/i.test(s);};
+    if(uncertain(a)&&!uncertain(b))return false;
+    function key(x){
+      if(/^(попрос|просьб)/.test(x))return 'request';
+      if(/^(подпис|приобр)/.test(x))return 'acquire';
+      if(/^(футболист|игрок)/.test(x))return 'player';
+      if(/^главн/.test(x))return 'main';
+      return x.replace(/[ьъ]/g,'').slice(0,6);
+    }
+    var requested=/попрос|просьб/i.test(a)&&/попрос|просьб/i.test(b)&&/подпис|приобр/i.test(a)&&/подпис|приобр/i.test(b);
+    var stems=function(w){return w.filter(function(x){return (x.length>3||/^\d/.test(x))&&!(requested&&/^(?:руководств|клуб|новы)/.test(x));}).map(key);};
     var sa=new Set(stems(wa)),sb=new Set(stems(wb));
     if(sa.size<4||sb.size<4)return false;
-    if(wa.some(function(w){return /^\d/.test(w)&&wb.indexOf(w)<0;}))return false;
-    var newName=(String(a).match(/[А-ЯЁ][а-яё-]{3,}/g)||[]).some(function(name){var key=words(name)[0].replace(/[ьъ]/g,'').slice(0,6);return !sb.has(key)&&!/^Встреч|Команд|Напада|Защит|Футбол|Полуза|Клуб|Матч|Теперь|После|Также|Соглас|Портал|Игрок/.test(name);});
+    var numerals={ноль:'0',один:'1',одна:'1',одно:'1',два:'2',две:'2',двух:'2',три:'3',трех:'3',четыре:'4',четырех:'4',пять:'5',пяти:'5',шесть:'6',шести:'6',семь:'7',семи:'7',восемь:'8',восьми:'8',девять:'9',девяти:'9',десять:'10',десяти:'10',одиннадцать:'11',двенадцать:'12',тринадцать:'13',четырнадцать:'14',пятнадцать:'15',шестнадцать:'16',семнадцать:'17',восемнадцать:'18',девятнадцать:'19',двадцать:'20',тридцать:'30',сорок:'40',пятьдесят:'50',шестьдесят:'60',семьдесят:'70',восемьдесят:'80',девяносто:'90',сто:'100',двести:'200',триста:'300',четыреста:'400',пятьсот:'500'};
+    var numberKey=function(w){return /^\d/.test(w)?w:numerals[w]||'';},previousNumbers=wb.map(numberKey).filter(Boolean);
+    if(wa.some(function(w){var n=numberKey(w);return n&&previousNumbers.indexOf(n)<0;}))return false;
+    var detail=function(s){return words(s).filter(function(w){return /^(евро|доллар|рубл|январ|феврал|март|апрел|ма[йяе]|июн|июл|август|сентябр|октябр|ноябр|декабр|сегодня|завтра|вчера|понедель|вторник|сред[ауы]|четверг|пятниц|суббот|воскресен)/.test(w);}).map(function(w){return w.slice(0,4);});};
+    var previousDetails=detail(b);if(detail(a).some(function(w){return previousDetails.indexOf(w)<0;}))return false;
+    if(/[€$₽]/.test(a)&&!/[€$₽]/.test(b)&&!previousDetails.length)return false;
+    var newName=(String(a).match(/[А-ЯЁ][а-яё-]{3,}/g)||[]).some(function(name){return !sb.has(key(words(name)[0]))&&!/^Встреч|Команд|Напада|Защит|Футбол|Полуза|Клуб|Матч|Теперь|После|Также|Соглас|Портал|Игрок|Главн/.test(name);});
     if(newName)return false;
     var common=Array.from(sa).filter(function(w){return sb.has(w);}).length;
     return common/sa.size>=0.88&&common/sb.size>=0.70;

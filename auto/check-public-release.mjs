@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import '../highlights.js';
 import '../video-media.js';
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
-const FILES=['index.html','app.js','highlights.js','articles.js','styles.css','sw.js'];
+const FILES=['index.html','app.js','highlights.js','reading.js','league-badges.js','articles.js','styles.css','sw.js'];
 
 async function prefix(response,length){
  const reader=response.body.getReader(),chunks=[];let size=0;

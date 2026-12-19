@@ -3,6 +3,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {readArchive} from './article-archive.mjs';
 import {retainFeedVideos} from './video-plan.mjs';
+import {consolidateSchedules} from './schedule-events.mjs';
 
 // Run for manual publication as well as the scheduled collector. A release must
 // not depend on the bot completing a paid rewrite before existing clips return.
@@ -11,7 +12,7 @@ export function prepareFeed(root){
  vm.runInNewContext(source,ctx,{timeout:1000});
  const active=ctx.window.ARTICLES||[],configFile=path.join(root,'auto/config.json');
  const config=fs.existsSync(configFile)?JSON.parse(fs.readFileSync(configFile,'utf8')):{};
- const articles=retainFeedVideos(active,readArchive(root),config.keepCards,{root});
+ const articles=consolidateSchedules(retainFeedVideos(active,readArchive(root),config.keepCards,{root}));
  if(JSON.stringify(active)!==JSON.stringify(articles)){
   const prefix=source.split('window.SITE')[0];
   if(!source.includes('window.SITE'))throw Error('Неизвестный формат ленты');

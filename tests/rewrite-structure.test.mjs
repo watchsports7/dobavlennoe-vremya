@@ -11,6 +11,15 @@ import {articlePage} from '../auto/build-pages.mjs';
 import {previewRewrite} from '../auto/preview-rewrite.mjs';
 import '../reading.js';
 
+test('A promised list without names stops before drafting; a source-confirmed named answer survives the rewrite',async()=>{
+ const source={title:'Клуб рассматривает двух кандидатов',text:'Кандидаты клуба — Иван Петров и Павел Иванов.'};
+ const answer={available:true,question:'Каких кандидатов рассматривает клуб?',answer:'Клуб рассматривает Ивана Петрова и Павла Иванова.',evidence:source.text,reason:''};
+ let asks=0;
+ const make=planAnswer=>createRewriter({planAnswer,ask:async()=>{asks++;return {skip:false,type:'news',cat:'Новости',title:'Клуб рассматривает Петрова и Иванова',lede:answer.answer,body:[],background:[]};},verify:async()=>({supported:true,complete:true})});
+ const blocked=await make(async()=>({available:false,reason:'Имена не указаны'}))(source);assert.equal(blocked.skip,true);assert.equal(asks,0);
+ const ready=await make(async()=>answer)(source);assert.equal(ready.skip,false);assert.equal(ready.lede,answer.answer);assert.equal(asks,1);
+});
+
 test('A historical transfer in contract body must be separated before an approving fact-check can accept the draft',async()=>{
  const history='Иван Петров перешёл в клуб из «Севера» летом 2023 года.';
  const current='В этом сезоне Петров провёл 12 матчей.';

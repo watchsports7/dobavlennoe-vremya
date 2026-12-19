@@ -5,7 +5,7 @@ test('Public release check detects an older app, missing media and HTML response
  try{
   const clip='assets/video/telegram-test_channel-123.mp4',video={id:'video',type:'telegram',tg:'test_channel/123',clip};
   const articles=[{id:'news',type:'news',title:'Команда выиграла матч',lede:'Команды и счёт.',added:'2026-12-19T12:00:00Z'},video];
-  const files={'index.html':'<html>release</html>','app.js':'// current','highlights.js':'// selection','articles.js':'window.ARTICLES='+JSON.stringify(articles)+';','styles.css':'/* current */','sw.js':"const CACHE='f90-app-v39';"};
+  const files={'index.html':'<html>release</html>','app.js':'// current','highlights.js':'// selection','reading.js':'// reading','league-badges.js':'// leagues','articles.js':'window.ARTICLES='+JSON.stringify(articles)+';','styles.css':'/* current */','sw.js':"const CACHE='f90-app-v39';"};
   for(const [file,data] of Object.entries(files))fs.writeFileSync(path.join(root,file),data);
   fs.mkdirSync(path.join(root,'assets/video'),{recursive:true});const bytes=Buffer.alloc(1200);bytes.write('ftyp',4);fs.writeFileSync(path.join(root,clip),bytes);
   let mode='ok',requests=[];const fetchImpl=async(url,options)=>{

@@ -18,3 +18,13 @@ test('Short cards show seconds, duplicate paragraphs disappear, new facts remain
  assert.equal(c.F90Reading.details({...a,body:[a.lede]}).length,0);
  assert.equal(c.F90Reading.details({...a,body:['Счёт 2:0.']}).length,1);
 });
+
+test('A reordered transfer-request paragraph adds no detail; new names, numbers, certainty and denials remain visible',()=>{
+ const lede='«Манчестер Юнайтед» намерен подписать пять футболистов в зимнее трансферное окно по просьбе главного тренера Маурисио Почеттино.';
+ const repeat='Главный тренер «Манчестер Юнайтед» Маурисио Почеттино попросил руководство клуба приобрести пять новых игроков в зимнее трансферное окно.';
+ const article={title:'«Манчестер Юнайтед» планирует приобрести пять игроков',lede,body:[repeat]};
+ assert.equal(c.F90Reading.details(article).length,0);
+ for(const paragraph of [repeat+' Первый кандидат — Иван Петров.',repeat.replace('пять','6'),repeat.replace('пять','шесть'),repeat.replace('попросил','не попросил'),repeat+' Переговоры начнутся в январе.',repeat.replace('попросил','может попросить'),'«Манчестер Юнайтед» подписал пять футболистов в зимнее трансферное окно.'])assert.equal(c.F90Reading.details({...article,body:[paragraph]}).length,1,paragraph);
+ assert.equal(c.F90Reading.sameFact('Клуб оценил футболиста в 30 миллионов долларов.','Клуб оценил футболиста в 30 миллионов евро.'),false);
+ assert.equal(c.F90Reading.sameFact('Клуб оценил футболиста в $30 млн.','Клуб оценил футболиста в €30 млн.'),false);
+});

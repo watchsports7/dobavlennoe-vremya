@@ -8,6 +8,15 @@ import {assignCompetition} from '../auto/competition.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)),ctx={window:{}};
 vm.runInNewContext(fs.readFileSync(new URL('../league-badges.js',import.meta.url),'utf8'),ctx);
 const badge=ctx.window.F90LeagueBadge;
+
+test('An unbundled or unknown competition never inherits a domestic badge from the country or saved metadata',()=>{
+ const card={title:'Ли Джонсон назначен главным тренером «Нью-Йорк Сити»',league:'МЛС',rubric:'Англия',competitionId:'epl',sourceSnapshot:{cats:['Футбол','МЛС','Англия']}};
+ assert.equal(badge.resolve(card).id,'football');assignCompetition(card);assert.equal(card.competitionId,'football');
+ assert.equal(badge.resolve({league:'Неизвестный турнир',rubric:'Англия',competitionId:'epl'}).id,'football');
+ assert.equal(badge.resolve({rubric:'Англия',sourceSnapshot:{cats:['MLS']}}).id,'football');
+ assert.equal(badge.resolve({league:'Серия А',rubric:'Франция'}).id,'football');
+ assert.equal(badge.resolve({league:'АПЛ',rubric:'Англия',sourceSnapshot:{cats:['АПЛ']}}).id,'epl');
+});
 test('League badges use identified competitions and never turn national teams or cups into domestic leagues',()=>{
  assert.equal(badge.resolve({league:'АПЛ',rubric:'Англия'}).id,'epl');
  assert.equal(badge.resolve({league:'Россия',sourceSnapshot:{cats:['Футбол - РПЛ']}}).id,'rpl');

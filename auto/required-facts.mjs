@@ -3,7 +3,13 @@ const norm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' '
 const textOf=a=>norm([a.title,a.lede,...(a.body||[]),...(a.background||[])].join(' '));
 const numberWords={один:'1',одна:'1',два:'2',две:'2',три:'3',четыре:'4',пять:'5',шесть:'6',семь:'7',восемь:'8',девять:'9',десять:'10'};
 const money=s=>[...norm(s).matchAll(/(\d+(?:[.,]\d+)?)\s*(млн|миллион[а-я]*|млрд|миллиард[а-я]*)\s*(евро|доллар[а-я]*|рубл[а-я]*)?/gu)].map(m=>({raw:m[0],key:m[1].replace(',','.')+'|'+(/млрд|миллиард/.test(m[2])?'b':'m'),currency:m[3]?.slice(0,4)}));
-export function needsAnswer(item){return /назвал[а-я]*|назван[а-я]*|объяснил[а-я]*|рассказал[а-я]*|ответил[а-я]*|прокомментировал[а-я]*|высказал[а-я]*|поделил[а-я]*|раскрыл[а-я]*|озвучил[а-я]*|(?:^|\s)о (?:сам[а-я]*|сво[а-я]*|причин[а-я]*|будущ[а-я]*)/u.test(norm(item.title));}
+export function needsNamedOptions(item){
+ const title=norm(item.title);
+ return /альтернатив[а-я]*|(?:два|двух|три|трех|четыре|четырех|пять|пяти|шесть|семь|восемь|девять|десять|[2-9]|10)\s+(?:новых\s+)?(?:игрок|футболист|кандидат|вариант)[а-я]*/u.test(title)&&/ищет|изуча|рассматрива|планиру|намерен|хочет|выбра|определи/u.test(title);
+}
+export function needsAnswer(item){
+ return needsNamedOptions(item)||/назвал[а-я]*|назван[а-я]*|объяснил[а-я]*|рассказал[а-я]*|ответил[а-я]*|прокомментировал[а-я]*|высказал[а-я]*|поделил[а-я]*|раскрыл[а-я]*|озвучил[а-я]*|(?:^|\s)о (?:сам[а-я]*|сво[а-я]*|причин[а-я]*|будущ[а-я]*)/u.test(norm(item.title));
+}
 function hollowAnswer(text){
  const t=norm(text).replace(/[«»“”"]/g,'');
  const concrete=/:\s*\S|[—–]\s*\S|потому|из-за|когда|если/u.test(t);
@@ -15,6 +21,9 @@ export function answerBriefIssue(brief,item){
  if(typeof brief.question!=='string'||brief.question.trim().length<10||typeof brief.answer!=='string'||!brief.answer.trim()||brief.answer.length>170||typeof brief.evidence!=='string'||brief.evidence.trim().length<15||brief.evidence.length>700)return 'неверный формат главного ответа';
  if(!norm(item.title+'\n'+item.text).includes(norm(brief.evidence)))return 'фрагмент, подтверждающий главный ответ, отсутствует в источниках';
  if(hollowAnswer(brief.answer)||hollowAnswer(brief.evidence))return 'вместо главного ответа повторено только сообщение о высказывании';
+ const comparable=s=>norm(s).replace(/[«»“”".!?]/g,'');
+ if(needsNamedOptions(item)&&comparable(brief.answer)===comparable(item.title))return 'вместо имён кандидатов повторён заголовок';
+ if(needsNamedOptions(item)&&/(?:ищет|изучает|рассматривает)[^.!?]{0,100}(?:альтернативы|другие варианты|других игроков)[.!?]?$/u.test(norm(brief.answer)))return 'вместо имён кандидатов повторено только сообщение о поиске';
  return '';
 }
 export function requiredFacts(item){
@@ -71,5 +80,5 @@ export function missingRequiredFact(card,item){
 export function factChecklist(item){
  const r=requiredFacts(item);
  const descriptions={valuation:'Назови игрока, денежную сумму, единицу и предмет оценки. Рыночная оценка не является ценой состоявшейся сделки.',contract:'Назови игрока и клуб; сохрани срок продления, если он указан. Продление «ещё на два сезона» не равно общей оставшейся длительности договора. Не связывай дату окончания с прибавкой словами «то есть» без сохранения «ещё». Не вычисляй длительность договора по календарю.',result:'Назови обе команды и счёт, сохрани порядок команд и результат.',appointment:'Назови назначенного человека, должность и клуб или организацию.',injury:'Назови игрока и подтверждённое состояние. Не добавляй диагноз, срок восстановления или дату возвращения без источника.'};
- return (descriptions[r.kind]||'Сохрани главный конкретный факт.')+rankingChecklist(item)+(needsAnswer(item)?'\nВысказывание: назови конкретно, что человек сказал, объяснил или назвал. Сообщение «он высказался» без ответа не является новостью.':'')+(item.answerBrief?'\nГлавный вопрос: '+item.answerBrief.question+'\nОбязательный ответ в первом экране: '+item.answerBrief.answer:'')+'\n'+r.facts.map(f=>'- '+f.label).join('\n');
+ return (descriptions[r.kind]||'Сохрани главный конкретный факт.')+rankingChecklist(item)+(needsNamedOptions(item)?'\nНазови конкретных кандидатов и весь обещанный список по прочитанным статьям. Фраза «другие игроки» не является ответом. При отсутствии имён пропусти материал.':needsAnswer(item)?'\nВысказывание: назови конкретно, что человек сказал, объяснил или назвал. Сообщение «он высказался» без ответа не является новостью.':'')+(item.answerBrief?'\nГлавный вопрос: '+item.answerBrief.question+'\nОбязательный ответ в первом экране: '+item.answerBrief.answer:'')+'\n'+r.facts.map(f=>'- '+f.label).join('\n');
 }

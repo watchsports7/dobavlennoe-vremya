@@ -1,8 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {requiredFacts,missingRequiredFact,factChecklist} from '../auto/required-facts.mjs';
+import {requiredFacts,missingRequiredFact,factChecklist,needsAnswer,answerBriefIssue} from '../auto/required-facts.mjs';
 import {createFactVerifier} from '../auto/model.mjs';
 const card=(lede)=>({title:'Новость',lede,body:[lede]});
+
+test('Alternatives and a promised group of signings require a concrete answer, not an unnamed search or RSS tags',()=>{
+ for(const title of ['Арсенал изучает пять альтернатив Нусе','Арсенал ищет альтернативы Нусе','Манчестер Юнайтед планирует приобрести пять игроков','Клуб рассматривает двух кандидатов']){
+  const item={title,text:'Арсенал рассматривает других игроков.'};assert.equal(needsAnswer(item),true);assert.match(factChecklist(item),/конкретных кандидатов/);
+  assert.match(answerBriefIssue({available:false,reason:'Имена не приведены'},item),/нет конкретного ответа/);
+  assert.match(answerBriefIssue({available:true,question:'Кого именно рассматривает клуб?',answer:item.text,evidence:item.text},item),/вместо имён/);
+  assert.match(answerBriefIssue({available:true,question:'Кого именно рассматривает клуб?',answer:title+'.',evidence:title+'.'},{...item,text:title+'.'}),/вместо имён/);
+ }
+ for(const title of ['Клуб продлил контракт на пять лет','Игрок забил пять голов','Расписание двух матчей тура'])assert.equal(needsAnswer({title}),false,title);
+});
 test('Valuation record needs amount in the source and in the visible summary, including units',()=>{
  const item={title:'Ямаль установил рекорд стоимости',text:'Transfermarkt оценил Ямаля в 250 млн евро.'};
  assert.match(missingRequiredFact(card('Ямаль обновил рекорд.'),item),/сумма/);

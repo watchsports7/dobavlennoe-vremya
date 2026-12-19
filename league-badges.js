@@ -37,12 +37,18 @@
   var nationalTags=nationalLeagues.filter(function(l){return cats.some(function(s){return l.match.test(s);});});
   if(nationalTags.length===1&&!leagues.some(function(l){return l.match.test(norm(a.league).split(' · ')[0]);}))return known(nationalTags[0].id,'source');
   if(/(?:^|\s)сборн(?:ая|ые)\s|(?:матч|игра|состав|соперник|тренер|капитан|тренировка)\s+(?:для\s+)?сборн|вызван[а-я]*\s+в\s+сборн/.test(headline)||/^(?:сборные|сборная|рфс)(?:\s|$)/.test(norm(a.league)))return known('national','explicit');
+  // An identified league without a bundled logo must never inherit another
+  // league's badge from a coach's nationality or the broad country rubric.
+  var foreign=/^(?:млс|mls|major league soccer|чемпионат сша|серия а|serie a|саудовская про-лига|чемпионат бельгии|фнл|первая лига|вторая лига|чемпионшип|championship|лига 2|ligue 2|сегунда|вторая бундеслига)$/;
+  if(foreign.test(norm(a.league))||cats.some(function(c){return foreign.test(c);}))return known('football','other-competition');
   var found=leagues.find(function(l){return l.match.test(norm(a.league).split(' · ')[0]);});
   if(!found)found=leagues.find(function(l){return l.match.test(norm(a.rubric))&&['ucl','uel','uecl'].indexOf(l.id)>=0;});
   if(found)return known(found.id,'explicit');
   var sourceCup=other.find(function(c){return cats.some(function(s){return c[2].test(s);});});if(sourceCup)return known(sourceCup[0],'source');
   var candidates=leagues.filter(function(l){return cats.some(function(s){return l.match.test(s);});});
   if(candidates.length===1)return known(candidates[0].id,'source');
+  var label=norm(a.league);
+  if(label&&!Object.keys(country).some(function(c){return norm(c)===label;})&&label!=='футбол'&&label!=='трансферы')return known('football','unknown-competition');
   var saved=known(a.competitionId,a.competitionBasis||'saved');if(saved)return saved;
   if(country[a.rubric])return known(country[a.rubric],'rubric');
   return known('football','general');

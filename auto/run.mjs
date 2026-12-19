@@ -1,4 +1,5 @@
 import {assignCompetition} from './competition.mjs';
+import {scheduleEventOf} from './schedule-events.mjs';
 // Автоматический редактор: читает RSS и статьи, сверяет дополнения из других источников,
 // получает проверенный рерайт у выбранной модели и дописывает карточки в articles.js.
 //
@@ -412,6 +413,8 @@ async function main() {
       card.sourceProof=saveSourceEvidence(card.id,{...item,...(out.answerBrief?{answerBrief:out.answerBrief}:{}),...(out.rankingBrief?{rankingBrief:out.rankingBrief}:{})});
       const injuryUpdate=injuryUpdateOf(card,added.concat(articles,publishedHistory));
       if(injuryUpdate){hold(item,card,'Уточнение уже опубликованной травмы: '+injuryUpdate.title+'. Сверьте диагноз и сроки и дополните существующую новость вместо повторной публикации.',row.assessment);continue;}
+      const scheduleUpdate=scheduleEventOf(card,added.concat(articles,publishedHistory));
+      if(scheduleUpdate){hold(item,card,'Уточнение уже опубликованного расписания: '+scheduleUpdate.title+'. Сверьте пары, даты и время и дополните существующую новость вместо второго анонса.',row.assessment);continue;}
       if(review){hold(item,card,row.assessment.reason,row.assessment);continue;}
       const ev = await eventPhoto(item, card.id);
       if (ev) { card.photo = ev; card.alt = card.title; log('фото события:', ev.url); }

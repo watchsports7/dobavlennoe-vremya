@@ -3,6 +3,30 @@ import fs from 'node:fs';import os from 'node:os';import path from 'node:path';i
 import vm from 'node:vm';
 import {publicFiles} from '../auto/publish-public.mjs';
 const exec=promisify(execFile),project=fileURLToPath(new URL('../',import.meta.url));
+test('A full collector run holds a renamed schedule with new times instead of publishing a second round announcement',async()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'f90-schedule-run-'));
+ try{
+  fs.mkdirSync(path.join(root,'auto'));for(const name of fs.readdirSync(path.join(project,'auto')).filter(n=>n.endsWith('.mjs')))fs.copyFileSync(path.join(project,'auto',name),path.join(root,'auto',name));
+  for(const name of ['reading.js','video-media.js','league-badges.js'])fs.copyFileSync(path.join(project,name),path.join(root,name));
+  fs.symlinkSync(path.join(project,'node_modules'),path.join(root,'node_modules'),'junction');
+  const existing={id:'original',type:'news',title:'16-й тур АПЛ стартует в выходные',league:'АПЛ',rubric:'Англия',lede:'Первые встречи состоятся в субботу.',body:[],added:new Date().toISOString()};
+  fs.writeFileSync(path.join(root,'articles.js'),'window.SITE={demo:false};window.ARTICLES='+JSON.stringify([existing])+';');
+  fs.writeFileSync(path.join(root,'auto/seen.json'),'[]');fs.writeFileSync(path.join(root,'auto/editorial-queue.json'),'[]');
+  fs.writeFileSync(path.join(root,'auto/config.json'),JSON.stringify({enabled:true,maxPerRun:2,maxPerHour:3,maxAgeHours:6,maxAttempts:4,keepCards:120,sources:[{name:'Спорт-Экспресс',url:'https://www.sport-express.ru/services/materials/news/se/'}],exclude:[],photos:{enabled:false},rubrics:{enabled:['Англия']},research:{enabled:false},editorial:{enabled:false,maxDraftsPerRun:3},telegram:{enabled:false}}));
+  fs.writeFileSync(path.join(root,'mock.mjs'),`
+   import os from 'node:os';os.homedir=()=>process.cwd();
+   globalThis.fetch=async(url)=>{
+    if(url==='https://www.sport-express.ru/services/materials/news/se/')return new Response('<rss><channel><item><title>Расписание матчей 16-го тура АПЛ</title><description>Матчи 16-го тура АПЛ пройдут в выходные. Начало встречи Севера с Маяком — 19:00 МСК.</description><link>https://www.sport-express.ru/test/schedule</link><guid>schedule-update</guid><category>Футбол</category><category>Англия</category><pubDate>'+new Date().toUTCString()+'</pubDate></item></channel></rss>');
+    if(url.endsWith('robots.txt'))return new Response('User-agent: *\\nDisallow: /\\nAllow: /services/materials/news/se/');
+    if(url.startsWith('https://www.sports.ru/'))return new Response('<html></html>');
+    throw Error('Unexpected request: '+url);
+   };
+  `);
+  const result=await exec(process.execPath,['--import','./mock.mjs','auto/run.mjs'],{cwd:root,env:{...process.env,AUTO_MOCK:'1'},timeout:15000});
+  const pending=JSON.parse(fs.readFileSync(path.join(root,'auto/editorial-queue.json'),'utf8'));assert.equal(pending.length,1);assert.match(pending[0].reason,/Уточнение уже опубликованного расписания/);assert.ok(pending[0].draft.lede.includes('19:00'));
+  const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'articles.js'),'utf8'),context);assert.equal(context.window.ARTICLES.filter(a=>!a.supersededBy).length,1);assert.match(result.stdout,/на проверку:/);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
 for(const reviewVideos of [true,false])test(reviewVideos?'A full bot run queues a sensitive story and video when video review is enabled':'A full bot run publishes a checked video automatically while sensitive news still require review',async()=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'f90-editorial-run-'));
  try{

@@ -384,7 +384,8 @@ window.ARTICLES = [
       "url": "https://www.championat.com/football/news-6746426-raspisanie-matchej-17-go-tura-chempionata-ispanii-po-futbolu-2026-2027.html",
       "checkedAt": "2026-12-19T06:41:30.581Z",
       "hash": "4df996c7e98124d5b082e9669042eab10a97f7ed58d884722324c6b51cfb060a"
-    }
+    },
+    "supersededBy": "atz8q5c-5mw6"
   },
   {
     "id": "atyyadk-hys1",
@@ -511,7 +512,8 @@ window.ARTICLES = [
       "url": "https://www.sports.ru/football/1117478262-chempionat-anglii-man-siti-primet-xall-liverpul-protiv-tottenxema-arse.html",
       "checkedAt": "2026-12-19T05:12:20.292Z",
       "hash": "d8d203c4dd78f094aa4ea243695a64997d2a7815d157ee43a75afac63cb3dc45"
-    }
+    },
+    "supersededBy": "au1lbo8-42px"
   },
   {
     "id": "atq62w0-br1c",
@@ -2177,7 +2179,8 @@ window.ARTICLES = [
       "url": "https://www.sport-express.ru/football/england/news/apl-sezona-2026-27-raspisanie-matchey-i-translyaciy-16-go-tura-chempionata-anglii-19-21-dekabrya-2026-goda-2487344/",
       "checkedAt": "2026-12-18T08:41:41.681Z",
       "hash": "1c7dfb01a090ff080e9ed6463e60968c0f0481290e70c9b72ad890b926600538"
-    }
+    },
+    "supersededBy": "au1lbo8-42px"
   },
   {
     "id": "asnmh6o-me0u",
@@ -2263,7 +2266,8 @@ window.ARTICLES = [
       "url": "https://www.sport-express.ru/football/spain/news/la-liga-2026-27-raspisanie-matchey-i-translyaciy-17-go-tura-chempionata-ispanii-19-21-dekabrya-2026-goda-2487345/",
       "checkedAt": "2026-12-18T07:41:40.823Z",
       "hash": "138d923bc7c96fa46c02e38f8541c4c72fb9866f9b3f59355fd5e83ceb00f7ed"
-    }
+    },
+    "supersededBy": "atz8q5c-5mw6"
   },
   {
     "id": "asn9m80-port",
