@@ -187,7 +187,8 @@
 
   function render() {
     feed.querySelectorAll('video').forEach(function(v){v.pause();});
-    list = ALL.filter(function(a) { return (cat === 'Все' || (cat==='Главное'?F90Highlights.active(a):cat === 'Видео' ? F90.isVideo(a) : cat === 'Мои клубы' ? F90.selected(a) : false)) && (tournament==='Все'||a.rubric===tournament) && F90.matches(a); });
+    var highlights=highlightSelection(),candidates=cat==='Главное'?highlights.items:ALL;
+    list = candidates.filter(function(a) { return (cat === 'Все' || cat==='Главное' || (cat === 'Видео' ? F90.isVideo(a) : cat === 'Мои клубы' ? F90.selected(a) : false)) && (tournament==='Все'||a.rubric===tournament) && F90.matches(a); });
     if(listView)list.sort(function(a,b){return (Date.parse(b.added)||0)-(Date.parse(a.added)||0);});
     document.getElementById('search-count').textContent = F90.hasQuery() ? 'Найдено: ' + list.length : '';
     document.getElementById('mobile-tools-count').textContent='Материалов в выбранном разделе: '+list.length;
@@ -201,7 +202,8 @@
     var widen=document.getElementById('search-widen');widen.hidden=!(F90.hasQuery()&&(cat!=='Все'||tournament!=='Все'));
     if(!widen.hidden)widen.textContent='Искать во всей ленте · '+ALL.filter(F90.matches).length;
     var followed=F90.followedClubs(),clubSummary=listView&&cat==='Мои клубы'&&followed.length?'<div class="my-clubs-summary"><p>'+esc(followed.slice(0,2).map(function(c){return c.name;}).join(', ')+(followed.length>2?' · ещё '+(followed.length-2):''))+'</p><button type="button" data-clubs>Настроить</button></div>':'';
-    var html = '<div class="feed-heading"><h2>'+esc(cat==='Все'?'Все новости':cat)+'</h2><span>Материалов: '+list.length+'</span></div>'+clubSummary+list.map(function (a, i) {
+    var overview=cat==='Главное'&&!highlights.editorial&&highlights.items.length?'<p class="feed-overview">Коротко о последних событиях · '+esc(new Date(highlights.items[0].added).toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'long'}))+'</p>':'';
+    var html = '<div class="feed-heading"><h2>'+esc(cat==='Все'?'Все новости':cat)+'</h2><span>Материалов: '+list.length+'</span></div>'+overview+clubSummary+list.map(function (a, i) {
       var hideTitle = a.type === 'quote';
       var data = a.type === 'table' || a.type === 'tour';
       return '<article class="card' + (data ? ' card--data' : ((a.img || a.photo || a.poster) ? '' : ' card--nophoto')) + '" data-id="' + a.id + '" aria-label="Новость ' + (i + 1) + ' из ' + list.length + '">' +
@@ -231,6 +233,14 @@
     buildLeft();
     watchVideos();
     update();
+  }
+
+  function highlightSelection(){
+    if(typeof F90Highlights.selection==='function')return F90Highlights.selection(ALL);
+    // An older Service Worker can briefly return the previous helper during an
+    // update on a slow connection. Keep the new app readable in that transition.
+    var chosen=ALL.filter(function(a){return F90Highlights.active(a);});
+    return {items:chosen.length?chosen:ALL.filter(function(a){return !F90.isVideo(a)&&['table','tour'].indexOf(a.type)<0;}).slice(0,7),editorial:chosen.length>0};
   }
 
   // видео играет, пока карточка на экране, и ставится на паузу при свайпе
@@ -669,6 +679,10 @@
   feed.addEventListener('touchcancel',function(){if(pull&&pull.active)suppressPullClickUntil=performance.now()+450;resetPull(true);});
   feed.addEventListener('click',function(e){if(performance.now()<suppressPullClickUntil){e.preventDefault();e.stopImmediatePropagation();}},{capture:true});
   window.addEventListener('resize',function(){resetPull(false);});
-  setInterval(function(){if(cat==='Главное'&&list.some(function(a){return !F90Highlights.active(a);})){if(!ALL.some(function(a){return F90Highlights.active(a);}))cat='Все';buildChips();render();}},60000);
+  setInterval(function(){if(cat==='Главное'){
+    var next=highlightSelection().items.filter(function(a){return (tournament==='Все'||a.rubric===tournament)&&F90.matches(a);});
+    if(listView)next.sort(function(a,b){return (Date.parse(b.added)||0)-(Date.parse(a.added)||0);});
+    if(next.map(function(a){return a.id;}).join('|')!==list.map(function(a){return a.id;}).join('|')){var position=feed.scrollTop;render();feed.scrollTop=position;}
+  }},60000);
   feed.focus({ preventScroll: true });
 })();

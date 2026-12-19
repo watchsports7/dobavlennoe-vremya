@@ -83,5 +83,10 @@ export async function publishAndNotify({root=ROOT,target=TARGET,stateDir,fetchIm
  return {publication,notice};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- await publishAndNotify();
+ const result=await publishAndNotify();
+ if(!result.publication.skipped){
+  const {checkPublicRelease}=await import('./check-public-release.mjs');
+  const report=await checkPublicRelease();
+  if(!report.ok)process.exitCode=1;
+ }
 }

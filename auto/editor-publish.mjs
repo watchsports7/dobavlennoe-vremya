@@ -29,5 +29,5 @@ export async function publishEditor(root){
   await git(root,['pull','--rebase','origin','main']);
   await git(root,['push','origin','main']);
   await exec(process.execPath,['auto/publish-public.mjs'],{cwd:root,timeout:90000});
- }catch{throw Error('Изменения сохранены на сервере, но отправка в GitHub не завершилась. Проверьте журнал перед повторным сохранением.');}
+ }catch{throw Error('Изменения сохранены на сервере, но публикация или проверка сайта не завершилась. Проверьте журнал перед повторным сохранением.');}
 }

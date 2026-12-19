@@ -46,7 +46,9 @@ try{
   const close=await page.locator('#sheet-close').boundingBox();assert.ok(close.y>=0&&close.y+close.height<=height,width+'px close control scrolls out of view');
   await page.locator('#sheet-close').click();
   for(const section of ['Главное','Видео','Мои клубы']){
-   await page.locator('[data-section="'+section+'"]').click();assert.equal(await page.locator('article.card').count(),0);await emptyGeometry(page,width+'px '+section);
+   await page.locator('[data-section="'+section+'"]').click();
+   if(section==='Главное')assert.ok(await page.locator('article.card').count()>0,'Main should fall back to published news');
+   else{assert.equal(await page.locator('article.card').count(),0);await emptyGeometry(page,width+'px '+section);}
    if(width===1366||width===375)await page.screenshot({path:path.join(out,({Главное:'highlights',Видео:'video','Мои клубы':'clubs'})[section]+'-'+width+'.png')});
   }
   await page.locator('.end [data-clubs]').click();assert.equal(await page.locator('#clubs-dialog').evaluate(el=>el.open),true);await page.locator('#clubs-done').click();
