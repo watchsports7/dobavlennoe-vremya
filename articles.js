@@ -5,6 +5,64 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "athvlio-64q5",
+    "type": "match",
+    "cat": "Матч",
+    "rubric": "Германия",
+    "league": "Германия",
+    "title": "«Бавария» победила «Вердер» со счётом 2:0",
+    "lede": "В матче 14-го тура Бундеслиги сезона-2026/2027 «Бавария» обыграла «Вердер» со счётом 2:0.",
+    "read": 1,
+    "body": [
+      "Игра прошла в Мюнхене на «Альянц Арене». На 13-й минуте Луис Диас открыл счёт с передачи Альфонсо Дэйвиса, а на 66-й минуте Дайо Упамекано забил второй гол с передачи Тома Бишофа."
+    ],
+    "background": [
+      "После этой победы «Бавария» набрала 29 очков и занимает второе место в турнирной таблице Бундеслиги. «Вердер» идёт на седьмой строчке с 19 очками."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Чемпионат",
+      "url": "https://www.championat.com/football/news-6746166-bavariya-verder-rezultat-matcha-18-dekabrya-2026-schet-2-0-14-j-tur-bundesligi-2026-2027.html"
+    },
+    "added": "2026-12-19T02:12:39.839Z",
+    "sourcePublished": "2026-12-18T21:22:54.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "«Бавария» победила «Вердер» и приблизилась к «Боруссии» Дортмунд в таблице Бундеслиги",
+      "text": "Завершился матч 14-го тура немецкой Бундеслиги сезона-2026/2027, в котором встречались «Бавария» и «Вердер».",
+      "cats": [
+        "Футбол",
+        "Германия",
+        "ФК Бавария",
+        "Okko Спорт",
+        "ФК Вердер",
+        "news"
+      ]
+    },
+    "match": {
+      "home": "Бавария",
+      "away": "Вердер",
+      "hs": 2,
+      "as": 0,
+      "min": "Финал",
+      "hc": "hsl(330 70% 55%)",
+      "ac": "hsl(58 70% 55%)"
+    },
+    "competitionId": "bundesliga",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "feed",
+      "url": "https://www.championat.com/football/news-6746166-bavariya-verder-rezultat-matcha-18-dekabrya-2026-schet-2-0-14-j-tur-bundesligi-2026-2027.html",
+      "checkedAt": "2026-12-19T02:12:24.628Z",
+      "hash": "0a2c8c719f234c7479affaeb567e5f2b926b68bd43ca5ef6b2e36059119c8277"
+    }
+  },
+  {
     "id": "atqb82o-r9r7",
     "type": "news",
     "cat": "Новости",
@@ -5386,42 +5444,5 @@ window.ARTICLES = [
     },
     "competitionId": "laliga",
     "competitionBasis": "rubric"
-  },
-  {
-    "id": "ap7ghfk-q4qe",
-    "type": "news",
-    "cat": "Трансфер",
-    "rubric": "Россия",
-    "league": "РПЛ",
-    "title": "Фламенго выдвинул условия Краснодару по Карраскалю",
-    "lede": "Фламенго и Краснодар ведут переговоры о переходе Хорхе Карраскаля",
-    "read": 1,
-    "body": [
-      "Атакующий полузащитник Хорхе Карраскаль может перейти из Фламенго в Краснодар. Стороны продолжают переговоры."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6741966-flamengo-vydvinul-krasnodaru-dva-usloviya-dlya-perehoda-karraskalya-ramos.html"
-    },
-    "added": "2026-12-15T22:11:16.446Z",
-    "sourcePublished": "2026-12-15T21:20:08.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "«Фламенго» выдвинул «Краснодару» два условия для перехода Карраскаля — Рамос",
-      "text": "«Фламенго» и «Краснодар» продолжают вести переговоры о переходе атакующего полузащитника Хорхе Карраскаля.",
-      "cats": [
-        "Футбол",
-        "РПЛ",
-        "Южная Америка",
-        "Трансферы",
-        "ФК Краснодар",
-        "ФК Фламенго",
-        "Хорхе Карраскаль",
-        "news",
-        "breaking"
-      ]
-    },
-    "competitionId": "rpl",
-    "competitionBasis": "explicit"
   }
 ];
