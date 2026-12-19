@@ -1,5 +1,48 @@
 [
   {
+    "id": "atxduqo-1pg3",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Англия",
+    "league": "АПЛ",
+    "title": "Расписание матчей 16-го тура АПЛ",
+    "lede": "В 16-м туре АПЛ «Манчестер Сити» примет «Халл», «Ливерпуль» сыграет с «Тоттенхэмом», а «Арсенал» встретится с «Манчестер Юнайтед».",
+    "read": 1,
+    "body": [
+      "В понедельник тур завершится матчем «Челси» – «Астон Вилла».",
+      "Время начала матчей – московское."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Sports.ru",
+      "url": "https://www.sports.ru/football/1117478262-chempionat-anglii-man-siti-primet-xall-liverpul-protiv-tottenxema-arse.html"
+    },
+    "added": "2026-12-19T05:12:24.439Z",
+    "sourcePublished": "2026-12-19T04:37:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Чемпионат Англии. «Ман Сити» примет «Халл», «Ливерпуль» против «Тоттенхэма», «Арсенал» сыграет с «МЮ» в воскресенье",
+      "text": "В 16-м туре АПЛ в субботу « Манчестер Сити » примет « Халл », « Ливерпуль » – « Тоттенхэм ». В воскресенье « Арсенал » сыграет с «Манчестер Юнайтед». Завершится тур в понедельник матчем «Челси» – «Астон Вилла». Чемпионат Англии 16-й тур ПРИМЕЧАНИЕ: время начала матчей – московское. Таблица АПЛ Стати",
+      "cats": [
+        "Футбол"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sports.ru/football/1117478262-chempionat-anglii-man-siti-primet-xall-liverpul-protiv-tottenxema-arse.html",
+      "checkedAt": "2026-12-19T05:12:20.292Z",
+      "hash": "d8d203c4dd78f094aa4ea243695a64997d2a7815d157ee43a75afac63cb3dc45"
+    }
+  },
+  {
     "id": "atq62w0-br1c",
     "type": "news",
     "cat": "Слух",

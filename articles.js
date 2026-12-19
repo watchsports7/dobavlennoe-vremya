@@ -5,6 +5,49 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "atxduqo-1pg3",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Англия",
+    "league": "АПЛ",
+    "title": "Расписание матчей 16-го тура АПЛ",
+    "lede": "В 16-м туре АПЛ «Манчестер Сити» примет «Халл», «Ливерпуль» сыграет с «Тоттенхэмом», а «Арсенал» встретится с «Манчестер Юнайтед».",
+    "read": 1,
+    "body": [
+      "В понедельник тур завершится матчем «Челси» – «Астон Вилла».",
+      "Время начала матчей – московское."
+    ],
+    "background": [],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Sports.ru",
+      "url": "https://www.sports.ru/football/1117478262-chempionat-anglii-man-siti-primet-xall-liverpul-protiv-tottenxema-arse.html"
+    },
+    "added": "2026-12-19T05:12:24.439Z",
+    "sourcePublished": "2026-12-19T04:37:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Чемпионат Англии. «Ман Сити» примет «Халл», «Ливерпуль» против «Тоттенхэма», «Арсенал» сыграет с «МЮ» в воскресенье",
+      "text": "В 16-м туре АПЛ в субботу « Манчестер Сити » примет « Халл », « Ливерпуль » – « Тоттенхэм ». В воскресенье « Арсенал » сыграет с «Манчестер Юнайтед». Завершится тур в понедельник матчем «Челси» – «Астон Вилла». Чемпионат Англии 16-й тур ПРИМЕЧАНИЕ: время начала матчей – московское. Таблица АПЛ Стати",
+      "cats": [
+        "Футбол"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "explicit",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sports.ru/football/1117478262-chempionat-anglii-man-siti-primet-xall-liverpul-protiv-tottenxema-arse.html",
+      "checkedAt": "2026-12-19T05:12:20.292Z",
+      "hash": "d8d203c4dd78f094aa4ea243695a64997d2a7815d157ee43a75afac63cb3dc45"
+    }
+  },
+  {
     "id": "atq62w0-br1c",
     "type": "news",
     "cat": "Слух",
@@ -5411,43 +5454,5 @@ window.ARTICLES = [
     },
     "competitionId": "cup-spain",
     "competitionBasis": "explicit"
-  },
-  {
-    "id": "ap8k6g0-3bwr",
-    "type": "match",
-    "cat": "Матч",
-    "rubric": "Англия",
-    "league": "Англия",
-    "title": "«Манчестер Сити» разгромил «Брэдфорд Сити»",
-    "lede": "«Манчестер Сити» победил «Брэдфорд Сити» со счётом 5:0 и вышел в полуфинал Кубка лиги.",
-    "read": 1,
-    "body": [
-      "«Манчестер Сити» крупно обыграл «Брэдфорд Сити» в матче 1/4 финала Кубка английской лиги."
-    ],
-    "src": {
-      "name": "Спорт-Экспресс",
-      "url": "https://www.sport-express.ru/football/england/news/manchester-siti-bredford-siti-schet-5-0-rezultat-matcha-kubka-angliyskoy-ligi-15-dekabrya-2026-goda-2486733/"
-    },
-    "added": "2026-12-15T23:11:18.580Z",
-    "sourcePublished": "2026-12-15T21:51:00.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "«Манчестер Сити» разгромил «Брэдфорд Сити» и вышел в полуфинал Кубка лиги",
-      "text": "«Манчестер Сити» разгромил «Брэдфорд Сити» в матче 1/4 финала Кубка английской лиги — 5:0.",
-      "cats": [
-        "Футбол - Англия"
-      ]
-    },
-    "match": {
-      "home": "«Манчестер Сити»",
-      "away": "«Брэдфорд Сити»",
-      "hs": 5,
-      "as": 0,
-      "min": "1/4 финала",
-      "hc": "hsl(262 70% 55%)",
-      "ac": "hsl(85 70% 55%)"
-    },
-    "competitionId": "epl",
-    "competitionBasis": "rubric"
   }
 ];
