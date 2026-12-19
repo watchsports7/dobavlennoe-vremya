@@ -18,14 +18,13 @@ try{for(const width of [1440,390]){
  assert.equal(await page.locator('#side-l .side__archive').innerText(),'Все новости →');
  assert.equal(await page.locator('#side-l .side__archive').getAttribute('href'),'news/');
  if(width===1440){
-  await page.selectOption('#reader-mode','yesterday');assert.equal(await page.locator('#feed article.card').count(),1);assert.equal(await page.locator('#side-l [data-side-open]').count(),27);
-  await page.selectOption('#reader-mode','all');
+  assert.equal(await page.locator('#reader-mode').count(),0);assert.equal(await page.locator('#feed article.card').count(),27);assert.equal(await page.locator('.rail button').count(),0);
   await page.locator('#side-l [data-side-open="side-25"]').click();assert.equal(await page.locator('#sheet-title').textContent(),cards[25].title);assert.ok(new URL(page.url()).pathname.startsWith('/news/'));
-  await page.locator('#sheet-close').click();await page.waitForURL('https://90plus.ru/?f90_test=1');assert.equal(await page.locator('#feed article.card').count(),24);
+  await page.locator('#sheet-close').click();await page.waitForURL('https://90plus.ru/?f90_test=1');assert.equal(await page.locator('#feed article.card').count(),27);
   const imgs=page.locator('#side-l img');for(const img of await imgs.all()){await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());}
   await page.locator('#side-l').evaluate(e=>e.scrollTop=0);await page.screenshot({path:path.join(out,'desktop.png')});
   await page.locator('#side-l .side__archive').click();await page.waitForURL('https://90plus.ru/news/');assert.ok((await page.locator('h1').textContent()).includes('Все новости'));
- }else{assert.equal(await page.locator('#side-l').isVisible(),false);await page.selectOption('#reader-mode','archive');assert.equal(await page.locator('#feed article.card').count(),27);}
+ }else{assert.equal(await page.locator('#side-l').isVisible(),false);assert.equal(await page.locator('#feed article.card').count(),27);}
  assert.equal(await page.locator('html').evaluate(e=>e.scrollWidth>innerWidth),false);assert.deepEqual(errors,[]);await page.close();console.log(width+'px: continuous list across days, article links, archive page and layout OK');
 }}finally{await browser.close();}
 console.log('Preview: '+out);

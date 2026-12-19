@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="assets/brand/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=33">
+<link rel="stylesheet" href="styles.css?v=35">
 <link rel="stylesheet" href="reader-text.css?v=1">
 <script src="migration.js"></script><link rel="stylesheet" href="analytics.css?v=2"><script src="analytics.js?v=2" defer></script></head>
 <body>
@@ -33,7 +33,7 @@
   </div>
   <div class="feed-tools"><label class="tournament-filter" for="tournament-filter"><span class="sr-only">Фильтр по турниру</span><select id="tournament-filter"><option value="Все">Все турниры</option></select></label><button id="clubs-button" type="button" hidden>Выбрать клубы</button><button id="search-button" type="button" aria-controls="feed-search" aria-expanded="false">Поиск</button><span id="offline-indicator" hidden>Без сети</span></div>
   <div id="feed-search" class="feed-search" hidden><label class="sr-only" for="search-input">Поиск по новостям</label><input id="search-input" type="search" placeholder="Клуб, игрок, турнир…" autocomplete="off" enterkeyhint="search" maxlength="4096" aria-describedby="search-scope"><button id="search-clear" type="button" aria-label="Очистить поиск">×</button><span id="search-count" role="status" aria-live="polite"></span></div>
-  <div class="reader-tools"><button class="mobile-tools-button" id="mobile-tools-button" type="button" aria-controls="mobile-tools" aria-haspopup="dialog" aria-expanded="false">Поиск и фильтры<span id="active-filter-count" hidden></span></button><div class="reader-filter"><label for="reader-mode" class="sr-only">Режим чтения</label><select id="reader-mode"><option value="all">Сегодня</option><option value="yesterday">Вчера</option><option value="archive">Все дни</option><option value="unread">Непрочитанные</option><option value="catchup">Пока вас не было</option><option value="digest">90 секунд</option></select><span id="reader-status" role="status"></span></div><div class="feed-view" role="group" aria-label="Вид ленты"><button type="button" data-feed-view="list" aria-pressed="false">Лента</button><button type="button" data-feed-view="cards" aria-pressed="false">Карточки</button></div></div>
+  <div class="reader-tools"><button class="mobile-tools-button" id="mobile-tools-button" type="button" aria-controls="mobile-tools" aria-haspopup="dialog" aria-expanded="false">Поиск и фильтры<span id="active-filter-count" hidden></span></button><div class="feed-view" role="group" aria-label="Вид ленты"><button type="button" data-feed-view="list" aria-pressed="false">Лента</button><button type="button" data-feed-view="cards" aria-pressed="false">Карточки</button></div></div>
   <div class="feed-context" id="feed-context" role="group" aria-label="Действующие фильтры" hidden></div>
   <nav class="chips" id="chips" aria-label="Разделы ленты"></nav>
   <div class="lg" id="lg" hidden>
@@ -89,7 +89,6 @@
   <div class="mobile-tools__body">
     <section><h3>Найти новость</h3><div data-tool-slot="search"></div><p id="search-scope" class="search-scope">Поиск по новостям в ленте. Более старые публикации — в <a href="news/">полном архиве</a>.</p><button id="search-widen" type="button" hidden>Искать во всей ленте</button></section>
     <section><h3>Турнир</h3><div data-tool-slot="tournament"></div><div data-tool-slot="matches"></div></section>
-    <section><h3>Что показать</h3><div data-tool-slot="reader"></div></section>
   </div>
   <div class="mobile-tools__footer"><p id="mobile-tools-count" role="status" aria-live="polite"></p><div><button id="mobile-tools-reset" type="button">Сбросить</button><button id="mobile-tools-done" type="button">Показать новости</button></div></div>
 </dialog>
@@ -122,7 +121,7 @@
 <script src="site-counter.js"></script>
 <script src="features.js?v=33"></script>
 <script src="league-badges.js"></script>
-<script src="app.js?v=33"></script>
+<script src="app.js?v=35"></script>
 <script src="sheet-swipe.js?v=22"></script>
 <script src="engagement.js?v=24"></script>
 </body>

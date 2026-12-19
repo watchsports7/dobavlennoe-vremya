@@ -44,21 +44,21 @@ try{for(const [width,height] of [[320,640],[390,844],[844,430],[1440,900]]){
  await page.locator('[data-clear-filter=query]').click();assert.equal(await page.locator('article.card').count(),4);
  assert.equal(await page.locator('#feed-context').isVisible(),false);
 
- // A period and tournament hide an older story. Widening must retain the query.
- await openSearch();await page.selectOption('#tournament-filter','Россия');await page.selectOption('#reader-mode','all');await immediate('контракт');
+ // A tournament hides matching stories elsewhere. Older stories remain visible.
+ await openSearch();await page.selectOption('#tournament-filter','Россия');await immediate('контракт');
  await page.waitForFunction(()=>!document.getElementById('mobile-tools').open);
- assert.equal(await page.locator('article.card').count(),0);
- assert.equal(await page.locator('#feed-context button').count(),3);
- const fit=await page.evaluate(()=>({page:document.documentElement.scrollWidth,width:innerWidth,top:document.querySelector('.top').getBoundingClientRect().bottom,content:document.querySelector('.end').getBoundingClientRect().top,nav:document.getElementById('chips').getBoundingClientRect().top}));
+ assert.equal(await page.locator('article.card').count(),1);
+ assert.equal(await page.locator('#feed-context button').count(),2);
+ const fit=await page.evaluate(()=>({page:document.documentElement.scrollWidth,width:innerWidth,top:document.querySelector('.top').getBoundingClientRect().bottom,content:document.querySelector('article.card').getBoundingClientRect().top,nav:document.getElementById('chips').getBoundingClientRect().top}));
  assert.ok(fit.page<=fit.width+1,JSON.stringify(fit));assert.ok(fit.content>=fit.top-1&&fit.top<fit.nav,JSON.stringify(fit));
  if(width===390)await page.screenshot({path:path.join(out,'active-search-390.png')});
- await page.locator('[data-widen-search]').click();assert.equal(await page.locator('article.card').count(),3);
- assert.equal(await page.locator('#search-input').inputValue(),'контракт');assert.equal(await page.locator('#reader-mode').inputValue(),'archive');assert.equal(await page.locator('#tournament-filter').inputValue(),'Все');
+ await openSearch();await page.locator('#search-widen').click();assert.equal(await page.locator('article.card').count(),3);
+ assert.equal(await page.locator('#search-input').inputValue(),'контракт');assert.equal(await page.locator('#reader-mode').count(),0);assert.equal(await page.locator('#tournament-filter').inputValue(),'Все');
  assert.equal(await page.locator('#feed-context button').count(),1);
 
  // Clearing each filter leaves the other selections intact.
- await openSearch();await page.selectOption('#tournament-filter','Россия');await page.selectOption('#reader-mode','all');await page.locator('#mobile-tools-done').click();
- await page.locator('[data-clear-filter=period]').click();assert.equal(await page.locator('article.card').count(),1);assert.equal(await page.locator('#search-input').inputValue(),'контракт');
+ await openSearch();await page.selectOption('#tournament-filter','Россия');await page.locator('#mobile-tools-done').click();
+ assert.equal(await page.locator('article.card').count(),1);assert.equal(await page.locator('#search-input').inputValue(),'контракт');
  await page.locator('[data-clear-filter=tournament]').click();assert.equal(await page.locator('article.card').count(),3);
  await page.locator('[data-clear-filter=query]').click();assert.equal(await page.locator('article.card').count(),4);
 
@@ -89,7 +89,7 @@ try{for(const [width,height] of [[320,640],[390,844],[844,430],[1440,900]]){
  await page.locator('[data-clear-filter=query]').click();assert.equal(await page.locator('article.card').count(),4);
  await page.locator('[data-section="Видео"]').click();await page.locator('[data-reset-feed]').click();
  assert.equal(await page.locator('article.card').count(),4,'All news must include older days on phones');
- assert.equal(await page.locator('#reader-mode').inputValue(),'archive');
+ assert.equal(await page.locator('#reader-mode').count(),0);
  assert.deepEqual(errors,[]);console.log(`${width}×${height}: immediate keyboard search, visible filters, individual reset, wider scope, IME and escaping OK`);
  await context.close();
 }console.log('Preview: '+out);}finally{await browser.close();}
