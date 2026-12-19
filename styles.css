@@ -448,6 +448,11 @@ html.is-mobile{--mobile-nav-space:calc(64px + env(safe-area-inset-bottom));--sit
 .mobile-tools__footer{flex:none;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#101a13}
 .mobile-tools__footer p{margin:0 0 10px;font-size:12px;line-height:1.4;color:#c5d0c1}.mobile-tools__footer>div{display:flex;gap:10px}
 .mobile-tools__footer button{min-height:46px;padding:10px 12px;border:1px solid #ffffff38;border-radius:7px;background:transparent;font:600 13px var(--body)}.mobile-tools #mobile-tools-done{flex:1;background:var(--lime);color:#10170b;border-color:var(--lime)}
+/* Keep the input and actions usable above a tall keyboard, including landscape. */
+.mobile-tools.is-typing .mobile-tools__head{display:contents}.mobile-tools.is-typing .mobile-tools__head h2,.mobile-tools.is-typing #mobile-tools-count{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mobile-tools.is-typing .mobile-tools__head button{position:absolute;top:8px;right:10px;z-index:2}
+.mobile-tools.is-typing .mobile-tools__body{padding:8px 64px 8px 12px}.mobile-tools.is-typing .mobile-tools__body section+section,.mobile-tools.is-typing .mobile-tools__body h3,.mobile-tools.is-typing .search-scope,.mobile-tools.is-typing #search-widen{display:none}
+.mobile-tools.is-typing .mobile-tools__footer{padding:6px 12px}.mobile-tools.is-typing .mobile-tools__footer button{min-height:46px}
 .is-mobile .chips{position:fixed;left:0;right:0;bottom:var(--analytics-space,0px);z-index:25;width:100%;min-height:var(--mobile-nav-space);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #ffffff25;background:#101a12;overflow:visible;touch-action:pan-y}
 .is-mobile .chips .chip{height:44px;min-width:0;padding:4px;border-radius:7px;font:600 12px/1.2 var(--body);text-transform:none;letter-spacing:0;background:none}.is-mobile .chips .chip[aria-pressed=true]{background:var(--lime)}
 .is-mobile .toast{bottom:calc(var(--mobile-nav-space) + var(--analytics-space,0px) + 12px)}

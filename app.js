@@ -17,7 +17,7 @@
   var mobileMedia=matchMedia('(max-width: 767px), (max-width: 1024px) and (pointer: coarse)'),viewChoice='';
   try{viewChoice=localStorage.getItem('f90-feed-view')||'';}catch(_){}
   var listView=mobileMedia.matches&&viewChoice!=='cards';
-  var toolsDialog=document.getElementById('mobile-tools'),toolsButton=document.getElementById('mobile-tools-button'),desktopSearchOpen=false;
+  var toolsDialog=document.getElementById('mobile-tools'),toolsButton=document.getElementById('mobile-tools-button'),desktopSearchOpen=false,toolsTyping=false,toolsViewportHeight=0;
   // Move the existing controls so search and filters keep a single state at every width.
   var toolLocations=[['.feed-tools','tournament'],['#feed-search','search'],['#lg','matches']].map(function(pair){
     var node=document.querySelector(pair[0]),home=document.createComment('toolbar '+pair[1]);node.before(home);
@@ -34,18 +34,25 @@
   function fitTools(){
     if(!toolsDialog.open)return;
     var vv=window.visualViewport,height=vv?vv.height:innerHeight,bottom=vv?Math.max(0,innerHeight-vv.height-vv.offsetTop):0;
-    toolsDialog.style.maxHeight=Math.max(120,height-16)+'px';toolsDialog.style.bottom=bottom+'px';
+    var inputFocused=document.activeElement===document.getElementById('search-input');
+    if(!toolsTyping&&!inputFocused)toolsViewportHeight=height;
+    var typing=height<320&&height<toolsViewportHeight-32&&(toolsTyping||inputFocused);
+    if(typing&&!toolsTyping)toolsDialog.querySelector('.mobile-tools__body').scrollTop=0;
+    toolsTyping=typing;toolsDialog.classList.toggle('is-typing',typing);
+    toolsDialog.style.maxHeight=Math.max(80,height-(typing?4:16))+'px';toolsDialog.style.bottom=bottom+'px';
   }
   function openTools(){
     if(!mobileMedia.matches||toolsDialog.open)return;
     var menu=document.querySelector('.site-menu');if(menu)menu.open=false;
+    toolsViewportHeight=window.visualViewport?visualViewport.height:innerHeight;
     toolsDialog.showModal();toolsButton.setAttribute('aria-expanded','true');fitTools();
   }
   toolsButton.addEventListener('click',openTools);
   window.addEventListener('open-feed-tools',openTools);
   function closeTools(){F90.commitSearch();toolsDialog.close();}
   ['mobile-tools-close','mobile-tools-done'].forEach(function(id){document.getElementById(id).addEventListener('click',closeTools);});
-  toolsDialog.addEventListener('close',function(){F90.commitSearch();toolsButton.setAttribute('aria-expanded','false');if(mobileMedia.matches)toolsButton.focus({preventScroll:true});});
+  toolsDialog.addEventListener('close',function(){toolsTyping=false;toolsDialog.classList.remove('is-typing');F90.commitSearch();toolsButton.setAttribute('aria-expanded','false');if(mobileMedia.matches)toolsButton.focus({preventScroll:true});});
+  document.getElementById('search-input').addEventListener('focus',fitTools);
   window.addEventListener('submit-feed-search',function(){if(toolsDialog.open)toolsDialog.close();});
   toolsDialog.addEventListener('click',function(e){if(e.target===toolsDialog)closeTools();});
   toolsDialog.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeTools();}});
@@ -184,6 +191,7 @@
     if(listView)list.sort(function(a,b){return (Date.parse(b.added)||0)-(Date.parse(a.added)||0);});
     document.getElementById('search-count').textContent = F90.hasQuery() ? 'Найдено: ' + list.length : '';
     document.getElementById('mobile-tools-count').textContent='Материалов в выбранном разделе: '+list.length;
+    document.getElementById('mobile-tools-done').textContent='Показать новости · '+list.length;
     var filterCount=(F90.hasQuery()?1:0)+(tournament!=='Все'?1:0),filterBadge=document.getElementById('active-filter-count');
     filterBadge.hidden=!filterCount;filterBadge.textContent=filterCount;toolsButton.setAttribute('aria-label','Поиск и фильтры'+(filterCount?'. Активных фильтров: '+filterCount:''));
     var context=document.getElementById('feed-context'),filters=[];
