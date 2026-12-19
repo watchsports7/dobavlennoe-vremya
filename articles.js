@@ -5,6 +5,52 @@
 window.SITE = {"demo":false};
 window.ARTICLES = [
   {
+    "id": "atnf22o-5odk",
+    "type": "news",
+    "cat": "Новости",
+    "rubric": "Англия",
+    "league": "Англия",
+    "title": "Том Клеверли возглавит «Русенборг»",
+    "lede": "Главный тренер «Плимут Аргайл» Том Клеверли близок к тому, чтобы возглавить норвежский клуб «Русенборг».",
+    "read": 1,
+    "body": [
+      "Переговоры находятся на очень продвинутой стадии, и Клеверли, скорее всего, заменит Фрейра Александерссона, который перешёл в «Суонси» в прошлом месяце.",
+      "Исполняющим обязанности в «Плимут Аргайл» будет назначен Кевин Нансекивелл, многолетний тренер первой команды."
+    ],
+    "background": [
+      "37-летний англичанин, игравший за «Уотфорд», «Манчестер Юнайтед» и «Эвертон», с лета 2025 года тренирует «Плимут».",
+      "Под его руководством команда провела 82 матча: 39 побед, 11 ничьих и 32 поражения."
+    ],
+    "editorialVersion": 2,
+    "src": {
+      "name": "Спорт-Экспресс",
+      "url": "https://www.sport-express.ru/football/england/news/tom-kleverli-pokinet-plimut-argayl-i-vozglavit-rusenborg-2487862/"
+    },
+    "added": "2026-12-19T00:12:30.664Z",
+    "sourcePublished": "2026-12-18T23:58:00.000Z",
+    "origin": "auto",
+    "editorialPriority": {
+      "importance": 2,
+      "score": 80
+    },
+    "primarySource": false,
+    "sourceSnapshot": {
+      "title": "Том Клеверли покинет «Плимут Аргайл» и возглавит «Русенборг»",
+      "text": "Главный тренер «Плимут Аргайл» Том Клеверли близок к тому, чтобы возглавить норвежский клуб «Русенборг».",
+      "cats": [
+        "Футбол - Англия"
+      ]
+    },
+    "competitionId": "epl",
+    "competitionBasis": "rubric",
+    "sourceProof": {
+      "kind": "article",
+      "url": "https://www.sport-express.ru/football/england/news/tom-kleverli-pokinet-plimut-argayl-i-vozglavit-rusenborg-2487862/",
+      "checkedAt": "2026-12-19T00:12:25.265Z",
+      "hash": "2522e6cf8d4310af7d52218aa138414a8f313baa103468414377ecf4fa72a06f"
+    }
+  },
+  {
     "id": "atk3vy8-9evh",
     "type": "news",
     "cat": "Новости",
@@ -4111,7 +4157,7 @@ window.ARTICLES = [
     "tg": "championat/90231",
     "poster": "https://cdn4.telesco.pe/file/jqkGpBKkE6jF8qaHnk801GxWEjgVRfDuNC8eDaGqta_AuIp5fuaeosiR9ypAS6jHO_hTcVKOcWGeDgx2jliE4HOehtYUoh08cY5JIYQVJhTFaXKOUu8y1Z7tUStGKw86wyYgXyyQYzwxEs8wgF8gc4_iwm3cmmujVsd1uHcIvGEnsmcSrhgzCpHNa7dgeYOO2n4XBkbgcg-igKRi0vvYB2DjaYzxjqkFVYwqgyXj_g0Rc72E9jDl09e92iZx-t5Lu4_MuFYq9VMP2zqRgEax_syIyeCcJUphc6ku-3fZdkDIvkJL1EMrxIwCyaNS8S5lBsUri4Bs50UWaSoBknIMNw",
     "posterUpdated": "2026-12-17T08:42:13.507Z",
-    "videoCheckedAt": "2026-12-18T23:12:24.386Z",
+    "videoCheckedAt": "2026-12-19T00:12:30.697Z",
     "competitionId": "football",
     "competitionBasis": "general",
     "videoUnavailable": true,
@@ -5360,45 +5406,5 @@ window.ARTICLES = [
     },
     "competitionId": "epl",
     "competitionBasis": "rubric"
-  },
-  {
-    "id": "ap3byzc-erai",
-    "type": "news",
-    "cat": "Слух",
-    "rubric": "Россия",
-    "league": "Россия",
-    "title": "Адольфо Гайч может вернуться в Европу",
-    "lede": "Экс-нападающий ЦСКА и «Крыльев Советов» Адольфо Гайч может вновь оказаться в Европе.",
-    "read": 1,
-    "body": [
-      "Бывший форвард ЦСКА Адольфо Гайч вновь может перейти в европейский клуб."
-    ],
-    "src": {
-      "name": "Чемпионат",
-      "url": "https://www.championat.com/football/news-6741808-byvshij-forvard-cska-adolfo-gajch-vnov-mozhet-vernutsya-v-evropu-grova.html"
-    },
-    "added": "2026-12-15T20:11:15.948Z",
-    "sourcePublished": "2026-12-15T19:24:39.000Z",
-    "origin": "auto",
-    "sourceSnapshot": {
-      "title": "Бывший форвард ЦСКА Адольфо Гайч вновь может вернуться в Европу — Грова",
-      "text": "Экс-нападающий московского ЦСКА и самарских «Крыльев Советов» Адольфо Гайч вновь может оказаться в Европе.",
-      "cats": [
-        "Футбол",
-        "РПЛ",
-        "Прочие",
-        "Турция",
-        "Трансферы",
-        "ПФК ЦСКА",
-        "ФКСБ",
-        "Адольфо Гайч",
-        "Эстудиантес",
-        "Ланус",
-        "Росарио Сентраль",
-        "news"
-      ]
-    },
-    "competitionId": "rpl",
-    "competitionBasis": "source"
   }
 ];
